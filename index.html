@@ -1,44 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TomTomYoung's Game Portal</title>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3158661764333175"
-        crossorigin="anonymous"></script>
-    <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; }
-        h1 { border-bottom: 2px solid #333; padding-bottom: 10px; }
-        .game-card { border: 1px solid #ddd; padding: 20px; margin: 20px 0; border-radius: 8px; background-color: #f9f9f9; }
-        .btn { display: inline-block; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
-        footer { margin-top: 50px; font-size: 0.8em; color: #666; border-top: 1px solid #eee; padding-top: 20px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TomTomYoung’s Game Portal｜自作ブラウザゲームの遊び方</title>
+  <meta name="description" content="迷宮探索、数独、ピンボール、ゲームブック。TomTomYoung のブラウザゲームから、最初の一手や操作方法を紹介します。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TomTomYoung’s Game Portal｜自作ブラウザゲームの遊び方">
+  <meta property="og:description" content="迷宮探索、数独、ピンボール、ゲームブック。TomTomYoung のブラウザゲームから、最初の一手や操作方法を紹介します。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
+  <link rel="stylesheet" href="/altchan-pages/assets/site.css">
+  <meta name="google-adsense-account" content="ca-pub-3158661764333175">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3158661764333175" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/portal.css">
 </head>
 <body>
-    <h1>TomTomYoung's Game Portal</h1>
-    <p>自作のブラウザゲームやツールを公開しているポートフォリオサイトです。インストール不要で、PC・スマホからすぐに遊べます。</p>
-    
-    <div class="game-card">
-        <h2>🧩 数独ゲーム Pro (Sudoku)</h2>
-        <p>シンプルながら高機能な数独（ナンプレ）ゲームです。初心者から上級者まで楽しめるよう、独自のアルゴリズムで問題を生成しています。</p>
-        <ul>
-            <li><strong>特徴1:</strong> 難易度調整機能付き（Easy / Medium / Hard）</li>
-            <li><strong>特徴2:</strong> メモ機能・ヒント機能搭載</li>
-            <li><strong>特徴3:</strong> シード値による問題シェア機能</li>
-        </ul>
-        <p><a href="https://tomtomyoung.github.io/altchan-pages/" class="btn">今すぐ遊ぶ</a></p>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Game Portal</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/altchan-pages/">Altchan Pages</a>
+      <a href="/altchan-pages/#works">作品一覧</a>
+      <a href="/altchan-pages/#notes">制作ノート</a>
+      <a href="/altchan-pages/about.html">運営者情報</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <h1>今日は何で遊ぶ？</h1>
+      <p>TomTomYoung のブラウザゲームガイド。<br>気になる遊び方から、最初の一作を探せます。</p>
+      <a href="#guide" class="button">ゲームを選ぶ <svg class="icon down" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#down"></use></svg></a>
     </div>
-
-    <div class="game-card">
-        <h2>🎨 ドット絵エディタ (Coming Soon)</h2>
-        <p>ブラウザ上で手軽にドット絵を作成できるツールです。（現在開発中・公開準備中）</p>
+  </div>
+  <div class="wrap guide" id="guide">
+    <article>
+      <div class="cover"><img src="/altchan-pages/assets/gate.png" width="192" height="96" alt="松明が照らす石造りの門"></div>
+      <div>
+        <p class="kind">地図を読みながら進みたい</p>
+        <h2>灯帰りの迷宮</h2>
+        <p>見習いと老灯番が巡回から帰りません。町で依頼を引き受けたら、二人の足取りを追って篝火の迷宮に入ります。最初に覚えたいのは、隊が向いている方角です。地図の右へ進みたくても、右矢印を押すと隊はその場で右を向きます。通路が目の前に見えたら、上矢印で一歩進んでください。</p>
+        <p>曲がり角で迷ったときは「地図」で自分の位置を、「手帳」で次の目的地を確かめます。帰りに目印にできる壁の松明を一つ覚えておくと、同じ通路が反対からどう見えるかがわかります。</p>
+        <div class="pair"><a class="button" href="/adv/">迷宮を探索する <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="/altchan-pages/gate.html">1階の地図と進み方 <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
+      </div>
+    </article>
+    <article>
+      <div class="cover"><img src="sudoku.png" width="192" height="96" alt="数字の入った数独の盤面"></div>
+      <div>
+        <p class="kind">自分のペースで解きたい</p>
+        <h2>数独ゲーム Pro</h2>
+        <p>縦、横、太線で囲まれた3×3の区画に、1から9を一つずつ入れるパズルです。難易度は「簡単」「中級」「難しい」の3段階。最初は空きマスの少ない列を選び、足りない数字を声に出して数えてみましょう。残りが二つなら、どちらかの数字が横の行ですでに使われていないか調べます。</p>
+        <p>同じ盤面を友達と解くなら、難易度と「Seed値」をセットで伝えます。たとえば「中級」で <code>altchan</code> と入力して「生成」を押すと、解説で使った問題が開きます。最初に数字が決まる場所を比べてみてください。</p>
+        <div class="pair"><a class="button" href="/suudoku/">数独で遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="/altchan-pages/sudoku.html">図で追う最初の3手 <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
+      </div>
+    </article>
+    <article>
+      <div class="cover"><img src="/altchan-pages/assets/electric.png" width="192" height="96" alt="青く光るピンボール台と銀球"></div>
+      <div>
+        <p class="kind">狙った場所に打ち返したい</p>
+        <h2>雷鳴発電所</h2>
+        <p>このピンボールには得点のほかに「蓄電」があります。コイルに当てて電力を貯め、左の坂を上り切ると、その分が得点に加わります。右の坂では蓄電が2倍になるチャンスがありますが、失敗するとゼロになります。</p>
+        <p>発射ボタンかスペースキーを押し続けて、ゲージが中央の目盛りに来たら離します。球が落ちてきたら、左右のボタンや矢印キーを少し長めに押して、打ち返す板の上に球を受けてみましょう。球がどこまで転がってから押し直すかで、打ち出す角度が変わります。</p>
+        <div class="pair"><a class="button" href="/Pinball6/">ピンボールで遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="/altchan-pages/pinball.html">打つ位置と得点の関係 <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
+      </div>
+    </article>
+    <article>
+      <div class="cover"><img src="books.png" width="192" height="96" alt="しおりを挟んだ本"></div>
+      <div>
+        <p class="kind">選択で物語を変えたい</p>
+        <h2>二十の分岐</h2>
+        <p>短編40作と中編3作が並ぶゲームブックの本棚です。まず短編を一つ選び、「前提・ルール」で、その物語で何ができるかを確認します。考え込んでいる間に時間が進むことはありません。手元の記録を読み返してから、次の行動を選べます。</p>
+        <p>一度読み終えたら、迷った選択肢を一つだけ覚えておきます。次はそこまで同じ道をたどり、その一手だけを変えてみてください。直後の文章が似ていても、手元に残った記録が違えば、後の場面で違いを探す楽しみが生まれます。</p>
+        <div class="pair"><a class="button" href="/GAMEBOOK/">本棚を開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="https://github.com/TomTomYoung/GAMEBOOK">GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a></div>
+      </div>
+    </article>
+    <article>
+      <div class="cover"><img src="/altchan-pages/assets/pixels.png" width="192" height="96" alt="方眼に描いた猫と鉛筆"></div>
+      <div>
+        <p class="kind">自分で絵を描いてみたい</p>
+        <h2>ドット絵エディタ</h2>
+        <p>ゲームのアイコンを作りたいときは、輪郭を1マスずつ描けるドット絵エディタを使えます。パソコンでグリッドを開き、まず2色だけで顔と耳の形を作ります。縮小しても猫に見えたら、目や口、耳の内側の色を足します。</p>
+        <p>下絵から試すなら、作例にある猫のデータをコピーして「JSON入出力」に貼り付けてください。マスの数と色を保ったまま、目を描き替えたり耳の色を変えたりできます。</p>
+        <div class="pair"><a class="button" href="/SimpleDotEditor/">絵を描く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="/altchan-pages/pixels.html">猫のデータと描き方 <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
+      </div>
+    </article>
+    <section class="more">
+      <h2>ほかの作品も探す</h2>
+      <p>Altchan Pages に、ここで紹介したゲームのほか、マンガの構図を試せる3Dツールや、音楽や文章を作るための作品を集めています。</p>
+      <a class="button light" href="/altchan-pages/#works">全作品とソースコードを見る <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/altchan-pages/about.html">運営者情報</a>
+      <a href="/altchan-pages/about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="/altchan-pages/">Altchan Pages <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
     </div>
-
-    <footer>
-        <h3>運営者情報</h3>
-        <p>Name: TomTomYoung</p>
-        <p>お問い合わせ: <a href="https://github.com/TomTomYoung" target="_blank">GitHub Profile</a></p>
-        <p><a href="privacy.html">プライバシーポリシー</a></p>
-    </footer>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
 </body>
 </html>
