@@ -3,36 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TomTomYoung’s Game Portal｜自作ブラウザゲームの遊び方</title>
-  <meta name="description" content="迷宮探索、数独、ピンボール、ゲームブック。TomTomYoung のブラウザゲームから、最初の一手や操作方法を紹介します。">
-  <meta name="author" content="TomTomYoung">
+  <title>Altchan｜ブラウザゲームと創作ツール</title>
+  <meta name="description" content="Altchan の個人ホームページ。ブラウザで遊べるゲーム、絵・音・文章の創作ツール、アルゴリズム辞典、実験室と制作ノートを公開しています。">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/">
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Altchan">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TomTomYoung’s Game Portal｜自作ブラウザゲームの遊び方">
-  <meta property="og:description" content="迷宮探索、数独、ピンボール、ゲームブック。TomTomYoung のブラウザゲームから、最初の一手や操作方法を紹介します。">
+  <meta property="og:title" content="Altchan｜ブラウザゲームと創作ツール">
+  <meta property="og:description" content="Altchan の個人ホームページ。ブラウザで遊べるゲーム、絵・音・文章の創作ツール、アルゴリズム辞典、実験室と制作ノートを公開しています。">
   <meta property="og:url" content="https://tomtomyoung.github.io/">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
   <link rel="stylesheet" href="/altchan-pages/assets/site.css">
+  <link rel="stylesheet" href="/altchan-pages/assets/retro.css">
   <meta name="google-adsense-account" content="ca-pub-3158661764333175">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3158661764333175" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/portal.css">
-  <link rel="stylesheet" href="/altchan-pages/assets/retro.css">
+  <link rel="stylesheet" href="/altchan-pages/assets/dictionary.css">
+  <link rel="stylesheet" href="/altchan.css">
+  <script src="/altchan-pages/assets/catalog.js" defer></script>
   <script src="/altchan-pages/assets/visits.js" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Game Portal</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="/altchan-pages/">Altchan</a>
-      <a href="/altchan-pages/#works">作品一覧</a>
-      <a href="/altchan-pages/#notes">制作ノート</a>
-      <a href="/altchan-pages/library.html#tech">技術室</a>
-      <a href="/altchan-pages/library.html#world">設定資料室</a>
-      <a href="/altchan-pages/bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
     <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
@@ -40,98 +43,411 @@
 <main id="main">
   <div class="hero">
     <div class="wrap hero-inner">
-      <h1>今日は何で遊ぶ？</h1>
-      <p>TomTomYoung のブラウザゲームガイド。<br>気になる遊び方から、最初の一作を探せます。</p>
-      <a href="#guide" class="button">ゲームを選ぶ <svg class="icon down" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#down"></use></svg></a>
+      <h1>遊ぶ、描く、つくる。</h1>
+      <p>Altchan の自作ゲームと創作ツール。<br>遊び方からゲームの数式、物語の舞台裏まで。</p>
+      <a href="#works" class="button">全作品を見る <svg class="icon down" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#down"></use></svg></a>
     </div>
   </div>
   <div class="retro-strip">
     <div class="welcome">
       <div class="tally" id="visitor-line" aria-live="polite" hidden><span>あなたは</span><span id="visitor-number">-------</span><span>番目のお客様です</span></div>
       <small id="visitor-message">キリ番を踏んだらご報告を♪</small>
-      <a class="old-button" href="/altchan-pages/bbs.html"><img class="pixel" src="/altchan-pages/assets/post.png" width="32" height="32" alt="">掲示板へ</a>
+      <a class="old-button" href="/bbs/"><img class="pixel" src="/altchan-pages/assets/post.png" width="32" height="32" alt="">掲示板へ</a>
     </div>
   </div>
-  <div class="wrap banner-row">
-    <a class="banner" href="/altchan-pages/library.html#tech"><img class="pixel" src="/altchan-pages/assets/pc.png" width="54" height="54" alt=""><span>技術室<small>アルゴリズムと数式</small></span><em aria-hidden="true">▶</em></a>
-    <a class="banner" href="/altchan-pages/library.html#world"><img class="pixel" src="/altchan-pages/assets/book.png" width="54" height="54" alt=""><span>設定資料室<small>灯帰りの迷宮</small></span><em aria-hidden="true">▶</em></a>
-    <a class="banner" href="/altchan-pages/#works"><img class="pixel" src="/altchan-pages/assets/palm.png" width="54" height="54" alt=""><span>作品一覧<small>ゲームと創作ツール</small></span><em aria-hidden="true">▶</em></a>
+  <nav class="channels" aria-label="Altchan の外部リンク（新しいタブで開きます）">
+    <a class="links-title" href="/about/#links">リンク集</a>
+    <a href="https://x.com/yTzEcoEJsasDDYk" class="out-twitter" rel="me noopener noreferrer" target="_blank">X（Twitter）</a>
+    <a href="https://www.youtube.com/@%E6%9A%97%E9%BB%92%E3%82%A2%E3%83%AB%E3%82%B4%E3%83%AA%E3%82%BA%E3%83%A0%E5%AF%A9%E8%AD%B0%E4%BC%9A" class="out-youtube" rel="me noopener noreferrer" target="_blank">YouTube</a>
+    <a href="https://note.com/alchan" class="out-note-linkout" rel="me noopener noreferrer" target="_blank">note</a>
+    <a href="https://www.pixiv.net/users/51081934" class="out-pixiv" rel="me noopener noreferrer" target="_blank">pixiv</a>
+    <a href="https://buymeacoffee.com/altchan" class="out-coffee" rel="me noopener noreferrer" target="_blank">Buy Me a Coffee</a>
+  </nav>
+  <div class="wrap banner-row" id="guide">
+    <a class="banner" href="/games/"><img class="pixel" src="/altchan-pages/assets/electric.png" width="54" height="54" alt=""><span>ゲーム<small>遊び方と攻略のヒント</small></span><em aria-hidden="true">▶</em></a>
+    <a class="banner" href="/tools/"><img class="pixel" src="/altchan-pages/assets/palm.png" width="54" height="54" alt=""><span>創作ツール<small>絵・音・文章・作図</small></span><em aria-hidden="true">▶</em></a>
+    <a class="banner" href="/world/"><img class="pixel" src="/altchan-pages/assets/book.png" width="54" height="54" alt=""><span>設定資料室<small>灯帰りの迷宮</small></span><em aria-hidden="true">▶</em></a>
   </div>
-  <div class="wrap guide" id="guide">
-    <article>
-      <div class="cover"><img src="/altchan-pages/assets/gate.png" width="192" height="96" alt="松明が照らす石造りの門"></div>
-      <div>
-        <p class="kind">地図を読みながら進みたい</p>
-        <h2>灯帰りの迷宮</h2>
-        <p>見習いと老灯番が巡回から帰りません。町で依頼を引き受けたら、二人の足取りを追って篝火の迷宮に入ります。最初に覚えたいのは、隊が向いている方角です。地図の右へ進みたくても、右矢印を押すと隊はその場で右を向きます。通路が目の前に見えたら、上矢印で一歩進んでください。</p>
-        <p>曲がり角で迷ったときは「地図」で自分の位置を、「手帳」で次の目的地を確かめます。帰りに目印にできる壁の松明を一つ覚えておくと、同じ通路が反対からどう見えるかがわかります。</p>
-        <div class="pair"><a class="button" href="/adv/">迷宮を探索する <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="/altchan-pages/gate.html">1階の地図と進み方 <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
+  <div class="wrap">
+    <a class="shelf-banner" href="/dictionary/"><strong>アルゴリズム辞典</strong><span>PenLab・vector・Pinball・シューティング</span><b>全276項目　▶</b></a>
+    <section class="group home-picks">
+      <div class="section-head"><h2><svg class="icon mark" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#star"></use></svg>ピックアップ</h2><a class="go" href="/notes/">制作ノートを読む <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
+      <div class="features">
+        <article class="feature">
+          <a class="mainlink" href="https://tomtomyoung.github.io/adv/">
+            <img src="/altchan-pages/assets/gate.png" width="192" height="96" alt="">
+            <div class="copy">
+              <h3>灯帰りの迷宮 <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></h3>
+              <p>仲間とともに灯番を探す探索RPG。松明の灯りが尽きる前に、迷宮から帰れるでしょうか。</p>
+            </div>
+          </a>
+          <a class="note-link" href="/altchan-pages/gate.html"><svg class="icon book" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#book"></use></svg>最初の依頼の進め方</a>
+        </article>
+        <article class="feature">
+          <a class="mainlink" href="https://tomtomyoung.github.io/SimpleDotEditor/">
+            <img src="/altchan-pages/assets/pixels.png" width="192" height="96" alt="">
+            <div class="copy">
+              <h3>ドット絵エディタ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></h3>
+              <p>マスを塗って描く小さな絵。サイトの猫を読み込んで、表情を変えてみましょう。</p>
+            </div>
+          </a>
+          <a class="note-link" href="/altchan-pages/pixels.html"><svg class="icon book" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#book"></use></svg>22×18マスで猫を描く</a>
+        </article>
+        <article class="feature">
+          <a class="mainlink" href="https://tomtomyoung.github.io/Pinball6/">
+            <img src="/altchan-pages/assets/electric.png" width="192" height="96" alt="">
+            <div class="copy">
+              <h3>雷鳴発電所 <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></h3>
+              <p>球を弾いて電力を貯めるピンボール。左の坂で得点に換えるか、右の坂で倍増を狙うか。</p>
+            </div>
+          </a>
+          <a class="note-link" href="/altchan-pages/pinball.html"><svg class="icon book" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#book"></use></svg>打ち返すタイミングと軌道</a>
+        </article>
       </div>
-    </article>
-    <article>
-      <div class="cover"><img src="sudoku.png" width="192" height="96" alt="数字の入った数独の盤面"></div>
-      <div>
-        <p class="kind">自分のペースで解きたい</p>
-        <h2>数独ゲーム Pro</h2>
-        <p>縦、横、太線で囲まれた3×3の区画に、1から9を一つずつ入れるパズルです。難易度は「簡単」「中級」「難しい」の3段階。最初は空きマスの少ない列を選び、足りない数字を声に出して数えてみましょう。残りが二つなら、どちらかの数字が横の行ですでに使われていないか調べます。</p>
-        <p>同じ盤面を友達と解くなら、難易度と「Seed値」をセットで伝えます。たとえば「中級」で <code>altchan</code> と入力して「生成」を押すと、解説で使った問題が開きます。最初に数字が決まる場所を比べてみてください。</p>
-        <div class="pair"><a class="button" href="/suudoku/">数独で遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="/altchan-pages/sudoku.html">図で追う最初の3手 <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
+    </section>
+    <section class="group" id="works">
+      <div class="section-head"><h2><svg class="icon mark" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#library"></use></svg>作品一覧</h2><a class="go" href="https://github.com/TomTomYoung?tab=repositories">GitHub で見る <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a></div>
+      <form id="filters" role="search" hidden>
+        <div class="filters">
+          <div class="tabs" role="group" aria-label="ジャンル">
+            <button type="button" data-filter="">すべて</button>
+            <button type="button" data-filter="探索・物語">探索・物語</button>
+            <button type="button" data-filter="アクション">アクション</button>
+            <button type="button" data-filter="パズル・卓上">パズル・卓上</button>
+            <button type="button" data-filter="創作ツール">創作ツール</button>
+            <button type="button" data-filter="言葉・実験">言葉・実験</button>
+            <button type="button" data-filter="サイト">サイト</button>
+          </div>
+          <label class="search"><svg class="icon magnifier" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#search"></use></svg><input type="search" placeholder="作品名やキーワード" aria-label="作品名やキーワード" size="17"></label>
+        </div>
+        <div class="result">
+          <label><input type="checkbox">ブラウザで開ける作品のみ</label>
+          <output aria-live="polite"></output>
+          <button class="clear" type="button" hidden>条件を解除</button>
+        </div>
+      </form>
+      <div class="works">
+        <article class="work" id="repo-adv" data-keywords="ひかりがえり ダンジョン" data-group="探索・物語" data-live>
+          <h3><a href="https://tomtomyoung.github.io/adv/">灯帰りの迷宮</a></h3>
+          <div class="slug">探索・物語 / adv</div>
+          <p>灯りと仲間を頼りに迷宮を探索するRPG。帰り道の燃料を考えながら、進むか引き返すかを決めます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/adv/" aria-label="灯帰りの迷宮を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/gate.html"><svg class="icon book" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#book"></use></svg> 探索ガイド</a>
+            <a class="go" href="/altchan-pages/maze.html">迷宮の生成</a>
+            <a class="go" href="/altchan-pages/damage.html">ダメージ計算</a>
+            <a class="go" href="/altchan-pages/water.html">世界設定</a>
+            <a class="go source" href="https://github.com/TomTomYoung/adv" aria-label="adv の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-GAMEBOOK" data-group="探索・物語" data-live>
+          <h3><a href="https://tomtomyoung.github.io/GAMEBOOK/">二十の分岐</a></h3>
+          <div class="slug">探索・物語 / GAMEBOOK</div>
+          <p>短編40作と中編3作のゲームブック集。選んだ行動が足あとに残るので、どうしてこの結末にたどり着いたかを振り返れます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/GAMEBOOK/" aria-label="二十の分岐を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/GAMEBOOK" aria-label="GAMEBOOK の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-MBR" data-group="探索・物語" data-live>
+          <h3><a href="https://tomtomyoung.github.io/MBR/">白鐘学園・最終出席簿</a></h3>
+          <div class="slug">探索・物語 / MBR</div>
+          <p>学園で40人の生徒に何が起きたのかを追うミステリー。現場で集めた証拠と関係者の証言を照らし合わせます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/MBR/" aria-label="白鐘学園・最終出席簿を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/MBR" aria-label="MBR の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-roadonden" data-group="探索・物語" data-live>
+          <h3><a href="https://tomtomyoung.github.io/roadonden/">ロードンデン</a></h3>
+          <div class="slug">探索・物語 / roadonden</div>
+          <p>商店街や路地を歩いて住民の話を聞く探索アドベンチャー。頼まれた品を運び、住民同士の行き違いをほどきます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/roadonden/" aria-label="ロードンデンを開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/roadonden" aria-label="roadonden の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-saw" data-group="探索・物語" data-live>
+          <h3><a href="https://tomtomyoung.github.io/saw/">旧館探索</a></h3>
+          <div class="slug">探索・物語 / saw</div>
+          <p>古い事務所ビルを一人称視点で歩く探索デモ。詳細調査に切り替えると、画面に映る設備を選んで調べられます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/saw/" aria-label="旧館探索を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/saw" aria-label="saw の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-kingdom" data-group="探索・物語" data-live>
+          <h3><a href="https://tomtomyoung.github.io/kingdom/">黎明王国</a></h3>
+          <div class="slug">探索・物語 / kingdom</div>
+          <p>地図上で都市を築き、部隊を動かすターン制の戦略ゲーム。単独開拓で土地ごとの産出を確かめてから、都市争奪戦に挑めます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/kingdom/" aria-label="黎明王国を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/city.html">都市を選ぶAI</a>
+            <a class="go source" href="https://github.com/TomTomYoung/kingdom" aria-label="kingdom の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-Pinball6" data-keywords="ピンボール" data-group="アクション" data-live>
+          <h3><a href="https://tomtomyoung.github.io/Pinball6/">雷鳴発電所</a></h3>
+          <div class="slug">アクション / Pinball6</div>
+          <p>コイルや電極に球を当てて発電するピンボール。貯めた電力は左のランプで確定、右のランプで倍増に挑戦できます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/Pinball6/" aria-label="雷鳴発電所を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/pinball.html"><svg class="icon book" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#book"></use></svg> 得点と軌道</a>
+            <a class="go" href="/altchan-pages/impact.html">反射の計算</a>
+            <a class="go source" href="https://github.com/TomTomYoung/Pinball6" aria-label="Pinball6 の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-Pinball" data-keywords="ピンボール 発射方向 仕掛け フリッパー タイミング" data-group="アクション" data-live>
+          <h3><a href="https://tomtomyoung.github.io/Pinball/">Pinball Arcade</a></h3>
+          <div class="slug">アクション / Pinball</div>
+          <p>左・標準・右から発射方向を選び、左右のフリッパーで打ち返すピンボール。全30台。エディターで自作の台も試せます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/Pinball/" aria-label="Pinball Arcadeを開く">全30台 <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="https://tomtomyoung.github.io/Pinball/?table=classic">入門台</a>
+            <a class="go" href="https://tomtomyoung.github.io/Pinball/?table=lab-prisms">分裂球の台</a>
+            <a class="go" href="https://tomtomyoung.github.io/Pinball/?table=action-giant">巨大化の台</a>
+            <a class="go" href="https://tomtomyoung.github.io/Pinball/?edit=1">台を作る</a>
+            <a class="go" href="/altchan-pages/flipper.html">軌道を比べる</a>
+            <a class="go source" href="https://github.com/TomTomYoung/Pinball" aria-label="Pinball の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go ref-link" href="/dictionary/#pinball">辞典を読む</a>
+          </div>
+        </article>
+        <article class="work" id="repo-Arkanoid6" data-group="アクション" data-live>
+          <h3><a href="https://tomtomyoung.github.io/Arkanoid6/">連鎖炉</a></h3>
+          <div class="slug">アクション / ブロック崩し</div>
+          <p>全6面のブロック崩し。パドルの端で斜めに打ち返し、壁の裏に球を送り込んで連鎖を狙います。最後の双塔炉で炉心を砕けばクリアです。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/Arkanoid6/" aria-label="連鎖炉を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/Arkanoid6" aria-label="連鎖炉 の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-shoot" data-live data-keywords="STG Engine V3 星環航路 せいかんこうろ シューティング 弾幕 衝突実験室 雲海の竜 星間回廊 紅の星環 タッチ 連射" data-group="アクション">
+          <h3><a href="/altchan-pages/apps/shoot/">星環航路</a></h3>
+          <div class="slug">アクション / shoot · STG Engine V3</div>
+          <p>雲海の竜や軌道母艦に挑む縦スクロールシューティング。ドラッグか矢印キーで弾をよけ、3つの航路と衝突実験室に挑戦できます。</p>
+          <div class="pair">
+            <a class="go" href="/altchan-pages/apps/shoot/" aria-label="星環航路を遊ぶ">遊ぶ <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+            <a class="go" href="/altchan-pages/stg.html">連射の仕組み</a>
+            <a class="go source" href="https://github.com/TomTomYoung/shoot" aria-label="shoot の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go ref-link" href="/dictionary/#shoot">辞典を読む</a>
+          </div>
+        </article>
+        <article class="work" id="repo-suudoku" data-keywords="すうどく sudoku ナンプレ" data-group="パズル・卓上" data-live>
+          <h3><a href="https://tomtomyoung.github.io/suudoku/">数独ゲーム Pro</a></h3>
+          <div class="slug">パズル・卓上 / suudoku</div>
+          <p>候補をメモしながら解く数独。ヒントでは次の一手の理由を読めます。途中の問題を残したまま、制作ノートの練習問題にも挑戦できます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/suudoku/" aria-label="数独ゲーム Proを開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/sudoku.html"><svg class="icon book" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#book"></use></svg> 最初の3手</a>
+            <a class="go source" href="https://github.com/TomTomYoung/suudoku" aria-label="suudoku の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-Mahjong6" data-keywords="マージャン まーじゃん" data-group="パズル・卓上" data-live>
+          <h3><a href="https://tomtomyoung.github.io/Mahjong6/">六巡麻雀</a></h3>
+          <div class="slug">パズル・卓上 / Mahjong6</div>
+          <p>CPU3人と卓を囲む四人打ちリーチ麻雀。南四局から始める練習では、逆転に必要な点差を見ながら手を作ります。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/Mahjong6/" aria-label="六巡麻雀を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/mahjong.html">点数と順位</a>
+            <a class="go source" href="https://github.com/TomTomYoung/Mahjong6" aria-label="Mahjong6 の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-Minesweeper" data-keywords="マインスイーパ 地雷 旗 長押し 数字 推理 RPG 多層 シンプル ヒント スマホ" data-group="パズル・卓上" data-live>
+          <h3><a href="https://tomtomyoung.github.io/Minesweeper/">マインスイーパー</a></h3>
+          <div class="slug">パズル・卓上 / Minesweeper</div>
+          <p>数字から地雷の位置を推理する通常モードと、地下へ進む2つのRPG。長押しで旗を立て、難易度ごとに途中から再開できます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/Minesweeper/?mode=classic">通常で遊ぶ</a>
+            <a class="go" href="https://tomtomyoung.github.io/Minesweeper/?mode=simple">RPG シンプル</a>
+            <a class="go" href="https://tomtomyoung.github.io/Minesweeper/?mode=layered">RPG 多層</a>
+            <a class="go" href="/altchan-pages/mines.html">旗の立て方</a>
+            <a class="go source" href="https://github.com/TomTomYoung/Minesweeper" aria-label="Minesweeper の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-dice" data-keywords="ダイス 賽子" data-group="パズル・卓上" data-live>
+          <h3><a href="https://tomtomyoung.github.io/dice/">Dice Playground</a></h3>
+          <div class="slug">パズル・卓上 / dice</div>
+          <p>1〜12個のサイコロを振り、残したい目をタップして固定できます。直近20回の履歴で振り直す前の合計と比べられます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/dice/" aria-label="Dice Playgroundを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/dice" aria-label="dice の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-SimpleDotEditor" data-keywords="ピクセル pixel art どっとえ" data-group="創作ツール" data-live>
+          <h3><a href="https://tomtomyoung.github.io/SimpleDotEditor/">ドット絵エディタ</a></h3>
+          <div class="slug">創作ツール / SimpleDotEditor</div>
+          <p>タッチでも描けるドット絵ツール。左右対称に描いたり、タブを複製して表情を変えたりできます。透過PNGと編集用JSONで保存できます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/SimpleDotEditor/" aria-label="ドット絵エディタを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/pixels.html"><svg class="icon book" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#book"></use></svg> 猫の作例</a>
+            <a class="go source" href="https://github.com/TomTomYoung/SimpleDotEditor" aria-label="SimpleDotEditor の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-SimplePaint" data-keywords="お絵描き ペイント 透明度 レイヤー クリッピング 乗算 PNG 画像編集" data-group="創作ツール" data-live>
+          <h3><a href="https://tomtomyoung.github.io/SimplePaint/">SimplePaint</a></h3>
+          <div class="slug">創作ツール / SimplePaint</div>
+          <p>水彩やチョーク、網点で描いた絵をレイヤーごと保存できます。下描きを隠して、仕上げた絵だけをPNGに書き出せます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/SimplePaint/" aria-label="SimplePaintを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/layers.html">灯台の絵を編集する</a>
+            <a class="go source" href="https://github.com/TomTomYoung/SimplePaint" aria-label="SimplePaint の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-vector" data-keywords="ベクトル ベクタ" data-group="創作ツール" data-live>
+          <h3><a href="https://tomtomyoung.github.io/vector/">ベクターエディタ</a></h3>
+          <div class="slug">創作ツール / vector</div>
+          <p>SVGのキャンバス上で図形を編集します。図形ごとに形を調整したり、レイヤーで重なりを管理したりできます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/vector/" aria-label="ベクターエディタを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/selection.html">選択の仕組み</a>
+            <a class="go source" href="https://github.com/TomTomYoung/vector" aria-label="vector の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go ref-link" href="/dictionary/#vector">辞典を読む</a>
+          </div>
+        </article>
+        <article class="work" id="repo-D3" data-keywords="素体 デッサン人形 3Dモデル" data-group="創作ツール" data-live>
+          <h3><a href="https://tomtomyoung.github.io/D3/">D3 Pose Studio</a></h3>
+          <div class="slug">創作ツール / D3</div>
+          <p>漫画の下描き用に3Dの人物を配置します。ポーズを固定したままカメラを動かし、俯瞰とあおりの見え方を比べられます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/D3/" aria-label="D3 Pose Studioを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/camera.html">画角の計算</a>
+            <a class="go source" href="https://github.com/TomTomYoung/D3" aria-label="D3 の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-AIMusic" data-group="創作ツール">
+          <h3><a href="https://github.com/TomTomYoung/AIMusic">AIMusic</a></h3>
+          <div class="slug">創作ツール / AIMusic</div>
+          <p>ピアノロールに音符を置き、複数のトラックを重ねる作曲ツール。音声はWAVに、演奏データはMIDIに書き出せます。</p>
+          <div class="pair">
+            <a class="go" href="/altchan-pages/synthesis.html">ベルの合成</a>
+            <a class="go source" href="https://github.com/TomTomYoung/AIMusic" aria-label="AIMusic の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-AIPaint" data-group="創作ツール">
+          <h3><a href="https://github.com/TomTomYoung/AIPaint">AIPaint</a></h3>
+          <div class="slug">創作ツール / AIPaint</div>
+          <p>ドットを打つ操作をJSONの命令でも再現できる制作ツール。背景と人物を別のレイヤーに分けたまま保存できます。</p>
+          <div class="pair">
+            <a class="go source" href="https://github.com/TomTomYoung/AIPaint" aria-label="AIPaint の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-multimodal" data-live data-keywords="マルチモーダルシーン設計 カメラ 絵コンテ 俯瞰 あおり 構図" data-group="創作ツール">
+          <h3><a href="/altchan-pages/apps/multimodal/">シーン設計室</a></h3>
+          <div class="slug">創作ツール / multimodal</div>
+          <p>人物とカメラを動かすと、16対9の構図と画像生成用の英文が連動します。シーンを複製して別の角度を試し、PNGやJSONで保存できます。</p>
+          <div class="pair">
+            <a class="go" href="/altchan-pages/apps/multimodal/" aria-label="シーン設計室を開く">ツールを開く <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/multimodal" aria-label="multimodal の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-wordSerial" data-keywords="単語帳 語彙 集合演算 和集合 積集合 差集合 対称差 辞書 重複削除 ひらがな カタカナ" data-group="言葉・実験" data-live>
+          <h3><a href="https://tomtomyoung.github.io/wordSerial/">Word Serial Lab</a></h3>
+          <div class="slug">言葉・実験 / wordSerial</div>
+          <p>単語の重複を除き、2つのリストから共通の語や片方だけの語を抽出します。加工条件を残したまま再計算できます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/wordSerial/" aria-label="Word Serial Labを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="/altchan-pages/word-sets.html">地名リストを比べる</a>
+            <a class="go source" href="https://github.com/TomTomYoung/wordSerial" aria-label="wordSerial の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-bleach" data-group="言葉・実験" data-live>
+          <h3><a href="https://tomtomyoung.github.io/bleach/">星渡りの詠唱帖</a></h3>
+          <div class="slug">言葉・実験 / 詠唱生成器</div>
+          <p>風渡り、灯守り、芽吹きの三つの系統から、物語やゲームで使う詠唱と術名を作れます。自分の言葉を辞書に足して、一度に10案を読み比べられます。</p>
+          <div class="pair">
+            <a class="go" href="https://tomtomyoung.github.io/bleach/" aria-label="星渡りの詠唱帖を開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/bleach" aria-label="星渡りの詠唱帖 の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-GeoMaster" data-live data-keywords="作図 幾何学 交点 中点 垂線 平行線 コンパス せいさんかくけい" data-group="言葉・実験">
+          <h3><a href="/altchan-pages/apps/GeoMaster/">GeoMaster</a></h3>
+          <div class="slug">言葉・実験 / GeoMaster</div>
+          <p>線と円の交点を求めたり、点を通る平行線や垂線を引いたりできます。座標を数値でも編集でき、作図はJSONやSVGで保存できます。</p>
+          <div class="pair">
+            <a class="go" href="/altchan-pages/apps/GeoMaster/" aria-label="GeoMasterを開く">ツールを開く <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+            <a class="go" href="/altchan-pages/geometry.html#triangle">正三角形の作図</a>
+            <a class="go source" href="https://github.com/TomTomYoung/GeoMaster" aria-label="GeoMaster の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-p5geometry" data-live data-keywords="Process Geometry Renderer PGR 幾何学模様 万華鏡 アニメーション グリッド" data-group="言葉・実験">
+          <h3><a href="/altchan-pages/apps/p5geometry/">幾何模様を描く</a></h3>
+          <div class="slug">言葉・実験 / p5geometry</div>
+          <p>円や多角形を格子や円周に並べて模様を作ります。形や色のほか、回転や振幅も調整できます。1枚の絵や16コマのPNGとして保存できます。</p>
+          <div class="pair">
+            <a class="go" href="/altchan-pages/apps/p5geometry/" aria-label="幾何模様を描くを開く">ツールを開く <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+            <a class="go" href="/altchan-pages/geometry.html#pattern">円を並べて花を描く</a>
+            <a class="go source" href="https://github.com/TomTomYoung/p5geometry" aria-label="p5geometry の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-calendar" data-live data-keywords="カレンダー生成アプリ 暦 うるう年 曜日 印刷 日付" data-group="言葉・実験">
+          <h3><a href="/altchan-pages/apps/calendar/">万年カレンダー</a></h3>
+          <div class="slug">言葉・実験 / calendar</div>
+          <p>西暦1〜9999年の月間・年間カレンダー。日付を選ぶと、その年の何日目かが分かります。印刷やJSON・CSV・YAMLでの保存にも対応します。</p>
+          <div class="pair">
+            <a class="go" href="/altchan-pages/apps/calendar/" aria-label="万年カレンダーを開く">ツールを開く <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/calendar" aria-label="calendar の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-altchan-pages" data-keywords="数学 グラフ リサージュ ばら曲線" data-group="サイト" data-live>
+          <h3><a href="/altchan-pages/addition.html">数式で描く</a></h3>
+          <div class="slug">サイト / 作図実験室</div>
+          <p>スライダーで数式を動かし、波や振り子の軌跡を観察できます。自分で書いた式も保存して、あとから続きを描けます。</p>
+          <div class="pair">
+            <a class="go" href="/altchan-pages/addition.html" aria-label="数式で描くを開く">作図する <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/altchan-pages" aria-label="altchan-pages の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
+        <article class="work" id="repo-tomtomyoung.github.io" data-group="サイト" data-live>
+          <h3><a href="/games/">ゲームの遊び方</a></h3>
+          <div class="slug">サイト / ゲームガイド</div>
+          <p>ゲーム選びに迷ったときのガイド。どんな操作で進むか、最初に何を試すと面白いかを作品ごとに紹介します。</p>
+          <div class="pair">
+            <a class="go" href="/games/" aria-label="ゲームの遊び方を開く">ガイドを読む <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+            <a class="go source" href="https://github.com/TomTomYoung/tomtomyoung.github.io" aria-label="tomtomyoung.github.io の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+          </div>
+        </article>
       </div>
-    </article>
-    <article>
-      <div class="cover"><img src="/altchan-pages/assets/electric.png" width="192" height="96" alt="青く光るピンボール台と銀球"></div>
-      <div>
-        <p class="kind">狙った場所に打ち返したい</p>
-        <h2>雷鳴発電所</h2>
-        <p>このピンボールには得点のほかに「蓄電」があります。コイルに当てて電力を貯め、左の坂を上り切ると、その分が得点に加わります。右の坂では蓄電が2倍になるチャンスがありますが、失敗するとゼロになります。</p>
-        <p>発射ボタンかスペースキーを押し続けて、ゲージが中央の目盛りに来たら離します。球が落ちてきたら、左右のボタンや矢印キーを少し長めに押して、打ち返す板の上に球を受けてみましょう。球がどこまで転がってから押し直すかで、打ち出す角度が変わります。</p>
-        <div class="pair"><a class="button" href="/Pinball6/">ピンボールで遊ぶ <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="/altchan-pages/pinball.html">打つ位置と得点の関係 <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
-      </div>
-    </article>
-    <article>
-      <div class="cover"><img src="books.png" width="192" height="96" alt="しおりを挟んだ本"></div>
-      <div>
-        <p class="kind">選択で物語を変えたい</p>
-        <h2>二十の分岐</h2>
-        <p>短編40作と中編3作が並ぶゲームブックの本棚です。まず短編を一つ選び、「前提・ルール」で、その物語で何ができるかを確認します。考え込んでいる間に時間が進むことはありません。手元の記録を読み返してから、次の行動を選べます。</p>
-        <p>一度読み終えたら、迷った選択肢を一つだけ覚えておきます。次はそこまで同じ道をたどり、その一手だけを変えてみてください。直後の文章が似ていても、手元に残った記録が違えば、後の場面で違いを探す楽しみが生まれます。</p>
-        <div class="pair"><a class="button" href="/GAMEBOOK/">本棚を開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="https://github.com/TomTomYoung/GAMEBOOK">GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a></div>
-      </div>
-    </article>
-    <article>
-      <div class="cover"><img src="/altchan-pages/assets/pixels.png" width="192" height="96" alt="方眼に描いた猫と鉛筆"></div>
-      <div>
-        <p class="kind">自分で絵を描いてみたい</p>
-        <h2>ドット絵エディタ</h2>
-        <p>ゲームのアイコンを作りたいときは、輪郭を1マスずつ描けるドット絵エディタを使えます。パソコンでグリッドを開き、まず2色だけで顔と耳の形を作ります。縮小しても猫に見えたら、目や口、耳の内側の色を足します。</p>
-        <p>下絵から試すなら、作例にある猫のデータをコピーして「JSON入出力」に貼り付けてください。マスの数と色を保ったまま、目を描き替えたり耳の色を変えたりできます。</p>
-        <div class="pair"><a class="button" href="/SimpleDotEditor/">絵を描く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="/altchan-pages/pixels.html">猫のデータと描き方 <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
-      </div>
-    </article>
-    <section class="more">
-      <h2>ほかの作品も探す</h2>
-      <p>Altchan Pages に、ここで紹介したゲームのほか、マンガの構図を試せる3Dツールや、音楽や文章を作るための作品を集めています。</p>
-      <a class="button light" href="/altchan-pages/#works">全作品とソースコードを見る <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+    </section>
+    <section class="group" id="notes">
+      <div class="section-head"><h2>制作ノート</h2><a class="go" href="/notes/">すべてのノートへ →</a></div>
+      <a class="note" href="/altchan-pages/flipper.html">
+        <span class="topic">Pinball Arcade</span>
+        <span class="desc"><strong>フリッパーを押すのが1/60秒遅れたら、なぜ1,500点増えた？</strong>同じ入門台で記録した3つの軌道を重ね、コマ送りで比べます。</span>
+        <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg>
+      </a>
+      <a class="note" href="/altchan-pages/mines.html">
+        <span class="topic">マインスイーパー</span>
+        <span class="desc"><strong>真ん中の数字が1から2になると、旗はどこに移る？</strong>3つの小さな盤面で旗を立て、隣り合う数字の差を読みます。</span>
+        <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg>
+      </a>
+      <a class="note" href="/altchan-pages/stg.html">
+        <span class="topic">シューティング</span>
+        <span class="desc"><strong>4回に1発のつもりが、なぜ倍の弾が出る？</strong>星環航路の新旧の射撃を一刻みずつ比較。命中から得点、アイテム取得までを実際のゲームで追います。</span>
+        <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg>
+      </a>
     </section>
   </div>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="/altchan-pages/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="/altchan-pages/bbs.html"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
       <a href="/">ホーム</a>
-      <a href="/altchan-pages/about.html">運営者情報</a>
-      <a href="/altchan-pages/about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="/altchan-pages/">Altchan Pages <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>
