@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>創作ツール｜Altchan</title>
+  <meta name="description" content="絵やポーズの作成、作曲、文章の推敲と幾何作図に使うツール。ドット絵を二色で描く手順も紹介します。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/tools/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Altchan">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="創作ツール｜Altchan">
+  <meta property="og:description" content="絵やポーズの作成、作曲、文章の推敲と幾何作図に使うツール。ドット絵を二色で描く手順も紹介します。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/tools/">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
+  <link rel="stylesheet" href="/altchan-pages/assets/site.css">
+  <link rel="stylesheet" href="/altchan-pages/assets/retro.css">
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/altchan.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/" aria-current="page">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap guide desk">
+<div class="crumb"><a href="/">Altchan</a>　/　創作ツール</div>
+<h1>創作ツール</h1>
+<p>下絵のポーズを決める、透明なレイヤーを重ねる、文章から地名を拾う。作業に合わせて道具を探せます。開発中のツールは GitHub でソースを読めます。</p>
+<nav class="jumpbar" aria-label="ページ内の目次"><a href="#draw">絵と立体</a><a href="#words">言葉と音</a><a href="#math">図形と暦</a><a href="#guide">ドット絵入門</a></nav>
+<section id="draw"><h2>絵と立体</h2><div class="works">
+<article class="directory-item">
+  <h3><a href="https://tomtomyoung.github.io/SimpleDotEditor/">ドット絵エディタ</a></h3><p>タッチでも描けるドット絵ツール。左右対称に描いたり、タブを複製して表情を変えたりできます。透過PNGと編集用JSONで保存できます。</p>
+  <div class="pair"><a href="https://tomtomyoung.github.io/SimpleDotEditor/" aria-label="ドット絵エディタを開く">開く ↗</a><a href="#guide-SimpleDotEditor">使い方</a><a href="/#repo-SimpleDotEditor">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="https://tomtomyoung.github.io/SimplePaint/">SimplePaint</a></h3><p>水彩やチョーク、網点で描いた絵をレイヤーごと保存できます。下描きを隠して、仕上げた絵だけをPNGに書き出せます。</p>
+  <div class="pair"><a href="https://tomtomyoung.github.io/SimplePaint/" aria-label="SimplePaintを開く">開く ↗</a><a href="/#repo-SimplePaint">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="https://tomtomyoung.github.io/vector/">ベクターエディタ</a></h3><p>SVGのキャンバス上で図形を編集します。図形ごとに形を調整したり、レイヤーで重なりを管理したりできます。</p>
+  <div class="pair"><a href="https://tomtomyoung.github.io/vector/" aria-label="ベクターエディタを開く">開く ↗</a><a href="/#repo-vector">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="https://tomtomyoung.github.io/D3/">D3 Pose Studio</a></h3><p>漫画の下描き用に3Dの人物を配置します。ポーズを固定したままカメラを動かし、俯瞰とあおりの見え方を比べられます。</p>
+  <div class="pair"><a href="https://tomtomyoung.github.io/D3/" aria-label="D3 Pose Studioを開く">開く ↗</a><a href="/#repo-D3">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="https://github.com/TomTomYoung/AIPaint">AIPaint</a></h3><p>ドットを打つ操作をJSONの命令でも再現できる制作ツール。背景と人物を別のレイヤーに分けたまま保存できます。</p>
+  <div class="pair"><a href="https://github.com/TomTomYoung/AIPaint" aria-label="AIPaintをGitHub で読む">GitHub で読む ↗</a><a href="/#repo-AIPaint">関連資料・ソース</a></div>
+</article>
+</div></section>
+<section id="words"><h2>言葉と音</h2><div class="works">
+<article class="directory-item">
+  <h3><a href="/altchan-pages/apps/multimodal/">シーン設計室</a></h3><p>人物とカメラを動かすと、16対9の構図と画像生成用の英文が連動します。シーンを複製して別の角度を試し、PNGやJSONで保存できます。</p>
+  <div class="pair"><a href="/altchan-pages/apps/multimodal/" aria-label="シーン設計室を開く">開く ↗</a><a href="/#repo-multimodal">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="https://tomtomyoung.github.io/wordSerial/">Word Serial Lab</a></h3><p>単語の重複を除き、2つのリストから共通の語や片方だけの語を抽出します。加工条件を残したまま再計算できます。</p>
+  <div class="pair"><a href="https://tomtomyoung.github.io/wordSerial/" aria-label="Word Serial Labを開く">開く ↗</a><a href="/#repo-wordSerial">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="https://tomtomyoung.github.io/bleach/">星渡りの詠唱帖</a></h3><p>風渡り、灯守り、芽吹きの三つの系統から、物語やゲームで使う詠唱と術名を作れます。自分の言葉を辞書に足して、一度に10案を読み比べられます。</p>
+  <div class="pair"><a href="https://tomtomyoung.github.io/bleach/" aria-label="星渡りの詠唱帖を開く">開く ↗</a><a href="/#repo-bleach">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="https://github.com/TomTomYoung/AIMusic">AIMusic</a></h3><p>ピアノロールに音符を置き、複数のトラックを重ねる作曲ツール。音声はWAVに、演奏データはMIDIに書き出せます。</p>
+  <div class="pair"><a href="https://github.com/TomTomYoung/AIMusic" aria-label="AIMusicをGitHub で読む">GitHub で読む ↗</a><a href="/#repo-AIMusic">関連資料・ソース</a></div>
+</article>
+</div></section>
+<section id="math"><h2>図形と暦</h2><div class="works">
+<article class="directory-item">
+  <h3><a href="/altchan-pages/apps/GeoMaster/">GeoMaster</a></h3><p>線と円の交点を求めたり、点を通る平行線や垂線を引いたりできます。座標を数値でも編集でき、作図はJSONやSVGで保存できます。</p>
+  <div class="pair"><a href="/altchan-pages/apps/GeoMaster/" aria-label="GeoMasterを開く">開く ↗</a><a href="/#repo-GeoMaster">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="/altchan-pages/apps/p5geometry/">幾何模様を描く</a></h3><p>円や多角形を格子や円周に並べて模様を作ります。形や色のほか、回転や振幅も調整できます。1枚の絵や16コマのPNGとして保存できます。</p>
+  <div class="pair"><a href="/altchan-pages/apps/p5geometry/" aria-label="幾何模様を描くを開く">開く ↗</a><a href="/#repo-p5geometry">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="/altchan-pages/apps/calendar/">万年カレンダー</a></h3><p>西暦1〜9999年の月間・年間カレンダー。日付を選ぶと、その年の何日目かが分かります。印刷やJSON・CSV・YAMLでの保存にも対応します。</p>
+  <div class="pair"><a href="/altchan-pages/apps/calendar/" aria-label="万年カレンダーを開く">開く ↗</a><a href="/#repo-calendar">関連資料・ソース</a></div>
+</article>
+<article class="directory-item">
+  <h3><a href="/altchan-pages/addition.html">数式で描く</a></h3><p>スライダーで数式を動かし、波や振り子の軌跡を観察できます。自分で書いた式も保存して、あとから続きを描けます。</p>
+  <div class="pair"><a href="/altchan-pages/addition.html" aria-label="数式で描くを開く">開く ↗</a><a href="/#repo-altchan-pages">関連資料・ソース</a></div>
+</article>
+</div></section>
+<section class="guides" id="guide"><h2>ドット絵入門</h2><nav class="jumpbar" aria-label="ガイドの目次"><a href="#guide-SimpleDotEditor">ドット絵エディタ</a></nav>
+<article id="guide-SimpleDotEditor">
+      <div class="cover"><img src="/altchan-pages/assets/pixels.png" width="192" height="96" alt="方眼に描いた猫と鉛筆"></div>
+      <div>
+        <p class="kind">自分で絵を描いてみたい</p>
+        <h3>ドット絵エディタ</h3>
+        <p>ゲームのアイコンを作りたいときは、輪郭を1マスずつ描けるドット絵エディタを使えます。パソコンでグリッドを開き、まず2色だけで顔と耳の形を作ります。縮小しても猫に見えたら、目や口、耳の内側の色を足します。</p>
+        <p>下絵から試すなら、作例にある猫のデータをコピーして「JSON入出力」に貼り付けてください。マスの数と色を保ったまま、目を描き替えたり耳の色を変えたりできます。</p>
+        <div class="pair"><a class="button" href="/SimpleDotEditor/">絵を描く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a><a class="go" href="/altchan-pages/pixels.html">猫のデータと描き方 <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a></div>
+      </div>
+    </article>
+</section><div class="pair return"><a class="button light" href="/#works">全作品から探す</a><a href="#main">ページの先頭へ ↑</a></div></main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>

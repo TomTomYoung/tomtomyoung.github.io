@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数学とゲームの実験室｜Altchan</title>
+  <meta name="description" content="数式で曲線を描き、画素の濃度やピンボールの発射速度を変える実験と、ゲームの当たり判定を試せます。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/experiments/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Altchan">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="数学とゲームの実験室｜Altchan">
+  <meta property="og:description" content="数式で曲線を描き、画素の濃度やピンボールの発射速度を変える実験と、ゲームの当たり判定を試せます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/experiments/">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
+  <link rel="stylesheet" href="/altchan-pages/assets/site.css">
+  <link rel="stylesheet" href="/altchan-pages/assets/retro.css">
+  <link rel="stylesheet" href="/altchan.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/" aria-current="page">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap library"><div class="crumb"><a href="/">Altchan</a>　/　実験室</div>
+<h1>実験室</h1>
+<p>同じ絵を描いても、どこを計算するかで結果が変わります。まずは値を一つ動かして、変わったところを見比べてください。実験を選ぶと、図や操作方法のある記事が開きます。</p>
+<h2>線と絵の具</h2>
+<a class="note" href="/altchan-pages/addition.html"><span class="topic">作図</span>
+  <span class="desc"><strong>数式から絵を描く</strong>振り子の長さや波の周期を変えて、線の重なり方を見ます。自分で式を書いて保存することもできます。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/geometry.html#triangle"><span class="topic">幾何</span>
+  <span class="desc"><strong>円から三角形を作る</strong>二つの円の半径を動かし、交点が二つ、一つ、ゼロになる境目を探します。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/dict-penlab-01.html#pen-02"><span class="topic">ペン</span>
+  <span class="desc"><strong>一本の斜線を二つの方法で描く</strong>整数の画素を選ぶ方法と、二つの画素へ濃度を配る方法を並べます。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/dict-penlab-04.html#brush-01"><span class="topic">ブラシ</span>
+  <span class="desc"><strong>不透明度20%の筆を5回重ねる</strong>同じ位置に重ねても透明な部分が残る理由を、回数を変えながら確かめます。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/dict-penlab-07.html#undo-07"><span class="topic">履歴</span>
+  <span class="desc"><strong>描き直すためのメモリを比べる</strong>一手で変わるタイルの数と履歴の長さを変え、画像全体を保存した場合と比べます。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/dict-vector-15.html#vc-quadratic"><span class="topic">曲線</span>
+  <span class="desc"><strong>制御点を動かす</strong>二次ベジェ曲線上の点を追い、制御点を通らない理由を考えます。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/dict-vector-24.html#vs-region"><span class="topic">選択</span>
+  <span class="desc"><strong>輪を囲んで選ぶ</strong>中空の円と選択範囲を重ね、接触と完全包含の違いを調べます。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<h2>運動とタイミング</h2>
+<a class="note" href="/altchan-pages/flipper.html#replay"><span class="topic">ピンボール</span>
+  <span class="desc"><strong>打ち返しを1コマずつ比べる</strong>ボタンを押す時刻を1/60秒ずらしたときの球の進み方を、台の上で比較します。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/dict-pinball-01.html#pb-triangle"><span class="topic">チャージ</span>
+  <span class="desc"><strong>往復ゲージで初速を決める</strong>同じ強さで離せる時刻を、ゲージの行きと帰りで探します。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/dict-pinball-02.html#pb-timing-window"><span class="topic">判定</span>
+  <span class="desc"><strong>タイミングを三つの式で採点する</strong>押す時刻を同じだけ外したとき、直線・放物線・ガウス型で得点がどう変わるかを比較します。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/dict-shoot-02.html#stg-inverse"><span class="topic">当たり判定</span>
+  <span class="desc"><strong>回転した機体に当てる</strong>着弾点を固定して機体を回し、逆行列でどのセルが選ばれるかを確かめます。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+<a class="note" href="/altchan-pages/stg.html"><span class="topic">連射</span>
+  <span class="desc"><strong>二つの時計で連射を比較する</strong>一刻みずつ進めて、同じ入力で発生する弾の数が変わる過程を観察します。</span><svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>
