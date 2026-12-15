@@ -57,3 +57,39 @@
   .channels { font-size:.78rem; gap:6px }
   .channels a:not(.links-title) { padding-inline:7px }
 }
+
+/* Keep Alchan beside the cat at the same scale as the 740 × 146 coast. */
+.hero-with-alchan {
+  --scene-h: clamp(330px, 26vw, 396px);
+  --scene-shift: min(0px, calc(50vw - 24px - var(--scene-h) * 1.630137));
+}
+.hero-with-alchan::before {
+  background-size: auto var(--scene-h);
+  background-position: calc(50% + var(--scene-shift)) bottom;
+}
+.hero-alchan {
+  position: absolute;
+  z-index: -1;
+  left: calc(50% + var(--scene-shift) + var(--scene-h) * 1.191781);
+  bottom: calc(var(--scene-h) * .164384);
+  width: calc(var(--scene-h) * .438356);
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+@media(max-width:980px) {
+  .hero-with-alchan {
+    --scene-h: 248px;
+    /* Center the pair while keeping the coast across the whole viewport. */
+    --scene-shift: max(calc(var(--scene-h) * -.969178), calc(50vw - var(--scene-h) * 2.534247));
+    min-height: 410px;
+  }
+  .hero-with-alchan .hero-inner { padding-top: 27px; text-align: center }
+}
+@media(min-width:691px) and (max-width:980px) {
+  .hero-with-alchan h1 { font-size: 2.35rem }
+  .hero-with-alchan p { font-size: .94rem; line-height: 1.8; margin: 10px 0 16px }
+}
+@media(max-width:690px) {
+  .hero-with-alchan { --scene-h: 224px; min-height: 400px }
+}
