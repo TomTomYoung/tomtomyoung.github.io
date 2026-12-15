@@ -71,7 +71,7 @@
   position: absolute;
   z-index: -1;
   left: calc(50% + var(--scene-shift) + var(--scene-h) * 1.191781);
-  bottom: calc(var(--scene-h) * .164384);
+  bottom: calc(var(--scene-h) * .136986);
   width: calc(var(--scene-h) * .438356);
   height: auto;
   image-rendering: pixelated;
