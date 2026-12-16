@@ -424,14 +424,15 @@
 </section>
 <a class="totop" href="#main">↑ 辞典の先頭へ</a></section>
 <section class="shelf theme-pinball" id="pinball" data-tags="ピンボール ピンボールアーケード"><h2><img src="/altchan-pages/assets/electric.png" width="38" height="38" alt="">Pinball<small>4章・21項目</small></h2><p>長押しの長さと、離す瞬間の精度をどう分けるか。プランジャーの試案から、Pinball Arcade の捕獲・転送・分裂まで。</p>
+<p class="lab-picks">設計ノート　<a href="/altchan-pages/charge-theory-v2.html">チャージ理論 ver2 の全文と実験</a>。入力・蓄積・境界・解放・残量を分け、同じ入力に対する表示と出力を比較します。</p>
 <nav class="groups" aria-label="Pinball の章一覧"><a href="#pinball-1">プランジャーとチャージ曲線</a><a href="#pinball-2">タイミングの数理</a><a href="#pinball-3">弾理論と接触点の力学</a><a href="#pinball-4">Pinball Arcade の装置とイベント</a></nav>
 <section class="slice" id="pinball-1"><h3><a href="/altchan-pages/dict-pinball-01.html"><small>01</small> プランジャーとチャージ曲線</a><a href="#pinball" aria-label="Pinballの先頭へ">↑</a></h3>
 <div class="cards">
 <a class="term" data-tags="pb-plunger 設計ノート「プランジャー」／公開版 src/index.template.html の launchBall plunger launcher" href="/altchan-pages/dict-pinball-01.html#pb-plunger"><strong>押す・保つ・離すを分ける</strong><span>発射操作を三つの状態と二つの入力の変化で記録する。</span></a>
 <a class="term" data-tags="pb-triangle 設計ノート「チャージ」「プランジャー」 実験 解放する時刻を動かす plunger launcher" href="/altchan-pages/dict-pinball-01.html#pb-triangle"><strong>往復ゲージの三角波<small>実験</small></strong><span>同じ強さを行きと帰りで二度通り、待ちすぎると弱くなる仕組みを作る。</span></a>
 <a class="term" data-tags="pb-launch 設計ノート「プランジャー」「弾理論」 plunger launcher" href="/altchan-pages/dict-pinball-01.html#pb-launch"><strong>強さを二方向の速度へ写す</strong><span>上向きの速さと横への流れを別々に変えると、狙える入口が変わる。</span></a>
-<a class="term" data-tags="pb-charge-flow 設計ノート「チャージ理論」 plunger launcher" href="/altchan-pages/dict-pinball-01.html#pb-charge-flow"><strong>一定・漸近・加速・放電の四つの蓄積則</strong><span>ゲージの増え方を、いまの蓄積量と押下状態から決める。</span></a>
-<a class="term" data-tags="pb-charge-map 設計ノート「チャージ理論」／数値は比較例 plunger launcher バネ" href="/altchan-pages/dict-pinball-01.html#pb-charge-map"><strong>表示・出力・ばねのエネルギー</strong><span>ゲージの半分が初速の半分になる条件を調べる。</span></a>
+<a class="term" data-tags="pb-charge-flow 設計ノート「チャージ理論 ver2」 plunger launcher" href="/altchan-pages/dict-pinball-01.html#pb-charge-flow"><strong>一定・漸近・加速・放電の四つの蓄積則</strong><span>ゲージの増え方を、いまの蓄積量と押下状態から決める。</span></a>
+<a class="term" data-tags="pb-charge-map 設計ノート「チャージ理論 ver2」／数値は比較例 plunger launcher バネ" href="/altchan-pages/dict-pinball-01.html#pb-charge-map"><strong>表示・出力・ばねのエネルギー</strong><span>ゲージの半分が初速の半分になる条件を調べる。</span></a>
 </div>
 </section>
 <section class="slice" id="pinball-2"><h3><a href="/altchan-pages/dict-pinball-02.html"><small>02</small> タイミングの数理</a><a href="#pinball" aria-label="Pinballの先頭へ">↑</a></h3>
@@ -439,7 +440,7 @@
 <a class="term" data-tags="pb-time-error 設計ノート「タイミング理論」" href="/altchan-pages/dict-pinball-02.html#pb-time-error"><strong>基準時刻と入力誤差</strong><span>どの瞬間を測るかを決め、早すぎた操作と遅すぎた操作を区別する。</span></a>
 <a class="term" data-tags="pb-phase 設計ノート「タイミング理論」" href="/altchan-pages/dict-pinball-02.html#pb-phase"><strong>周期のつなぎ目をまたぐ最短差</strong><span>一周の直前と直後を近い時刻として評価する。</span></a>
 <a class="term" data-tags="pb-timing-window 設計ノート「タイミング理論」／閾値は採点例 実験 同じ入力を三つの関数で採点する" href="/altchan-pages/dict-pinball-02.html#pb-timing-window"><strong>判定窓と連続評価<small>実験</small></strong><span>入力の誤差を段階評価、直線、放物線、ガウス関数へ変換する。</span></a>
-<a class="term" data-tags="pb-timing-combine 設計ノート「タイミング理論」「チャージ理論」" href="/altchan-pages/dict-pinball-02.html#pb-timing-combine"><strong>チャージと精度の合成</strong><span>強く打つ操作と、狙った位相で打つ操作の役割を分ける。</span></a>
+<a class="term" data-tags="pb-timing-combine 設計ノート「タイミング理論」「チャージ理論 ver2」" href="/altchan-pages/dict-pinball-02.html#pb-timing-combine"><strong>チャージと精度の合成</strong><span>強く打つ操作と、狙った位相で打つ操作の役割を分ける。</span></a>
 </div>
 </section>
 <section class="slice" id="pinball-3"><h3><a href="/altchan-pages/dict-pinball-03.html"><small>03</small> 弾理論と接触点の力学</a><a href="#pinball" aria-label="Pinballの先頭へ">↑</a></h3>
