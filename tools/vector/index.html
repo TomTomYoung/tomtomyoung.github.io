@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector 作例集｜Altchan</title>
+  <meta name="description" content="動くアルちゃん、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/tools/vector/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Altchan">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vector 作例集｜Altchan">
+  <meta property="og:description" content="動くアルちゃん、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/tools/vector/">
+  <meta property="og:image" content="https://tomtomyoung.github.io/tools/vector/media/cover.webp">
+  <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
+  <link rel="stylesheet" href="/altchan-pages/assets/site.css">
+  <link rel="stylesheet" href="/altchan-pages/assets/retro.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/" aria-current="page">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap showcase">
+  <nav class="crumbs" aria-label="パンくず"><a href="/">Altchan</a> / <a href="/tools/">創作ツール</a> / Vector</nav>
+  <div class="headline">
+    <h1>Vector 作例集</h1>
+    <nav aria-label="作例集の目次">
+      <a href="compare.html">原画と比較</a>
+      <a href="#views">三方向図</a>
+      <a href="#examples">全54作例 ↓</a>
+    </nav>
+  </div>
+
+  <section id="live" class="feature-live" aria-labelledby="live-title">
+    <div class="live-frame">
+      <video width="640" height="640" muted loop playsinline controls preload="metadata" poster="media/cover.webp"
+             aria-label="アルちゃんがまばたきし、髪を揺らしながら話す12秒の無音動画" src="media/alchan.mp4">
+        <a href="media/alchan.mp4">動画を見る</a>
+      </video>
+    </div>
+    <div class="live-copy">
+      <p class="eyebrow">人物作例 2　/　v3</p>
+      <h2 id="live-title">動くアルちゃん</h2>
+      <p>目を閉じると、まつげが下がって瞳が隠れます。首を傾けると、毛先が少し遅れて揺れます。183個のノードで作った12秒のループです。</p>
+      <div class="buttons">
+        <a class="primary" href="/vector/?example=nodes&amp;preset=portrait2v3&amp;stage=1">▶　大きく再生</a>
+        <a class="secondary" href="/vector/?example=nodes&amp;preset=portrait2v3">ノードを編集</a>
+      </div>
+      <p class="hint">動画は無音です。「大きく再生」では、マイクをオンにすると音量に合わせて口が動きます。</p>
+      <div class="files"><a href="nodes/v3.json" download="Vector-Alchan-Live.json">ノードデータ ↓</a><a href="media/alchan.mp4" download="Vector-Alchan-Live.mp4">動画 MP4 ↓</a></div>
+    </div>
+  </section>
+
+  <section class="editions" aria-label="人物作例の変遷">
+    <article id="compare">
+      <a class="art" href="compare.html">
+        <div class="split"><img src="media/standard.webp" width="366" height="366" alt="標準原画とv2を中央で合わせた比較"><img src="media/still.webp" width="366" height="366" alt=""></div>
+        <h3><small>人物作例 2　/　v2</small>アルちゃんと標準原画</h3>
+      </a>
+      <p>境目を動かして髪や目元を見比べます。重ねて輪郭のずれも確認できます。</p>
+      <div class="files"><a href="compare.html">原画と比較</a><a href="/vector/?example=nodes&amp;preset=portrait2v2">編集</a><a href="nodes/v2.json" download="Vector-Alchan-v2.json">JSON ↓</a></div>
+    </article>
+    <article id="evening">
+      <a class="art" href="/vector/?example=nodes&amp;preset=portrait2">
+        <img width="560" height="630" alt="夕日を背に赤いマフラーをなびかせる人物" src="media/evening.webp">
+        <h3><small>人物作例 2　/　v1</small>夕風</h3>
+      </a>
+      <p>斜めを向いた顔と風になびく髪。夕日の向きやマフラーの色を変えられます。</p>
+      <div class="files"><a href="/vector/?example=nodes&amp;preset=portrait2">ノードを編集</a><a href="nodes/v1.json" download="Vector-Portrait-2.json">JSON ↓</a></div>
+    </article>
+    <article id="bezier">
+      <a class="art" href="/vector/?example=nodes&amp;preset=blueInk">
+        <img width="660" height="870" src="media/bezier.webp" alt="青いボブと灰色の襟をベジェ曲線で描いた正面の人物">
+        <h3><small>人物作例 1</small>曲線と色面で描く人物</h3>
+      </a>
+      <p>ベジェ曲線で前髪を分け、まぶたで虹彩を切り抜きます。初版のデータも残しました。</p>
+      <div class="files"><a href="/vector/?example=nodes&amp;preset=blueInk">現行版を編集</a><a href="nodes/bezier.json" download="Vector-Bezier-Nodes.json">初版 JSON ↓</a></div>
+    </article>
+  </section>
+
+  <section id="views" class="chapter">
+    <h2>三方向図を線と色に分ける</h2>
+    <p>正面、斜め、横顔の同じ絵を、工程ごとに見比べられます。</p>
+    <div class="proof">
+      <figure><a id="full" href="media/both.webp" aria-label="選んだ三方向図を原寸で開く"><img width="1200" height="624" loading="lazy" src="media/both.webp" alt="線と塗りを合成した三方向図"></a></figure>
+      <div class="proof-menu">
+        <div id="steps" role="group" aria-label="表示する工程">
+          <a href="media/areas.webp" data-note="色が近い部分をまとめ、輪郭を持つ色面に分けた結果です。">色面に分解</a>
+          <a href="media/ink.webp" data-note="髪の外側、目元、襟の線を抽出し、中心線と線幅に分けました。">線を抽出</a>
+          <a href="media/light.webp" data-note="線の太さを保ちながら、立体に当たる光の向きで線の色を変えています。">線に光を当てる</a>
+          <a href="media/paint.webp" data-note="髪や肌の下塗りに影と光の色面を重ねています。">塗りを重ねる</a>
+          <a href="media/both.webp" aria-current="true" data-note="髪や目元の線と、下塗り・影・光の層を重ねた仕上がりです。">線と塗りを合成</a>
+        </div>
+        <p id="step-note" aria-live="polite">髪や目元の線と、下塗り・影・光の層を重ねた仕上がりです。</p>
+        <div class="files"><a id="enlarge" href="media/both.webp">原寸で見る</a><a href="nodes/three-views.zip" download="Vector-Three-Views.zip">編集用 ZIP ↓</a></div>
+      </div>
+    </div>
+    <details>
+      <summary>ダウンロードした作例をVectorで開くには</summary>
+      <p>JSONは<a href="/vector/?example=nodes">ノード編集画面</a>の「ノードJSONを開く」から読み込みます。三方向図のZIPには工程別のJSONが4つと、線と塗りを重ねたSVGが入っています。解凍してから、SVGは<a href="/vector/">Vector</a>の「SVGを開く」で読み込み、図形を選んで「ノードを再編集」を押してください。</p>
+    </details>
+  </section>
+
+  <section class="chapter" id="examples">
+    <h2>ジオメトリノードの全54作例</h2>
+    <p>絵を選ぶと、その作例をVectorで開きます。ノードの値を変えると右側のプレビューに反映されます。</p>
+    <div id="finder" hidden>
+      <div class="choices" role="group" aria-label="作例の分類">
+        <button type="button" data-kind="" aria-pressed="true">すべて</button>
+        <button type="button" data-kind="0" aria-pressed="false">人物と動き</button>
+        <button type="button" data-kind="1" aria-pressed="false">線と色</button>
+        <button type="button" data-kind="2" aria-pressed="false">幾何と模様</button>
+        <button type="button" data-kind="3" aria-pressed="false">数列と点群</button>
+      </div>
+      <label><input type="search" aria-label="作例を検索" placeholder="作例名で検索"></label>
+      <output aria-live="polite">54 件</output>
+    </div>
+    <p id="empty" hidden>一致する作例がありません。<button type="button">条件をクリア</button></p>
+    <div class="category" data-kind="0">
+      <h3>人物と動き</h3>
+      <div class="tiles">
+        <a href="/vector/?example=nodes&amp;preset=portrait2v3">
+          <span class="thumb" aria-hidden="true" style="--x:0%;--y:0%"></span>
+          <strong>人物作例2 v3・動くアルちゃん</strong><small>183 ノード　21 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=portrait2v2">
+          <span class="thumb" aria-hidden="true" style="--x:20%;--y:0%"></span>
+          <strong>人物作例2 v2・アルちゃん</strong><small>118 ノード　14 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=portrait2">
+          <span class="thumb" aria-hidden="true" style="--x:40%;--y:0%"></span>
+          <strong>人物作例2 v1・夕風</strong><small>116 ノード　16 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=blueInk">
+          <span class="thumb" aria-hidden="true" style="--x:60%;--y:0%"></span>
+          <strong>曲線と色面で描く人物</strong><small>64 ノード　11 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=portrait">
+          <span class="thumb" aria-hidden="true" style="--x:80%;--y:0%"></span>
+          <strong>青い髪の3方向</strong><small>8 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=timeDemo">
+          <span class="thumb" aria-hidden="true" style="--x:100%;--y:0%"></span>
+          <strong>時間で動く振り子</strong><small>7 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=headFront">
+          <span class="thumb" aria-hidden="true" style="--x:0%;--y:12.5%"></span>
+          <strong>正面の表情</strong><small>8 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=headTurn">
+          <span class="thumb" aria-hidden="true" style="--x:20%;--y:12.5%"></span>
+          <strong>斜めの表情</strong><small>8 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=headSide">
+          <span class="thumb" aria-hidden="true" style="--x:40%;--y:12.5%"></span>
+          <strong>横顔</strong><small>8 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=irisStudy">
+          <span class="thumb" aria-hidden="true" style="--x:60%;--y:12.5%"></span>
+          <strong>曲線と切り抜き</strong><small>21 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=inkEye">
+          <span class="thumb" aria-hidden="true" style="--x:80%;--y:12.5%"></span>
+          <strong>まぶたの筆圧と瞳の配色</strong><small>27 ノード　2 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=litPortrait">
+          <span class="thumb" aria-hidden="true" style="--x:100%;--y:12.5%"></span>
+          <strong>顔と前髪の共通光源</strong><small>73 ノード　14 グループ</small>
+        </a>
+      </div>
+    </div>
+    <div class="category" data-kind="1">
+      <h3>線と色</h3>
+      <div class="tiles">
+        <a href="/vector/?example=nodes&amp;preset=relitPortrait">
+          <span class="thumb" aria-hidden="true" style="--x:0%;--y:25%"></span>
+          <strong>線と塗りを一緒に照らす</strong><small>79 ノード　17 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=paintStudy">
+          <span class="thumb" aria-hidden="true" style="--x:20%;--y:25%"></span>
+          <strong>下塗りから影と光を逆算</strong><small>14 ノード　1 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=litStudio">
+          <span class="thumb" aria-hidden="true" style="--x:40%;--y:25%"></span>
+          <strong>立体と落ち影</strong><small>19 ノード　3 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=litCells">
+          <span class="thumb" aria-hidden="true" style="--x:60%;--y:25%"></span>
+          <strong>点光源でセル塗り</strong><small>11 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=orbitalInk">
+          <span class="thumb" aria-hidden="true" style="--x:80%;--y:25%"></span>
+          <strong>光で描く等高線</strong><small>19 ノード　1 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=relitInk">
+          <span class="thumb" aria-hidden="true" style="--x:100%;--y:25%"></span>
+          <strong>筆圧を残して照らす</strong><small>10 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=inkExposure">
+          <span class="thumb" aria-hidden="true" style="--x:0%;--y:37.5%"></span>
+          <strong>光と筆圧の掛け合わせ</strong><small>11 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=inkSamples">
+          <span class="thumb" aria-hidden="true" style="--x:20%;--y:37.5%"></span>
+          <strong>左右の筆圧と色</strong><small>7 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=inkWave">
+          <span class="thumb" aria-hidden="true" style="--x:40%;--y:37.5%"></span>
+          <strong>筆圧とグラデーション</strong><small>7 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=crossWeave">
+          <span class="thumb" aria-hidden="true" style="--x:60%;--y:37.5%"></span>
+          <strong>交互にくぐる2本の線</strong><small>12 ノード　2 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=curveLight">
+          <span class="thumb" aria-hidden="true" style="--x:80%;--y:37.5%"></span>
+          <strong>毛束を横切る光の帯</strong><small>16 ノード　2 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=flowRibbon">
+          <span class="thumb" aria-hidden="true" style="--x:100%;--y:37.5%"></span>
+          <strong>接線とリボンの配色</strong><small>12 ノード　3 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=tideMap">
+          <span class="thumb" aria-hidden="true" style="--x:0%;--y:50%"></span>
+          <strong>符号付き距離と等高線</strong><small>10 ノード　1 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=lineEclipse">
+          <span class="thumb" aria-hidden="true" style="--x:20%;--y:50%"></span>
+          <strong>円の奥に隠れる波線</strong><small>9 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=inkThreads">
+          <span class="thumb" aria-hidden="true" style="--x:40%;--y:50%"></span>
+          <strong>線束のかすれと配色</strong><small>11 ノード　1 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=inkVeil">
+          <span class="thumb" aria-hidden="true" style="--x:60%;--y:50%"></span>
+          <strong>夕空と三日月のマスク</strong><small>24 ノード　3 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=inkShine">
+          <span class="thumb" aria-hidden="true" style="--x:80%;--y:50%"></span>
+          <strong>毛束に重ねる反射光</strong><small>24 ノード　3 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=silkStudy">
+          <span class="thumb" aria-hidden="true" style="--x:100%;--y:50%"></span>
+          <strong>曲線と光の帯</strong><small>10 ノード</small>
+        </a>
+      </div>
+    </div>
+    <div class="category" data-kind="2">
+      <h3>幾何と模様</h3>
+      <div class="tiles">
+        <a href="/vector/?example=nodes&amp;preset=flower">
+          <span class="thumb" aria-hidden="true" style="--x:0%;--y:62.5%"></span>
+          <strong>花の輪</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=mesh">
+          <span class="thumb" aria-hidden="true" style="--x:20%;--y:62.5%"></span>
+          <strong>三角形の網</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=stars">
+          <span class="thumb" aria-hidden="true" style="--x:40%;--y:62.5%"></span>
+          <strong>星のリース</strong><small>6 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=lace">
+          <span class="thumb" aria-hidden="true" style="--x:60%;--y:62.5%"></span>
+          <strong>光の糸</strong><small>5 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=prism">
+          <span class="thumb" aria-hidden="true" style="--x:80%;--y:62.5%"></span>
+          <strong>万華鏡</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=butterfly">
+          <span class="thumb" aria-hidden="true" style="--x:100%;--y:62.5%"></span>
+          <strong>蝶の軌跡</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=glass">
+          <span class="thumb" aria-hidden="true" style="--x:0%;--y:75%"></span>
+          <strong>ステンドグラス</strong><small>5 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=wheels">
+          <span class="thumb" aria-hidden="true" style="--x:20%;--y:75%"></span>
+          <strong>歯車の輪郭</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=wave">
+          <span class="thumb" aria-hidden="true" style="--x:40%;--y:75%"></span>
+          <strong>波の帯</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=threads">
+          <span class="thumb" aria-hidden="true" style="--x:60%;--y:75%"></span>
+          <strong>糸かけの星</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=tunnel">
+          <span class="thumb" aria-hidden="true" style="--x:80%;--y:75%"></span>
+          <strong>四角のトンネル</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=daisies">
+          <span class="thumb" aria-hidden="true" style="--x:100%;--y:75%"></span>
+          <strong>花のタイル</strong><small>5 ノード</small>
+        </a>
+      </div>
+    </div>
+    <div class="category" data-kind="3">
+      <h3>数列と点群</h3>
+      <div class="tiles">
+        <a href="/vector/?example=nodes&amp;preset=pulse">
+          <span class="thumb" aria-hidden="true" style="--x:0%;--y:87.5%"></span>
+          <strong>音の花</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=bubbles">
+          <span class="thumb" aria-hidden="true" style="--x:20%;--y:87.5%"></span>
+          <strong>濃淡のドット</strong><small>5 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=signal">
+          <span class="thumb" aria-hidden="true" style="--x:40%;--y:87.5%"></span>
+          <strong>波形の棒グラフ</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=tapes">
+          <span class="thumb" aria-hidden="true" style="--x:60%;--y:87.5%"></span>
+          <strong>リボンの束</strong><small>7 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=weights">
+          <span class="thumb" aria-hidden="true" style="--x:80%;--y:87.5%"></span>
+          <strong>重みで変わる曲線</strong><small>9 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=gauges">
+          <span class="thumb" aria-hidden="true" style="--x:100%;--y:87.5%"></span>
+          <strong>長さで変わる目盛り</strong><small>10 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=crystal">
+          <span class="thumb" aria-hidden="true" style="--x:0%;--y:100%"></span>
+          <strong>三角形の結晶</strong><small>3 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=fern">
+          <span class="thumb" aria-hidden="true" style="--x:20%;--y:100%"></span>
+          <strong>シダの葉</strong><small>5 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=tree">
+          <span class="thumb" aria-hidden="true" style="--x:40%;--y:100%"></span>
+          <strong>枝分かれの木</strong><small>5 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=labyrinth">
+          <span class="thumb" aria-hidden="true" style="--x:60%;--y:100%"></span>
+          <strong>一筆の迷路</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=net">
+          <span class="thumb" aria-hidden="true" style="--x:80%;--y:100%"></span>
+          <strong>点をつなぐ樹形図</strong><small>4 ノード</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=seeds">
+          <span class="thumb" aria-hidden="true" style="--x:100%;--y:100%"></span>
+          <strong>ひまわりの種</strong><small>6 ノード</small>
+        </a>
+      </div>
+    </div>
+  </section>
+  <nav class="bottom-links" aria-label="関連ページ">
+    <a href="#main">↑ 作例集の先頭へ</a>
+    <a href="/dictionary/#vector">Vector のアルゴリズム辞典</a>
+    <a href="/tools/">創作ツール一覧</a>
+  </nav>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>
