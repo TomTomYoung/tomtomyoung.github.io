@@ -79,8 +79,16 @@
 .tiles a:hover .thumb { box-shadow:0 0 0 2px var(--blue) }
 .tiles small { display:block; font-weight:450; font-size:.77rem; color:#4c6376; margin-top:4px }
 .bottom-links { font-size:.9rem; margin-top:48px; padding-top:18px; border-top:1px solid var(--edge) }
-#boxing { margin-bottom:28px }
+#orbit .live-frame img { display:block; width:min(100%,40svh,440px); height:auto; min-width:min(300px,100%) }
+.orbit-thumb { background:white url(media/orbit-angle.svg) center/contain no-repeat }
+.machine-thumb { background:white url(media/orbit-machine.svg) center/contain no-repeat }
+.angles { display:flex; gap:6px; flex-wrap:wrap; margin-top:16px }
+.angles a { font-size:.9em; border:1px solid #8eafce; padding:6px 12px; background:white; border-radius:4px; text-decoration:none }
+.angles a:is(:hover,:focus-visible,[aria-current=true]) { background:var(--blue); color:white }
+#orbit,#boxing { margin-bottom:28px }
 #boxing-title { font-size:clamp(1.5rem,3.05vw,2.65rem) }
+#orbit-title { font-size:clamp(1.28rem,2.95vw,2.48rem); letter-spacing:0 }
+@media(max-width:440px) { .angles a { padding:6px 8px } }
 .boxing-thumb { background:white url(media/boxing.webp) center/contain no-repeat }
 #poses { margin-top:14px }
 #poses div { display:flex; gap:6px; flex-wrap:wrap; margin-top:5px }
