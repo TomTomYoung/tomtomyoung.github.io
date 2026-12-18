@@ -79,6 +79,17 @@
 .tiles a:hover .thumb { box-shadow:0 0 0 2px var(--blue) }
 .tiles small { display:block; font-weight:450; font-size:.77rem; color:#4c6376; margin-top:4px }
 .bottom-links { font-size:.9rem; margin-top:48px; padding-top:18px; border-top:1px solid var(--edge) }
+#boxing { margin-bottom:28px }
+#boxing-title { font-size:clamp(1.5rem,3.05vw,2.65rem) }
+.boxing-thumb { background:white url(media/boxing.webp) center/contain no-repeat }
+#poses { margin-top:14px }
+#poses div { display:flex; gap:6px; flex-wrap:wrap; margin-top:5px }
+#poses button {
+  background:white; color:var(--blue); padding:6px 9px; cursor:pointer;
+  border:1px solid #8eafce; border-radius:4px; font:inherit; font-size:.85rem;
+}
+#poses button:is(:hover,:focus-visible,[aria-current=true]) { background:var(--blue); color:white }
+
 @media(max-width:1040px) {
   .tiles { grid-template-columns:repeat(4,minmax(0,1fr)) }
   .buttons a { padding:9px 14px }
