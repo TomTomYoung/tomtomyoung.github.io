@@ -1,8 +1,74 @@
 // Keep all examples and the five direct image links usable without JavaScript.
-const video = document.querySelector('.live-frame video');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  video.muted = true;
-  video.play().catch(() => {}); // Native controls are available if autoplay is blocked.
+const boxing = document.querySelector('#boxing video');
+const poses = document.querySelector('#poses');
+const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
+
+if (!prefersStill.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const {target: video, isIntersecting} of entries) {
+      if (isIntersecting) {
+        if (!video.dataset.paused) video.play().catch(() => {}); // Native controls remain available.
+      } else if (!video.paused) {
+        video.pause();
+        delete video.dataset.paused; // Resume only if it was playing on exit.
+      } else if (video.played.length) {
+        video.dataset.paused = 'true';
+      }
+    }
+  });
+  for (const video of document.querySelectorAll('.live-frame video')) {
+    video.muted = true;
+    observer.observe(video);
+  }
+}
+
+if (boxing && poses) {
+  const clearPose = () => poses.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  boxing.addEventListener('play', clearPose);
+  boxing.addEventListener('seeking', () => {
+    const active = poses.querySelector('[aria-current]');
+    if (active && Math.abs(boxing.currentTime - Number(active.dataset.time)) > 0.05) clearPose();
+  });
+  // A server without byte ranges may report a 12 s duration but allow seeking only to zero.
+  // Only fetch a local copy on demand in that case. A later selection takes priority.
+  let localClip;
+  async function showPose(button) {
+    const time = Number(button.dataset.time);
+    if (time && !boxing.seekable.length && !boxing.readyState) {
+      boxing.addEventListener('loadedmetadata', () => {
+        if (button.hasAttribute('aria-current')) showPose(button);
+      }, {once:true});
+      return;
+    }
+    const seekable = boxing.seekable;
+    if (time && (!seekable.length || seekable.end(seekable.length - 1) < time) && !boxing.src.startsWith('blob:')) {
+      localClip ??= fetch(boxing.src).then(response => {
+        if (!response.ok) throw new Error('video unavailable');
+        return response.blob();
+      }).then(clip => URL.createObjectURL(clip));
+      try {
+        const src = await localClip;
+        if (!button.hasAttribute('aria-current')) return;
+        if (boxing.src !== src) boxing.src = src;
+      } catch {
+        localClip = undefined;
+        clearPose();
+        poses.hidden = true;
+        return;
+      }
+    }
+    boxing.currentTime = time;
+  }
+  for (const button of poses.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      boxing.pause();
+      boxing.dataset.paused = 'true';
+      clearPose();
+      button.setAttribute('aria-current', 'true');
+      showPose(button);
+    });
+  }
+  poses.hidden = false;
 }
 
 const full = document.querySelector('#full');

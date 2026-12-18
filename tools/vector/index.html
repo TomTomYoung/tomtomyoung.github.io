@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vector 作例集｜Altchan</title>
-  <meta name="description" content="動くアルちゃん、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
+  <meta name="description" content="アルちゃんのシャドーボクシング、表情のアニメーション、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/tools/vector/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Altchan">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vector 作例集｜Altchan">
-  <meta property="og:description" content="動くアルちゃん、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
+  <meta property="og:description" content="アルちゃんのシャドーボクシング、表情のアニメーション、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
   <meta property="og:url" content="https://tomtomyoung.github.io/tools/vector/">
   <meta property="og:image" content="https://tomtomyoung.github.io/tools/vector/media/cover.webp">
   <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
@@ -41,11 +41,43 @@
   <div class="headline">
     <h1>Vector 作例集</h1>
     <nav aria-label="作例集の目次">
+      <a href="#boxing">ボクシング</a>
+      <a href="#live">表情と髪</a>
       <a href="compare.html">原画と比較</a>
       <a href="#views">三方向図</a>
-      <a href="#examples">全54作例 ↓</a>
+      <a href="#examples">全55作例 ↓</a>
     </nav>
   </div>
+
+  <section id="boxing" class="feature-live" aria-labelledby="boxing-title">
+    <div class="live-frame">
+      <video width="640" height="640" muted loop playsinline controls preload="metadata" poster="media/boxing.webp"
+             aria-label="アルちゃんが踏み込んでジャブとストレートを打ち、身をかがめて構えに戻る12秒の無音動画" src="media/boxing.mp4">
+        <a href="media/boxing.mp4">動画を見る</a>
+      </video>
+    </div>
+    <div class="live-copy">
+      <p class="eyebrow">アルちゃん　/　全身の動き　12秒・無音</p>
+      <h2 id="boxing-title">シャドーボクシング</h2>
+      <p>前足を踏み出してジャブ。後ろ足のかかとを上げ、腰を回してストレート。グローブを引くと、少し遅れて毛先が揺れます。</p>
+      <div id="poses" hidden>
+        <p class="hint">技を選ぶと、その瞬間で動画が止まります。</p>
+        <div role="group" aria-label="フォームを見比べる">
+          <button type="button" data-time="0">構え</button>
+          <button type="button" data-time="1.10">ジャブ</button>
+          <button type="button" data-time="2.44">ストレート</button>
+          <button type="button" data-time="3.27">かわす</button>
+          <button type="button" data-time="4.28">踏み込み</button>
+        </div>
+      </div>
+      <div class="buttons">
+        <a class="primary" href="/vector/?example=nodes&amp;preset=boxing&amp;stage=1">▶　大きく再生</a>
+        <a class="secondary" href="/vector/?example=nodes&amp;preset=boxing">ノードを編集</a>
+      </div>
+      <p class="hint">275ノード、34グループ。手首と足首の位置を変えると、肘と膝の曲がり具合も変わります。</p>
+      <div class="files"><a href="nodes/boxing.json" download="Alchan-Shadowboxing.json">ノードデータ ↓</a><a href="media/boxing.mp4" download="Alchan-Shadowboxing-640.mp4">動画 MP4 ↓</a></div>
+    </div>
+  </section>
 
   <section id="live" class="feature-live" aria-labelledby="live-title">
     <div class="live-frame">
@@ -118,7 +150,7 @@
   </section>
 
   <section class="chapter" id="examples">
-    <h2>ジオメトリノードの全54作例</h2>
+    <h2>ジオメトリノードの全55作例</h2>
     <p>絵を選ぶと、その作例をVectorで開きます。ノードの値を変えると右側のプレビューに反映されます。</p>
     <div id="finder" hidden>
       <div class="choices" role="group" aria-label="作例の分類">
@@ -129,12 +161,16 @@
         <button type="button" data-kind="3" aria-pressed="false">数列と点群</button>
       </div>
       <label><input type="search" aria-label="作例を検索" placeholder="作例名で検索"></label>
-      <output aria-live="polite">54 件</output>
+      <output aria-live="polite">55 件</output>
     </div>
     <p id="empty" hidden>一致する作例がありません。<button type="button">条件をクリア</button></p>
     <div class="category" data-kind="0">
       <h3>人物と動き</h3>
       <div class="tiles">
+        <a href="/vector/?example=nodes&amp;preset=boxing">
+          <span class="thumb boxing-thumb" aria-hidden="true"></span>
+          <strong>アルちゃんのシャドーボクシング</strong><small>275 ノード　34 グループ</small>
+        </a>
         <a href="/vector/?example=nodes&amp;preset=portrait2v3">
           <span class="thumb" aria-hidden="true" style="--x:0%;--y:0%"></span>
           <strong>人物作例2 v3・動くアルちゃん</strong><small>183 ノード　21 グループ</small>
