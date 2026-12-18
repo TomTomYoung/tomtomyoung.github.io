@@ -1,3 +1,16 @@
+const angles = [...document.querySelectorAll('#orbit .angles a')];
+const drawing = document.querySelector('#orbit img');
+for (const link of angles) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    drawing.src = link.href;
+    drawing.alt = link.dataset.caption;
+    for (const item of angles) item.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'true');
+  });
+}
+
 // Keep all examples and the five direct image links usable without JavaScript.
 const boxing = document.querySelector('#boxing video');
 const poses = document.querySelector('#poses');

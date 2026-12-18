@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vector 作例集｜Altchan</title>
-  <meta name="description" content="アルちゃんのシャドーボクシング、表情のアニメーション、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
+  <meta name="description" content="アルちゃんの360°作画、シャドーボクシング、表情のアニメーション、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/tools/vector/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Altchan">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vector 作例集｜Altchan">
-  <meta property="og:description" content="アルちゃんのシャドーボクシング、表情のアニメーション、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
+  <meta property="og:description" content="アルちゃんの360°作画、シャドーボクシング、表情のアニメーション、標準原画との比較、三方向図の線と塗り、幾何模様まで。Vectorで作例を開いてノードを編集できます。">
   <meta property="og:url" content="https://tomtomyoung.github.io/tools/vector/">
   <meta property="og:image" content="https://tomtomyoung.github.io/tools/vector/media/cover.webp">
   <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
@@ -41,13 +41,38 @@
   <div class="headline">
     <h1>Vector 作例集</h1>
     <nav aria-label="作例集の目次">
+      <a href="#orbit">360°作画</a>
       <a href="#boxing">ボクシング</a>
       <a href="#live">表情と髪</a>
       <a href="compare.html">原画と比較</a>
       <a href="#views">三方向図</a>
-      <a href="#examples">全55作例 ↓</a>
+      <a href="#examples">全57作例 ↓</a>
     </nav>
   </div>
+
+  <section id="orbit" class="feature-live" aria-labelledby="orbit-title">
+    <div class="live-frame">
+      <img width="640" height="640" src="media/orbit-angle.svg" alt="斜めから見たアルちゃんのジャブ">
+    </div>
+    <div class="live-copy">
+      <p class="eyebrow">3D素体と視点　/　ジャブの瞬間　1.10秒</p>
+      <h2 id="orbit-title">アルちゃんの360°作画</h2>
+      <p>ポーズを止めて、見る方向だけを変えます。正面では拳が大きく迫り、横から見ると肘の伸びがわかります。</p>
+      <div class="angles" role="group" aria-label="同じ時刻の見え方">
+        <a href="media/orbit-front.svg" data-caption="正面から見たジャブ">正面</a>
+        <a href="media/orbit-angle.svg" data-caption="斜めから見たジャブ" aria-current="true">斜め</a>
+        <a href="media/orbit-side.svg" data-caption="横から見たジャブ">横</a>
+        <a href="media/orbit-back.svg" data-caption="後ろから見たジャブ">背面</a>
+        <a href="media/orbit-rig.svg" data-caption="同じジャブを斜めから見た3D素体">素体</a>
+      </div>
+      <div class="buttons">
+        <a class="primary" href="/vector/?example=nodes&amp;preset=orbitBoxing&amp;stage=1">視点を動かす</a>
+        <a class="secondary" href="/vector/?example=nodes&amp;preset=orbitBoxing">ノードを編集</a>
+      </div>
+      <p class="hint">再生欄の「カメラ方位 °」を選んでスライダーを動かします。「首の向き °」で顔だけを回せます。上半身の作例で、顔は片側6枚の原画を補間しています。</p>
+      <div class="files"><a href="nodes/orbitBoxing.json" download="Vector-OrbitBoxing.json">ノードデータ ↓</a><a href="/vector/?example=nodes&amp;preset=orbitArm&amp;stage=1">機械アームを動かす</a><a href="nodes/orbitArm.json" download="Vector-OrbitArm.json">アームのデータ ↓</a></div>
+    </div>
+  </section>
 
   <section id="boxing" class="feature-live" aria-labelledby="boxing-title">
     <div class="live-frame">
@@ -150,7 +175,7 @@
   </section>
 
   <section class="chapter" id="examples">
-    <h2>ジオメトリノードの全55作例</h2>
+    <h2>ジオメトリノードの全57作例</h2>
     <p>絵を選ぶと、その作例をVectorで開きます。ノードの値を変えると右側のプレビューに反映されます。</p>
     <div id="finder" hidden>
       <div class="choices" role="group" aria-label="作例の分類">
@@ -161,12 +186,20 @@
         <button type="button" data-kind="3" aria-pressed="false">数列と点群</button>
       </div>
       <label><input type="search" aria-label="作例を検索" placeholder="作例名で検索"></label>
-      <output aria-live="polite">55 件</output>
+      <output aria-live="polite">57 件</output>
     </div>
     <p id="empty" hidden>一致する作例がありません。<button type="button">条件をクリア</button></p>
     <div class="category" data-kind="0">
       <h3>人物と動き</h3>
       <div class="tiles">
+        <a href="/vector/?example=nodes&amp;preset=orbitBoxing">
+          <span class="thumb orbit-thumb" aria-hidden="true"></span>
+          <strong>アルちゃんの360°作画</strong><small>347 ノード　15 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=orbitArm">
+          <span class="thumb machine-thumb" aria-hidden="true"></span>
+          <strong>3Dの機械アーム</strong><small>46 ノード　5 グループ</small>
+        </a>
         <a href="/vector/?example=nodes&amp;preset=boxing">
           <span class="thumb boxing-thumb" aria-hidden="true"></span>
           <strong>アルちゃんのシャドーボクシング</strong><small>275 ノード　34 グループ</small>
