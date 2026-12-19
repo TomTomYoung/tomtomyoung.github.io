@@ -161,3 +161,78 @@ if (pair && mix) {
   }
   showRegistration();
 }
+
+// Keep the standard-angle comparison usable without loading the editor.
+// On demand, evaluate the same downloadable graph with Vector's renderer.
+const rotate = document.getElementById('trace-turn');
+if (rotate && pair && mix) {
+  const angle = document.getElementById('trace-angle');
+  const display = document.querySelector('#trace .rotation');
+  const svg = display.querySelector('svg');
+  const status = document.getElementById('turn-status');
+  const stops = document.querySelector('#trace .stops');
+  const instructions = document.getElementById('trace-instructions');
+  const comparison = instructions.textContent;
+  let render, pending, requested = false;
+  function turnMode(on) {
+    requested = on;
+    instructions.textContent = on ?
+      '方位を動かすと、顔と髪が一周します。スライダーを選んで左右の矢印キーを押すと、0.1°ずつ動かせます。' : comparison;
+    rotate.setAttribute('aria-pressed', String(on));
+    rotate.textContent = on ? '原画比較に戻る' : 'ここで360°回す';
+    pair.hidden = mix.parentElement.hidden = on;
+    display.hidden = angle.parentElement.hidden = stops.hidden = !on;
+  }
+  function draw() {
+    pending = null;
+    if (display.hidden) return;
+    const yaw = angle.valueAsNumber;
+    angle.nextElementSibling.value = yaw + '°';
+    angle.setAttribute('aria-valuetext', yaw + '度');
+    svg.setAttribute('aria-label', 'アルちゃんの方位別作画 ' + yaw + '度');
+    for (const stop of stops.querySelectorAll('button')) {
+      stop.setAttribute('aria-pressed', String(Number(stop.dataset.yaw) === yaw % 360));
+    }
+    svg.replaceChildren(render(yaw));
+  }
+  function requestDraw() {
+    if (pending == null) pending = requestAnimationFrame(draw);
+  }
+  angle.addEventListener('input', requestDraw);
+  for (const stop of stops.querySelectorAll('button')) {
+    stop.addEventListener('click', () => {
+      angle.value = stop.dataset.yaw;
+      requestDraw();
+    });
+  }
+  for (const mode of document.querySelectorAll('#trace [data-mode]')) {
+    mode.addEventListener('click', () => turnMode(false));
+  }
+  rotate.addEventListener('click', async () => {
+    if (!display.hidden) return turnMode(false);
+    requested = true;
+    try {
+      if (!render) {
+        rotate.disabled = true;
+        status.textContent = '方向別の原画を読み込んでいます…';
+        const [{frameEvaluator}, {renderContours}, graph] = await Promise.all([
+          import('/vector/src/model/geometryNodes.js'),
+          import('/vector/src/adapters/nodeArtwork.js'),
+          fetch('nodes/orbitTrace.json').then(response => response.json())
+        ]);
+        const frame = frameEvaluator(graph);
+        render = yaw => renderContours(frame({sliders:new Map([['azimuth', yaw]])}).shapes);
+      }
+      status.textContent = '';
+      if (!requested) return;
+      turnMode(true);
+      draw();
+    } catch {
+      turnMode(false);
+      status.textContent = '回転表示を開けませんでした。「Vectorで顔を回す」からも確認できます。';
+    } finally {
+      rotate.disabled = false;
+    }
+  });
+  rotate.parentElement.hidden = false;
+}

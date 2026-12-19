@@ -58,27 +58,46 @@
           <img width="366" height="366" src="media/standard.webp" alt="アルちゃんの標準原画">
           <img width="366" height="366" src="media/trace.svg" alt="標準角20°でのベクター作画">
         </div>
+        <div class="rotation" hidden>
+          <svg role="img" aria-label="アルちゃんの方位別作画" viewBox="100 0 600 600"></svg>
+        </div>
         <div class="wipe" hidden>
           <label for="trace-mix">標準原画</label>
           <input type="range" id="trace-mix" min="0" max="100" value="100" aria-label="新版の表示割合">
           <label for="trace-mix">新版</label>
         </div>
+        <div class="wipe" hidden>
+          <label for="trace-angle">方位</label>
+          <input id="trace-angle" type="range" min="0" max="360" step="0.1" value="20">
+          <output for="trace-angle">20°</output>
+        </div>
+        <div class="turn-tools" hidden>
+          <button type="button" id="trace-turn" aria-pressed="false">ここで360°回す</button>
+          <div class="stops" hidden>
+            <button type="button" data-yaw="0">正面</button>
+            <button type="button" data-yaw="20">標準</button>
+            <button type="button" data-yaw="90">90°</button>
+            <button type="button" data-yaw="180">背面</button>
+            <button type="button" data-yaw="270">270°</button>
+          </div>
+        </div>
+        <span id="turn-status" role="status"></span>
       </div>
     </div>
     <div class="live-copy">
-      <p class="eyebrow">アルちゃん　／　360°作画 v2</p>
+      <p class="eyebrow">アルちゃん　／　360°作画 v2.1</p>
       <h2 id="trace-title">標準原画をたどる</h2>
-      <p>同じ角度で頬から顎を結ぶ線、目尻、前髪を見比べられます。スライダーを左に動かすと、右側から標準原画が現れます。</p>
+      <p id="trace-instructions">同じ角度で頬から顎を結ぶ線、目尻、前髪を見比べられます。スライダーを左に動かすと、右側から標準原画が現れます。</p>
       <div class="trace-modes" hidden>
         <button type="button" data-mode="split" aria-pressed="true">左右に分ける</button>
         <button type="button" data-mode="fade" aria-pressed="false">透かして重ねる</button>
         <button type="button" data-mode="reset">新版だけを見る</button>
       </div>
       <div class="buttons">
-        <a class="primary" href="/vector/?example=nodes&amp;preset=orbitTrace&amp;stage=1">顔を回す</a>
-        <a class="secondary" href="/vector/?example=nodes&amp;preset=orbitBoxing2&amp;stage=1">ボクシング v2</a>
+        <a class="primary" href="/vector/?example=nodes&amp;preset=orbitTrace&amp;stage=1">Vectorで顔を回す</a>
+        <a class="secondary" href="/vector/?example=nodes&amp;preset=orbitBoxing2&amp;stage=1">ボクシング v2.1</a>
       </div>
-      <p class="hint">「カメラ方位 °」を20°にすると標準原画の向きに戻ります。正面から背面まで8枚の原画を補間し、反対側は反転しています。</p>
+      <p class="hint">左右の横顔と後頭部まで、14枚の原画をつないでいます。方位20°が標準原画の向きです。</p>
       <div class="files">
         <a href="/vector/?example=nodes&amp;preset=orbitTrace">原画を編集</a>
         <a href="/vector/?example=nodes&amp;preset=orbitBoxing2">動きを編集</a>
@@ -236,11 +255,11 @@
       <div class="tiles">
         <a href="/vector/?example=nodes&amp;preset=orbitTrace">
           <span class="thumb trace-thumb" aria-hidden="true"></span>
-          <strong>アルちゃん・標準原画の360°トレース</strong><small>1,101 ノード　52 グループ</small>
+          <strong>アルちゃん・標準原画の360°トレース</strong><small>1,818 ノード　89 グループ</small>
         </a>
         <a href="/vector/?example=nodes&amp;preset=orbitBoxing2">
           <span class="thumb trace-box-thumb" aria-hidden="true"></span>
-          <strong>アルちゃんの360°作画 v2</strong><small>1,202 ノード　58 グループ</small>
+          <strong>アルちゃんの360°作画 v2.1</strong><small>1,916 ノード　95 グループ</small>
         </a>
         <a href="/vector/?example=nodes&amp;preset=orbitBoxing">
           <span class="thumb orbit-thumb" aria-hidden="true"></span>

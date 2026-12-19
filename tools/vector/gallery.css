@@ -163,3 +163,16 @@
 .trace-modes button:is(:hover,:focus-visible,[aria-pressed=true]) { background:var(--blue); color:white }
 .trace-thumb { background:white url(media/trace.svg) center/contain no-repeat }
 .trace-box-thumb { background:white url(media/trace-boxing.svg) center/contain no-repeat }
+
+.rotation svg { display:block; width:100%; height:auto; aspect-ratio:1 }
+.turn-tools:not([hidden]),.stops:not([hidden]) { display:flex; justify-content:center; gap:5px; flex-wrap:wrap }
+.turn-tools { margin-top:6px }
+.turn-tools button { background:#f4f9ff; color:#164c78; border:1px solid #a6bfd5; border-radius:5px; padding:7px 10px; font:inherit; font-size:.85rem; cursor:pointer }
+.turn-tools button:is(:hover,:focus-visible,[aria-pressed=true]) { background:#185e93; color:white }
+.turn-tools button:disabled { cursor:wait }
+.wipe output { min-width:4.1em; text-align:right; color:#164c78; font-variant-numeric:tabular-nums }
+#turn-status:not(:empty) { display:block; margin-top:6px; text-align:center; font-size:.86rem; color:#214c72 }
+@media(max-width:500px) {
+  .turn-tools { flex-direction:column; align-items:center }
+  .turn-tools button { padding-inline:8px }
+}
