@@ -41,14 +41,56 @@
   <div class="headline">
     <h1>Vector 作例集</h1>
     <nav aria-label="作例集の目次">
-      <a href="#orbit">360°作画</a>
+      <a href="#trace">標準原画と新版</a>
+      <a href="#orbit">360°初版</a>
       <a href="#boxing">ボクシング</a>
       <a href="#live">表情と髪</a>
       <a href="compare.html">原画と比較</a>
       <a href="#views">三方向図</a>
-      <a href="#examples">全57作例 ↓</a>
+      <a href="#examples">全59作例 ↓</a>
     </nav>
   </div>
+
+  <section id="trace" class="feature-live" aria-labelledby="trace-title">
+    <div class="live-frame">
+      <div class="registration">
+        <div class="art-pair">
+          <img width="366" height="366" src="media/standard.webp" alt="アルちゃんの標準原画">
+          <img width="366" height="366" src="media/trace.svg" alt="標準角20°でのベクター作画">
+        </div>
+        <div class="wipe" hidden>
+          <label for="trace-mix">標準原画</label>
+          <input type="range" id="trace-mix" min="0" max="100" value="100" aria-label="新版の表示割合">
+          <label for="trace-mix">新版</label>
+        </div>
+      </div>
+    </div>
+    <div class="live-copy">
+      <p class="eyebrow">アルちゃん　／　360°作画 v2</p>
+      <h2 id="trace-title">標準原画をたどる</h2>
+      <p>同じ角度で頬から顎を結ぶ線、目尻、前髪を見比べられます。スライダーを左に動かすと、右側から標準原画が現れます。</p>
+      <div class="trace-modes" hidden>
+        <button type="button" data-mode="split" aria-pressed="true">左右に分ける</button>
+        <button type="button" data-mode="fade" aria-pressed="false">透かして重ねる</button>
+        <button type="button" data-mode="reset">新版だけを見る</button>
+      </div>
+      <div class="buttons">
+        <a class="primary" href="/vector/?example=nodes&amp;preset=orbitTrace&amp;stage=1">顔を回す</a>
+        <a class="secondary" href="/vector/?example=nodes&amp;preset=orbitBoxing2&amp;stage=1">ボクシング v2</a>
+      </div>
+      <p class="hint">「カメラ方位 °」を20°にすると標準原画の向きに戻ります。正面から背面まで8枚の原画を補間し、反対側は反転しています。</p>
+      <div class="files">
+        <a href="/vector/?example=nodes&amp;preset=orbitTrace">原画を編集</a>
+        <a href="/vector/?example=nodes&amp;preset=orbitBoxing2">動きを編集</a>
+        <a href="media/trace.svg" download="Alchan-Trace.svg">SVG ↓</a>
+      </div>
+      <div class="files">
+        <a href="nodes/orbitTrace.json" download="Vector-OrbitTrace.json">顔のノード ↓</a>
+        <a href="nodes/orbitBoxing2.json" download="Vector-OrbitBoxing2.json">ボクシングのノード ↓</a>
+        <a href="#orbit">初版と比較 ↓</a>
+      </div>
+    </div>
+  </section>
 
   <section id="orbit" class="feature-live" aria-labelledby="orbit-title">
     <div class="live-frame">
@@ -56,7 +98,7 @@
     </div>
     <div class="live-copy">
       <p class="eyebrow">3D素体と視点　/　ジャブの瞬間　1.10秒</p>
-      <h2 id="orbit-title">アルちゃんの360°作画</h2>
+      <h2 id="orbit-title">アルちゃんの360°作画 初版</h2>
       <p>ポーズを止めて、見る方向だけを変えます。正面では拳が大きく迫り、横から見ると肘の伸びがわかります。</p>
       <div class="angles" role="group" aria-label="同じ時刻の見え方">
         <a href="media/orbit-front.svg" data-caption="正面から見たジャブ">正面</a>
@@ -175,7 +217,7 @@
   </section>
 
   <section class="chapter" id="examples">
-    <h2>ジオメトリノードの全57作例</h2>
+    <h2>ジオメトリノードの全59作例</h2>
     <p>絵を選ぶと、その作例をVectorで開きます。ノードの値を変えると右側のプレビューに反映されます。</p>
     <div id="finder" hidden>
       <div class="choices" role="group" aria-label="作例の分類">
@@ -186,12 +228,20 @@
         <button type="button" data-kind="3" aria-pressed="false">数列と点群</button>
       </div>
       <label><input type="search" aria-label="作例を検索" placeholder="作例名で検索"></label>
-      <output aria-live="polite">57 件</output>
+      <output aria-live="polite">59 件</output>
     </div>
     <p id="empty" hidden>一致する作例がありません。<button type="button">条件をクリア</button></p>
     <div class="category" data-kind="0">
       <h3>人物と動き</h3>
       <div class="tiles">
+        <a href="/vector/?example=nodes&amp;preset=orbitTrace">
+          <span class="thumb trace-thumb" aria-hidden="true"></span>
+          <strong>アルちゃん・標準原画の360°トレース</strong><small>1,101 ノード　52 グループ</small>
+        </a>
+        <a href="/vector/?example=nodes&amp;preset=orbitBoxing2">
+          <span class="thumb trace-box-thumb" aria-hidden="true"></span>
+          <strong>アルちゃんの360°作画 v2</strong><small>1,202 ノード　58 グループ</small>
+        </a>
         <a href="/vector/?example=nodes&amp;preset=orbitBoxing">
           <span class="thumb orbit-thumb" aria-hidden="true"></span>
           <strong>アルちゃんの360°作画</strong><small>347 ノード　15 グループ</small>

@@ -146,3 +146,20 @@
   .editions .files { clear:both; padding-top:4px }
   .art>img,.split { margin-right:10px }
 }
+
+#trace { margin-bottom:28px }
+#trace-title { font-size:clamp(1.5rem,3.05vw,2.65rem) }
+.registration { width:min(100%,460px); padding:14px 14px 10px; box-sizing:border-box }
+.art-pair { position:relative; background:white; --amount:100% }
+.art-pair img { display:block; width:100%; height:auto; background:white }
+.art-pair.enhanced img+img { position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--amount)) 0 0) }
+.art-pair.enhanced.fade img+img { opacity:var(--amount); clip-path:none }
+.art-pair.show-boundary::after { content:""; position:absolute; inset:0 auto 0 var(--amount); border-left:1px solid #087aa0; box-shadow:1px 0 white }
+.wipe:not([hidden]),.trace-modes:not([hidden]) { display:flex; align-items:center; gap:8px; margin-top:14px }
+.wipe label { font-size:.82rem; color:#214c72; font-weight:bold }
+.wipe input { flex:1; min-width:0; accent-color:#185e93; cursor:ew-resize; height:30px; margin:0; padding:0 }
+.trace-modes { flex-wrap:wrap }
+.trace-modes button { color:var(--blue); padding:6px 10px; border:1px solid #8eafce; border-radius:4px; background:white; font:inherit; font-size:.87rem; cursor:pointer }
+.trace-modes button:is(:hover,:focus-visible,[aria-pressed=true]) { background:var(--blue); color:white }
+.trace-thumb { background:white url(media/trace.svg) center/contain no-repeat }
+.trace-box-thumb { background:white url(media/trace-boxing.svg) center/contain no-repeat }

@@ -134,3 +134,30 @@ empty.querySelector('button').addEventListener('click', () => {
 });
 finder.hidden = false;
 window.addEventListener('pageshow', () => filter(active()));
+
+const pair = document.querySelector('#trace .art-pair');
+const mix = document.getElementById('trace-mix');
+if (pair && mix) {
+  const modes = document.querySelector('#trace .trace-modes');
+  function showRegistration() {
+    const n = mix.valueAsNumber;
+    pair.style.setProperty('--amount', n + '%');
+    pair.classList.toggle('show-boundary', !pair.classList.contains('fade') && n > 0 && n < 100);
+    mix.setAttribute('aria-valuetext', '新版 ' + n + '%、標準原画 ' + (100 - n) + '%');
+  }
+  pair.classList.add('enhanced');
+  modes.hidden = mix.parentElement.hidden = false;
+  mix.addEventListener('input', showRegistration);
+  for (const button of modes.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      if (button.dataset.mode === 'reset') mix.value = 100;
+      else {
+        pair.classList.toggle('fade', button.dataset.mode === 'fade');
+        if (mix.value === '100' || mix.value === '0') mix.value = 50;
+        for (const mode of modes.querySelectorAll('[aria-pressed]')) mode.setAttribute('aria-pressed', String(mode === button));
+      }
+      showRegistration();
+    });
+  }
+  showRegistration();
+}
