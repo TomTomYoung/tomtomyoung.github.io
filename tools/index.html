@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>創作ツール｜Altchan</title>
-  <meta name="description" content="絵やポーズの作成、作曲、文章の推敲と幾何作図に使うツール。ドット絵を二色で描く手順も紹介します。">
+  <meta name="description" content="AltSpiceでSPICEのネットリストから回路図を描けます。絵やポーズの作成、作曲、文章の推敲、幾何作図に使えるツールと操作ガイドも紹介します。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/tools/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Altchan">
   <meta property="og:type" content="website">
   <meta property="og:title" content="創作ツール｜Altchan">
-  <meta property="og:description" content="絵やポーズの作成、作曲、文章の推敲と幾何作図に使うツール。ドット絵を二色で描く手順も紹介します。">
+  <meta property="og:description" content="AltSpiceでSPICEのネットリストから回路図を描けます。絵やポーズの作成、作曲、文章の推敲、幾何作図に使えるツールと操作ガイドも紹介します。">
   <meta property="og:url" content="https://tomtomyoung.github.io/tools/">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
   <link rel="stylesheet" href="/altchan-pages/assets/site.css">
   <link rel="stylesheet" href="/altchan-pages/assets/retro.css">
-  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/portal.css?v=20261223">
   <link rel="stylesheet" href="/altchan.css">
 </head>
 <body>
@@ -39,8 +39,24 @@
 <main id="main" class="wrap guide desk">
 <div class="crumb"><a href="/">Altchan</a>　/　創作ツール</div>
 <h1>創作ツール</h1>
-<p>下絵のポーズを決める、透明なレイヤーを重ねる、文章から地名を拾う。作業に合わせて道具を探せます。開発中のツールは GitHub でソースを読めます。</p>
-<nav class="jumpbar" aria-label="ページ内の目次"><a href="#draw">絵と立体</a><a href="#words">言葉と音</a><a href="#math">図形と暦</a><a href="#guide">ドット絵入門</a></nav>
+<p>回路図の作成からイラスト、作曲、文章の推敲まで。ブラウザで使える道具を集めました。</p>
+<nav class="jumpbar" aria-label="ページ内の目次"><a href="#altspice">回路図</a><a href="#draw">絵と立体</a><a href="#words">言葉と音</a><a href="#math">図形と暦</a><a href="#guide">ドット絵入門</a></nav>
+<section id="altspice" class="guides" aria-labelledby="altspice-title">
+  <h2 id="altspice-title">AltSpice 回路図ワークベンチ</h2>
+  <article>
+    <a class="rc-sample" href="/AltSpice/" aria-label="AltSpiceで2段RCフィルタを開く">
+      <img src="/AltSpice/docs/rc-filter.svg" width="782" height="341" alt="2段RCフィルタの回路図。配線MIDでR1、C1、R2がつながっている。">
+      <span>2段RCフィルタの回路図</span>
+    </a>
+    <div>
+      <h3>配線の接続先を調べる</h3>
+      <p>回路例で <strong>MID</strong> を選ぶと、つながっている R1・C1・R2 が強調されます。</p>
+      <div class="pair"><a class="button" href="/AltSpice/">回路例を開く <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a><a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/GUIDE.md">操作ガイド</a><a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/SYMBOLS.md">記号の使い方</a></div>
+      <p>自分の回路を描くには、SPICEのネットリストを貼り付けて「解析して描画」を押します。電圧や電流の計算は行いません。</p>
+      <p>「＋ 記号」で加えた注記は、図と一緒に SVG・PNG で保存できます。「原文保存」は入力したテキストだけを保存します。</p>
+    </div>
+  </article>
+</section>
 <section id="draw"><h2>絵と立体</h2><div class="works">
 <article class="directory-item">
   <h3><a href="https://tomtomyoung.github.io/SimpleDotEditor/">ドット絵エディタ</a></h3><p>タッチでも描けるドット絵ツール。左右対称に描いたり、タブを複製して表情を変えたりできます。透過PNGと編集用JSONで保存できます。</p>
@@ -117,7 +133,7 @@
     <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
   <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
-  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+  <span>サイト更新日　<time datetime="2026-12-23">2026年12月23日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
