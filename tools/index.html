@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>創作ツール｜Altchan</title>
-  <meta name="description" content="AltSpiceでSPICEのネットリストから回路図を描けます。絵やポーズの作成、作曲、文章の推敲、幾何作図に使えるツールと操作ガイドも紹介します。">
+  <meta name="description" content="AltSpiceで回路図とSPICEネットリストを相互に変換できます。絵やポーズの作成、作曲、文章の推敲、幾何作図に使えるツールと操作ガイドも紹介します。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/tools/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Altchan">
   <meta property="og:type" content="website">
   <meta property="og:title" content="創作ツール｜Altchan">
-  <meta property="og:description" content="AltSpiceでSPICEのネットリストから回路図を描けます。絵やポーズの作成、作曲、文章の推敲、幾何作図に使えるツールと操作ガイドも紹介します。">
+  <meta property="og:description" content="AltSpiceで回路図とSPICEネットリストを相互に変換できます。絵やポーズの作成、作曲、文章の推敲、幾何作図に使えるツールと操作ガイドも紹介します。">
   <meta property="og:url" content="https://tomtomyoung.github.io/tools/">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
@@ -49,11 +49,11 @@
       <span>2段RCフィルタの回路図</span>
     </a>
     <div>
-      <h3>配線の接続先を調べる</h3>
-      <p>回路例で <strong>MID</strong> を選ぶと、つながっている R1・C1・R2 が強調されます。</p>
-      <div class="pair"><a class="button" href="/AltSpice/">回路例を開く <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a><a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/GUIDE.md">操作ガイド</a><a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/SYMBOLS.md">記号の使い方</a></div>
-      <p>自分の回路を描くには、SPICEのネットリストを貼り付けて「解析して描画」を押します。電圧や電流の計算は行いません。</p>
-      <p>「＋ 記号」で加えた注記は、図と一緒に SVG・PNG で保存できます。「原文保存」は入力したテキストだけを保存します。</p>
+      <h3>回路図からネットリストを作る</h3>
+      <p>部品を置き、端子の丸を2つ選んで配線すると、SPICE の原文が生成されます。</p>
+      <div class="pair"><a class="button" href="/AltSpice/#draw">回路を作る <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a><a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/BUILDER.md">作図ガイド</a><a href="/AltSpice/">回路例を開く</a></div>
+      <p>接続と値は「.cir 保存」、配置や配線を含む編集用データは「図面保存」で残せます。電圧や電流の計算には外部のシミュレータを使います。</p>
+      <p>「原文から描画」では、回路例の <strong>MID</strong> を選ぶと R1・C1・R2 が強調されます。<a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/GUIDE.md">操作ガイド</a> ／ <a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/SYMBOLS.md">記号の使い方</a></p>
     </div>
   </article>
 </section>
