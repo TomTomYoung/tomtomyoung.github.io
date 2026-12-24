@@ -8,10 +8,10 @@
   <link rel="canonical" href="https://tomtomyoung.github.io/tools/circuits/calculation/">
   <link rel="icon" href="/altchan-pages/assets/cat.png">
   <link rel="stylesheet" href="../guide.css?v=2">
-  <link rel="stylesheet" href="chapter.css">
+  <link rel="stylesheet" href="chapter.css?v=3">
   <script defer src="../results.js"></script>
   <script defer src="../schematics.js?v=2"></script>
-  <script defer src="chapter.js"></script>
+  <script defer src="chapter.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#article">本文へ</a>
@@ -191,7 +191,44 @@ R2 OUT 0 10k
         <p>コイルでは、電流の変化率に比例した電圧が生じます。コンデンサでは前回の電圧、コイルでは前回の電流を右辺の既知の量として扱えば、毎回同じ形の連立方程式に戻せます。</p>
         <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mi>L</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub><mo>−</mo><mfrac><mi>L</mi><mi>h</mi></mfrac><msub><mi>i</mi><mi>k</mi></msub><mo>=</mo><mo>−</mo><mfrac><mi>L</mi><mi>h</mi></mfrac><msub><mi>i</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{L,k}-\frac{L}{h}i_k=-\frac{L}{h}i_{k-1}</annotation></semantics></math></span></div>
         <p><a href="../#coil/1">RL 回路</a>で 22 mH と 22 Ω なら時定数 L/R は 1 ms です。1 V の理想的な段差を加えると、電流は 1 ms 後に約 28.73 mA、十分時間がたつと約 45.45 mA に近づきます。</p>
-        <p><a href="../#smooth/1">平滑回路</a>ではコンデンサの電圧を次の時刻へ引き継ぎながら、ダイオードの電流も求めます。図鑑のリップルは 80〜100 ms の計算点で最大電圧から最小電圧を引いた値です。図鑑の3条件では独自計算が反復上限に達したため、再計算には ngspice を使ってください。</p>
+        <h3 id="smooth">平滑回路で電流がほとんど流れないとき</h3>
+        <p><a href="../#smooth/1">ブリッジ整流器に C1 をつなぐ</a>と、入力の山の近くで C1 が充電され、山を過ぎると C1 が負荷に電流を供給します。OUT に入る電流を D1 と D2 の和、C1 に入る電流を正とすると、次の式が成り立ちます。</p>
+        <div class="eq"><math display="block"><msub><mi>i</mi><mi>D1</mi></msub><mo>+</mo><msub><mi>i</mi><mi>D2</mi></msub><mo>=</mo><mfrac><msub><mi>v</mi><mi>out</mi></msub><msub><mi>R</mi><mi>L</mi></msub></mfrac><mo>+</mo><msub><mi>i</mi><mi>C</mi></msub></math></div>
+        <div class="demo lab" id="smooth-lab">
+          <h3>容量を選んで実際のソルバーを動かす</h3>
+          <p>交流の振幅 5 V、50 Hz、負荷 1 kΩ。表示は 50 µs ごとに 100 ms まで。リップルは 80〜100 ms の最高電圧と最低電圧の差です。</p>
+          <div class="choices" id="capacitance" role="group" aria-label="平滑容量">
+            <button>10 µF</button><button>47 µF</button><button>220 µF</button>
+          </div>
+          <p id="smooth-status" role="status"></p>
+          <div id="smooth-result" hidden>
+            <div id="smooth-plot"></div>
+            <p id="smooth-summary"></p>
+            <label class="range" for="instant">時刻<input type="range" id="instant" min="1" max="2000" value="140"><output id="moment" for="instant"></output></label>
+            <div class="pager"><button id="charging">充電電流の最大点</button><button id="discharging">旧版の停止点</button></div>
+            <p id="smooth-step"></p>
+            <p id="smooth-balance"></p>
+            <table><caption>最後の内部ステップでの反復</caption>
+              <thead><tr><th>回</th><th>D1 電圧 (V)</th><th>最大 |Δv| (V)</th><th>更新係数</th></tr></thead>
+              <tbody id="smooth-trials"></tbody>
+            </table>
+            <p id="smooth-check"></p>
+          </div>
+          <p><a id="open-smooth" href="/AltSpice/?lesson=smooth&amp;v=1">同じ回路を AltSpice で開く</a></p>
+        </div>
+        <h3>なぜ放電中に反復が止まったのか</h3>
+        <p>交流電源が決めるのは A と B の電位差です。両方の電位に同じ値を足しても差は変わりません。両端の電位を個別に決めるのは、周囲のダイオードの電流です。放電中は電流の傾きが極端に小さく、わずかな丸め誤差で A と B が一緒に動きます。旧版の 220 µF、7.50 ms では、100回目に OUT がほぼ動かないまま A と B の修正量が約 1.12 mV になりました。</p>
+        <p>そこで、最初に A と B の電流の式を足して電源電流を消去します。向きの違う電源電流が相殺され、次の式が残ります。今回のように同じ特性の4本なら、電源電圧とこの式から A ＋ B ＝ OUT も確かめられます。</p>
+        <div class="eq"><math display="block"><msub><mi>i</mi><mi>D1</mi></msub><mo>+</mo><msub><mi>i</mi><mi>D2</mi></msub><mo>=</mo><msub><mi>i</mi><mi>D3</mi></msub><mo>+</mo><msub><mi>i</mi><mi>D4</mi></msub></math></div>
+        <p>もう一つの工夫は、次節のダイオード電流を足す順序です。u ＝ v / (N V<sub>T</sub>) が −1 より小さいとき、電流を I<sub>S</sub> exp(u) と −I<sub>S</sub> に分けます。例えば u ＝ −50 で exp(u) は約 1.93 × 10⁻²²。先に 1 を引くと倍精度では −1 に丸められます。節点ごとに符号を付けて定数項を先に合計すれば、定数が打ち消し合う場所でも指数項が残ります。</p>
+        <h3>充電の始まりは時間を細かく刻む</h3>
+        <p>ダイオードと C または L を含む過渡解析では、同じ初期値から時間 h を1回で進む計算と、h/2 を2回進む計算を比べます。後退オイラー法で滑らかな区間を進むと、1回の誤差の主な項は h² に比例します。半分の刻みで2回進むと、その項は約半分になるので、両者の差を細かい方の誤差の目安にできます。</p>
+        <p>コンデンサ電圧の差が 10 µV ＋ 両結果の絶対値の大きい方 × 10⁻⁵ 以内なら、細かい方を使います。コイル電流の基準は 10 nA ＋ 同じ相対項です。どれかが超えたら左右の区間を個別に分割し、8段の再分割でも基準を満たさなければ停止します。表示点の間に収まる短いパルスは見落とすことがあります。</p>
+        <details id="solver-source">
+          <summary>この例で実行する JavaScript を読む</summary>
+          <p>assemble が部品の式を作り、eliminate が列を並べ替えて消去します。solvePoint が接線と残差を、advance が時間分割を扱います。下に AltSpice 本体と同じファイルを読み込みます。</p>
+          <pre id="smooth-code"></pre>
+        </details>
       </section>
 
       <section id="diode">
@@ -220,7 +257,7 @@ R2 OUT 0 10k
           <div class="pager"><button id="reset">初回へ</button><button id="one">次の1回 →</button><button id="last">収束時へ</button></div>
           <small>ここでは LED 1本と抵抗1本なので、連立方程式を1変数に整理して計算しています。反復回数は回路や初期値によって変わります。</small>
         </div>
-        <p>独自計算は、すべてのダイオードで更新幅を制限する前の電圧差が 10⁻¹⁰ V 未満になれば終了します。100回以内に収まらない場合には、途中の値を答えにせずエラーを表示します。</p>
+        <p>独自計算は、すべてのダイオードで更新幅を制限する前の電圧差が 10⁻¹⁰ V 未満になり、元の非線形式に戻して電流と電圧の残差も基準内なら終了します。100回以内に収まらない場合には、途中の値を答えにせずエラーを表示します。</p>
         <h3>整流や直流掃引でも同じ考え方を使う</h3>
         <p><a href="../#full/1">ブリッジ全波整流</a>では4本のダイオードがあります。ある時刻の電源電圧を固定し、4本の接線を作って一緒に解き直します。収束したら次の時刻へ進みます。時間を進める回数と、同じ時刻で電圧を修正する回数は別です。</p>
         <p>直流掃引では、時刻の代わりに電源の設定を順に変え、そのたびに直流の解を求めます。AltSpice で「ダイオードの電圧掃引」を開き、入力 1 V の点を見ると、この例では出力が約 0.62944 V になります。LED の例とはモデルも抵抗値も違います。</p>
