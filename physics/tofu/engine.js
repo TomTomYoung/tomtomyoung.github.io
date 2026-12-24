@@ -2574,8 +2574,90 @@ material(Object.hasOwn(menu,requested)?requested:'silk');
 selectTool(['hand','knife'].includes(query.get('tool'))?query.get('tool'):'chop');force(52);
 requestAnimationFrame(frame);
 
+// ── music.js ──
+// 2作品で共通の設定を使う。音源はそれぞれのページにある48秒の録音。
+function backgroundMusic(){
+  const button=$('music'),level=$('volume'),out=$('volumeVal'),tag=$('track');
+  const key='altchan.physics.music.1';
+  let on=true,amount=38,started=false,issue=false,ctx,bus,source,loading,fallback=false;
+  try{
+    const prefs=JSON.parse(localStorage.getItem(key));
+    if(typeof prefs?.on==='boolean')on=prefs.on;
+    if(Number.isFinite(prefs?.amount))amount=Math.min(100,Math.max(1,prefs.amount));
+  }catch{}
+  const play=()=>on&&started&&!document.hidden&&!paused;
+  const gain=()=>amount/100;
+  function display(){
+    const label=issue?'再試行':on?'ON':'OFF';
+    button.setAttribute('aria-pressed',String(on&&!issue));
+    button.querySelector('span').textContent='BGM '+label;
+    const status=!started?'最初の操作で再生':!play()?'一時停止中':(fallback?!tag.paused:source&&ctx.state==='running')?'再生中':'準備中';
+    button.title=issue?'音楽を読み直す':on?status+'　音楽をオフにする':'音楽をオンにする';
+    button.setAttribute('aria-label','BGM '+label+'　'+button.title);
+    level.value=amount;out.textContent=amount+'%';
+  }
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify({on,amount}))}catch{}
+    display();
+  }
+  function legacy(){
+    fallback=true;
+    tag.volume=gain();
+    if(play())tag.play().then(display).catch(()=>{if(play()){issue=true;display()}});
+    else tag.pause();
+    display();
+  }
+  function update(){
+    display();
+    if(fallback){legacy();return}
+    if(!play()){if(ctx?.state==='running')ctx.suspend().catch(()=>{});return}
+    try{
+      if(!ctx){
+        ctx=new (window.AudioContext||window.webkitAudioContext)();
+        ctx.onstatechange=display;
+        bus=ctx.createGain();bus.gain.value=gain();bus.connect(ctx.destination);
+      }
+      // 端末の再生制限に合わせ、操作を受け取った時点でコンテキストを開く。
+      if(ctx.state!=='running')ctx.resume().then(()=>{if(!play())update()}).catch(()=>{if(!source)legacy()});
+      bus.gain.setTargetAtTime(gain(),ctx.currentTime,.025);
+      if(source||loading)return;
+      loading=fetch(tag.src).then(r=>{
+        if(!r.ok)throw Error('BGM');
+        return r.arrayBuffer();
+      }).then(buf=>ctx.decodeAudioData(buf)).then(decoded=>{
+        if(fallback)return;
+        source=ctx.createBufferSource();
+        source.buffer=decoded;
+        source.loop=true;
+        source.connect(bus);
+        source.start();display();
+        if(!play())update();
+      }).catch(()=>{loading=null;legacy()});
+    }catch{legacy()}
+  }
+  function unlock(e){
+    if(e.target.closest?.('#music,a,#volume')||e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
+    if(!started||issue||ctx?.state==='suspended'){
+      started=true;
+      if(issue){issue=false;display()}
+      update();
+    }
+  }
+  button.onclick=()=>{started=true;on=issue||!on;issue=false;save();update()};
+  level.oninput=()=>{amount=+level.value;on=true;started=true;issue=false;save();update()};
+  document.addEventListener('pointerdown',unlock,true);
+  document.addEventListener('keydown',unlock,true);
+  document.addEventListener('click',unlock,true);
+  document.addEventListener('visibilitychange',update);
+  new MutationObserver(update).observe($('pause'),{attributes:true,attributeFilter:['aria-label']});
+  window.addEventListener('pagehide',()=>{tag.pause();ctx?.suspend().catch(()=>{})});
+  window.addEventListener('pageshow',update);
+  display();
+}
+backgroundMusic();
+
 // ── pack.js ──
-// 「HTMLを保存」ではこのページが実行しているコードと絵を一つにまとめる。
+// 「HTMLを保存」ではこのページが実行しているコード、音楽と絵を一つにまとめる。
 async function offlinePage(){
   if(location.protocol==='file:')return html;
   const get=async path=>{
@@ -2583,7 +2665,7 @@ async function offlinePage(){
     if(!r.ok)throw Error(path);
     return r;
   };
-  const items=[...new Set(Array.from(html.matchAll(/src="([a-z]+\.(?:webp|png))"/g),m=>m[1]))];
+  const items=[...new Set(Array.from(html.matchAll(/src="([a-z]+\.(?:webp|png|mp3))"/g),m=>m[1]))];
   const images=await Promise.all(items.map(async name=>{
     const blob=await (await get(name)).blob();
     return new Promise((resolve,reject)=>{

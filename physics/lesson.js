@@ -20,6 +20,10 @@
     ease:['進行率',' %',0,100,30,1,x=>['曲線の出力 '+rnd(s(x/100)*100,2)+' %',s(x/100)]],
     belly:['右への距離',' px',0,145,63,1,x=>{const r=(x/126)**2+.25;return ['下に53 pxのとき '+rnd(r)+(r<=1?'　楕円の内側':'　楕円の外側'),r]}],
     release:['撫で終わってから',' 秒',0,1.6,.85,.01,x=>['目標の強さ '+rnd(1-s((x-.59)/.72))+'（基準 1）',1-s((x-.59)/.72)]],
+    feedMove:['縦の移動',' px',0,20,8,1,x=>{const d=Math.hypot(6,x);return ['横6 pxで '+rnd(d,2)+' px　'+(d>9?'ドラッグ':'ボタン操作'),d/21]}],
+    feedTouch:['1 cmの画素数',' px',10,60,34,1,x=>{const r=Math.max(1.24,29/x);return ['入口 '+rnd(r,2)+' cm ／ 出口 '+rnd(r+.48,2)+' cm',r/2.9]}],
+    feedAmount:['食べた回数',' 回',0,15,6.5,.1,x=>['残り '+rnd(100*(1-x/15),1)+' %',1-x/15]],
+    feedMelon:['残りの割合',' %',0,100,50,1,x=>{const v=x?Math.sqrt(.16+.0084*x):0;return ['半幅 '+rnd(1.13*v,2)+' cm',v]}],
     paws:['波の位相','°',0,360,90,1,x=>{const v=Math.sin(x*Math.PI/180);return ['奥 '+rnd(.18*v)+' ／ 手前 '+rnd(-.25*v),.5+.5*v]}]
   };
   for(const box of document.querySelectorAll('[data-lab]')){

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f1dec7">
 <title>動物の物理演算</title>
-<meta name="description" content="ハムスター、猫、ポメラニアンを撫でたり、丸い箸で持ち上げたりして、目や前足の動きを比べます。">
+<meta name="description" content="ハムスター、猫、ポメラニアンを撫でたり、ごはんをあげたり、丸い箸で持ち上げたりして、仕草を比べます。">
 <link rel="canonical" href="https://tomtomyoung.github.io/physics/animals/">
 <style>
 *{box-sizing:border-box}
@@ -263,6 +263,17 @@ footer{width:max-content}
   #hint{font-size:clamp(.73rem,3.4vw,.89rem);letter-spacing:0;gap:3px}
   #hint svg{display:none}
 }
+.tray #feed{cursor:grab;touch-action:none;border-radius:14px;color:#864019;background:#fae6cb;border:1px solid #e9c69e;white-space:nowrap;gap:5px}
+.tray #feed:hover{background:#f8d6ac}
+.tray #feed[aria-pressed=true]{color:#fff;background:#8d481f;border-color:#8d481f}
+.tray #feed:active{cursor:grabbing}
+#feed svg{flex:none}
+.tray{width:min(96vw,926px)}
+@media(min-width:741px) and (max-width:940px){.tray .actions button{padding:0 6px;gap:2px}.tray .pinch{gap:8px}.tray .strength{flex-direction:column;align-items:stretch;gap:0}.tray .actions button svg{width:19px}.tray .pinch .modes button{min-width:52px}}
+@media(max-width:740px){.tray .dock{padding-left:4px}.tray .pinch{gap:5px}.tray .actions button{white-space:nowrap;padding:0 4px}}
+@media(max-width:650px) and (min-height:500px){.tray{grid-template-columns:minmax(0,1fr);width:min(96vw,540px)}.tray .dock{width:100%;border:0;padding:0}.tray .actions,.tray .actions button{width:100%;flex:1}.tray .actions button{height:39px}}
+@media(max-width:353px){.tray .actions button svg{display:none}.tray .actions button{font-size:.81rem}.tray #lift{min-width:81px;padding:0 3px}}
+@media(max-height:499px) and (max-width:560px){.tray .actions button,.tray .pinch .modes button,.tray #lift{padding:0 3px;font-size:.72rem}.tray .strength span{font-size:.65rem;gap:2px}.tray .pinch{gap:4px}.tray{gap:4px}.tray .actions button{min-width:0}.tray .pinch .modes button{min-width:26px}.tray .strength output{min-width:14px}}
 </style><style>
 .lab{pointer-events:auto;position:absolute;left:0;top:calc(100% + 12px);display:flex;align-items:center;font:700 13px/1.4 system-ui,sans-serif;background:#fffdf5e8;border-radius:18px;box-shadow:0 1px 7px #3827181a;white-space:nowrap;overflow:hidden}
 .lab a{color:#18334d;text-decoration:none;padding:8px 12px}
@@ -270,8 +281,26 @@ footer{width:max-content}
 .lab a:hover,.lab a:focus-visible{color:#8e2e14;background:#ffead3;text-decoration:underline;outline-offset:-3px}
 @media(max-width:760px),(max-height:670px){.lab{font-size:12px;top:calc(100% + 6px)}.lab a{padding:6px 9px}}
 @media(max-height:500px){.lab{font-size:11px;top:calc(100% + 2px)}.lab a{padding:4px 6px}}
+.lab #music{font:700 12px/1 system-ui,sans-serif;letter-spacing:0;gap:4px;align-self:stretch;padding:0 10px;border-left:1px solid #192f4924;color:var(--ink);white-space:nowrap}
+.lab #music svg{height:16px;width:16px}
+.lab #music[aria-pressed=true]{background:#14344b;color:white}
+.lab #music[aria-pressed=false] svg{opacity:.5}
+.lab #music:hover{filter:brightness(1.28)}
+.lab #music:focus-visible{outline-offset:-3px}
+@media(max-width:600px){
+ .lab{top:calc(100% + 7px);max-width:calc(100vw - 2 * var(--pad))}
+ .lab a{padding:7px 7px;font-size:11.5px}
+ .lab #music{padding:0 7px;font-size:11px;gap:2px}
+ .lab #music svg{width:13px}
+}
+@media(max-width:356px){
+ .lab a{padding:7px 5px;font-size:11px}
+ .lab #music svg{display:none}
+}
+@media(max-height:499px){.lab #music{font-size:11px}.lab a{padding:4px 6px}}
 </style>
 </head><body>
+<audio id="track" preload="none" src="music.mp3" loop></audio>
 <main id="world">
   <img id="fill" alt="" draggable="false">
   <img id="table" alt="" draggable="false" src="table.webp">
@@ -292,7 +321,7 @@ footer{width:max-content}
     <button id="reset" title="位置と姿勢をリセット" aria-label="位置と姿勢をリセット"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.6 7M3 4v6h6"/></svg><span>リセット</span></button>
     <button id="settings" aria-expanded="false" aria-controls="panel" aria-label="調整" title="調整"><svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span>調整</span></button>
   </div>
-<nav class="lab" aria-label="解説とソース"><a href="/">Altchan</a><a href="/dictionary/animals/">アルゴリズム辞典</a><a href="/physics/animals/source.html">ソース全文</a></nav>
+<nav class="lab" aria-label="解説とソース"><a href="/">Altchan</a><a href="/dictionary/animals/">アルゴリズム辞典</a><a href="/physics/animals/source.html">ソース全文</a><button type="button" id="music" aria-pressed="true" aria-label="BGM ON"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18V6l12-3v12M8 9l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="15" rx="3" ry="2.5" fill="currentColor"/></svg><span>BGM ON</span></button></nav>
 </header>
 <footer>
   <div id="hint" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M6.5 10V4.8a1.6 1.6 0 1 1 3.2 0v6.1-2.6a1.6 1.6 0 1 1 3.2 0v2.8-1.7a1.6 1.6 0 1 1 3.2 0v2.5-1.2a1.6 1.6 0 0 1 3.2 0v4.5c0 4-2.7 6.2-6.6 6.2-2.6 0-4.1-.6-5.7-2.5l-3.7-4.6c-1.4-1.9.6-3.5 2-2.4l1.2 1Z"/></svg><span>頭や背中を横に撫でる　上に引いてつまむ</span></div>
@@ -315,6 +344,7 @@ footer{width:max-content}
     </div>
     <div class="dock">
     <div class="actions">
+      <button type="button" id="feed" aria-pressed="false" title="押すとごはんをあげます。口元までドラッグすることもできます。"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18l-2.8 7H5.8zM8 21h8M5 12C3 8 6 6 9 7c1-4 6-4 7 0 3-1 5 1 4 5M8 10h.2M14 9h.2"/></svg><span>ごはん</span></button>
       <button id="tap"><svg viewBox="0 0 26 26"><path d="m13 20-4-4.4c-1.1-1.6.6-3 1.9-2l1.4 1.1-3.4-7.3c-.8-1.7 1.7-2.9 2.5-1.2l2.7 5.3 1.1-.6c.7-.3 1.3-.2 1.8.2l1.2-.5a1.8 1.8 0 0 1 1.9.5c1.2-.3 2 .3 2.5 1.3 1.7 3.8 1.5 6.5-1.5 8.7-2.7 2-5.9 1.6-8.1-1.1Z"/><path d="M4.4 11.2a7 7 0 0 1 1.3-9M14.6 1.7a7 7 0 0 1 2.3 5"/></svg>つつく</button>
       <button id="shake"><svg viewBox="0 0 26 26"><path d="M7.2 18.2 9 8h8l1.8 10.2c-3.1 1.1-8.5 1.1-11.6 0Z" transform="rotate(-9 13 13)"/><path d="M4.6 8.7a10 10 0 0 0 1.1 10M1.6 8A13 13 0 0 0 3 21M20.7 6.3a10 10 0 0 1 1.2 10m1.2-12.1A13 13 0 0 1 24.7 17"/></svg>揺らす</button>
     </div>
@@ -323,6 +353,7 @@ footer{width:max-content}
 </footer>
 <aside class="panel" id="panel" aria-label="物理演算の調整" hidden>
   <h2>調整<button class="close" id="close" aria-label="調整を閉じる"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></h2>
+  <label for="volume">BGM 音量<output id="volumeVal">38%</output></label><input id="volume" type="range" min="1" max="100" value="38">
   <label for="hard"><span id="hardName">硬さ</span><output id="hardVal">28</output></label><input id="hard" type="range" min="1" max="100" value="28">
   <label for="damp">揺れの減衰<output id="dampVal">33</output></label><input id="damp" type="range" min="0" max="100" value="33">
   <label for="g">重力<output id="gVal">1.0 G</output></label><input id="g" type="range" min="1" max="18" value="10">
