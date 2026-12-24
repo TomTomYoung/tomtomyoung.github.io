@@ -13,6 +13,9 @@
       return '<span class="'+type+'">'+escape(v)+'</span>';
     }).join('');
   };
+  // 辞典の行番号と同じ版を、ゲーム・閲覧・保存で共用する。
+  const revision=document.currentScript?.dataset.revision;
+  const asset=file=>revision?file+'?v='+revision:file;
   let seq=0,shown='',selected='';
   const state=async()=>{
     const job=++seq,h=location.hash.slice(1),html=h==='html'||/^H\d+$/.test(h);
@@ -24,12 +27,12 @@
     topics.value=term?h:group?h:html?'html':'js';
     get('js-tab').setAttribute('aria-pressed',String(!html));
     get('html-tab').setAttribute('aria-pressed',String(html));
-    get('plain').href=file;
+    get('plain').href=asset(file);
     get('plain').textContent=file+' を保存';
     const line=group?group.base:num;
     try{
       if(!cache[file]){
-        const res=await fetch('./'+file);
+        const res=await fetch('./'+asset(file));
         if(!res.ok)throw Error(file);
         cache[file]=await res.text();
       }
