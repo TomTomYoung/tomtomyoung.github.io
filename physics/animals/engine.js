@@ -125,13 +125,15 @@ class Animal{
     this.until=0;this.action='return';this.targetH=0;this.targetX=clip(this.x.x,-2.75,2.75);
   }
   tap(pt){
+    if(this.rest.morning.start(this))return;
+    if(this.rest.morning.active){this.rest.rise(this);return}
     this.rest.rise(this);
     this.rx.touch(this,pt);this.touch=pt||[0,2.1,3.8];this.tapped=this.time;
     this.press.v=21;this.press.x=min(.65,this.press.x+.12);
     this.ear.v=this.key==='cat'?2.2:1.08;
     this.bob.v=-1.9;
   }
-  rock(){if(this.rest.nap.mode!=='awake')this.rest.rise(this);this.wave=1.55}
+  rock(){if(this.rest.morning.active||this.rest.nap.mode!=='awake')this.rest.rise(this);this.wave=1.55}
   get held(){return this.action==='demo'||this.action==='held'}
   get engaged(){return this.held||this.height.x>.074}
   step(){
@@ -414,14 +416,14 @@ class Reaction {
     const settleEye=cat?.995:dog?.24:.67;
     this.lids=sat(max(this.lids,quiet*(ham?.52:dog?.71*head:.88),b.rest.prep*settleEye));
     b.meal.step(b,this);
-    this.prepare(b);
+    this.lids=mix(this.lids,b.rest.morning.lids,b.rest.morning.blend);this.prepare(b);
   }
   prepare(b){
     const m=b.m;
     this.pivot=(m.face[0]-m.mid)/m.scale;
     this.neck=b.key==='hamster'?4.9:5.51;
-    const f=b.meal,w=1-(f?.watch||0);
-    const a=this.turn.x*w+(f?.turn||0),r=this.tilt.x*w+(f?.roll||0),h=(this.nod.x*w+(f?.dip||0))*.185;
+    const f=b.meal,w=1-(f?.watch||0),wake=b.rest.morning;
+    const a=this.turn.x*w+(f?.turn||0),r=this.tilt.x*w+(f?.roll||0)+wake.tilt,h=(this.nod.x*w+(f?.dip||0)+wake.dip)*.185;
     this.ca=cos(a);this.sa=sin(a);this.cr=cos(r);this.sr=sin(r);this.ch=cos(h);this.sh=sin(h);
     this.st=sin(this.tail.x);this.ct=cos(this.tail.x);
   }
@@ -608,7 +610,7 @@ class Belly{
     const f=sat((this.path-.045)/.95),active=1-smooth((age-.12)/.37);
     const target=Math.sqrt(f)*(1-smooth((age-(cat?.59:.43))/(cat?.72:.55)));
     const weight=smooth((r.dial-.70)/.24);
-    this.fade=weight*(1-r.nap.quiet);
+    this.fade=r.morning.active?0:weight*(1-r.nap.quiet);
     const feel=this.feel.move(target,target>this.feel.x?15:8,.89);
     this.aim.move(this.bias,11,.9);this.curl.move(this.follow,12,.86);
     const speed=this.ease.move(min(1,this.travel/(dt*11)),10,.95);
@@ -761,9 +763,9 @@ class Foreleg{
   update(){
     const s=this.body,b=s.animal,r=b.rest,g=r.belly,far=this.far;
     const cat=b.key==='cat',ham=b.key==='hamster',dog=b.key==='pom';
-    const amount=(far?g.far.x:g.near.x)*g.fade;
+    const wake=far?r.morning.far:r.morning.near,rub=(far?g.far.x:g.near.x)*g.fade,amount=rub+wake;
     const reveal=smooth(abs(amount)*5.25);
-    const coupled=cat&&min(g.far.x,g.near.x)*g.fade>.095;
+    const coupled=cat&&(min(g.far.x,g.near.x)*g.fade>.095||min(r.morning.near,r.morning.far)>.095);
     const raw=this.source,tex=s.atlas.data;
     if(this.reveal!==reveal||this.coupled!==coupled){
       for(const [k,w,x,y,z,trim] of this.cover){
@@ -785,18 +787,18 @@ class Foreleg{
     const phase=sin(g.phase)*(far?1:-1);
     // Rotate about the elbow, then the wrist. Angles depend on which
     // paw is closer to the supporting plane. Depth is along the camera ray.
-    const rot=amount*(cat?(far?-1.41:.51):ham?(far?-.18:-.34):(far?.28:-.88));
-    const tip=amount*(cat?(far?-.43:.145)+.20*phase:ham?(far?.30:-.37):(far?.20:-.49));
-    const pitch=amount*(cat?(far?-.55:.37):dog?(far?.19:-.51):-.29);
+    const rot=wake*(cat?(far?-1.03:-.45):ham?(far?.52:-.83):(far?-.82:-.57))+rub*(cat?(far?-1.41:.51):ham?(far?-.18:-.34):(far?.28:-.88));
+    const tip=wake*(ham?.39:far?.12:-.21)+rub*(cat?(far?-.43:.145)+.20*phase:ham?(far?.30:-.37):(far?.20:-.49));
+    const pitch=wake*(far?-.17:.18)+rub*(cat?(far?-.55:.37):dog?(far?.19:-.51):-.29);
     const c=cos(rot),a=sin(rot),t=cos(tip),h=sin(tip),e=cos(pitch),f=sin(pitch);
-    const lift=amount*(cat?(far?-.57:.14):ham?(far?.192:-.062):(far?.02:-.46));
-    const reach=amount*(cat?(far?.22:.21):ham?.215+.13*g.aim.x:far?.114:.47+.19*g.aim.x);
+    const lift=wake*(ham?-.08:far?.09:-.1)+rub*(cat?(far?-.57:.14):ham?(far?.192:-.062):(far?.02:-.46));
+    const reach=wake*(ham?-.12:cat?1.03:.80)+rub*(cat?(far?.22:.21):ham?.215+.13*g.aim.x:far?.114:.47+.19*g.aim.x);
     this.opacity=reveal;
     for(const p of this.pts){
       const X=sample(p,'X'),Y=sample(p,'Y'),Z=sample(p,'D');
       const dx=X-ax,dy=Y-ay,dz=p.depth/sc;
       const u=dx-wx,v=dy-wy;
-      const spread=p.side*p.pad*amount*(cat?.102+.133*phase:ham?.04:.026)/sc;
+      const spread=p.side*p.pad*(wake*(cat?.24:.062)+rub*(cat?.102+.133*phase:ham?.04:.026))/sc;
       const x=dx+p.pad*((t-1)*u-h*v)-spread*this.dy;
       const y=dy+p.pad*(h*u+(t-1)*v)+spread*this.dx;
       const swing=x*c-y*a,height=y*c+x*a;
@@ -976,6 +978,95 @@ class Yawn{
   }
 }
 
+// ── wake.js ──
+// 寝起きの実験リンク用。ふだん撫でて眠るときと同じ横臥姿勢を作る。
+function startAsleep(b){
+  const r=b.rest;
+  r.down=true;r.dial=1;r.landed=-10;
+  r.chest.x=r.hip.x=r.limb.x=1;
+  r.nap.mode='asleep';
+  b.step();
+}
+
+// 時間の単位は秒。観察した動きの順番を残し、長さは操作に合わせて調整。
+class Morning{
+  constructor(key){
+    this.key=key;
+    this.riseAt=key==='hamster'?1.91:key==='cat'?3.32:3.11;
+    this.cancel();
+  }
+  cancel(){
+    this.active=false;this.hint='';this.age=0;
+    this.lids=this.near=this.far=this.arch=this.lift=this.ear=this.nose=0;
+    this.tilt=this.dip=this.blend=0;
+  }
+  start(b){
+    if(b.rest.nap.mode!=='asleep')return false;
+    b.pet.leave();b.rest.nap.wake(b.time);
+    this.active=true;this.lids=this.blend=1;
+    this.hint='寝ぼけています　再タップですぐ起こす';
+    return true;
+  }
+  step(b){
+    if(!this.active)return;
+    this.age+=dt;
+    const t=this.age,u=t-this.riseAt;
+    const ham=this.key==='hamster',cat=this.key==='cat';
+    if(ham){
+      // 重心が前へ寄り、耳が立ってから鼻先が下がる。鼻の二拍と手を寄せる動きは演出。
+      this.nose=pulse(t-.26,.08,.01,.12)+.82*pulse(t-.49,.07,.01,.12);
+      this.lift=.39*pulse(t-.34,.15,.10,.28)+smooth((t-1.39)/.32)-.29*smooth((t-1.72)/.18);
+      this.lids=1-.46*pulse(t-.21,.28,.05,.30)-.81*smooth((t-1.28)/.39);
+      this.near=pulse(t-.56,.28,.18,.45);
+      this.far=pulse(t-.68,.29,.2,.43);
+      this.arch=.49*pulse(t-.72,.39,.16,.49);
+      this.ear=pulse(t-.10,.09,.02,.23)+.92*pulse(t-1.43,.19,.16,.33);
+    }else if(cat){
+      // 閉じた目のまま伸びる。手前の前足を引き始めてから、奥の足が緩む。
+      this.near=pulse(t-.26,.94,.47,.77);
+      this.far=pulse(t-.45,.87,.88,.67);
+      this.arch=pulse(t-.48,1,.42,1.06);
+      this.ear=.54*pulse(t-.04,.17,.03,.25);
+      this.lids=1-.79*smooth((t-2.09)/1.02);
+      this.lift=.12*this.arch+smooth((t-2.65)/.65);
+    }else{
+      // 先に目だけ開き、頬を残す。一度持ち上げかけた鼻先が沈んでから離れる。
+      this.lids=1-.77*smooth((t-.09)/1.14)+.55*pulse(t-1.57,.44,.1,.63);
+      this.ear=.84*pulse(t-.47,.21,.03,.28);
+      this.lift=.51*pulse(t-1.19,.42,.03,.5)+smooth((t-2.58)/.5);
+      this.near=pulse(t-1.34,.56,.19,.71);
+      this.far=.83*pulse(t-1.51,.64,.12,.57);
+      this.arch=.78*pulse(t-1.68,.58,.09,.5);
+    }
+    if(u<0){
+      if(max(this.near,this.far)>.28)this.hint='伸びをしています　再タップですぐ起こす';
+      else if(this.arch>0)this.hint='もう一度タップですぐ起こす';
+      return;
+    }
+    // いつもの寝返りに引き継ぐ。二度目のタップや食事では rise() で直ちに中断。
+    const r=b.rest;
+    if(r.down){r.down=false;r.path=0;r.lock=b.time+1.45}
+    this.hint=u<.56?'起き上がっています':'起きました';
+    const blink=pulse(u-.43,ham?.13:.26,.045,ham?.27:.48);
+    this.lids=mix(this.lids,.91,blink);
+    this.tilt=(ham?-.074:cat?.071:-.105)*pulse(u-.16,.54,.05,.67);
+    this.dip=.39*blink;
+    this.blend=1-smooth((u-.98)/.44);
+    if(u>=1.42)this.cancel();
+  }
+  pose(r){
+    if(!this.active)return;
+    const ham=this.key==='hamster',cat=this.key==='cat';
+    // 接地時の沈みを残してから頭を上げる。寝息の消え際の変位は差し引く。
+    const rise=this.lift,rest=(1-rise-r.nap.nod)*r.q;
+    r.yaw*=rise;
+    r.angle+=(cat?.102:ham?.082:.126)*rest-.084*rise*r.q;
+    r.v+=r.nap.m.drop*rest-(ham?.30:cat?.36:.54)*rise*r.q;
+    r.x+=((ham?.18:.085)*(1-rise-r.nap.curl)+(ham?.26*rise:-.18*this.arch))*r.q;
+    r.freeL+=rest*(ham?.19:-.045);r.freeR+=rest*(ham?.26:-.11);
+  }
+}
+
 // ── recline.js ──
 // Anatomical landmarks for the lateral surface, with positions in texture
 // pixels. The two views share a skull axis, a rib cage and an articulated hip.
@@ -993,13 +1084,13 @@ const recumbent={
 };
 class Recline{
   constructor(key){
-    this.m=recumbent[key];this.nap=new Nap(key);this.belly=new Belly();this.path=0;this.last=-50;this.dial=this.q=this.prep=0;
+    this.m=recumbent[key];this.nap=new Nap(key);this.morning=new Morning(key);this.belly=new Belly();this.path=0;this.last=-50;this.dial=this.q=this.prep=0;
     this.down=false;this.moving=false;this.until=this.lock=0;
     this.chest=new Spring();this.hip=new Spring();this.limb=new Spring();
     this.landed=-40;this.drift=new Spring();this.nuzzle=new Spring();
   }
   stroke(b,len){
-    if(b.engaged||b.time<this.lock||b.action!=='idle')return;
+    if(this.morning.active||b.engaged||b.time<this.lock||b.action!=='idle')return;
     if(this.down){this.nap.stroke(b,len);this.until=max(this.until,b.time+5.4);return}
     if(b.time-this.last>1.38)this.path=0;
     this.last=b.time;this.path+=len;
@@ -1010,12 +1101,12 @@ class Recline{
   }
   rise(b){
     if(this.down||this.dial>0)this.lock=b.time+.82;
-    this.nap.wake(b.time);this.down=false;this.path=0;
+    this.morning.cancel();this.nap.wake(b.time);this.down=false;this.path=0;
   }
   step(b){
     const t=b.time,m=this.m,ham=b.key==='hamster',cat=b.key==='cat',dog=b.key==='pom';
-    this.nap.step(b);
-    if(this.down&&this.nap.mode==='awake'&&t>=this.until&&(!b.pet.on||t-b.pet.last>.5))this.rise(b);
+    this.nap.step(b);this.morning.step(b);
+    if(this.down&&!this.morning.active&&this.nap.mode==='awake'&&t>=this.until&&(!b.pet.on||t-b.pet.last>.5))this.rise(b);
     const old=this.dial;
     const speed=clip(.78+.22*Math.sqrt(b.g),.8,1.1);
     this.dial=sat(old+(this.down?dt*speed/m.duration:-dt/(b.held?.39:.75)));
@@ -1059,7 +1150,7 @@ class Recline{
     this.v-=rest*(this.nuzzle.x*.19+stretch*.12+.36*this.breath*(1-this.nap.quiet));
     this.angle=m.angle*(.095*this.prep+.905*this.q)-.033*bounce+rest*(.06*this.drift.x-.072*this.nuzzle.x);
     this.yaw=rest*(.095*comfort*this.drift.x+.146*b.gaze.headX.x*(1-comfort)+.027*sin(1.9*t));
-    this.belly.pose(b);this.nap.pose(this);
+    this.belly.pose(b);this.nap.pose(this);this.morning.pose(this);
     this.aura=sat((this.q-.38)/.235);
     
     if(!this.dial){
@@ -1241,13 +1332,16 @@ function reclineSide(b,p){
   z+=wrist*(ham?.49:.8)+.36*B*r.kick;
   y-=wrist*.46;
   x+=.45*(r.freeL*L-r.freeR*R)+r.kick*(A+.7*B);
-  const awake=1-r.nap.quiet,wag=b.rx.tail.x*p.tail*awake;
+  const wake=r.morning,awake=(1-r.nap.quiet)*(1-wake.blend),wag=b.rx.tail.x*p.tail*awake;
   z+=wag*(dog?2.3:1.6);y+=wag*1.25;x+=wag*(dog?1.48:1.09);
+  // 骨盤から足先へ向かうほど伸ばし、胸郭は床から少しだけ浮かせる。
+  x+=wake.arch*(.33*p.hip+.55*A+.40*B-.14*p.rib);
+  z+=wake.arch*(.38*p.rib+.22*B);
   const h=S*y-C*z,d=C*y+S*z;
   const offset=p.x-r.sideX,depth=p.depth-3.68;
   const yaw=depth*sin(r.yaw)+offset*(cos(r.yaw)-1);
-  const flick=(p.ear?b.rx.right.x:b.rx.left.x)*p.earW*awake;
-  const look=p.nose*b.rx.sniff.x*awake;
+  const flick=((p.ear?b.rx.right.x:b.rx.left.x)*awake+(p.ear?.26:-.04)*wake.ear)*p.earW;
+  const look=p.nose*(b.rx.sniff.x*awake+.14*wake.nose);
   const face=p.head;
   const jaw=p.hinge*r.nap.open;
   const X=mix(x,p.x+yaw+look-.9*flick-sin(r.angle)*jaw,face);
@@ -1256,7 +1350,7 @@ function reclineSide(b,p){
   const pitch=dog?-.32*r.belly.turn.x*r.belly.fade:0;
   const vertical=p.H-r.sideY;
   const turn=(depth+.48*p.nose)*sin(pitch)+vertical*(cos(pitch)-1);
-  const V=mix(h,p.H+turn+.29*look+.45*flick+cos(r.angle)*jaw,face);
+  const V=mix(h,p.H+turn+.29*look+.45*flick+cos(r.angle)*jaw-(ham?.23:0)*wake.ear*p.earW,face);
   p.X=b.x.x+X+local*.092*pet.direction.x;
   p.Y=V-C*b.height.x+local*.098;
   p.D=d+face*(depth*(cos(r.yaw)*cos(pitch)-1)-offset*sin(r.yaw)-vertical*sin(pitch));
@@ -1297,7 +1391,7 @@ class SideFace{
     const awakeLids=sat(cat?1-belly.open.x*belly.fade*(1-blink):
       max(sleepy,hold*(1-amount),b.rx.lids*(ham?.93-.65*belly.open.x:.32),blink));
     const nap=r.nap;
-    const lid=Math.round(40*(nap.mode==='awake'?max(awakeLids,nap.lids):
+    const lid=Math.round(40*(r.morning.active?r.morning.lids:nap.mode==='awake'?max(awakeLids,nap.lids):
       nap.mode==='drowsy'?mix(awakeLids,nap.lids,smooth(nap.age/.6)):nap.lids))/40;
     if(this.was===lid)return;
     this.was=lid;
@@ -1980,7 +2074,7 @@ function sync(){
   document.body.classList.toggle('handMode',b.hand);
   document.querySelector('h1').textContent=b.m.name+'の物理演算';
   document.querySelector('.roman').textContent=b.m.en+' PHYSICS';
-  stage.setAttribute('aria-label','皿の上の'+b.m.name+'。頭や背中を横や下に何度か撫でると寝転びます。寝転んだら頭やお腹を撫で続けると、あくびをして眠ります。タップで起こし、上にドラッグして持ち上げます。「ごはん」を押すか、そこから口元にドラッグして餌をあげます。');
+  stage.setAttribute('aria-label','皿の上の'+b.m.name+'。頭や背中を横や下に何度か撫でると寝転びます。寝転んだら頭やお腹を撫で続けると、あくびをして眠ります。眠ったらタップでゆっくり目覚め、もう一度タップするとすぐ起きます。上にドラッグして持ち上げます。「ごはん」を押すか、そこから口元にドラッグして餌をあげます。');
   for(let key of ['hard','damp','g','force']){
     $(key).value=key==='g'?Math.round(b.g*10):b[key];
     $(key+'Val').textContent=key==='g'?b.g.toFixed(1)+' G':b[key];
@@ -2003,7 +2097,7 @@ function state(){
     f.mode==='finish'?'ごちそうさま':
     feeding?f.spec.name+(b.key==='cat'?'を舐めています':'を食べています'):
     b.held&&!b.hand&&b.force<13?'挟む力を上げると、持ち上がります':
-    b.rest.nap.mode==='asleep'?'すやすや眠っています　タップで起こす':
+    b.rest.morning.active?b.rest.morning.hint:b.rest.nap.mode==='asleep'?'すやすや眠っています　タップで起こす':
     b.rest.nap.mode!=='awake'?'うとうとしています　タップで起こす':
     b.rest.down?(innerWidth<430?'さらに撫でると眠ります　タップで起こす':'頭やお腹を撫でて寝かしつける　タップで起こす'):
     ptr?.kind==='pet'&&!b.engaged?'そのまま何度か撫でると寝転びます':
@@ -2050,12 +2144,12 @@ function layout(){
 function advance(now){
   requestAnimationFrame(advance);
   if(paused||document.hidden){prev=now;return}
-  const active=ptr||animal.meal.active||animal.rest.moving||['drowsy','yawn','settle'].includes(animal.rest.nap.mode)||animal.time<animal.rx.wake||animal.engaged||animal.wave||abs(animal.active.v)>.001||animal.time-animal.tapped<1.55;
+  const active=ptr||animal.meal.active||animal.rest.moving||animal.rest.morning.active||['drowsy','yawn','settle'].includes(animal.rest.nap.mode)||animal.time<animal.rx.wake||animal.engaged||animal.wave||abs(animal.active.v)>.001||animal.time-animal.tapped<1.55;
   if(now-drawn<(active?15:32))return;
   time+=prev?min(.095,(now-prev)*.001)*(slow?.25:1):dt;prev=drawn=now;
-  const lying=animal.rest.down,mode=animal.meal.mode,nap=animal.rest.nap.mode;
+  const lying=animal.rest.down,mode=animal.meal.mode,nap=animal.rest.morning.hint||animal.rest.nap.mode;
   while(time>=dt){time-=dt;animal.step();animalSounds(animal)}
-  if(lying!==animal.rest.down||mode!==animal.meal.mode||nap!==animal.rest.nap.mode)state();
+  if(lying!==animal.rest.down||mode!==animal.meal.mode||nap!==(animal.rest.morning.hint||animal.rest.nap.mode))state();
   draw();
 }
 function detach(){
@@ -2075,6 +2169,7 @@ function choose(key,reset=false,defaults=false){
     animal.hand=old.hand;animal.force=old.force;animal.g=old.g;
     if(reset){animal.hard=old.hard;animal.damp=old.damp}
   }
+  if(new URLSearchParams(location.search).get('nap')==='1')startAsleep(animal);
   view=new Painter(animal,atlas,canvas());
   paused=false;prev=0;time=0;
   sync();layout();
@@ -2470,7 +2565,7 @@ function animalSounds(b){
   sleepSounds(b,a,nap);
   // タップと持ち上げ始めだけに返事を割り当て、連打はひと声にまとめる。
   const tap=b.tapped!==a.lastTap,lift=b.held&&b.height.x>.56;
-  if(!f.active&&nap.mode==='awake'&&b.time-nap.woke>1&&(tap||lift&&!a.lift)&&b.time>=a.next){
+  if(!f.active&&!b.rest.morning.active&&nap.mode==='awake'&&b.time-nap.woke>1&&(tap||lift&&!a.lift)&&b.time>=a.next){
     const choices=calls[b.key],which=tap?a.reply++%choices.length:1;
     fx.play(choices[which],ham?.24:cat?.46:.39,1,'voice');
     a.next=b.time+(cat?1.8:1.35);
@@ -2479,7 +2574,7 @@ function animalSounds(b){
   // 音量だけを変え、撫で返すたびに喉鳴りの呼吸が頭に戻らないようにする。
   if(cat){
     const strength=sat(b.pet.pleasure.x);
-    const gain=f.active||b.time-nap.woke<1?0:(1-nap.quiet)*.92*Math.sqrt(strength)*smooth(strength/.14);
+    const gain=f.active||b.rest.morning.active||b.time-nap.woke<1?0:(1-nap.quiet)*.92*Math.sqrt(strength)*smooth(strength/.14);
     fx.sustain('purr',gain);
   }
   if(a.meal!==f.active){
