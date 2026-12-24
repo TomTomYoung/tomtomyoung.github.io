@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>図解で組む定番回路16選｜Altchan</title>
+  <meta name="description" content="抵抗分圧、LED、RC・RL、整流、トランジスタ、オペアンプまで。部品値を変えながら回路図、計算式、ngspiceの波形を見比べ、同じ回路をAltSpiceで開けます。">
+  <link rel="canonical" href="https://tomtomyoung.github.io/tools/circuits/">
+  <meta property="og:title" content="図解で組む定番回路16選｜Altchan">
+  <meta property="og:description" content="部品をつなぐ順番から、なぜその電圧になるのかまで。回路図とシミュレーションで確かめます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/tools/circuits/">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" href="/altchan-pages/assets/cat.png">
+  <link rel="stylesheet" href="guide.css">
+  <script src="results.js" defer></script>
+  <script src="lessons.js" defer></script>
+  <script src="schematics.js" defer></script>
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#lesson">回路の説明へ</a>
+  <header><div class="container bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="32" height="32" alt="">Altchan</a>
+    <a class="crumb" href="/tools/#altspice">創作ツール</a>
+    <span class="crumb">定番回路図鑑</span>
+    <a class="manual" href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/SIMULATION.md">計算の仕組み ↗</a>
+  </div></header>
+  <div class="container layout">
+    <nav class="catalog" aria-label="定番回路一覧">
+      <h2>回路を選ぶ <span>全16回路</span></h2>
+      <div id="contents"></div>
+      <select id="picker" aria-label="定番回路を選ぶ"></select>
+    </nav>
+    <main id="lesson">
+      <noscript>回路図と計算結果を切り替えるには JavaScript を有効にしてください。</noscript>
+      <div class="top">
+        <div class="category"><b id="number">01 / 16</b><span id="group"></span></div>
+        <nav class="arrows" aria-label="回路を前後に移動"><a id="prev" aria-label="前の回路">←</a><a id="next" aria-label="次の回路">→</a></nav>
+        <h1 id="title">図解で組む定番回路16選</h1>
+        <p id="question"></p>
+      </div>
+      <div class="spread">
+        <div class="column">
+        <section class="plate" aria-labelledby="fig-title">
+          <div class="caption"><h2 id="fig-title">回路図</h2><span id="key"></span></div>
+          <div id="drawing"></div>
+          <div id="flow" hidden>
+            <div class="phases"><button data-half="1">A が高い半周期</button><button data-half="-1">B が高い半周期</button></div>
+            <div id="route" aria-live="polite"></div>
+          </div>
+          <div id="callout" hidden></div>
+          <div class="legend"><span>● 接続点</span><span><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M15 0v8M2 8h26M6 13h18M11 18h8"/></svg>GND（0 V）</span><span id="kind"></span></div>
+        </section>
+        <section class="wiring">
+          <div class="caption"><h2>つなぎ方</h2><a id="edit" href="/AltSpice/#draw" target="_blank" rel="noopener">配線を編集する ↗</a></div>
+          <small>手順を選ぶと図の部品が紫色になります。</small>
+          <div id="steps"></div>
+        </section>
+        </div>
+        <div class="column">
+        <section class="bench" aria-label="部品値を変えて比較">
+          <div class="conditions">
+            <h2 id="control"></h2>
+            <div role="group" aria-labelledby="control" id="options"></div>
+          </div>
+          <div class="measure" aria-live="polite"><div><span id="metric"></span><strong id="value"></strong></div><span class="badge">ngspice 46</span></div>
+          <div id="graph"></div>
+          <div class="launch">
+            <a id="open" class="primary" target="_blank" rel="noopener">この回路を AltSpice で開く <span>↗</span></a>
+            <a id="download" download>↓ .cir 保存</a>
+          </div>
+        </section>
+        <section class="principle">
+          <h2>なぜこうなる？</h2>
+          <p id="why"></p>
+          <div class="math"><div id="formula"></div><p id="work"></p></div>
+        </section>
+        </div>
+        <section class="experiment">
+          <h2>値を変えて比べる</h2>
+          <p id="try"></p>
+          <h3>AltSpice で確かめる</h3>
+          <p>「この回路を AltSpice で開く」で同じ値の回路を開き、「回路計算」を押します。<span id="probe"></span></p>
+        </section>
+      </div>
+      <details id="source"><summary>この設定の SPICE ネットリスト</summary>
+        <pre id="netlist"></pre>
+        <p>各行は部品名、接続する端子の名前、値またはモデル名の順です。0 は GND、同じ名前は同じ接続点を表します。「配線を編集する」で部品を配置した編集画面が開きます。</p>
+      </details>
+      <div class="turn"><a id="backlink"></a><a id="forwardlink"></a></div>
+      <details id="about">
+        <summary>計算条件・参考資料</summary>
+        <p>図の値とグラフは全16回路を各3条件で ngspice 46 にかけたシミュレーション結果です。実機の測定値ではありません。画面では計算済みのデータを切り替えます。任意の値に変更するには、AltSpice の原文で値を編集して「回路計算」を押してください。</p>
+        <p>直流は動作点、周波数応答は交流振幅 1 V、過渡応答は各回路に記載した電源波形で計算しています。時間波形は表示区間を200等分して線形補間しています。画面の数値は読みやすい桁数に丸めています。</p>
+        <p>回路図は説明用の配置です。AltSpice では同じ接続を自動配置します。DC は直流、AC は交流を表します。R は抵抗、C はコンデンサ、L はコイル、D はダイオードです。</p>
+        <ul>
+          <li><a href="https://github.com/TomTomYoung/AltSpice/blob/master/circuit-lessons.js">16回路のネットリスト定義</a>・<a href="https://github.com/TomTomYoung/AltSpice/blob/master/tools/build-lessons.mjs">計算データの生成処理</a></li>
+          <li><a href="https://ngspice.sourceforge.io/docs.html">ngspice 公式マニュアル</a></li>
+          <li>OpenStax <a href="https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits">RL 回路</a>・<a href="https://openstax.org/books/university-physics-volume-2/pages/15-5-resonance-in-an-ac-circuit">交流回路の共振</a></li>
+          <li>Analog Devices <a href="https://ez.analog.com/adiacademy/university-program/a/studentzone-articles/c/diodes-rectifiers/SA1003/adalm2000-diodes-and-diode-circuits">ダイオードと整流</a></li>
+          <li>Texas Instruments <a href="https://www.ti.com/lit/an/sboa092b/sboa092b.pdf">オペアンプの応用</a></li>
+        </ul>
+      </details>
+      <footer><a href="/tools/">創作ツールに戻る</a><span>Altchan　/　AltSpice</span></footer>
+    </main>
+  </div>
+</body>
+</html>
