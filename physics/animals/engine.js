@@ -2527,7 +2527,7 @@ async function offlinePage(){
     if(!r.ok)throw Error(path);
     return r;
   };
-  const items=[...new Set(Array.from(html.matchAll(/src="([a-z]+\.(?:webp|png|mp3|wav))"/g),m=>m[1]))];
+  const items=[...new Set(Array.from(html.matchAll(/src="([a-z]+\.(?:webp|png|mp3|wav)(?:[?]v=[a-z0-9]+)?)"/g),m=>m[1]))];
   const images=await Promise.all(items.map(async name=>{
     const blob=await (await get(name)).blob();
     return new Promise((resolve,reject)=>{
@@ -2539,8 +2539,9 @@ async function offlinePage(){
   let out=html;
   for(const [name,url] of images)out=out.replaceAll('src="'+name+'"','src="'+url+'"');
   out=out.replaceAll('href="/','href="https://tomtomyoung.github.io/');
-  const code=await (await get('engine.js')).text();
-  const mark='<script src="engine.js">'+'<'+ '/script>';
+  const engine=html.match(/<script src="(engine[.]js(?:[?]v=[a-z0-9]+)?)">/)[1];
+  const code=await (await get(engine)).text();
+  const mark='<script src="'+engine+'">'+'<'+ '/script>';
   return out.replace(mark,()=>'<script>\n'+code+'\n<'+ '/script>');
 }
 async function savePage(filename){
