@@ -1,0 +1,82 @@
+/* Altchan 物理実験室 */
+.px{--accent:#135d78;--wash:#e2f4fa;--dark:#112d40;--border:#b3c9cb;--paper:#fffefa;margin:28px auto 44px;color:#1c3544;line-height:1.8;overflow-wrap:anywhere}
+.px.animals{--accent:#915022;--wash:#fff0da;--border:#d7c1a8}
+.px .crumb{font-weight:650;font-size:.9rem;margin-bottom:10px}
+.px h1{font-size:clamp(1.42rem,3.1vw,2.15rem);letter-spacing:.016em;line-height:1.36}
+.px h1 small{display:block;font:bold .78rem/1.6 monospace;letter-spacing:.12em;color:var(--accent);margin-bottom:5px}
+.px h2,.px h3{letter-spacing:.01em;line-height:1.5}
+.px a{color:var(--accent);text-underline-offset:3px}
+.px a:hover{text-decoration-thickness:2px}
+.px-intro,.px-article,.px-source,.px-sum{background:var(--paper);border:1px solid var(--border);border-radius:4px;box-shadow:2px 3px 0 #18334d16;padding:clamp(16px,2.5vw,32px)}
+.px-intro{border-top:5px solid var(--accent);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.px-intro img{max-width:17%;height:auto;object-fit:contain;width:108px}
+.px-intro p{margin-top:10px;max-width:55em}
+.px-pane{display:grid;grid-template-columns:minmax(208px,26%) minmax(0,1fr);gap:21px;margin-top:20px;align-items:start}
+.px-menu{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin;border:1px solid var(--border);background:var(--paper);border-radius:4px;overscroll-behavior:contain}
+.px-menu strong{display:block;font-size:.88rem;background:var(--wash);padding:9px 13px;color:var(--accent)}
+.px-menu a{padding:7px 10px;display:flex;gap:8px;font-size:.875rem;line-height:1.6;color:#19394e;text-decoration:none;border-bottom:1px solid #dce5e580}
+.px-menu small,.px-num{font:bold .83rem/1.65 monospace;color:var(--accent);letter-spacing:.03em}
+.px-menu a:hover,.px-menu a[aria-current=true]{background:#fff1bd;color:#563814}
+.px-article{scroll-margin-top:12px;margin:0 0 22px;min-width:0}
+.px-article:target{border-color:var(--accent)}
+.px-article h2{font-size:clamp(1.22rem,2.1vw,1.55rem);margin:4px 0 7px}
+.px-article p{margin-top:11px}
+.px-eq{margin:15px 0 10px;border-left:4px solid var(--accent);background:var(--wash);color:var(--dark);font:600 .99rem/1.75 ui-monospace,monospace;padding:11px 15px;overflow-wrap:anywhere}
+.px-try{padding:12px 16px;margin:15px 0;background:#f4f6ed;border:1px solid #d6e0d8;display:grid;grid-template-columns:minmax(160px,1fr) minmax(160px,1fr);gap:13px;align-items:center;border-radius:4px}
+.px-try b{font-size:.91rem;display:flex;justify-content:space-between;gap:12px}
+.px-try input{width:100%;margin:4px 0 0;accent-color:var(--accent);cursor:pointer;display:block;height:23px}
+.px-try output{font-weight:700;line-height:1.5;color:var(--accent);font-variant-numeric:tabular-nums}
+.px-bar{display:block;height:7px;background:#d5dfde;border-radius:4px;overflow:hidden;margin-top:9px}
+.px-bar i{display:block;height:100%;background:var(--accent)}
+.px-actions,.px-caption{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px}
+.px-actions{font-size:.92rem;font-weight:700;margin-top:15px}
+.px .px-play{background:var(--accent);color:white;display:inline-flex;text-decoration:none;border-radius:3px;padding:7px 14px;gap:10px;align-items:center;box-shadow:2px 2px 0 #152c3d42}
+.px .px-play:hover{filter:brightness(1.12)}
+.px-caption{margin:20px 0 0;background:#204059;color:white;font-size:.85rem;font-weight:bold;padding:4px 14px;justify-content:flex-start;border-radius:4px 4px 0 0}
+.px .px-caption a{color:#fff1bb;padding:4px 0;text-underline-offset:3px}
+.px pre{margin:0;tab-size:2;background:#102a3a;color:#f4f9ff;white-space:pre;overflow:auto;line-height:1.65;font:13.5px/1.68 Consolas,'Liberation Mono',monospace;overscroll-behavior-x:contain}
+.px pre code{font:inherit}
+.px pre .ln{display:block;padding-right:12px;width:max-content;min-width:100%}
+.px pre .ln:before,.px pre a{display:inline-block;text-align:right;color:#a7c8d7;min-width:4.7em;margin-right:1em;padding-right:1em;border-right:1px solid #ffffff21;font:inherit;text-decoration:none;user-select:none}
+.px pre .ln:before{content:attr(data-line)}
+.px pre a:hover{color:white;text-decoration:underline}
+.px pre .row{display:block;min-width:100%;width:max-content;padding-right:18px}
+.px pre .row.hl{background:#224e62;box-shadow:inset 4px 0 #7cdcd5}
+.px pre .row:target,.px pre .row.focus{background:#644e28;box-shadow:inset 4px 0 #ffca62}
+.px pre .kw{color:#8ee7e1;font-weight:bold}
+.px pre .comment{color:#acccad}
+.px pre .string{color:#ffd492}
+.px pre .number{color:#e7beff}
+.px-source{margin-top:16px;padding:0;overflow:hidden}
+.px-sum{padding:16px 20px;margin-top:15px;font-size:.96rem}
+.px-sum h2{font-size:1.15rem}
+.px-sum p{margin:6px 0}
+.px-barline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;color:#173248;background:var(--wash);border-bottom:1px solid var(--border)}
+.px-barline button,.px-barline select,.px-jump{font:600 .9rem/1.5 system-ui;color:#152e42;border:1px solid #73909d;border-radius:4px;max-width:100%;padding:7px 10px;background:white;cursor:pointer}
+.px-barline select{min-width:0;flex:1;max-width:440px}
+.px-barline button[aria-pressed=true]{color:white;background:var(--accent)}
+.px-source pre{height:clamp(280px,65vh,920px);scrollbar-color:#678699 #142d42}
+.px-source .row:before{display:none}
+.px-source .row>a{position:sticky;left:0;background:#123247}
+.px-jump{display:none}
+.px .px-next{margin-left:auto}
+.px .px-note{color:#3b5860;font-size:.9rem}
+.px-sum a{font-weight:bold}
+.px .px-ups{color:#2a4350}
+@media(max-width:790px){
+ .px{width:94%;margin-top:14px}
+ .px-menu,.px-intro img{display:none}
+ .px-jump{display:block;position:sticky;top:0;border:2px solid var(--accent);padding:8px;min-width:0;width:100%;z-index:3}
+ .px-pane{display:block;margin-top:13px}
+ .px-article{scroll-margin-top:52px;margin-top:12px;padding:15px}
+ .px-article p,.px-intro p{font-size:.94rem}
+ .px .px-next{margin-left:0}
+ .px-source pre{height:55dvh}
+ .px pre{font-size:12.5px}
+ .px pre .ln:before,.px pre a{min-width:3.7em;padding-right:.7em;margin-right:.7em}
+ .px-barline{padding:9px;gap:7px}
+ .px-barline select{flex-basis:100%;max-width:none}
+ .px-try{grid-template-columns:1fr;gap:7px}
+ .px-try output{font-size:.95rem}
+ .px-actions{gap:10px;font-size:.86rem}
+}
