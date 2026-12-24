@@ -131,7 +131,7 @@ class Animal{
     this.ear.v=this.key==='cat'?2.2:1.08;
     this.bob.v=-1.9;
   }
-  rock(){this.wave=1.55}
+  rock(){if(this.rest.nap.mode!=='awake')this.rest.rise(this);this.wave=1.55}
   get held(){return this.action==='demo'||this.action==='held'}
   get engaged(){return this.held||this.height.x>.074}
   step(){
@@ -228,6 +228,7 @@ class Petting{
       this.phase=0;this.start=b.time;
       b.rx.blinkAt=max(b.rx.blinkAt,b.time+2.15);
     }
+    if(!this.on)b.rest.nap.pass=0;
     this.cx=pt[0];this.cy=pt[1];this.cz=pt[2];this.on=true;
     this.last=b.time;
     this.zone=pt.belly?'belly':spine>.47?'back':'head';
@@ -607,7 +608,7 @@ class Belly{
     const f=sat((this.path-.045)/.95),active=1-smooth((age-.12)/.37);
     const target=Math.sqrt(f)*(1-smooth((age-(cat?.59:.43))/(cat?.72:.55)));
     const weight=smooth((r.dial-.70)/.24);
-    this.fade=weight;
+    this.fade=weight*(1-r.nap.quiet);
     const feel=this.feel.move(target,target>this.feel.x?15:8,.89);
     this.aim.move(this.bias,11,.9);this.curl.move(this.follow,12,.86);
     const speed=this.ease.move(min(1,this.travel/(dt*11)),10,.95);
@@ -827,6 +828,154 @@ class Foreleg{
   }
 }
 
+// ── sleep.js ──
+// 眠りに入るまでの時間と寝息の間隔は、この作品用の演出値（秒）。
+// gap は口を開く・開いたまま・閉じる時間。chin は鼻を原点にした口元。
+const naps={
+  hamster:{gap:[1.02,.17,.27],nod:.83,period:1.54,chin:[-2,35,17,21],drop:.19},
+  cat:{gap:[.92,.26,.50],nod:1.65,period:3.14,chin:[0,22,25,30],drop:.21},
+  pom:{gap:[.66,.18,.40],nod:1.46,period:2.62,chin:[-4,30,33,29],drop:.27}
+};
+class Nap{
+  constructor(key){
+    this.key=key;this.m=naps[key];this.last=-10;this.woke=-10;
+    this.mode='awake';this.distance=this.pass=this.dx=this.dy=0;
+    this.age=this.open=this.quiet=this.lids=this.nod=this.curl=0;
+    this.air=this.phase=this.cycle=0;this.period=this.m.period;
+  }
+  stroke(b,len){
+    if(this.mode!=='awake'||b.rest.dial<.78)return;
+    const p=b.pet;
+    // 一方向に大きく払っただけでは寝ない。指を返すか、離して撫で直す。
+    if(this.dx*p.sweep+this.dy*p.vertical<0||b.time-this.last>.48)this.pass=0;
+    if(!this.pass){this.dx=p.sweep;this.dy=p.vertical}
+    const add=min(len,4.6-this.pass);
+    this.pass+=add;this.last=b.time;this.distance+=add;
+    if(this.distance>=7.6){this.mode='drowsy';this.age=0}
+  }
+  wake(t){
+    if(this.mode!=='awake')this.woke=t;
+    this.mode='awake';this.distance=this.pass=this.age=0;
+  }
+  step(b){
+    const t=b.time,cat=this.key==='cat',ham=this.key==='hamster';
+    const [rise,hold,fall]=this.m.gap,end=rise+hold+fall;
+    if(this.mode==='awake'){
+      if(t-this.last>1.6)this.distance=max(0,this.distance-dt*2.7);
+      const fade=max(0,1-dt/max(dt,.24-(t-this.woke)));
+      this.quiet*=fade;this.lids*=fade;this.nod*=fade;this.curl*=fade;this.open*=fade;
+      this.air*=fade;this.phase=this.cycle=0;
+      return;
+    }
+    this.age+=dt;
+    const a=this.age;
+    if(this.mode==='drowsy'&&a>=1.23){this.mode='yawn';this.age=0}
+    else if(this.mode==='yawn'&&a>=end){this.mode='settle';this.age=0}
+    else if(this.mode==='settle'&&a>=this.m.nod){this.mode='asleep';this.age=0}
+    const u=this.age;
+    if(this.mode==='drowsy'){
+      this.quiet=.78*smooth(u/1.23);
+      this.lids=.94*smooth(u/.55)-.33*smooth((u-.68)/.55);
+      this.nod=(ham?.42:cat?.66:.44)*pulse(u,.74,.025,.46);
+    }else if(this.mode==='yawn'){
+      this.open=pulse(u,rise,hold,fall);
+      this.quiet=.78+.22*smooth(u/end);
+      this.lids=.61+.39*smooth(u/(rise*.9));
+      this.nod=-.49*this.open;
+      this.curl=.24*this.open;
+    }else if(this.mode==='settle'){
+      this.quiet=1;this.open=0;
+      const f=u/this.m.nod;
+      // 子猫は頭を一度持ち直す。犬は胸の位置を保って鼻先が遅れて下がる。
+      this.nod=cat?.75*pulse(f,.29,.015,.26)+smooth((f-.51)/.49):
+        ham?smooth(f/.86):.31*smooth(f/.45)+.69*smooth((f-.37)/.63);
+      this.lids=1-(cat?.38:ham?.12:.24)*pulse(f,.25,.05,.44);
+      this.curl=smooth(f);
+    }else{
+      this.open=0;this.quiet=this.lids=this.curl=this.nod=1;
+      // 同じ位相から胸郭の膨らみと発音の時刻を作る。息を吐いて少し休む。
+      this.phase+=dt/this.period;
+      if(!this.cycle||this.phase>=1){
+        this.phase=0;this.cycle++;
+        this.period=this.m.period*(1+.053*sin(2.23*this.cycle)+.028*cos(.87*this.cycle));
+      }
+      this.air=pulse(this.phase,.39,.045,.51);
+    }
+  }
+  pose(r){
+    if(!this.quiet)return;
+    const ham=this.key==='hamster',cat=this.key==='cat',q=this.quiet;
+    r.yaw*=1-q;
+    r.angle+=(cat?.102:ham?.082:.126)*this.nod-.063*this.open;
+    r.v+=this.m.drop*this.nod-.13*this.open;
+    r.x+=(ham?.18:.085)*this.curl-.18*this.open;
+    r.freeL+=this.curl*(ham?.19:-.045);r.freeR+=this.curl*(ham?.26:-.11);
+    const puff=this.open*.16+(this.air-.31*this.curl)*(ham?.16:cat?.22:.26);
+    r.breath=mix(r.breath,puff,q);
+    r.v-=.15*puff;
+  }
+}
+
+// 計算は鼻を原点、下顎方向を正とする座標で行う。
+function jawPoint(r,u,v){
+  const [x,y,w,h]=r.nap.m.chin,theta=r.m.angle;
+  const i=u-r.m.nose[0],j=v-r.m.nose[1];
+  return [i*cos(theta)+j*sin(theta)-x,-i*sin(theta)+j*cos(theta)-y,w,h];
+}
+function hinge(r,u,v){
+  const [x,y,w,h]=jawPoint(r,u,v);
+  const lower=smooth((y+6)/25)*exp(-.57*(x/(w*1.62))**2- .73*((y-20)/46)**2);
+  const upper=exp(-.65*(x/(w*1.82))**2-.65*((y+14)/23)**2);
+  return h*(.57*lower-.24*upper)/r.m.scale;
+}
+// 唇の周囲だけを更新する。口の奥、舌、歯を同じ開き幅に収め、
+// 閉じ終わると元の毛並みをそのまま戻す。色は表面の照明を適用する前の値。
+class Yawn{
+  constructor(b,texture,out){
+    this.src=texture.data;this.out=out;this.samples=[];this.was=0;
+    const r=b.rest,[ox,oy]=r.m.nose;
+    for(let i=-39;i<88;i++)for(let j=-60;j<87;j++){
+      const [x,y,w,h]=jawPoint(r,ox+i,oy+j);
+      if(abs(x)>w+6||y < -10||y>h+7)continue;
+      const n=((oy+j)*texture.width+ox+i)*4;
+      this.samples.push({n,l:x/w,y,h});
+    }
+  }
+  update(b){
+    const a=Math.round(80*b.rest.nap.open)/80;
+    if(a===this.was)return;
+    this.was=a;
+    const ham=b.key==='hamster',cat=b.key==='cat',dog=b.key==='pom';
+    const tint=dog?.73:ham?1.15:1;
+    for(const {n,l,y,h} of this.samples){
+      const x=l/(.58+.42*Math.sqrt(a)),u=abs(x);
+      const z=y+2.5*a-5.2*u*u+1.45*exp(-26*x*x)+2.1*a*sin(4.8*u);
+      const depth=a*h*(1.09-.17*u);
+      const v=z/max(1,depth);
+      const rim=min(z,(1-v*v-.88*u*u)*h*.48,(1-u)*22);
+      const alpha=smooth((rim+2.6)/3.9)*smooth(a/.18);
+      if(!alpha){
+        for(let k=n;k<n+3;k++)this.out[k]=this.src[k];
+        continue;
+      }
+      const edge=smooth((rim+1)/4.2);
+      const lip=mix(tint*(dog?44:114),34+29*v+13*u+8*sin(7*u)*v,edge);
+      const tongue=smooth((v-.4-.39*x*x+.05*exp(-65*x*x)+.08*a)*12)*smooth((.77-u)*10)*edge;
+      const gloss=exp(-70*(v-.75)**2-8*(u-.29)**2);
+      const pink=149+40*gloss+31*v-20*exp(-145*x*x)-29*u*u+7*sin(x*8.3);
+      const tooth=ham?smooth((.24-u)*25)*smooth((.26-v)*23):
+        smooth((.125-abs(u-.59+.13*v)-.32*v)*15)*smooth((.205-v)*9);
+      const ivory=tooth*smooth(a)*smooth((z+.35)/2)*(ham?.78:.69);
+      const red=mix(mix(lip,pink,tongue),232,ivory);
+      const green=mix(mix(.42*lip,pink*.49+gloss*23,tongue),ham?184:214,ivory);
+      const blue=mix(mix(.50*lip,pink*.54+gloss*20,tongue),ham?114:191,ivory);
+      this.out[n]=mix(this.src[n],red,alpha);
+      this.out[n+1]=mix(this.src[n+1],green,alpha);
+      this.out[n+2]=mix(this.src[n+2],blue,alpha);
+    }
+  }
+}
+
 // ── recline.js ──
 // Anatomical landmarks for the lateral surface, with positions in texture
 // pixels. The two views share a skull axis, a rib cage and an articulated hip.
@@ -844,14 +993,14 @@ const recumbent={
 };
 class Recline{
   constructor(key){
-    this.m=recumbent[key];this.belly=new Belly();this.path=0;this.last=-50;this.dial=this.q=this.prep=0;
+    this.m=recumbent[key];this.nap=new Nap(key);this.belly=new Belly();this.path=0;this.last=-50;this.dial=this.q=this.prep=0;
     this.down=false;this.moving=false;this.until=this.lock=0;
     this.chest=new Spring();this.hip=new Spring();this.limb=new Spring();
     this.landed=-40;this.drift=new Spring();this.nuzzle=new Spring();
   }
   stroke(b,len){
     if(b.engaged||b.time<this.lock||b.action!=='idle')return;
-    if(this.down){this.until=max(this.until,b.time+5.4);return}
+    if(this.down){this.nap.stroke(b,len);this.until=max(this.until,b.time+5.4);return}
     if(b.time-this.last>1.38)this.path=0;
     this.last=b.time;this.path+=len;
     if(this.path>=4.53){
@@ -861,11 +1010,12 @@ class Recline{
   }
   rise(b){
     if(this.down||this.dial>0)this.lock=b.time+.82;
-    this.down=false;this.path=0;
+    this.nap.wake(b.time);this.down=false;this.path=0;
   }
   step(b){
     const t=b.time,m=this.m,ham=b.key==='hamster',cat=b.key==='cat',dog=b.key==='pom';
-    if(this.down&&t>=this.until&&!b.pet.on)this.rise(b);
+    this.nap.step(b);
+    if(this.down&&this.nap.mode==='awake'&&t>=this.until&&(!b.pet.on||t-b.pet.last>.5))this.rise(b);
     const old=this.dial;
     const speed=clip(.78+.22*Math.sqrt(b.g),.8,1.1);
     this.dial=sat(old+(this.down?dt*speed/m.duration:-dt/(b.held?.39:.75)));
@@ -884,8 +1034,8 @@ class Recline{
     this.chest.move(smooth(phase/.73),24,damp);
     this.hip.move(smooth((phase-.057)/.82),19,damp+.035);
     this.limb.move(smooth((phase-.12)/.74),19,damp-.068);
-    this.drift.move(sin(b.pet.phase)*b.pet.pleasure.x,13,.79);
-    const comfort=b.pet.pleasure.x,back=b.pet.back.x;
+    this.drift.move(sin(b.pet.phase)*b.pet.pleasure.x*(1-this.nap.quiet),13,.79);
+    const comfort=b.pet.pleasure.x*(1-this.nap.quiet),back=b.pet.back.x;
     this.nuzzle.move(comfort*(1-back)*(.62+.38*b.pet.side.x),10,.65);
     const breath=sin(t*(ham?4.8:cat?2.43:3.08));
     this.breath=(.64*breath+.25*sin(t*1.16)+.18*sin(t*3.5))*(ham?.067:.105);
@@ -906,10 +1056,10 @@ class Recline{
     const bounce=rest*exp(-max(0,elapsed)*6)*sin(max(0,elapsed)*19);
     this.x=mix(eyeX,sideX,this.q)-.24*sin(this.q*Math.PI)-.16*this.prep*(1-this.q);
     this.v=mix(eyeY+drop,sideY,smooth(phase/.92))+.14*bounce;
-    this.v-=rest*(this.nuzzle.x*.19+stretch*.12+.36*this.breath);
+    this.v-=rest*(this.nuzzle.x*.19+stretch*.12+.36*this.breath*(1-this.nap.quiet));
     this.angle=m.angle*(.095*this.prep+.905*this.q)-.033*bounce+rest*(.06*this.drift.x-.072*this.nuzzle.x);
     this.yaw=rest*(.095*comfort*this.drift.x+.146*b.gaze.headX.x*(1-comfort)+.027*sin(1.9*t));
-    this.belly.pose(b);
+    this.belly.pose(b);this.nap.pose(this);
     this.aura=sat((this.q-.38)/.235);
     
     if(!this.dial){
@@ -934,7 +1084,7 @@ function sideVertex(b,u,v){
   const tail=b.key==='pom'?smooth((u-1907)/145)*smooth((337-v)/100):
     b.key==='cat'?smooth((u-1329)/65)*smooth((v-241)/124):0;
   const p={x,y,z,u,v,X:x,Y:h,D:d,H:h,depth:d,light:1,head:front,earW,ear,leg,tail,nose,
-    belly:exp(-chest)*(1-front),hip:smooth((x-.07)/3.22),rib:exp(-.92*chest)};
+    belly:exp(-chest)*(1-front),hip:smooth((x-.07)/3.22),rib:exp(-.92*chest),hinge:head>.001?hinge(b.rest,u,v):0};
   bind(p);return p;
 }
 // Pairs of rig landmarks on the two views. Order along each body is
@@ -1091,21 +1241,22 @@ function reclineSide(b,p){
   z+=wrist*(ham?.49:.8)+.36*B*r.kick;
   y-=wrist*.46;
   x+=.45*(r.freeL*L-r.freeR*R)+r.kick*(A+.7*B);
-  const wag=b.rx.tail.x*p.tail;
+  const awake=1-r.nap.quiet,wag=b.rx.tail.x*p.tail*awake;
   z+=wag*(dog?2.3:1.6);y+=wag*1.25;x+=wag*(dog?1.48:1.09);
   const h=S*y-C*z,d=C*y+S*z;
   const offset=p.x-r.sideX,depth=p.depth-3.68;
   const yaw=depth*sin(r.yaw)+offset*(cos(r.yaw)-1);
-  const flick=(p.ear?b.rx.right.x:b.rx.left.x)*p.earW;
-  const look=p.nose*b.rx.sniff.x;
+  const flick=(p.ear?b.rx.right.x:b.rx.left.x)*p.earW*awake;
+  const look=p.nose*b.rx.sniff.x*awake;
   const face=p.head;
-  const X=mix(x,p.x+yaw+look-.9*flick,face);
+  const jaw=p.hinge*r.nap.open;
+  const X=mix(x,p.x+yaw+look-.9*flick-sin(r.angle)*jaw,face);
   // When the dog turns its cheek to the far side, the nose has a
   // greater arc than the eyes and the more distant ear recedes.
   const pitch=dog?-.32*r.belly.turn.x*r.belly.fade:0;
   const vertical=p.H-r.sideY;
   const turn=(depth+.48*p.nose)*sin(pitch)+vertical*(cos(pitch)-1);
-  const V=mix(h,p.H+turn+.29*look+.45*flick,face);
+  const V=mix(h,p.H+turn+.29*look+.45*flick+cos(r.angle)*jaw,face);
   p.X=b.x.x+X+local*.092*pet.direction.x;
   p.Y=V-C*b.height.x+local*.098;
   p.D=d+face*(depth*(cos(r.yaw)*cos(pitch)-1)-offset*sin(r.yaw)-vertical*sin(pitch));
@@ -1116,7 +1267,7 @@ function reclineSide(b,p){
 class SideFace{
   constructor(b,atlas,out){
     this.b=b;this.out=out;this.base=atlas.lying.data;this.fur=atlas.faces.data;
-    this.lines=[];this.was=-1;
+    this.lines=[];this.was=-1;this.yawn=new Yawn(b,atlas.lying,out);
     const dog=b.key==='pom';
     const cat=b.key==='cat';
     const [tx,ty,tv]=cat?[750,310,976]:dog?[1510,270,768]:[40,330,576];
@@ -1142,8 +1293,12 @@ class SideFace{
     const cat=b.key==='cat',belly=r.belly,amount=belly.fade*belly.feel.x;
     const blink=pulse(t-b.rx.blinkAt,.076,.014,.16);
     const sleepy=ham?mix(close,.985,amount)-.43*belly.open.x*belly.fade:mix(close,.055,amount);
-    const lid=Math.round(40*sat(cat?1-belly.open.x*belly.fade*(1-blink):
-      max(sleepy,hold*(1-amount),b.rx.lids*(ham?.93-.65*belly.open.x:.32),blink)))/40;
+    this.yawn.update(b);
+    const awakeLids=sat(cat?1-belly.open.x*belly.fade*(1-blink):
+      max(sleepy,hold*(1-amount),b.rx.lids*(ham?.93-.65*belly.open.x:.32),blink));
+    const nap=r.nap;
+    const lid=Math.round(40*(nap.mode==='awake'?max(awakeLids,nap.lids):
+      nap.mode==='drowsy'?mix(awakeLids,nap.lids,smooth(nap.age/.6)):nap.lids))/40;
     if(this.was===lid)return;
     this.was=lid;
     for(const q of this.lines){
@@ -1825,7 +1980,7 @@ function sync(){
   document.body.classList.toggle('handMode',b.hand);
   document.querySelector('h1').textContent=b.m.name+'の物理演算';
   document.querySelector('.roman').textContent=b.m.en+' PHYSICS';
-  stage.setAttribute('aria-label','皿の上の'+b.m.name+'。頭や背中を横や下に何度か撫でると寝転びます。寝転んだらお腹も撫でられます。タップで起こし、上にドラッグして持ち上げます。「ごはん」を押すか、そこから口元にドラッグして餌をあげます。');
+  stage.setAttribute('aria-label','皿の上の'+b.m.name+'。頭や背中を横や下に何度か撫でると寝転びます。寝転んだら頭やお腹を撫で続けると、あくびをして眠ります。タップで起こし、上にドラッグして持ち上げます。「ごはん」を押すか、そこから口元にドラッグして餌をあげます。');
   for(let key of ['hard','damp','g','force']){
     $(key).value=key==='g'?Math.round(b.g*10):b[key];
     $(key+'Val').textContent=key==='g'?b.g.toFixed(1)+' G':b[key];
@@ -1848,12 +2003,14 @@ function state(){
     f.mode==='finish'?'ごちそうさま':
     feeding?f.spec.name+(b.key==='cat'?'を舐めています':'を食べています'):
     b.held&&!b.hand&&b.force<13?'挟む力を上げると、持ち上がります':
-    b.rest.down?'お腹を横に撫でる　タップで起こす':
+    b.rest.nap.mode==='asleep'?'すやすや眠っています　タップで起こす':
+    b.rest.nap.mode!=='awake'?'うとうとしています　タップで起こす':
+    b.rest.down?(innerWidth<430?'さらに撫でると眠ります　タップで起こす':'頭やお腹を撫でて寝かしつける　タップで起こす'):
     ptr?.kind==='pet'&&!b.engaged?'そのまま何度か撫でると寝転びます':
     b.action==='demo'?'持ち上げたまま、撫でたりつついたりできます':
     ptr?.kind==='lift'?'左右に移動、離すと皿に戻ります':
-    innerWidth<590?'横に撫でる　上に引く　ごはんを押すか口元へ':
-    '横に撫でて寝かせる　上に引いて持ち上げる　ごはんを押すか口元へドラッグ';
+    innerWidth<590?'横に撫でて寝かせる　上に引いて持ち上げる':
+    '横に撫でて寝かしつける　上に引いて持ち上げる　ごはんを押すか口元へドラッグ';
   const tag=hint.querySelector('span');
   if(tag.textContent!==text)tag.textContent=text;
   const txt=b.action==='demo'?'おろす':'持ち上げる';
@@ -1893,12 +2050,12 @@ function layout(){
 function advance(now){
   requestAnimationFrame(advance);
   if(paused||document.hidden){prev=now;return}
-  const active=ptr||animal.meal.active||animal.rest.moving||animal.time<animal.rx.wake||animal.engaged||animal.wave||abs(animal.active.v)>.001||animal.time-animal.tapped<1.55;
+  const active=ptr||animal.meal.active||animal.rest.moving||['drowsy','yawn','settle'].includes(animal.rest.nap.mode)||animal.time<animal.rx.wake||animal.engaged||animal.wave||abs(animal.active.v)>.001||animal.time-animal.tapped<1.55;
   if(now-drawn<(active?15:32))return;
   time+=prev?min(.095,(now-prev)*.001)*(slow?.25:1):dt;prev=drawn=now;
-  const lying=animal.rest.down,mode=animal.meal.mode;
+  const lying=animal.rest.down,mode=animal.meal.mode,nap=animal.rest.nap.mode;
   while(time>=dt){time-=dt;animal.step();animalSounds(animal)}
-  if(lying!==animal.rest.down||mode!==animal.meal.mode)state();
+  if(lying!==animal.rest.down||mode!==animal.meal.mode||nap!==animal.rest.nap.mode)state();
   draw();
 }
 function detach(){
@@ -2000,7 +2157,7 @@ function bindUI(){
   $('chop').onclick=()=>tool(false);$('hand').onclick=()=>tool(true);
   $('force').oninput=e=>force(+e.target.value);
   $('tap').onclick=()=>{resume();cancelMeal();animal.tap();state()};
-  $('shake').onclick=()=>{resume();cancelMeal();animal.rock()};
+  $('shake').onclick=()=>{resume();cancelMeal();animal.rock();state()};
   $('defaults').onclick=()=>{slow=false;wire=false;choose(animal.key,false,true)};
   $('settings').onclick=()=>panel($('panel').hidden);
   $('close').onclick=()=>{panel(false);$('settings').focus()};
@@ -2183,7 +2340,16 @@ const clips={
   lap4:[8.99,0.21,"ペースト"],
   bite1:[9.24,0.377,"スイカ"],
   bite2:[9.657,0.338,"スイカ"],
-  bite3:[10.035,0.369,"スイカ"]
+  bite3:[10.035,0.369,"スイカ"],
+  hamsterYawn:[10.444,0.62,"ハムスターのあくび"],
+  hamsterBreath1:[11.104,1.1784583333333334,"ハムスターの寝息"],
+  hamsterBreath2:[12.322458333333334,1.1784583333333334,"ハムスターの寝息"],
+  catYawn:[13.540916666666666,2.046,"猫のあくび"],
+  catBreath1:[15.626916666666666,1.99,"猫の寝息"],
+  catBreath2:[17.656916666666667,1.81,"猫の寝息"],
+  pomYawn:[19.506916666666665,0.781,"ポメラニアンのあくび"],
+  pomBreath1:[20.327916666666667,2.0612916666666665,"ポメラニアンの寝息"],
+  pomBreath2:[22.42920833333333,2.0612916666666665,"ポメラニアンの寝息"]
 };
 
 // ── effects.js ──
@@ -2300,10 +2466,11 @@ const snacks={hamster:['carrot',4,.49],cat:['lap',4,.50],pom:['bite',3,.61]};
 function animalSounds(b){
   const f=b.meal,cat=b.key==='cat',ham=b.key==='hamster';
   if(!b.audio)b.audio={lastTap:-2,next:-1,reply:0,lift:false,bite:0,meal:false};
-  const a=b.audio;
+  const a=b.audio,nap=b.rest.nap;
+  sleepSounds(b,a,nap);
   // タップと持ち上げ始めだけに返事を割り当て、連打はひと声にまとめる。
   const tap=b.tapped!==a.lastTap,lift=b.held&&b.height.x>.56;
-  if(!f.active&&(tap||lift&&!a.lift)&&b.time>=a.next){
+  if(!f.active&&nap.mode==='awake'&&b.time-nap.woke>1&&(tap||lift&&!a.lift)&&b.time>=a.next){
     const choices=calls[b.key],which=tap?a.reply++%choices.length:1;
     fx.play(choices[which],ham?.24:cat?.46:.39,1,'voice');
     a.next=b.time+(cat?1.8:1.35);
@@ -2312,7 +2479,7 @@ function animalSounds(b){
   // 音量だけを変え、撫で返すたびに喉鳴りの呼吸が頭に戻らないようにする。
   if(cat){
     const strength=sat(b.pet.pleasure.x);
-    const gain=f.active?0:.92*Math.sqrt(strength)*smooth(strength/.14);
+    const gain=f.active||b.time-nap.woke<1?0:(1-nap.quiet)*.92*Math.sqrt(strength)*smooth(strength/.14);
     fx.sustain('purr',gain);
   }
   if(a.meal!==f.active){
@@ -2328,6 +2495,27 @@ function animalSounds(b){
   const rate=1+.045*sin(2.41*i);
   fx.play(prefix+index,amp*(i&&beats[i]-beats[i-1]<.35?.83:1),rate,'bite');
   a.bite++;
+}
+
+// 一度のあくび、一呼吸につき一音。起きたら次の音を待たずに止める。
+function sleepSounds(b,a,nap){
+  const ham=b.key==='hamster',cat=b.key==='cat';
+  if(nap.mode==='awake'){
+    if(a.yawn||a.cycle)fx.stop('sleep');
+    a.yawn=false;a.cycle=0;
+    return;
+  }
+  if(nap.mode==='yawn'&&!a.yawn&&nap.age>=(cat?.025:ham?.64:.29)){
+    fx.play(b.key+'Yawn',ham?.28:cat?.23:.24,cat?1.10:.93,'sleep');
+    a.yawn=true;
+  }
+  if(nap.mode==='asleep'&&a.cycle!==nap.cycle){
+    a.cycle=nap.cycle;
+    const gain=(ham?.14:cat?.28:.23)*(1+.14*sin(nap.cycle*2.18));
+    const rate=(ham?.99:cat?.87:.93)*nap.m.period/nap.period;
+    const id=b.key+'Breath'+(nap.cycle%2===0?2:1);
+    fx.play(id,gain,rate,'sleep');
+  }
 }
 
 // ── pack.js ──
