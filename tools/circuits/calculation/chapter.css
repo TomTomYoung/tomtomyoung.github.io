@@ -143,3 +143,10 @@ li::marker{color:var(--teal);font-weight:bold}
 #rc-reading{flex-wrap:wrap;gap:3px 15px}
 #rc-reading span{white-space:nowrap}
 @media(max-width:470px){#rc-reading span:first-child{flex-basis:100%}}
+#smooth{scroll-margin-top:80px}
+#instant{min-width:0}
+#moment{min-width:5.5em}
+#smooth-trials{font:13px var(--mono)}
+#solver-source{margin-top:18px}
+#solver-source summary{color:var(--teal);cursor:pointer;font-weight:650}
+#smooth-code{max-height:28em;overflow:auto;font:13px/1.6 var(--mono);white-space:pre}

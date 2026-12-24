@@ -185,3 +185,86 @@ choices('led-r',selected('led'),i=>{
   showTrial(20);
 });
 mark();
+
+// Use the actual AltSpice solver and the gallery's built-in decks. Load on
+// demand so a missing sibling deployment cannot break the other exercises.
+const solverPath='/AltSpice/learning-solver.js?v=smooth1';
+const caps=Array.from(byId('capacitance').querySelectorAll('button'));
+const instant=byId('instant');
+const cache=new Map();
+let ready;
+function loadSolver() {
+  const paths=['parser','parameter-engine','parameter-integration','simulation'].map(name=>'/AltSpice/'+name+'.js');
+  return [...paths,solverPath].reduce((done,url)=>done.then(()=>new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=url;
+    script.onload=resolve;
+    script.onerror=()=>reject(Error('AltSpice を読み込めません。接続を確認してください。'));
+    document.head.append(script);
+  })),Promise.resolve());
+}
+function displayPoint(r,q,index) {
+  instant.value=index;
+  const j=Number(instant.value), tr=LearningSolver.explain(r,q,j);
+  const m=r.model, out=m.names.indexOf('V(OUT)');
+  const v=tr.x[out][0], prev=tr.previous[out][0];
+  const ic=r.series.find(s=>s.name==='I(C1)').values[j][0];
+  const diodes=m.diodes.slice(0,2).map(d=>d.Is*Math.expm1((tr.x[d.p][0]-v)/d.thermal));
+  byId('moment').textContent=sig(r.axis[j]*1000)+' ms';
+  byId('smooth-step').textContent='50 µs を '+tr.count+' ステップで計算。最後の '+sig(tr.h*1e6)+' µs で OUT は '+sig(prev,10)+' V → '+sig(v,10)+' V。';
+  byId('smooth-balance').textContent='C1 は'+(ic>0?'充電中':ic<0?'放電中':'電流ゼロ')+'。C × (今回 − 前回) / h = '+sig(ic*1000)+' mA。D1 と D2 の合計 '+sig((diodes[0]+diodes[1])*1000)+' mA、負荷電流 '+sig(v)+' mA。';
+  byId('smooth-trials').replaceChildren(...tr.iterations.map(row=>{
+    const el=document.createElement('tr');
+    for (const value of [row.pass,sig(row.volts[0],8),sig(row.change,4),sig(row.damping,4)]) {
+      el.insertCell().textContent=value;
+    }
+    return el;
+  }));
+  const residual=tr.check.residual;
+  byId('smooth-check').textContent='全節点の最大電流残差 '+sig(Math.max(...residual.slice(0,m.nodeCount)),3)+' A。電源の電圧残差 '+sig(residual[m.nodeCount],3)+' V。';
+}
+async function smoothing(i) {
+  const status=byId('smooth-status'), item=lesson('smooth').cases[i];
+  caps.forEach((button,k)=>{ button.disabled=true; button.setAttribute('aria-pressed',String(i===k)); });
+  byId('open-smooth').href='/AltSpice/?lesson=smooth&v='+i;
+  byId('smooth-result').hidden=true;
+  status.textContent=item.label+' を計算中…';
+  try {
+    await (ready??=loadSolver().catch(e=>{ready=null; throw e;}));
+    const net=Simulation.inspect(item.netlist);
+    const q=Simulation.settings(net,net.mode,Simulation.defaults(net,net.mode));
+    if (!cache.has(i)) cache.set(i,await LearningSolver.solve(net.body,q));
+    const r=cache.get(i);
+    if (!r.steps) throw Error('平滑回路対応版の AltSpice が必要です。');
+    const get=name=>r.series.find(s=>s.name===name).values.map(v=>v[0]);
+    const out=get('V(OUT)'), ic=get('I(C1)'), peak=Math.max(...ic);
+    const tail=out.slice(Math.round(0.08/q.step)), ripple=Math.max(...tail)-Math.min(...tail);
+    const shown=out.slice(Math.round(0.06/q.step));
+    const lo=Math.min(...shown,...item.y), hi=Math.max(...shown,...item.y);
+    plot('smooth-plot',['図鑑 ngspice 46','独自計算','60','70','80','90','100','時間 (ms)'],
+      [lo-0.05,hi+0.05],[lo,(lo+hi)/2,hi].map(v=>+v.toFixed(2)),item.y,shown,'60〜100 ms の出力電圧比較');
+    status.textContent=item.label+'　リップル '+sig(ripple)+' V（図鑑 '+sig(item.value)+' V）';
+    byId('smooth-summary').textContent='独自計算の表示 '+r.axis.length+' 点で最大の充電電流は '+sig(peak*1000)+' mA。図鑑のリップルは補間前の ngspice の計算点から求めています。';
+    const show=index=>displayPoint(r,q,index);
+    instant.max=r.axis.length-1;
+    instant.oninput=()=>show(instant.value);
+    byId('charging').onclick=()=>show(ic.indexOf(peak));
+    byId('discharging').onclick=()=>show([149,140,150][i]);
+    byId('discharging').click();
+    byId('smooth-result').hidden=false;
+  } catch (e) {
+    status.textContent=e.message;
+  } finally { caps.forEach(button=>{button.disabled=false;}); }
+}
+caps.forEach((btn,i)=>{btn.onclick=()=>smoothing(i);});
+if (source?.id==='smooth'||location.hash==='#smooth') smoothing(selected('smooth'));
+byId('solver-source').ontoggle=async function() {
+  const code=byId('smooth-code');
+  if (!this.open||code.dataset.loaded) return;
+  try {
+    const response=await fetch(solverPath);
+    if (!response.ok) throw Error();
+    code.textContent=await response.text();
+    code.dataset.loaded='yes';
+  } catch {code.textContent='実行ソースを読み込めません。';}
+};
