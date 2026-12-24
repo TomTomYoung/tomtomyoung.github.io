@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>豆腐の物理演算のソース全文｜Altchan</title>
+  <meta name="description" content="豆腐の物理演算で実行するJavaScriptとHTML・CSSの全文。辞典の項目ごとに処理の行を確認できます。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/physics/tofu/source.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Altchan">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="豆腐の物理演算のソース全文｜Altchan">
+  <meta property="og:description" content="豆腐の物理演算で実行するJavaScriptとHTML・CSSの全文。辞典の項目ごとに処理の行を確認できます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/physics/tofu/source.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
+  <link rel="stylesheet" href="/altchan-pages/assets/site.css">
+  <link rel="stylesheet" href="/altchan-pages/assets/retro.css">
+  <link rel="stylesheet" href="/altchan-pages/assets/dictionary.css">
+  <link rel="stylesheet" href="/altchan.css">
+  <link rel="stylesheet" href="/physics/reader.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main class="wrap px tofu" id="main"><div class="crumb"><a href="/">Altchan</a>　/　<a href="/dictionary/#tofu">アルゴリズム辞典</a>　/　<a href="/dictionary/tofu/">豆腐・食材</a>　/　ソース</div><h1>豆腐の物理演算のソース全文</h1><div class="px-actions"><a class="px-play" href="/physics/tofu/">▶ 遊ぶ</a><a href="/dictionary/tofu/">解説一覧</a><a href="engine.js">JS原文</a><a href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/physics/tofu/">画像を含む全ファイル ↗</a></div><div class="px-sum" id="topic" aria-live="polite">実験で使っているファイルを読み込んでいます。</div><div class="px-source"><div class="px-barline"><select id="topics" aria-label="項目とファイルを選ぶ"><option value="js">JavaScript 全文　2616 行</option><option value="html">HTML・CSS 全文</option><optgroup label="豆腐の形と揺れ"><option value="step">01　固定時間刻み</option><option value="lattice">02　432点の立体格子</option><option value="distance">03　距離拘束と位置補正</option><option value="volume">04　体積拘束とスカラー三重積</option><option value="floor">05　皿の高さと接触摩擦</option></optgroup><optgroup label="箸でつまむ、崩れる、千切れる"><option value="grip">06　箸先の接触範囲</option><option value="slip">07　摩擦の上限と滑り落ち</option><option value="crush">08　圧壊の蓄積</option><option value="tear">09　自重による引張破断</option><option value="pieces">10　破片の種と連結成分</option><option value="collide">11　空間分割と破片の衝突</option></optgroup><optgroup label="包丁と切り口"><option value="plane">12　ドラッグから切断面を求める</option><option value="clip">13　平面で多面体を切る</option><option value="rim">14　切り口の輪郭と面の向き</option><option value="owner">15　切り分けと質点の再割り当て</option><option value="undo">16　切断前の状態を復元する</option></optgroup><optgroup label="形の違いと描画"><option value="mold">17　プリンとスライムの成形</option><option value="rods">18　ところてんの曲げ拘束</option><option value="yolk">19　黄身の膜が破れる条件</option><option value="liquid">20　液体の粒子と輪郭</option><option value="surface">21　二次スプラインで表面をつなぐ</option><option value="depth">22　奥行きバッファと一切れの選択</option></optgroup><optgroup label="処理のまとまり"><option data-start="5" value="file-physics">physics.js　格子と拘束　L5</option><option data-start="197" value="file-fracture">fracture.js　箸の力と破断　L197</option><option data-start="525" value="file-cut">cut.js　切断と復元　L525</option><option data-start="841" value="file-surface">surface.js　表面と当たり判定　L841</option><option data-start="1088" value="file-materials">materials.js　素材と形　L1088</option><option data-start="1239" value="file-free">free.js　ところてんと生卵　L1239</option><option data-start="1708" value="file-fragments">fragments.js　破片の描画　L1708</option><option data-start="1914" value="file-sticks">sticks.js　箸と影　L1914</option><option data-start="2030" value="file-blade">blade.js　包丁の描画　L2030</option><option data-start="2155" value="file-ui">ui.js　入力と表示　L2155</option><option data-start="2578" value="file-pack">pack.js　オフライン保存　L2578</option></optgroup></select><button id="js-tab" type="button">JS</button><button id="html-tab" type="button">HTML・CSS</button><button id="copy" type="button">全文をコピー</button><a id="plain" href="engine.js" download>engine.js を保存</a></div><pre id="listing" tabindex="0" aria-label="ソースコード"></pre></div><p class="px-note">実験画面の「調整」から「HTMLを保存」を選ぶと、画像も含む単一ファイルを持ち帰れます。行番号はこの版のものです。</p></main><script type="application/json" id="map">[{"id":"step","name":"固定時間刻み","module":"ui","key":"tofu","first":2361,"last":2385,"focus":2370,"stop":2375,"base":2155,"intro":"前の描画からの経過秒を acc に足し、1/240 秒分たまるたびに物理を1回進めます。描画の回数と、位置を更新する回数を分けています。","play":"/physics/tofu/?tool=hand"},{"id":"lattice","name":"432点の立体格子","module":"physics","key":"tofu","first":7,"last":26,"focus":13,"stop":17,"base":5,"intro":"幅・奥行き・高さをそれぞれ9点、8点、6点で表します。各点が持つ x、y、z を順番に一本の配列へ格納します。8つの角に囲まれた小箱が体積を計算する単位です。","play":"/physics/tofu/?tool=hand"},{"id":"distance","name":"距離拘束と位置補正","module":"physics","key":"tofu","first":59,"last":71,"focus":64,"stop":69,"base":5,"intro":"各辺について現在の長さを自然長と比べます。伸びた辺は縮め、縮んだ辺は伸ばします。片側だけを動かすと重心まで移動するので、補正は2点で等分します。","play":"/physics/tofu/?tool=hand"},{"id":"volume","name":"体積拘束とスカラー三重積","module":"physics","key":"tofu","first":32,"last":58,"focus":47,"stop":52,"base":5,"intro":"小箱の対向する面の中心を結ぶ3方向を求め、外積と内積で符号付き体積を近似します。目標とのずれを、各頂点を動かしたときの体積の変化率で配分します。","play":"/physics/tofu/?tool=hand"},{"id":"floor","name":"皿の高さと接触摩擦","module":"physics","key":"tofu","first":164,"last":188,"focus":179,"stop":185,"base":5,"intro":"中心から7.25 cmまでは平面で、外側は縁まで放物線状に持ち上げます。底が皿に食い込んだら高さを戻し、その深さに応じて横移動も打ち消します。","play":"/physics/tofu/?tool=hand"},{"id":"grip","name":"箸先の接触範囲","module":"fracture","key":"tofu","first":317,"last":347,"focus":331,"stop":339,"base":197,"intro":"最初に触れた一切れの番号を保持し、同じ番号を持つ点だけを調べます。箸を閉じる向き、横向き、高さごとの距離から、左右それぞれの箸先に近い点を強く動かします。","play":"/physics/tofu/?tool=chop"},{"id":"slip","name":"摩擦の上限と滑り落ち","module":"fracture","key":"tofu","first":376,"last":412,"focus":380,"stop":386,"base":197,"intro":"各点が要求した上向きの補正量に対して、挟む力と接触の広さから上限 cap を作ります。持ち上げきれない状態が続いた時間を g.slip に加え、一瞬の不足と区別します。","play":"/physics/tofu/?tool=chop"},{"id":"crush","name":"圧壊の蓄積","module":"fracture","key":"tofu","first":403,"last":412,"focus":404,"stop":410,"base":197,"intro":"圧縮の指標が材料の限界を超えた時間と超過量を積算します。値が1に達すると、箸先の周囲を複数の小片に分けます。途中で緩めれば蓄積は減ります。","play":"/physics/tofu/?tool=chop"},{"id":"tear","name":"自重による引張破断","module":"fracture","key":"tofu","first":398,"last":419,"focus":413,"stop":418,"base":197,"intro":"持ち上げに使った上向きの補正量を平滑化し、接触面積や硬さに応じた強度で割ります。つまんだ部分が十分に大きく、すでに皿から上げ始め、滑っていない間だけ損傷を更新します。","play":"/physics/tofu/?tool=chop"},{"id":"pieces","name":"破片の種と連結成分","module":"fracture","key":"tofu","first":421,"last":480,"focus":435,"stop":444,"base":197,"intro":"箸先に近く、辺の伸びが大きい点を優先して破断候補を作ります。潰れた場合は離れた位置に複数の種を置き、ちぎれた場合は1つにまとめます。partition が同じ印を持つ隣接点をたどります。","play":"/physics/tofu/?tool=chop"},{"id":"collide","name":"空間分割と破片の衝突","module":"fracture","key":"tofu","first":486,"last":521,"focus":491,"stop":497,"base":197,"intro":"1辺1.53 cmの箱に点を登録します。登録前に自分の箱と周囲の26箱を調べ、別の塊の点で衝突しそうな組だけを候補に残します。中心間の距離で重なりを確かめます。","play":"/physics/tofu/?tool=knife"},{"id":"plane","name":"ドラッグから切断面を求める","module":"cut","key":"tofu","first":682,"last":728,"focus":685,"stop":692,"base":525,"intro":"画面上の2点の差を取り、見下ろし角34°で縮んだ奥行きを補います。刃は皿に垂直です。各片の上面の高さを使って線を戻し、刃と重なる片だけを選びます。","play":"/physics/tofu/?tool=knife"},{"id":"clip","name":"平面で多面体を切る","module":"cut","key":"tofu","first":576,"last":604,"focus":586,"stop":593,"base":525,"intro":"小さな多面体の全辺について両端から刃までの符号付き距離を調べます。符号が違えば途中に交点があり、そこまでの割合 t を使って両側の面へ同じ交点を追加します。","play":"/physics/tofu/?tool=knife"},{"id":"rim","name":"切り口の輪郭と面の向き","module":"cut","key":"tofu","first":595,"last":622,"focus":597,"stop":603,"base":525,"intro":"交点の重複を除き、重心を基準に切断面上の2軸を作ります。各点の偏角で並べると輪郭を一周できます。向かい合う2面では同じ輪郭を逆の順に使います。","play":"/physics/tofu/?tool=knife"},{"id":"owner","name":"切り分けと質点の再割り当て","module":"cut","key":"tofu","first":745,"last":804,"focus":765,"stop":773,"base":525,"intro":"表示用の小片が元の質点から離れる場合があります。刃までの距離で質点を並べ、最初と最後の点を必ず別側に振り分けます。小片の所属が合わなければ、同じ側で中心に近い点へ付け替えます。","play":"/physics/tofu/?tool=knife"},{"id":"undo","name":"切断前の状態を復元する","module":"cut","key":"tofu","first":730,"last":744,"focus":730,"stop":739,"base":525,"intro":"切る直前に、面の情報、所属番号、位置、速度、各片の回転と基準位置を保存します。取り消すときは直前の記録を取り出し、接触用の形状と姿勢を組み直します。","play":"/physics/tofu/?tool=knife"},{"id":"mold","name":"プリンとスライムの成形","module":"materials","key":"tofu","first":1103,"last":1120,"focus":1110,"stop":1118,"base":1088,"intro":"横と奥行きを −1 から1の範囲にそろえ、四隅を内側へ移して円形の断面にします。高さごとに半径を変えると上の細いプリンになります。こんにゃくは板状に縮め、スライムは高さに応じて中心もずらします。","play":"/physics/tofu/?material=pudding"},{"id":"rods","name":"ところてんの曲げ拘束","module":"free","key":"tofu","first":1357,"last":1375,"focus":1366,"stop":1373,"base":1239,"intro":"432点を18点ずつ24本に分けます。隣り合う点を強く結び、2つ先、3つ先にも弱い結びつきを作ります。遠くの点との距離が縮むほど、急な折れ曲がりを戻す力が働きます。","play":"/physics/tofu/?material=agar"},{"id":"yolk","name":"黄身の膜が破れる条件","module":"free","key":"tofu","first":1328,"last":1343,"focus":1330,"stop":1339,"base":1239,"intro":"黄身126点と白身306点を分け、黄身の膜が閉じている間だけ圧縮を蓄積します。膜が開くと中心から外向きに速度を加え、上向きの速度を抑えます。","play":"/physics/tofu/?material=egg"},{"id":"liquid","name":"液体の粒子と輪郭","module":"free","key":"tofu","first":1593,"last":1622,"focus":1606,"stop":1617,"base":1239,"intro":"近い粒子同士の重なりや相対移動を抑えてから、描画時には各粒子を画面上の楕円として扱います。中心に近いほど大きな値を画素に加算し、合計がしきい値を超えた場所を塗ります。","play":"/physics/tofu/?material=egg"},{"id":"surface","name":"二次スプラインで表面をつなぐ","module":"surface","key":"tofu","first":848,"last":865,"focus":848,"stop":857,"base":841,"intro":"見た目の各頂点を、横・奥行き・高さの3方向で近くの格子点へ結びます。1軸で最大3点なので、内部では最大27点の変位を混ぜられます。端では外側の点を内側の2点から外挿します。","play":"/physics/tofu/?tool=hand"},{"id":"depth","name":"奥行きバッファと一切れの選択","module":"surface","key":"tofu","first":1043,"last":1085,"focus":1058,"stop":1065,"base":841,"intro":"三角形の頂点に対する重みを画素ごとに求め、奥行きを補間します。より手前の面でだけ奥行きと所属番号を書き換えます。クリック時にはこの2つを読み、画面座標を立体の座標に戻します。","play":"/physics/tofu/?tool=knife"}]</script><script src="/physics/source.js"></script><div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-24">2026年12月24日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>

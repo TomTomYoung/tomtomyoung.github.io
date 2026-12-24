@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>アルゴリズム辞典｜Altchan</title>
-  <meta name="description" content="PenLab、vector、Pinball、シューティングの全276項目。数式や実装上の注意点を計算例とともに解説します。">
+  <meta name="description" content="PenLab、vector、Pinball、シューティング、豆腐、動物の全317項目。数式や実装上の注意点を計算例とともに解説します。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/dictionary/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Altchan">
   <meta property="og:type" content="website">
   <meta property="og:title" content="アルゴリズム辞典｜Altchan">
-  <meta property="og:description" content="PenLab、vector、Pinball、シューティングの全276項目。数式や実装上の注意点を計算例とともに解説します。">
+  <meta property="og:description" content="PenLab、vector、Pinball、シューティング、豆腐、動物の全317項目。数式や実装上の注意点を計算例とともに解説します。">
   <meta property="og:url" content="https://tomtomyoung.github.io/dictionary/">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="/altchan-pages/assets/cat.png">
@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="/altchan-pages/assets/dictionary.css">
   <link rel="stylesheet" href="/altchan.css">
   <script src="/altchan-pages/assets/dictionary.js" defer></script>
+<style>.theme-tofu{--tab:#135d78;--sheet:#e2f4fa}.theme-animals{--tab:#844417;--sheet:#fff0da}.shelf.theme-animals h2 img,.shelf.theme-tofu h2 img{image-rendering:auto}@media(min-width:940px){.shelves{grid-template-columns:repeat(6,1fr);gap:8px}.shelves a{padding:10px 8px}.shelves a strong{font-size:.94rem}}</style>
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -40,15 +41,16 @@
 <main id="main" class="wrap library dictionary">
 <div class="crumb"><a href="/library/">資料室</a>　/　総索引</div>
 <h1>アルゴリズム辞典</h1>
-<p>ペン先を少し動かすと、どの画素が塗られるのか。回転する敵のどこに当たったのか。制作中に出会った計算を、入力と結果が追える例で解説します。</p>
-<nav class="shelves" aria-label="分野別の索引"><a href="#penlab" class="theme-penlab"><strong>PenLab</strong><span>66項目</span></a><a href="#vector" class="theme-vector"><strong>vector</strong><span>169項目</span></a><a href="#pinball" class="theme-pinball"><strong>Pinball</strong><span>21項目</span></a><a href="#shoot" class="theme-shoot"><strong>シューティング</strong><span>20項目</span></a></nav>
+<p>豆腐はどこで千切れるのか。撫でた猫が寝転ぶのはいつか。回転する敵のどこに当たったのか。制作中に出会った計算を、入力と結果が追える例で解説します。</p>
+<nav class="shelves" aria-label="分野別の索引"><a href="#penlab" class="theme-penlab"><strong>PenLab</strong><span>66項目</span></a><a href="#vector" class="theme-vector"><strong>vector</strong><span>169項目</span></a><a href="#pinball" class="theme-pinball"><strong>Pinball</strong><span>21項目</span></a><a href="#shoot" class="theme-shoot"><strong>シューティング</strong><span>20項目</span></a><a href="#tofu" class="theme-tofu"><strong>豆腐・食材</strong><span>22項目</span></a>
+<a href="#animals" class="theme-animals"><strong>動物</strong><span>19項目</span></a></nav>
 <div class="finder" role="search" hidden>
 <label for="lookup">辞典を検索</label>
-<div class="query"><input type="search" id="lookup" placeholder="例　筆圧、ベジェ、反射" autocomplete="off"><button class="tiny-button" type="button">クリア</button></div>
+<div class="query"><input type="search" id="lookup" placeholder="例　筆圧、反射、豆腐、寝返り" autocomplete="off"><button class="tiny-button" type="button">クリア</button></div>
 <small>項目名・説明・関数名をスペース区切りで絞り込めます。</small>
 <div class="searchline"><output aria-live="polite" for="lookup"></output><button type="button" class="tiny-button" id="examples">実験だけを表示</button></div>
 </div>
-<noscript>全276項目を分野順に掲載しています。ブラウザーのページ内検索も使えます。</noscript>
+<noscript>全317項目を分野順に掲載しています。ブラウザーのページ内検索も使えます。</noscript>
 <div id="index-list">
 <section class="shelf theme-penlab" id="penlab" data-tags="ペンラボ イラスト ペイント"><h2><img src="/altchan-pages/assets/palm.png" width="38" height="38" alt="">PenLab<small>9章・66項目</small></h2><p>斜線の一画素から、絵の具のにじみ、描き直しの履歴まで。ペン22方式、ブラシ14方式、Undo・Redo 30方式を収録。</p>
 <nav class="groups" aria-label="PenLab の章一覧"><a href="#penlab-1">ペンの画素と輪郭</a><a href="#penlab-2">ペン入力と手ぶれ補正</a><a href="#penlab-3">ペンの曲線と編集</a><a href="#penlab-4">筆先とスタンプ</a><a href="#penlab-5">紙と絵の具の表現</a><a href="#penlab-6">履歴の基本と操作単位</a><a href="#penlab-7">画像の履歴と再生</a><a href="#penlab-8">履歴の分岐・統合と共同編集</a><a href="#penlab-9">部分編集と履歴の保存</a></nav>
@@ -504,6 +506,62 @@
 </div>
 </section>
 <a class="totop" href="#main">↑ 辞典の先頭へ</a></section>
+<section class="shelf theme-tofu" id="tofu" data-tags="豆腐 ぷるぷる 物理演算 食材 tofu"><h2><img src="/physics/tofu/silk.webp" width="44" height="38" alt="">豆腐の物理演算<small>4章・22項目</small></h2>
+ <p>絹ごしと木綿をつまみ、包丁で切って、切れ端を一つずつ持ち上げます。プリン、こんにゃく、ところてん、スライム、生卵も試せます。</p><div class="pair"><a class="old-button" href="/physics/tofu/">▶ 実験を開く</a><a class="go" href="/dictionary/tofu/">解説一覧</a><a class="go" href="/physics/tofu/source.html">ソース全文</a></div>
+ <nav class="groups" aria-label="豆腐の物理演算の章"><a href="#tofu-1">豆腐の形と揺れ</a><a href="#tofu-2">箸でつまむ、崩れる、千切れる</a><a href="#tofu-3">包丁と切り口</a><a href="#tofu-4">形の違いと描画</a></nav>
+ <section class="slice" id="tofu-1"><h3><a href="/dictionary/tofu/#step"><small>01</small> 豆腐の形と揺れ</a><a href="#tofu" aria-label="豆腐の物理演算の先頭へ">↑</a></h3><div class="cards">
+ <a class="term" data-tags="step frame step 時間積分 スロー ui.js 実験" href="/dictionary/tofu/#step"><strong>固定時間刻み<small>実験</small></strong><span>画面が遅れても、揺れの速さを保つ。</span></a>
+<a class="term" data-tags="lattice idx 質点 配列 セル physics.js " href="/dictionary/tofu/#lattice"><strong>432点の立体格子</strong><span>豆腐のどこに重さを置くか。</span></a>
+<a class="term" data-tags="distance distances PBD バネ ばね 剛性 physics.js 実験" href="/dictionary/tofu/#distance"><strong>距離拘束と位置補正<small>実験</small></strong><span>伸びすぎた辺を両端から戻す。</span></a>
+<a class="term" data-tags="volume volume 行列式 外積 ヤコビアン physics.js " href="/dictionary/tofu/#volume"><strong>体積拘束とスカラー三重積</strong><span>押したところの横が膨らむ理由。</span></a>
+<a class="term" data-tags="floor floor step 摩擦 落下 法線 physics.js 実験" href="/dictionary/tofu/#floor"><strong>皿の高さと接触摩擦<small>実験</small></strong><span>皿の外側で滑りが止まる仕組み。</span></a></div></section>
+<section class="slice" id="tofu-2"><h3><a href="/dictionary/tofu/#grip"><small>02</small> 箸でつまむ、崩れる、千切れる</a><a href="#tofu" aria-label="豆腐の物理演算の先頭へ">↑</a></h3><div class="cards">
+ <a class="term" data-tags="grip startGrip nearest ガウス重み fracture.js 実験" href="/dictionary/tofu/#grip"><strong>箸先の接触範囲<small>実験</small></strong><span>つまんだ一切れだけに力を伝える。</span></a>
+<a class="term" data-tags="slip updateGrip cap slip 圧力 接触面積 fracture.js " href="/dictionary/tofu/#slip"><strong>摩擦の上限と滑り落ち</strong><span>挟む力が弱いと持ち上がらない。</span></a>
+<a class="term" data-tags="crush updateGrip crush compress 圧縮 強度 fracture.js 実験" href="/dictionary/tofu/#crush"><strong>圧壊の蓄積<small>実験</small></strong><span>強く挟むと、箸先から崩れる。</span></a>
+<a class="term" data-tags="tear updateGrip damage tension 荷重 疲労 fracture.js 実験" href="/dictionary/tofu/#tear"><strong>自重による引張破断<small>実験</small></strong><span>持ち上げたまま待つと、どこで千切れるか。</span></a>
+<a class="term" data-tags="pieces split partition 幅優先探索 Voronoi ボロノイ 圧壊 破断 fracture.js " href="/dictionary/tofu/#pieces"><strong>破片の種と連結成分</strong><span>同じ豆腐が、粒にも大きな塊にもなる。</span></a>
+<a class="term" data-tags="collide contactList collide 空間ハッシュ バケット 近傍 fracture.js " href="/dictionary/tofu/#collide"><strong>空間分割と破片の衝突</strong><span>離れた破片同士の計算を省く。</span></a></div></section>
+<section class="slice" id="tofu-3"><h3><a href="/dictionary/tofu/#plane"><small>03</small> 包丁と切り口</a><a href="#tofu" aria-label="豆腐の物理演算の先頭へ">↑</a></h3><div class="cards">
+ <a class="term" data-tags="plane previewBlade 法線 内積 射影 逆投影 cut.js " href="/dictionary/tofu/#plane"><strong>ドラッグから切断面を求める</strong><span>斜めに引いた線を、奥行きのある刃にする。</span></a>
+<a class="term" data-tags="clip clipSolid vLerp 線形補間 符号付き距離 クリッピング cut.js 実験" href="/dictionary/tofu/#clip"><strong>平面で多面体を切る<small>実験</small></strong><span>格子の中を通る切り口も作れる理由。</span></a>
+<a class="term" data-tags="rim clipSolid showSeams atan2 外積 断面 頂点順 cut.js " href="/dictionary/tofu/#rim"><strong>切り口の輪郭と面の向き</strong><span>切り口の穴を、両側から塞ぐ。</span></a>
+<a class="term" data-tags="owner executeBlade partition owner tags 分離 再帰 断面 cut.js " href="/dictionary/tofu/#owner"><strong>切り分けと質点の再割り当て</strong><span>薄い一片にも、持ち上げるための点を残す。</span></a>
+<a class="term" data-tags="undo rememberCut undoCut スナップショット 履歴 cut.js " href="/dictionary/tofu/#undo"><strong>切断前の状態を復元する</strong><span>形と速度を一緒に戻す。</span></a></div></section>
+<section class="slice" id="tofu-4"><h3><a href="/dictionary/tofu/#mold"><small>04</small> 形の違いと描画</a><a href="#tofu" aria-label="豆腐の物理演算の先頭へ">↑</a></h3><div class="cards">
+ <a class="term" data-tags="mold mold setShape adjustSolids こんにゃく プリン スライム 粘性 materials.js " href="/dictionary/tofu/#mold"><strong>プリンとスライムの成形</strong><span>四角い格子から丸い断面を作る。</span></a>
+<a class="term" data-tags="rods rodLink rodConstraints splitRod ところてん 連鎖 free.js " href="/dictionary/tofu/#rods"><strong>ところてんの曲げ拘束</strong><span>糸の長さと曲がりにくさを分ける。</span></a>
+<a class="term" data-tags="yolk fingersFree openYolk 黄身 生卵 膜 圧力 free.js 実験" href="/dictionary/tofu/#yolk"><strong>黄身の膜が破れる条件<small>実験</small></strong><span>生卵で力35と52を比べる。</span></a>
+<a class="term" data-tags="liquid fluidLayer freeCollide メタボール 密度 白身 黄身 液体 free.js 実験" href="/dictionary/tofu/#liquid"><strong>液体の粒子と輪郭<small>実験</small></strong><span>粒々の白身が、一続きに見える理由。</span></a>
+<a class="term" data-tags="surface spline bind Bスプライン 重み 表面補間 surface.js " href="/dictionary/tofu/#surface"><strong>二次スプラインで表面をつなぐ</strong><span>少ない点から滑らかな豆腐を描く。</span></a>
+<a class="term" data-tags="depth drawTriangles pick Zバッファ 重心座標 逆投影 選択 surface.js " href="/dictionary/tofu/#depth"><strong>奥行きバッファと一切れの選択</strong><span>手前に見える一切れを正しくつまむ。</span></a></div></section>
+ <a class="totop" href="#main">↑ 辞典の先頭へ</a></section>
+<section class="shelf theme-animals" id="animals" data-tags="動物 物理演算 ペット animals"><h2><img src="/physics/animals/hamster.webp" width="44" height="38" alt="">動物の物理演算<small>3章・19項目</small></h2>
+ <p>ハムスター、猫、ポメラニアンの頭や背中を撫でてみましょう。ころんと寝転んだら、お腹を横に撫でてみてください。</p><div class="pair"><a class="old-button" href="/physics/animals/">▶ 実験を開く</a><a class="go" href="/dictionary/animals/">解説一覧</a><a class="go" href="/physics/animals/source.html">ソース全文</a></div>
+ <nav class="groups" aria-label="動物の物理演算の章"><a href="#animals-1">触れた場所と力の伝わり方</a><a href="#animals-2">視線と表情</a><a href="#animals-3">寝返りとお腹</a></nav>
+ <section class="slice" id="animals-1"><h3><a href="/dictionary/animals/#gesture"><small>01</small> 触れた場所と力の伝わり方</a><a href="#animals" aria-label="動物の物理演算の先頭へ">↑</a></h3><div class="cards">
+ <a class="term" data-tags="gesture Gesture.move スワイプ 入力 タッチ interaction.js 実験" href="/dictionary/animals/#gesture"><strong>タップ、撫でる、持ち上げる<small>実験</small></strong><span>最初の移動方向で操作を決める。</span></a>
+<a class="term" data-tags="hit Surface.hit pick ヒットテスト 透過 座標 surface.js " href="/dictionary/animals/#hit"><strong>動く体の当たり判定</strong><span>毛の外側や、足の下に隠れたお腹を除く。</span></a>
+<a class="term" data-tags="stroke Gesture.move Petting.stroke 分割 サンプリング interaction.js " href="/dictionary/animals/#stroke"><strong>撫でた距離の積算</strong><span>速いドラッグでも途中の毛に触れる。</span></a>
+<a class="term" data-tags="spring Spring.move ばね ダンパー 角振動数 速度 body.js 実験" href="/dictionary/animals/#spring"><strong>減衰ばねで追従する関節<small>実験</small></strong><span>目、耳、手足の動きに時間差をつける。</span></a>
+<a class="term" data-tags="volume Volume.update ラプラシアン 拡散 格子 バネ body.js " href="/dictionary/animals/#volume"><strong>1,540点で伝える変形</strong><span>押した点の周りも遅れて動く。</span></a>
+<a class="term" data-tags="support Animal.step squeeze ready grip 丸箸 rodPose 力 body.js 実験" href="/dictionary/animals/#support"><strong>丸い箸と持ち上げの順序<small>実験</small></strong><span>箸が近づき、支えてから浮く。</span></a>
+<a class="term" data-tags="pet Petting.stroke Petting.step localPoint 頭 背中 撫でる interaction.js " href="/dictionary/animals/#pet"><strong>頭と背中の撫で分け</strong><span>指の場所に合わせて顔と背筋を動かす。</span></a></div></section>
+<section class="slice" id="animals-2"><h3><a href="/dictionary/animals/#gaze"><small>02</small> 視線と表情</a><a href="#animals" aria-label="動物の物理演算の先頭へ">↑</a></h3><div class="cards">
+ <a class="term" data-tags="gaze Gaze.step 視線 カメラ 目線 時間配分 interaction.js 実験" href="/dictionary/animals/#gaze"><strong>カメラ目線8割、よそ見2割<small>実験</small></strong><span>視線の行き先と首の追従を分ける。</span></a>
+<a class="term" data-tags="ears Reaction.step flick pulse 耳 ピクッ reaction.js " href="/dictionary/animals/#ears"><strong>耳の動きを時間差で作る</strong><span>触れた側が先に動く理由。</span></a>
+<a class="term" data-tags="lids Face.drawEyes 瞬き まばたき 補間 毛並み face.js " href="/dictionary/animals/#lids"><strong>まぶたの開閉と瞳の位置</strong><span>顔全体を縮めずに目を閉じる。</span></a></div></section>
+<section class="slice" id="animals-3"><h3><a href="/dictionary/animals/#roll"><small>03</small> 寝返りとお腹</a><a href="#animals" aria-label="動物の物理演算の先頭へ">↑</a></h3><div class="cards">
+ <a class="term" data-tags="roll Recline.stroke Recline.rise 寝転ぶ 寝返り ころん recline.js 実験" href="/dictionary/animals/#roll"><strong>寝転ぶ条件と起き上がり<small>実験</small></strong><span>何回撫でるところんと横になるか。</span></a>
+<a class="term" data-tags="phase Recline.step smoothstep 胴体 関節 予備動作 recline.js 実験" href="/dictionary/animals/#phase"><strong>肩、腰、足の時間差<small>実験</small></strong><span>寝返りで体の全部を一度に回さない。</span></a>
+<a class="term" data-tags="skin fitSkin bend flex Thin Plate Spline TPS 連立方程式 ガウス・ジョルダン法 recline.js " href="/dictionary/animals/#skin"><strong>薄板スプラインと姿勢の対応</strong><span>座った姿と横向きの同じ場所を結ぶ。</span></a>
+<a class="term" data-tags="belly onBelly abdomen 楕円 お腹 腹部 belly.js 実験" href="/dictionary/animals/#belly"><strong>横になったお腹の判定<small>実験</small></strong><span>前足と後ろ足の間だけを区別する。</span></a>
+<a class="term" data-tags="release Belly.stroke Belly.step feel 時間 減衰 余韻 belly.js 実験" href="/dictionary/animals/#release"><strong>手を止めた後の余韻<small>実験</small></strong><span>指を置いたままでも反応が収まる。</span></a>
+<a class="term" data-tags="hamster Belly.step SideFace.update ハムスター 指先 胸元 belly.js " href="/dictionary/animals/#hamster"><strong>ハムスターが前足を寄せる</strong><span>片方が先に動き、後からもう片方が合う。</span></a>
+<a class="term" data-tags="cat Belly.step pump 猫 ふみふみ 開眼 belly.js 実験" href="/dictionary/animals/#cat"><strong>猫が目を開いて前足を伸ばす<small>実験</small></strong><span>両方を伸ばした後に、交互に曲げる。</span></a>
+<a class="term" data-tags="pom Belly.pose turn ポメラニアン 片足 belly.js " href="/dictionary/animals/#pom"><strong>ポメラニアンが顔を傾ける</strong><span>肩の回転に遅れて片足を伸ばす。</span></a>
+<a class="term" data-tags="arm Foreleg.update 回転合成 UV 前足 毛 影 belly.js " href="/dictionary/animals/#arm"><strong>肘と手首の別々の回転</strong><span>前足を上げた下に胸の毛が見える仕組み。</span></a></div></section>
+ <a class="totop" href="#main">↑ 辞典の先頭へ</a></section>
 </div><p><a href="/library/#tech">技術室の読み物へ</a>　/　<a href="/world/">設定資料室へ</a></p>
 </main>
 <div class="stamp-line">
@@ -512,7 +570,7 @@
     <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
   <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
-  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+  <span>サイト更新日　<time datetime="2026-12-24">2026年12月24日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
