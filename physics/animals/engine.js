@@ -96,7 +96,7 @@ class Volume{
 class Animal{
   constructor(key){
     this.key=key;this.m=profiles[key];this.volume=new Volume(this.m);this.pet=new Petting();this.rest=new Recline(key);this.gaze=new Gaze(key);this.rx=new Reaction(key);this.rx.prepare(this);
-    this.level=new Spring(this.m.cz);this.preferred=this.m.cz;this.force=52;this.hard=this.m.hard;this.damp=this.m.damp;this.g=1;
+    this.meal=new Meal(this);this.level=new Spring(this.m.cz);this.preferred=this.m.cz;this.force=52;this.hard=this.m.hard;this.damp=this.m.damp;this.g=1;
     this.time=0;this.hand=false;this.action='idle';this.hover=false;this.hoverX=0;
     this.limit=5;this.side=3.64;this.touch=[0,1,3];this.ax=this.az=0;
     for(const n of ['x','height','pitch','sway','roll','squeeze','active','pivot','press','ear','paw','angle','bob'])this[n]=new Spring();
@@ -395,7 +395,7 @@ class Reaction {
     this.sniff.move((.7*sin(39*t)+.42*sin(26*t+1.6))*sniff*(ham?.111:dog?.033:.026),54,.76);
     this.whisker.move((.05+sniff)*sin(22*t)+breathe*.065,28,.83);
     const wag=dog?(max(animated,raised*.63,interest*.63,comfort*(.81+spine*.19)))*(back?1.0:.91):0;
-    this.tail.move(dog?wag*(.227*sin(t*13.8)+.050*sin(7.1*t)-.113):
+    this.tail.move(dog?max(wag,b.meal.watch*.81)*(.227*sin(t*13.8)+.050*sin(7.1*t)-.113):
       cat?(.15*sin(5.74*t)*max(animated,comfort)-.12*comfort-.13*respond-.082*raised+.019*sin(2*t)):0,
       dog?23:15,.61);
     if(t>this.blinkAt+.33)this.blinkAt=t+(cat?3.2:dog?2.85:5.6)+1.1*sin(t*3.7)**2;
@@ -412,13 +412,15 @@ class Reaction {
     const quiet=smooth((age-.31)/.62)*comfort;
     const settleEye=cat?.995:dog?.24:.67;
     this.lids=sat(max(this.lids,quiet*(ham?.52:dog?.71*head:.88),b.rest.prep*settleEye));
+    b.meal.step(b,this);
     this.prepare(b);
   }
   prepare(b){
     const m=b.m;
     this.pivot=(m.face[0]-m.mid)/m.scale;
     this.neck=b.key==='hamster'?4.9:5.51;
-    const a=this.turn.x,r=this.tilt.x,h=this.nod.x*.185;
+    const f=b.meal,w=1-(f?.watch||0);
+    const a=this.turn.x*w+(f?.turn||0),r=this.tilt.x*w+(f?.roll||0),h=(this.nod.x*w+(f?.dip||0))*.185;
     this.ca=cos(a);this.sa=sin(a);this.cr=cos(r);this.sr=sin(r);this.ch=cos(h);this.sh=sin(h);
     this.st=sin(this.tail.x);this.ct=cos(this.tail.x);
   }
@@ -1236,6 +1238,13 @@ function pose(b,pt){
     x+=pt.headW*(R-u+m.turn.x*.96+(b.key==='cat'?.22:.073)*snuggle*pet.side.x);
     y+=pt.headW*(C*forward-S*up+.46*m.reach.x);
     z+=pt.headW*(S*forward+C*up+.65*m.nod.x);
+    const food=b.meal;
+    if(food.watch){
+      x+=pt.headW*(food.turn-m.turn.x*food.watch)*.96;
+      y+=pt.headW*(.31*food.take*food.watch-.46*m.reach.x*food.watch);
+      z+=pt.headW*(food.dip-m.nod.x*food.watch)*.65;
+      if(b.key!=='pom')z-=pt.muzzle*smooth((pt.v-food.spec.lip[1]+4)/22)*food.mouth*.138;
+    }
     z+=pt.nose*m.sniff.x+pt.muzzle*.029*m.whisker.x;
     x-=pt.nose*m.sniff.x*.5;
     y+=pt.nose*m.sniff.x*.25;
@@ -1497,13 +1506,300 @@ class Painter{
     }else{
       f.update();f.raster(this.data,u,x0,y0);
     }
+    const food=b.meal;
+    if(food.active&&b.key==='hamster'&&(food.paw||food.pawR)){
+      if(!this.paws)this.paws=new PicnicPaws(this.atlas,this.off);
+      this.paws.coat(b,this.data,u,x0,y0);
+    }
     this.ctx.putImageData(this.data,0,0);
     shade(p,b);
     const rods=[rodPose(b,false),rodPose(b,true)];
     if(!b.hand)rod(p,rods[0],b);
     p.drawImage(this.off,x0,y0,W/u,H/u);
+    if(food.active&&(!b.rest.dial||food.drag))showMeal(p,b,this.paws);
     if(wire)f.grid(p);
     if(!b.hand)rod(p,rods[1],b);
+  }
+}
+
+// ── feed.js ──
+// 開始時刻と一口の長さ。まとまって動く区間の間に休みを置く。
+const portions={
+  hamster:{name:'にんじん',lip:[285,398],length:.148,beats:[0,.18,.35,.54,.93,1.10,1.28,1.46,1.93,2.11,2.28,2.48,2.67,3.04,3.25]},
+  cat:{name:'ペースト',lip:[253,380],length:.235,beats:[0,.27,.53,.79,1.36,1.63,1.91,2.44,2.72,3.02]},
+  pom:{name:'スイカ',lip:[282,354],length:.34,beats:[0,.43,.91,1.52,1.94,2.52,2.98]}
+};
+class Meal{
+  constructor(b){
+    this.spec=portions[b.key];
+    this.lip=vertex(b,...this.spec.lip);this.lip.Y0=this.lip.Y;
+    this.lane=new Spring();this.look=new Spring();this.angle=new Spring();this.clear();
+  }
+  clear(){
+    this.drop=false;this.mode='idle';this.drag=false;this.near=false;this.t=this.wait=0;
+    this.bites=this.gone=this.heldFor=this.mouth=this.pull=this.lick=0;
+    this.clean=this.take=this.dip=this.turn=this.roll=this.watch=this.after=0;
+    this.x=this.y=this.paw=this.pawR=this.grab=this.change=0;
+    this.lane.x=this.lane.v=this.look.x=this.look.v=this.angle.x=this.angle.v=0;
+  }
+  get active(){return this.mode!=='idle'}
+  begin(b,point=null){
+    this.clear();b.pet.leave();b.aim(null);b.rest.rise(b);
+    if(b.held)b.release();
+    this.mode='ready';this.drag=!!point;
+    if(point)this.point(b,...point);
+  }
+  point(b,x,y,margin=1.26){
+    this.x=x;this.y=y;
+    pose(b,this.lip);
+    const dx=x-this.lip.X,dy=y-this.lip.Y;
+    const d=Math.hypot(dx,dy);
+    // 入口より出口を広くして、指先のぶれや顎の動きによる出入りを抑える。
+    this.near=d<margin+(this.near?.48:0);
+  }
+  release(b,cancel=false){
+    if(!this.drag)return;
+    this.drag=false;
+    if(cancel||!this.near){this.clear();return}
+    this.wait=max(.74,this.wait);
+    this.drop=true;
+  }
+  step(b,r){
+    if(!this.active)return;
+    const ham=b.key==='hamster',cat=b.key==='cat',dog=b.key==='pom';
+    if(this.mode==='ready'){
+      if(b.rest.dial>0||b.height.x>.08||b.active.x>.1)return;
+      this.mode='offer';
+    }
+    const {length,beats}=this.spec,end=beats.at(-1)+length;
+    const loose=this.drag&&!this.near;
+    this.wait+=dt;
+    this.heldFor=loose?0:this.heldFor+dt;
+    if(this.mode==='offer'&&!loose&&(this.drag||this.drop?this.heldFor>=(ham?.44:.12):this.wait>=.74)){
+      this.mode='eat';this.t=0;
+    }
+    // 指から受け取ったにんじんは前足で保持する。ほかの餌は離すと食事が止まる。
+    const present=!loose||(ham&&this.grab===1);
+    if(this.mode==='eat'&&present)this.t+=dt;
+    if(this.t>end){this.mode='finish';this.drag=false;this.after+=dt}
+    if(this.after>.97){this.clear();return}
+    const t=this.t,a=this.after;
+    this.watch=smooth(this.wait/.24)*(1-smooth((a-.39)/.52));
+    this.take=this.mode==='offer'?smooth((this.wait-.09)/.65):1;
+    this.grab=ham?(this.drag||this.drop?smooth(this.heldFor/.44):smooth((this.wait-.18)/.48)):0;
+    if(ham&&this.grab===1)this.drag=false;
+    const u=this.look.move(this.drag?clip((this.x-b.x.x+1.3)/4,-1,1):.66*(1-this.take),18,.92);
+    const touch=this.angle.move(present?1:0,33,.9);
+    const i=max(0,beats.findLastIndex(s=>s<=t)),z=sat((t-beats[i])/length);
+    const close=smooth((z-(cat?.49:.31))/(cat?.45:.43));
+    const bite=pulse(z,.32,.04,.5)*touch;
+    this.bites=i+(z>=.74?1:0);
+    this.gone=this.mode==='finish'?1:(i+close)/beats.length;
+    this.pull=cat?(pulse(t-1.01,.14,.055,.16)+pulse(t-2.14,.12,.04,.14)):0;
+    this.change=ham?pulse(t-.68,.10,.04,.11)+pulse(t-1.60,.12,.05,.14)+pulse(t-2.82,.09,.03,.10):0;
+    const rest=dog?pulse(t-1.23,.115,.02,.155)+pulse(t-2.26,.12,.02,.118):0;
+    const hold=ham?this.grab:0;
+    this.paw=ham?smooth(hold/.89)*(1-smooth((a-.11)/.43)):0;
+    this.pawR=ham?smooth((hold-.12)/.88)*(1-smooth((a-.17)/.47)):0;
+    const last=pulse(a-.04,.16,.035,.22);
+    this.mouth=bite;this.lick=cat?pulse(z,.40,.115,.44)*touch:0;
+    this.clean=ham?0:last;
+    const lane=dog?this.lane.move(-.131*cos(i*2.52)*smooth(this.take),18,.87):0;
+    this.dip=this.watch*(-this.take*(cat?.48:dog?.28:.15)*touch+
+      (cat?.26:dog?.14:.07)*(this.pull+rest+last)+.075*sin(8*t)*bite);
+    this.roll=this.watch*(dog?lane:cat?-.12*this.pull+.02*sin(t*4.1):.038*sin(t*5.1));
+    this.turn=this.watch*(u*.30+lane*.85-.093*this.pull);
+    r.glanceX=mix(r.glanceX,u*.88+lane*2,this.watch);
+    r.glanceY=mix(r.glanceY,-.89+.66*last,this.watch);
+    r.lids=max(r.lids,this.watch*((cat?.31:ham?.08:.035)+(cat?.16:.07)*bite+.19*last));
+    if(dog)r.jaw.x=max(r.jaw.x,.70*bite)*(1-smooth(last/.16));
+    if(ham){
+      r.whisker.x=mix(r.whisker.x,1.18*bite,this.watch);r.sniff.x=mix(r.sniff.x,.063*sin(t*39),bite);
+    }
+
+  }
+  // 変形後の口元を求め、受け渡す直前に餌の先端を合わせる。
+  contact(b){
+    pose(b,this.lip);
+    const mx=this.lip.X,my=this.lip.Y;
+    const cat=b.key==='cat',dog=b.key==='pom',ham=b.key==='hamster';
+    const rest=this.pull,loose=this.drag&&!(ham&&this.grab===1);
+    const alpha=loose?(this.near?.83:0):this.take;
+    let x=mx+(cat?.095:0)+rest*.3;
+    let y=my+(cat?.34:dog?.035:-.02)+rest*.38;
+    if(ham){x+=.059*sin(this.t*6)+.038*this.change;y+=this.change*.26-.036*this.mouth}
+    if(dog)y-=.13*this.mouth;
+    if(loose){
+      x=mix(this.x,x,alpha);y=mix(this.y,y,alpha);
+    }else{
+      x+=3.65*(1-alpha);y+=4.45*(1-alpha)**1.5;
+    }
+    return {mx,my,x,y,alpha:loose?1:smooth(this.wait/.18)};
+  }
+}
+
+// ── food.js ──
+// 餌の形は先端を原点として描く。ひと口の進み具合に応じて輪郭を削る。
+function gradient(p,x0,y0,x1,y1,colors){
+  const g=p.createLinearGradient(x0,y0,x1,y1);
+  colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g;
+}
+function spot(p,x,y,rx,ry,color){
+  p.fillStyle=color;p.beginPath();p.ellipse(x,y,rx,ry,0,0,2*Math.PI);p.fill();
+}
+function foodShadow(p,x,y,rx,ry,opacity){
+  p.save();p.translate(x,y);p.scale(rx,ry);
+  const g=p.createRadialGradient(0,0,0,0,0,1);
+  g.addColorStop(0,'rgba(47,16,6,'+opacity+')');g.addColorStop(1,'rgba(47,16,6,0)');
+  spot(p,0,0,1,1,g);p.restore();
+}
+function carrot(p,f){
+  const len=1-f.gone;
+  if(len<=0)return;
+  p.save();
+  const angle=.34*sin(f.t*4.2)+.42*f.change-.44*(1-f.take);
+  p.rotate(angle);
+  p.scale(.52+.48*Math.sqrt(len),.2+.8*len);
+  p.globalAlpha*=smooth(len*9);
+  p.beginPath();p.moveTo(-.47,.11);
+  for(let i=0;i<=19;i++)p.lineTo(-.47+i*.043,.03+.021*sin(i*1.3+f.bites*2.1)+.012*cos(i*4.7));
+  p.lineTo(.5,.18);p.lineTo(.48,1.25);p.lineTo(.35,1.57);p.lineTo(-.26,1.58);
+  p.lineTo(-.48,1.36);p.closePath();
+  p.fillStyle=gradient(p,-.47,.4,.49,.4,['#ca5114','#f88519','#ffab32','#fc8718','#e3670b','#a9430b']);p.fill();
+  p.clip();
+  p.fillStyle=gradient(p,0,.01,0,1.6,['#7430108c','#ff970600','#ffe47700','#98360f99']);p.fillRect(-.5,-.1,1,1.8);
+  for(let i=0;i<45;i++){
+    const x=.39*sin(i*48.34),y=i*.036;
+    spot(p,x,y,.013+.11*sin(i*22.78)**2,.008,i%2?'#803c1135':'#fff8ae5b');
+  }
+  p.restore();
+}
+function paste(p,f){
+  const a=smooth(f.after/.47);if(a>=1)return;
+  p.save();p.translate(a*2.44,a*3.17);p.globalAlpha*=1-a;
+  p.rotate(-.42-.055*sin(4.4*f.t));
+  // 袋の開口部と、舐めるたびに押し出される小さな山。
+  const bulge=.16*(1-f.gone)+.08*(1-f.lick);
+  if(f.gone<1){
+    const g=gradient(p,-.28,0,.27,0,['#9e5842','#edaf8a','#fbd7b5','#dfa27e','#98513a']);
+    spot(p,0,.12,.238,.11+bulge,g);spot(p,-.056,.036-bulge*.6,.066,.031,'#fff3ddad');
+  }
+  const start=.18,end=3.38;
+  p.beginPath();p.moveTo(-.33,start);p.lineTo(.32,start-.051);p.lineTo(.50,end);p.lineTo(-.50,end);p.closePath();
+  p.fillStyle=gradient(p,-.47,0,.52,0,['#225267','#4189a1','#8fc5d2','#b9e1e4','#65afc7','#236984','#144257']);p.fill();
+  p.clip();
+  p.fillStyle='#fffcf1cb';p.fillRect(-.52,.32,1.04,.105);p.fillRect(-.52,2.90,1.04,.07);
+  p.fillStyle='#1b506999';p.fillRect(-.5,3.13,1,.25);
+  for(let i=0;i<17;i++)p.fillRect(i*.06-.49,3.11,.022,.26);
+  p.fillStyle='#ffe9b9';spot(p,-.01,1.37,.223,.142,'#fff7de');
+  p.beginPath();p.moveTo(.145,1.37);p.lineTo(.295,1.24);p.lineTo(.295,1.50);p.fill();
+  spot(p,-.118,1.34,.025,.025,'#30627a');
+  for(let i=0;i<3;i++)spot(p,.1*sin(i*3.8),1.84+i*.225,.046,.046,'#fff7dfdb');
+  p.fillStyle=gradient(p,0,.1,0,1.2,['#1a293967','#16324109']);p.fillRect(-.55,0,1.1,1.2);
+  p.restore();
+}
+function melon(p,f){
+  if(f.gone>=1)return;
+  const s=1-f.gone,h=1.72*(.14+.86*s),w=1.13*Math.sqrt(.16+.84*s);
+  p.save();p.rotate(.12*sin(f.t*3.7)-.055);p.translate(f.roll*1.98,-.08);
+  p.globalAlpha*=smooth(s*6);
+  function edge(i){
+    const x=i/32;
+    return .009*sin(54*x)+.008*sin(137*x)+.062*sin(8*x+7*f.gone)
+      +.12*(1-x*x)*smooth(f.gone*8)+.14*x*x;
+  }
+  p.beginPath();p.moveTo(-.77*w,edge(-32));
+  for(let i=-32;i<=32;i++)p.lineTo(w*i*.77/32,edge(i));
+  p.lineTo(w,h*.94);p.quadraticCurveTo(0,h*1.18,-w,h*.94);p.closePath();
+  p.fillStyle=gradient(p,-w,0,w,.2,['#b0292a','#f65550','#ff8575','#f96155','#d53434','#a32523']);p.fill();
+  p.clip();
+  p.fillStyle=gradient(p,0,0,0,h,['#620f19ac','#fe695600','#ffb79622','#ffceb59a']);p.fillRect(-w,-.2,2*w,h*1.3);
+  p.beginPath();p.moveTo(w*.73,edge(32));p.lineTo(w,h*.9);p.lineTo(w,h*1.1);p.lineTo(.74*w,h*1.06);p.lineTo(w*.59,.10);p.closePath();
+  p.fillStyle=gradient(p,.6*w,0,w,0,['#af25285e','#6008177d']);p.fill();
+  for(let i=-32;i<=32;i++)spot(p,w*i*.77/32,edge(i)+.027,.024,.017,'#ffd7bf70');
+  // 果肉に固定した細い繊維。乱数を毎フレーム引くと表面がちらつく。
+  for(let i=0;i<285;i++){
+    const x=sin(i*3157.55)*.95*w,y=(sin(i*47.7)*.6+.51)*1.84*s+.02;
+    spot(p,x,y,.012+.018*sin(35*i)**2,.01+.018*sin(53*i)**2,i%5===0?'#fff7d47c':i%2?'#8c202332':'#fff0d42b');
+  }
+  p.restore();
+}
+function lap(p,f,dog){
+  const q=f.clean||f.lick;if(q<.015)return;
+  const up=f.clean>0,h=up?(dog?-.68:-.51)*q:.49*q;
+  const w=(dog?.274:.223)*Math.sqrt(q);
+  p.save();p.rotate(up?(dog?.32:-.33)+.19*sin(f.after*10):-.21);
+  if(!dog)foodShadow(p,0,.024,.38*q,.115*q,.92);
+  p.beginPath();p.moveTo(-w*.79,.012);
+  p.bezierCurveTo(-w*1.15,h*.4,-w*.67,h,.15*w,h);
+  p.bezierCurveTo(w*.87,h*.95,w*1.24,h*.49,w*.76,0);
+  p.quadraticCurveTo(.02,.033,-w*.79,.012);
+  p.fillStyle=gradient(p,0,0,0,h,['#522524','#a45961','#cc7d7e','#d98c8a','#ab6366']);p.fill();
+  p.clip();spot(p,-.01,h*.49,.015,.12*q,'#70292035');spot(p,.072,h*.72,.049,.012,'#ffdfcf8c');p.restore();
+}
+// 元の前足の毛と指を肩から分離し、肘と指先の間をつなぐ。
+class PicnicPaws{
+  constructor(src,off){
+    this.src=src;
+    this.hands=[-1,1].map(side=>{
+      const canvas=off.cloneNode?off.cloneNode(false):new off.constructor(150,174);
+      canvas.width=150;canvas.height=174;
+      const ctx=canvas.getContext('2d'),img=ctx.createImageData(150,174);
+      const base=side<0?118:252;
+      for(let j=0;j<174;j++)for(let i=0;i<150;i++){
+        const x=i+base,y=j+489,u=(x+y*src.width)*4,n=(i+150*j)*4;
+        const mid=side<0?173+.44*j:352-.41*j;
+        const mask=smooth((64-abs(x-mid))/24)*smooth((j-10)/62)*smooth((side*(x-258)+6)/11);
+        img.data[n]=src.data[u];img.data[n+1]=src.data[u+1];img.data[n+2]=src.data[u+2];img.data[n+3]=src.data[u+3]*mask;
+      }
+      ctx.putImageData(img,0,0);return {canvas,base};
+    });
+  }
+  coat(b,out,u,x0,y0){
+    // 前足の下に隠れていた胴の毛を近傍から補い、足が残らないようにする。
+    const {width:W,data}=out,m=b.m,src=this.src;
+    const left=Math.floor((b.x.x-x0-4.1)*u),top=Math.floor((-y0-1.0)*u);
+    for(let j=top;j<min(out.height,top+3.3*u);j++)for(let i=left;i<left+5.3*u;i++){
+      const x=(i/u+x0-b.x.x)*m.scale+m.mid,y=(j/u+y0-1.58)*m.scale+m.floor;
+      const q=smooth((y-520)/78)*smooth((135-abs(x-258))/46)*max(b.meal.paw,b.meal.pawR);
+      if(!q)continue;
+      const n=4*(j*W+i),yy=471+(y-520)*.52;
+      const v=4*(Math.floor(272+(x-258)*.80)+src.width*Math.floor(yy));
+      const shade=1-.28*smooth((y-543)/92);
+      for(let c=0;c<3;c++)data[n+c]=mix(data[n+c],src.data[v+c]*shade,q);
+      data[n+3]=mix(data[n+3],255*smooth((639+5*sin(x*.022)-y)/10),q);
+    }
+  }
+  draw(p,b,x,y){
+    const f=b.meal;
+    for(let i=0;i<2;i++){
+      const t=i?f.pawR:f.paw;if(t<=0)continue;
+      const sign=i?1:-1,m=b.m,hand=this.hands[i];
+      const restX=b.x.x+((i?290:225)-m.mid)/m.scale,restY=1.34;
+      const tx=mix(restX,x+sign*(.46-.22*f.gone)+f.change*.07,t);
+      const ty=mix(restY,y+.83-.43*f.gone+sign*(.099+.13*sin(f.t*5.2))+.027*sin(f.t*34+sign),t);
+      // 肘が外へ開き、手首が内側に回る。餌を持ち替えるときは左右に時間差がつく。
+      const ex=mix(restX+sign*.82,x+sign*1.58,t),ey=mix(.12,.21,t);
+      const angle=Math.atan2(ty-ey,tx-ex)-Math.PI/2-sign*.36;
+      p.save();p.translate(tx,ty);p.rotate(angle);
+      p.globalAlpha*=smooth(t/.29);
+      const length=Math.hypot(tx-ex,ty-ey);
+      p.scale(1/71,(length+.54)/149);
+      foodShadow(p,0,-42,63,89,.37);
+      p.drawImage(hand.canvas,hand.base-(i?290:225),-149);p.restore();
+    }
+  }
+}
+function showMeal(p,b,paws){
+  const f=b.meal;if(f.mode==='ready'&&!f.drag)return;
+  const {mx,my,x,y,alpha}=f.contact(b),ham=b.key==='hamster',dog=b.key==='pom';
+  p.save();p.translate(x,y);p.globalAlpha=alpha;
+  if(f.gone<1)foodShadow(p,.05,ham?.62:.81,ham?.86:1.32,ham?1.24:1.65,.43);
+  if(ham)carrot(p,f);else if(dog)melon(p,f);else paste(p,f);
+  p.restore();
+  if(ham){if(paws)paws.draw(p,b,mix(mx,x,f.take**3),mix(my,y,f.take**3))}
+  else if(!f.drag||f.near){
+    p.save();p.translate(mx,my);p.rotate(b.rx.tilt.x+f.roll);lap(p,f,dog);p.restore();
   }
 }
 
@@ -1529,7 +1825,7 @@ function sync(){
   document.body.classList.toggle('handMode',b.hand);
   document.querySelector('h1').textContent=b.m.name+'の物理演算';
   document.querySelector('.roman').textContent=b.m.en+' PHYSICS';
-  stage.setAttribute('aria-label','皿の上の'+b.m.name+'。頭や背中を横や下に何度か撫でると寝転びます。寝転んだらお腹も撫でられます。タップで起こし、上にドラッグして持ち上げます。');
+  stage.setAttribute('aria-label','皿の上の'+b.m.name+'。頭や背中を横や下に何度か撫でると寝転びます。寝転んだらお腹も撫でられます。タップで起こし、上にドラッグして持ち上げます。「ごはん」を押すか、そこから口元にドラッグして餌をあげます。');
   for(let key of ['hard','damp','g','force']){
     $(key).value=key==='g'?Math.round(b.g*10):b[key];
     $(key+'Val').textContent=key==='g'?b.g.toFixed(1)+' G':b[key];
@@ -1540,14 +1836,24 @@ function sync(){
 }
 function state(){
   const b=animal;
+  const f=b.meal,feeding=f.active;
+  mark('feed',feeding);
+  const feedTitle=feeding?'やめる':'ごはん';
+  if($('feed').querySelector('span').textContent!==feedTitle)$('feed').querySelector('span').textContent=feedTitle;
+  $('feed').title=feeding?'餌やりをやめる':f.spec.name+'をあげる　ボタンから口元までドラッグもできます';
   const text=paused?'一時停止中　再生する':
+    f.mode==='ready'&&(b.engaged||b.rest.dial>0)?'座ってから食べます':
+    f.drag&&!f.near?'ごはんを口元へ　離すと取り消し':
+    (f.mode==='ready'||f.mode==='offer')?f.spec.name+'を口元へ':
+    f.mode==='finish'?'ごちそうさま':
+    feeding?f.spec.name+(b.key==='cat'?'を舐めています':'を食べています'):
     b.held&&!b.hand&&b.force<13?'挟む力を上げると、持ち上がります':
     b.rest.down?'お腹を横に撫でる　タップで起こす':
     ptr?.kind==='pet'&&!b.engaged?'そのまま何度か撫でると寝転びます':
     b.action==='demo'?'持ち上げたまま、撫でたりつついたりできます':
     ptr?.kind==='lift'?'左右に移動、離すと皿に戻ります':
-    b.hand?'横に撫でて寝かせる　上に引いて持ち上げる':
-    '横に撫でて寝かせる　上に引いてつまむ';
+    innerWidth<590?'横に撫でる　上に引く　ごはんを押すか口元へ':
+    '横に撫でて寝かせる　上に引いて持ち上げる　ごはんを押すか口元へドラッグ';
   const tag=hint.querySelector('span');
   if(tag.textContent!==text)tag.textContent=text;
   const txt=b.action==='demo'?'おろす':'持ち上げる';
@@ -1563,7 +1869,7 @@ function draw(){
 }
 function layout(){
   if(!view)return;
-  const w=innerWidth,h=innerHeight,narrow=w<=540&&h>=500;
+  state();const w=innerWidth,h=innerHeight,narrow=w<=540&&h>=500;
   const top=document.querySelector('header').getBoundingClientRect().bottom;
   const limit=hint.offsetHeight?hint.getBoundingClientRect().top:document.querySelector('.tray').getBoundingClientRect().top;
   const upper=h<500?10:min(102,max(46,h*.103));
@@ -1587,12 +1893,12 @@ function layout(){
 function advance(now){
   requestAnimationFrame(advance);
   if(paused||document.hidden){prev=now;return}
-  const active=ptr||animal.rest.moving||animal.time<animal.rx.wake||animal.engaged||animal.wave||abs(animal.active.v)>.001||animal.time-animal.tapped<1.55;
+  const active=ptr||animal.meal.active||animal.rest.moving||animal.time<animal.rx.wake||animal.engaged||animal.wave||abs(animal.active.v)>.001||animal.time-animal.tapped<1.55;
   if(now-drawn<(active?15:32))return;
   time+=prev?min(.095,(now-prev)*.001)*(slow?.25:1):dt;prev=drawn=now;
-  const lying=animal.rest.down;
+  const lying=animal.rest.down,mode=animal.meal.mode;
   while(time>=dt){time-=dt;animal.step()}
-  if(lying!==animal.rest.down)state();
+  if(lying!==animal.rest.down||mode!==animal.meal.mode)state();
   draw();
 }
 function detach(){
@@ -1606,7 +1912,7 @@ function stop(){
 }
 function choose(key,reset=false,defaults=false){
   const old=animal;
-  if(old)detach();
+  if(old){cancelMeal();detach()}
   animal=new Animal(key);
   if(old&&!defaults){
     animal.hand=old.hand;animal.force=old.force;animal.g=old.g;
@@ -1626,17 +1932,66 @@ function panel(show){
   if(show){$('panel').scrollTop=0;draw()}
 }
 function resume(){if(paused){paused=false;prev=0;sync()}}
-function togglePause(){if(ptr)stop();paused=!paused;prev=0;sync()}
+function togglePause(){if(offering)cancelMeal();if(ptr)stop();paused=!paused;prev=0;sync()}
 function tool(hand){if(animal.hand===hand)return;stop();animal.hand=hand;sync();draw()}
 function automatic(){
-  resume();detach();
+  resume();cancelMeal();detach();
   if(animal.held)animal.release();
   else animal.grip(0,true);
   state()
 }
 function pick(x,y){return view.surf.hit((x-cx)/unit,(y-cy)/unit)}
 function at(e){return pick(e.clientX,e.clientY)}
+// ボタンを押すと自動で口へ運ぶ。そこからドラッグした場合だけ、指先で餌を動かす。
+let offering=null;
+function cancelMeal(){
+  const id=offering?.id;
+  offering=null;
+  if(id!=null&&$('feed').hasPointerCapture(id))$('feed').releasePointerCapture(id);
+  if(animal?.meal.active){animal.meal.clear();state()}
+}
+function feedControls(){
+  const button=$('feed');
+  const toScene=e=>[(e.clientX-cx)/unit,(e.clientY-cy)/unit,max(1.24,29/unit)];
+  function oneMeal(){
+    if(ptr||offering)return;
+    resume();
+    if(animal.meal.active)cancelMeal();
+    else animal.meal.begin(animal);
+    state();
+  }
+  button.onclick=e=>{if(e.detail===0)oneMeal()};
+  button.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0||ptr||offering)return;
+    offering={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false};
+    button.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  };
+  button.onpointermove=e=>{
+    const o=offering;
+    if(o?.id!==e.pointerId)return;
+    if(!o.drag&&Math.hypot(e.clientX-o.x,e.clientY-o.y)>9){
+      resume();o.drag=true;animal.meal.begin(animal,toScene(e));
+    }
+    if(o.drag){animal.meal.point(animal,...toScene(e));state()}
+  };
+  button.onpointerup=e=>{
+    const o=offering;if(o?.id!==e.pointerId)return;
+    button.onpointermove(e);offering=null;
+    if(!o.drag)oneMeal();
+    else{
+      animal.meal.release(animal);
+      state();
+    }
+  };
+  button.onlostpointercapture=button.onpointercancel=e=>{
+    if(offering?.id===e.pointerId)cancelMeal();
+  };
+  window.addEventListener('blur',()=>{if(offering)cancelMeal()});
+}
+
 function bindUI(){
+  feedControls();
   for(const k of Object.keys(profiles))$(k).onclick=()=>choose(k);
   $('reset').onclick=()=>choose(animal.key,true);
   $('pause').onclick=togglePause;hint.onclick=()=>{if(paused)resume()};
@@ -1644,8 +1999,8 @@ function bindUI(){
   $('lift').onclick=automatic;
   $('chop').onclick=()=>tool(false);$('hand').onclick=()=>tool(true);
   $('force').oninput=e=>force(+e.target.value);
-  $('tap').onclick=()=>{resume();animal.tap();state()};
-  $('shake').onclick=()=>{resume();animal.rock()};
+  $('tap').onclick=()=>{resume();cancelMeal();animal.tap();state()};
+  $('shake').onclick=()=>{resume();cancelMeal();animal.rock()};
   $('defaults').onclick=()=>{slow=false;wire=false;choose(animal.key,false,true)};
   $('settings').onclick=()=>panel($('panel').hidden);
   $('close').onclick=()=>{panel(false);$('settings').focus()};
@@ -1653,14 +2008,14 @@ function bindUI(){
   for(let id of ['hard','damp','g'])$(id).oninput=e=>{
     animal[id]=+e.target.value/(id==='g'?10:1);sync()
   };
-  $('save').onclick=()=>savePage('Animal-Belly.html');
+  $('save').onclick=()=>savePage('Animal-Picnic.html');
   window.addEventListener('pointerdown',e=>{
     if(!$('panel').hidden&&!e.target.closest('#panel,#settings')&&(innerWidth<980||e.target===stage))panel(false);
   },true);
   stage.onpointerdown=e=>{
-    if(ptr||!e.isPrimary||e.button!==0)return;
+    if(offering||ptr||!e.isPrimary||e.button!==0)return;
     const pt=at(e);if(!pt)return;
-    resume();e.preventDefault();
+    resume();cancelMeal();e.preventDefault();
     ptr=new Gesture(e,pt,animal,unit);
     stage.setPointerCapture(e.pointerId);stage.style.cursor='grab';
     animal.aim(null);state()
@@ -1668,7 +2023,7 @@ function bindUI(){
   stage.onpointermove=e=>{
     if(!e.isPrimary)return;
     if(!ptr){
-      if(paused)return;
+      if(paused||animal.meal.active)return;
       const pt=at(e);
       stage.style.cursor=pt?'grab':'';
       if(animal.held)return;
@@ -1702,7 +2057,7 @@ function bindUI(){
     }
   },{passive:false});
   window.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){stop();panel(false);resume()}
+    if(e.key==='Escape'){cancelMeal();stop();panel(false);resume()}
     if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,summary')){e.preventDefault();togglePause()}
   });
 }
@@ -1724,8 +2079,90 @@ async function start(){
 }
 start().catch(err=>{hint.querySelector('span').textContent='読み込みに失敗しました。再読み込みしてください。';console.error(err)});
 
+// ── music.js ──
+// 2作品で共通の設定を使う。音源はそれぞれのページにある48秒の録音。
+function backgroundMusic(){
+  const button=$('music'),level=$('volume'),out=$('volumeVal'),tag=$('track');
+  const key='altchan.physics.music.1';
+  let on=true,amount=38,started=false,issue=false,ctx,bus,source,loading,fallback=false;
+  try{
+    const prefs=JSON.parse(localStorage.getItem(key));
+    if(typeof prefs?.on==='boolean')on=prefs.on;
+    if(Number.isFinite(prefs?.amount))amount=Math.min(100,Math.max(1,prefs.amount));
+  }catch{}
+  const play=()=>on&&started&&!document.hidden&&!paused;
+  const gain=()=>amount/100;
+  function display(){
+    const label=issue?'再試行':on?'ON':'OFF';
+    button.setAttribute('aria-pressed',String(on&&!issue));
+    button.querySelector('span').textContent='BGM '+label;
+    const status=!started?'最初の操作で再生':!play()?'一時停止中':(fallback?!tag.paused:source&&ctx.state==='running')?'再生中':'準備中';
+    button.title=issue?'音楽を読み直す':on?status+'　音楽をオフにする':'音楽をオンにする';
+    button.setAttribute('aria-label','BGM '+label+'　'+button.title);
+    level.value=amount;out.textContent=amount+'%';
+  }
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify({on,amount}))}catch{}
+    display();
+  }
+  function legacy(){
+    fallback=true;
+    tag.volume=gain();
+    if(play())tag.play().then(display).catch(()=>{if(play()){issue=true;display()}});
+    else tag.pause();
+    display();
+  }
+  function update(){
+    display();
+    if(fallback){legacy();return}
+    if(!play()){if(ctx?.state==='running')ctx.suspend().catch(()=>{});return}
+    try{
+      if(!ctx){
+        ctx=new (window.AudioContext||window.webkitAudioContext)();
+        ctx.onstatechange=display;
+        bus=ctx.createGain();bus.gain.value=gain();bus.connect(ctx.destination);
+      }
+      // 端末の再生制限に合わせ、操作を受け取った時点でコンテキストを開く。
+      if(ctx.state!=='running')ctx.resume().then(()=>{if(!play())update()}).catch(()=>{if(!source)legacy()});
+      bus.gain.setTargetAtTime(gain(),ctx.currentTime,.025);
+      if(source||loading)return;
+      loading=fetch(tag.src).then(r=>{
+        if(!r.ok)throw Error('BGM');
+        return r.arrayBuffer();
+      }).then(buf=>ctx.decodeAudioData(buf)).then(decoded=>{
+        if(fallback)return;
+        source=ctx.createBufferSource();
+        source.buffer=decoded;
+        source.loop=true;
+        source.connect(bus);
+        source.start();display();
+        if(!play())update();
+      }).catch(()=>{loading=null;legacy()});
+    }catch{legacy()}
+  }
+  function unlock(e){
+    if(e.target.closest?.('#music,a,#volume')||e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
+    if(!started||issue||ctx?.state==='suspended'){
+      started=true;
+      if(issue){issue=false;display()}
+      update();
+    }
+  }
+  button.onclick=()=>{started=true;on=issue||!on;issue=false;save();update()};
+  level.oninput=()=>{amount=+level.value;on=true;started=true;issue=false;save();update()};
+  document.addEventListener('pointerdown',unlock,true);
+  document.addEventListener('keydown',unlock,true);
+  document.addEventListener('click',unlock,true);
+  document.addEventListener('visibilitychange',update);
+  new MutationObserver(update).observe($('pause'),{attributes:true,attributeFilter:['aria-label']});
+  window.addEventListener('pagehide',()=>{tag.pause();ctx?.suspend().catch(()=>{})});
+  window.addEventListener('pageshow',update);
+  display();
+}
+backgroundMusic();
+
 // ── pack.js ──
-// 「HTMLを保存」ではこのページが実行しているコードと絵を一つにまとめる。
+// 「HTMLを保存」ではこのページが実行しているコード、音楽と絵を一つにまとめる。
 async function offlinePage(){
   if(location.protocol==='file:')return html;
   const get=async path=>{
@@ -1733,7 +2170,7 @@ async function offlinePage(){
     if(!r.ok)throw Error(path);
     return r;
   };
-  const items=[...new Set(Array.from(html.matchAll(/src="([a-z]+\.(?:webp|png))"/g),m=>m[1]))];
+  const items=[...new Set(Array.from(html.matchAll(/src="([a-z]+\.(?:webp|png|mp3))"/g),m=>m[1]))];
   const images=await Promise.all(items.map(async name=>{
     const blob=await (await get(name)).blob();
     return new Promise((resolve,reject)=>{
