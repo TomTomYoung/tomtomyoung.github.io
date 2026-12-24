@@ -1897,7 +1897,7 @@ function advance(now){
   if(now-drawn<(active?15:32))return;
   time+=prev?min(.095,(now-prev)*.001)*(slow?.25:1):dt;prev=drawn=now;
   const lying=animal.rest.down,mode=animal.meal.mode;
-  while(time>=dt){time-=dt;animal.step()}
+  while(time>=dt){time-=dt;animal.step();animalSounds(animal)}
   if(lying!==animal.rest.down||mode!==animal.meal.mode)state();
   draw();
 }
@@ -1912,7 +1912,7 @@ function stop(){
 }
 function choose(key,reset=false,defaults=false){
   const old=animal;
-  if(old){cancelMeal();detach()}
+  if(old){cancelMeal();detach();fx.clear()}
   animal=new Animal(key);
   if(old&&!defaults){
     animal.hand=old.hand;animal.force=old.force;animal.g=old.g;
@@ -2141,7 +2141,7 @@ function backgroundMusic(){
     }catch{legacy()}
   }
   function unlock(e){
-    if(e.target.closest?.('#music,a,#volume')||e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
+    if(e.target.closest?.('#music,a,#volume,#fxToggle,#fxVolume')||e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
     if(!started||issue||ctx?.state==='suspended'){
       started=true;
       if(issue){issue=false;display()}
@@ -2161,8 +2161,177 @@ function backgroundMusic(){
 }
 backgroundMusic();
 
+// ── bank.js ──
+// 各音の開始秒・長さ（秒）・名前。録音の間には40ミリ秒の無音を置く。
+const clips={
+  purr:[0.04,2.12,"猫の喉鳴り"],
+  mew:[2.2,0.94,"猫の返事"],
+  mrr:[3.18,0.825,"猫の返事"],
+  myaa:[4.045,1.14,"猫の返事"],
+  woof:[5.225,0.39,"ポメラニアンの声"],
+  wuf:[5.655,0.3,"ポメラニアンの声"],
+  yip:[5.995,0.4,"ポメラニアンの声"],
+  sniff:[6.435,0.38,"ハムスターの鼻息"],
+  peep:[6.855,0.565,"ハムスターの小声"],
+  carrot1:[7.46,0.16,"にんじん"],
+  carrot2:[7.66,0.145,"にんじん"],
+  carrot3:[7.845,0.154,"にんじん"],
+  carrot4:[8.039,0.16,"にんじん"],
+  lap1:[8.239,0.217,"ペースト"],
+  lap2:[8.496,0.208,"ペースト"],
+  lap3:[8.744,0.206,"ペースト"],
+  lap4:[8.99,0.21,"ペースト"],
+  bite1:[9.24,0.377,"スイカ"],
+  bite2:[9.657,0.338,"スイカ"],
+  bite3:[10.035,0.369,"スイカ"]
+};
+
+// ── effects.js ──
+// 長い曲から独立した効果音用の音量。操作前に短い音のデータだけ用意しておく。
+function makeEffects(){
+  const button=$('fxToggle'),level=$('fxVolume'),out=$('fxVal'),status=$('fxStatus');
+  const key='altchan.physics.effects.1',active=new Set();
+  let on=true,amount=72,ctx,bus,buffer,loading,loop,issue=false,queue=[],last='';
+  try{
+    const prefs=JSON.parse(localStorage.getItem(key));
+    if(typeof prefs?.on==='boolean')on=prefs.on;
+    if(Number.isFinite(prefs?.amount))amount=Math.max(1,Math.min(100,prefs.amount));
+  }catch{}
+  const audible=()=>on&&!paused&&!document.hidden&&!issue;
+  function display(){
+    button.textContent=issue?'再試行':on?'効果音 ON':'効果音 OFF';
+    button.setAttribute('aria-pressed',String(on&&!issue));
+    button.title=issue?'効果音を読み直す':on?'効果音を消す':'効果音を鳴らす';
+    status.textContent=issue?'読み込み失敗':!on?'消音中':paused?'一時停止中':last;
+    level.value=amount;out.textContent=amount+'%';
+  }
+  function download(){
+    return fetch($('effects').src).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+  }
+  let data=on?download():null;
+  function ready(){
+    if(!audible()||ctx?.state!=='running'||!buffer)return;
+    const jobs=queue;queue=[];
+    for(const j of jobs)if(performance.now()-j.time<300)play(...j.args);
+  }
+  function fail(){issue=true;clear();display()}
+  function unlock(){
+    if(!on||issue||document.hidden)return;
+    try{
+      if(!ctx){
+        ctx=new (window.AudioContext||window.webkitAudioContext)();
+        bus=ctx.createGain();bus.gain.value=amount/100;bus.connect(ctx.destination);
+        ctx.onstatechange=ready;
+      }
+      if(ctx.state!=='running')ctx.resume().then(ready).catch(fail);
+      if(!loading&&!buffer){
+        loading=(data||download()).then(bytes=>{
+          data=null;
+          if(!bytes)throw Error('effects');
+          return ctx.decodeAudioData(bytes);
+        }).then(decoded=>{buffer=decoded;ready()}).catch(fail).finally(()=>{loading=null});
+      }
+    }catch{fail()}
+  }
+  // 毎回同じバッファを参照し、再生位置と長さだけを指定する。
+  function play(id,amp=1,rate=1,channel='hit',repeat=false){
+    if(!audible()||!ctx)return;
+    if(!buffer||ctx.state!=='running'){
+      if(!repeat)queue=[...queue.slice(-3),{time:performance.now(),args:[id,amp,rate,channel]}];
+      return;
+    }
+    const [start,duration,label]=clips[id],s=ctx.createBufferSource(),g=ctx.createGain();
+    s.buffer=buffer;s.playbackRate.value=rate;g.gain.value=repeat?0:amp;
+    s.connect(g);g.connect(bus);
+    const note={s,g,channel};active.add(note);
+    s.onended=()=>{active.delete(note);s.disconnect();g.disconnect()};
+    if(repeat){
+      s.loop=true;s.loopStart=start;s.loopEnd=start+duration;
+      s.start(0,start);
+    }else s.start(0,start,duration);
+    if(last!==label){last=label;display()}
+    return note;
+  }
+  function stop(channel){
+    queue=channel?queue.filter(j=>j.args[3]!==channel):[];
+    for(const note of active){
+      if(channel&&note.channel!==channel)continue;
+      const {s,g}=note,t=ctx.currentTime;
+      g.gain.setTargetAtTime(0,t,.008);s.stop(t+.045);
+      if(note===loop)loop=null;
+      active.delete(note);
+    }
+  }
+  function clear(){stop();last='';display()}
+  function sustain(id,amount){
+    if(!audible()||amount<.008){if(loop)stop('loop');return}
+    if(!loop)loop=play(id,0,1,'loop',true);
+    if(!loop||Math.abs(loop.level-amount)<.005)return;
+    loop.level=amount;
+    loop.g.gain.setTargetAtTime(amount,ctx.currentTime,.083);
+  }
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify({on,amount}))}catch{}
+    issue=false;
+    if(!on)clear();
+    else{unlock();if(bus)bus.gain.setTargetAtTime(amount/100,ctx.currentTime,.02)}
+    display();
+  }
+  button.onclick=()=>{on=issue||!on;save()};
+  level.oninput=()=>{on=true;amount=+level.value;save()};
+  for(const type of ['pointerdown','click','keydown'])document.addEventListener(type,e=>{
+    if(!e.target.closest?.('a,#fxToggle,#fxVolume'))unlock();
+  },true);
+  function check(){if(!audible())clear();else display()}
+  new MutationObserver(check).observe($('pause'),{attributes:true,attributeFilter:['aria-label']});
+  document.addEventListener('visibilitychange',check);
+  window.addEventListener('pagehide',clear);
+  display();
+  return {play,stop,clear,sustain};
+}
+const fx=makeEffects();
+
+// ── voice.js ──
+// 物理計算の時間に合わせる。描画の間に口が閉じても、音を飛ばさない。
+const calls={
+  hamster:['peep','sniff'],cat:['mew','mrr','myaa'],pom:['woof','wuf','yip']
+};
+const snacks={hamster:['carrot',4,.49],cat:['lap',4,.50],pom:['bite',3,.61]};
+function animalSounds(b){
+  const f=b.meal,cat=b.key==='cat',ham=b.key==='hamster';
+  if(!b.audio)b.audio={lastTap:-2,next:-1,reply:0,lift:false,bite:0,meal:false};
+  const a=b.audio;
+  // タップと持ち上げ始めだけに返事を割り当て、連打はひと声にまとめる。
+  const tap=b.tapped!==a.lastTap,lift=b.held&&b.height.x>.56;
+  if(!f.active&&(tap||lift&&!a.lift)&&b.time>=a.next){
+    const choices=calls[b.key],which=tap?a.reply++%choices.length:1;
+    fx.play(choices[which],ham?.24:cat?.46:.39,1,'voice');
+    a.next=b.time+(cat?1.8:1.35);
+  }
+  a.lastTap=b.tapped;a.lift=lift;
+  // 音量だけを変え、撫で返すたびに喉鳴りの呼吸が頭に戻らないようにする。
+  if(cat){
+    const strength=sat(b.pet.pleasure.x);
+    const gain=f.active?0:.92*Math.sqrt(strength)*smooth(strength/.14);
+    fx.sustain('purr',gain);
+  }
+  if(a.meal!==f.active){
+    fx.stop(f.active?'voice':'bite');a.meal=f.active;
+  }
+  if(f.mode!=='eat'){a.bite=0;return}
+  if(f.drag&&!f.near){fx.stop('bite');return}
+  // 舌が伸びるか、歯が食べ物に当たるところで一度だけ鳴らす。
+  const i=a.bite,{beats,length}=f.spec;
+  if(i>=beats.length||f.t<beats[i]+length*(cat?.36:.42))return;
+  const [prefix,count,amp]=snacks[b.key];
+  const index=1+(i+Math.floor(i/(count+1)))%count;
+  const rate=1+.045*sin(2.41*i);
+  fx.play(prefix+index,amp*(i&&beats[i]-beats[i-1]<.35?.83:1),rate,'bite');
+  a.bite++;
+}
+
 // ── pack.js ──
-// 「HTMLを保存」ではこのページが実行しているコード、音楽と絵を一つにまとめる。
+// 「HTMLを保存」ではこのページが実行しているコード、音楽・効果音と絵を一つにまとめる。
 async function offlinePage(){
   if(location.protocol==='file:')return html;
   const get=async path=>{
@@ -2170,7 +2339,7 @@ async function offlinePage(){
     if(!r.ok)throw Error(path);
     return r;
   };
-  const items=[...new Set(Array.from(html.matchAll(/src="([a-z]+\.(?:webp|png|mp3))"/g),m=>m[1]))];
+  const items=[...new Set(Array.from(html.matchAll(/src="([a-z]+\.(?:webp|png|mp3|wav))"/g),m=>m[1]))];
   const images=await Promise.all(items.map(async name=>{
     const blob=await (await get(name)).blob();
     return new Promise((resolve,reject)=>{
