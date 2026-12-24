@@ -17,7 +17,8 @@ header{background:#12343c;color:#f4faf5;border-bottom:3px solid #e4b466}
 .brand img{image-rendering:pixelated}
 .crumb{color:#c2d8d7;font-size:14px}
 .crumb:before{content:"/";margin-right:18px;color:#72979a}
-.manual{margin-left:auto;font-size:13px}
+.manual{margin-left:auto;font-size:14px;font-weight:650;padding:8px 0;white-space:nowrap}
+.bar a.manual{color:#ffe1a7}
 .bar a:hover,.turn a:hover,#download:hover{text-decoration:underline}
 .layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start;padding-top:26px}
 .catalog{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto;padding-right:12px;scrollbar-width:thin}
@@ -120,6 +121,7 @@ h3{font-size:15px}
 .math p{font-size:13px;margin-top:5px}
 .experiment{grid-column:1/-1;border-top:1px solid #c9d6cd;padding-top:19px}
 .experiment h3{margin-top:12px}
+#method-chapter{display:inline-block;padding-top:6px;font-size:14px;font-weight:650}
 details{margin-top:18px;font-size:14px}
 summary{cursor:pointer;font-weight:bold;color:var(--teal);padding:5px 0}
 pre{padding:14px;border-radius:7px;background:#18323d;color:#fff;overflow:auto;font:14px/1.7 var(--mono)}
@@ -153,7 +155,8 @@ footer{margin:30px 0;color:var(--muted);font-size:12px}
   .brand img{width:26px;height:26px}
   .crumb{font-size:12px}
   .crumb:before{margin-right:9px}
-  .manual{display:none}
+  .bar a.crumb{display:none}
+  .manual{font-size:13px}
   .catalog h2,.catalog{gap:6px}
   .catalog h2 span{display:none}
   .catalog h2{font-size:13px}

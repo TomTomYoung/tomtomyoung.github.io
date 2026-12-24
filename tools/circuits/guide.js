@@ -112,6 +112,36 @@ function emphasize() {
     $('callout').replaceChildren((active+1)+'　'+step[1],btn);
   }
 }
+// Each lesson explains the equation for its own measurement before the
+// longer chapter about the numerical method. Only stored cases enter the URL.
+function method(item,i) {
+  const s=item.cases[i], dc=s.dc;
+  const link='calculation/?lesson='+item.id+'&v='+i;
+  $('manual').href=link;
+  const entries={
+    divider:['divider','分圧の式から連立方程式へ',()=> 'R1 と R2 に同じ電流が流れます。5 V を合計 '+(10+parseFloat(s.label))+' kΩ で割ると約 '+rounding(dc['I(R1)']*1e6)+' µA。この電流に R2 の '+s.label+' を掛けると、OUT は約 '+format(s.value)+' V になります。'],
+    load:['matrix','分岐の電流を行列に足す',()=> 'OUT では R1 から入った電流が2本に分かれます。R2 に約 '+rounding(dc['I(R2)']*1000)+' mA、RL に約 '+rounding(dc['I(RL)']*1000)+' mA が流れます。2つを足すと R1 の約 '+rounding(dc['I(R1)']*1000)+' mA です。'],
+    led:['diode','LED の電圧を反復計算で求める',()=> 'LED の電圧を仮に決めると抵抗の電流と LED の電流を別々に計算できます。両者が一致するまで電圧を修正すると、このモデルでは約 '+rounding(dc['V(OUT)'])+' V でつり合います。'],
+    bridge:['matrix','接続点ごとに式を立てる',()=> 'A と B の間に電流が流れないので、それぞれの点で上下の抵抗に流れる電流を等しくします。A の電圧から B の電圧を引いた結果が負なら、B のほうが高いことを表します。'],
+    charge:['transient','時間刻みと充電曲線を比べる',()=> 'コンデンサに入る電流は (Vin − Vout) / R1 です。電流を時間にわたって足すと、たまった電荷が分かります。これを C1 で割った分だけ、出力電圧が上がります。'],
+    coil:['transient','コイルの電流を一刻みずつ求める',()=> 'コイル両端の電圧は Vin − 22 Ω × I です。この電圧を L1 で割ると電流の増加率になります。電流が増えるにつれて抵抗の電圧降下も大きくなり、増加率が下がります。'],
+    lowpass:['ac','複素数で振幅と位相を求める',()=> '交流ではコンデンサの電流と電圧の位相がずれます。抵抗とコンデンサの電圧を複素数で足して入力に等しいと置き、コンデンサ側の電圧の絶対値を表示します。'],
+    highpass:['ac','フィルタの出力を計算する',()=> '入力からコンデンサの両端電圧を複素数のまま引くと、抵抗の両端電圧が残ります。その絶対値が出力振幅です。振幅だけを先に引くと、位相の違いが失われます。'],
+    resonance:['ac','周波数ごとに式を解く',()=> 'コイルとコンデンサのリアクタンスの合計は 2πfL − 1/(2πfC) です。これが 0 に近いほど電流が大きくなります。図の数値は計算した周波数のうち出力が最大だった点です。'],
+    half:['diode','ダイオードの電流と電圧を求める',()=> '各時刻で D1 の電流と、出力電圧を 1 kΩ で割った負荷電流が一致する点を探します。逆向きのときは電流がほとんど流れず、負荷の電圧は 0 V に近づきます。'],
+    full:['diode','整流回路の反復計算を読む',()=> '各時刻でダイオード4本の電流と節点の電圧を一緒に求めます。入力の山では、主に電流が通る2本の電圧降下が合計約 '+rounding(parseFloat(s.label)-s.value)+' V です。その分だけ出力の山が低くなります。'],
+    smooth:['transient','前の時刻の電圧から次を求める',()=> '整流回路から流れ込む電流から負荷電流を引いた分が C1 を充放電します。80〜100 ms の出力の最大と最小の差が '+format(s.value)+' V です。グラフ用に補間する前の値を使います。独自計算はこの3条件で収束しないため、ngspice を使ってください。'],
+    npn:['models','トランジスタのモデルと対応範囲',()=> 'ベースとコレクタの電流を Q1 のモデルで求め、各抵抗を流れる電流と一致させます。RC の両端の電圧を 5 V から引くとコレクタ電圧になります。Q1 は ngspice で計算します。'],
+    mos:['models','MOSFET のモデルと対応範囲',()=> 'ゲート電圧とドレイン電圧から M1 の電流を求め、RD を流れる (5 V − Vout) / 1 kΩ と一致する Vout を探します。M1 は ngspice で計算します。'],
+    invert:['sources','制御電圧源で負帰還を表す',()=> 'E1 の出力は 100000 × (0 V − V(FB)) です。この条件と R1、RF の電流のつり合いを同時に解きます。FB は厳密には 0 V ではなく、約 '+rounding(-s.value*10)+' µV です。'],
+    noninvert:['sources','制御電圧源で負帰還を表す',()=> 'E1 の出力は 100000 × (0.2 V − V(FB)) です。出力を RF と R1 で分けて FB に戻すため、入力と FB の電圧差は約 '+rounding(s.value*10)+' µV に収まります。']
+  };
+  const [chapter,title,explain]=entries[item.id];
+  $('method-text').textContent=explain();
+  $('method-chapter').href=link+'#'+chapter;
+  $('method-chapter').textContent=title+' →';
+}
+
 function paint() {
   const item=circuits[at], l=lessons[item.id], s=item.cases[variant];
   $('flow').hidden=item.id!=='full';
@@ -121,6 +151,7 @@ function paint() {
   $('value').textContent=format(s.value)+' '+l.unit;
   $('work').textContent=l.work(s,variant);
   if(item.mode==='op') bars(item,l.unit); else chart(item,s);
+  method(item,variant);
   $('netlist').textContent=s.netlist;
   $('open').href='/AltSpice/?lesson='+item.id+'&v='+variant;
   $('edit').href=$('open').href+'#draw';

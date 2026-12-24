@@ -40,7 +40,7 @@
 <div class="crumb"><a href="/">Altchan</a>　/　創作ツール</div>
 <h1>創作ツール</h1>
 <p>回路図の作成からイラスト、作曲、文章の推敲まで。ブラウザで使える道具を集めました。</p>
-<nav class="jumpbar" aria-label="ページ内の目次"><a href="#altspice">回路図</a><a href="/tools/circuits/">定番回路図鑑</a><a href="#draw">絵と立体</a><a href="#words">言葉と音</a><a href="#math">図形と暦</a><a href="#guide">ドット絵入門</a></nav>
+<nav class="jumpbar" aria-label="ページ内の目次"><a href="#altspice">回路図</a><a href="/tools/circuits/">定番回路図鑑</a><a href="/tools/circuits/calculation/">計算の仕組み</a><a href="#draw">絵と立体</a><a href="#words">言葉と音</a><a href="#math">図形と暦</a><a href="#guide">ドット絵入門</a></nav>
 <section id="altspice" class="guides" aria-labelledby="altspice-title">
   <h2 id="altspice-title">AltSpice 回路図ワークベンチ</h2>
   <article>
@@ -56,7 +56,9 @@
       <p>部品を置き、端子の丸を2つ選んで配線すると、SPICE の原文が生成されます。</p>
       <div class="pair"><a class="button" href="/AltSpice/#draw">回路を作る <svg class="icon right" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#right"></use></svg></a><a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/BUILDER.md">作図ガイド</a><a href="/AltSpice/">回路例を開く</a></div>
       <p>接続と値は「.cir 保存」、配置や配線を含む編集用データは「図面保存」で残せます。「回路計算」でngspiceが電圧や電流を求めます。</p>
-      <p>回路例で「回路計算」を押すと、周波数応答を表示します。「独自計算・学習」に切り替えると、同じ回路の計算結果を比較し、連立方程式の解き方を追えます。<a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/SIMULATION.md">数式とアルゴリズム</a></p>
+      <h3 id="calculation"><a href="/tools/circuits/calculation/">計算の仕組み</a></h3>
+      <p>5 V を抵抗2本で分ける例から、回路図を連立方程式に変えて解く手順を追えます。時間の刻みを変えると、コンデンサの充電曲線はどれだけ変わるでしょうか。</p>
+      <div class="pair"><a class="button" href="/tools/circuits/calculation/">分圧から読む →</a><a href="/tools/circuits/calculation/#matrix">行列を作る</a><a href="/tools/circuits/calculation/#transient">時間を刻む</a><a href="/tools/circuits/calculation/#diode">ダイオードの反復計算</a></div>
       <p>「原文から描画」では、回路例の <strong>MID</strong> を選ぶと R1・C1・R2 が強調されます。<a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/GUIDE.md">操作ガイド</a> ／ <a href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/SYMBOLS.md">記号の使い方</a></p>
     </div>
   </article>

@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://tomtomyoung.github.io/tools/circuits/">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" href="/altchan-pages/assets/cat.png">
-  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="guide.css?v=2">
   <script src="results.js" defer></script>
   <script src="lessons.js" defer></script>
   <script src="schematics.js" defer></script>
-  <script src="guide.js" defer></script>
+  <script src="guide.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#lesson">回路の説明へ</a>
@@ -23,7 +23,7 @@
     <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="32" height="32" alt="">Altchan</a>
     <a class="crumb" href="/tools/#altspice">創作ツール</a>
     <span class="crumb">定番回路図鑑</span>
-    <a class="manual" href="https://github.com/TomTomYoung/AltSpice/blob/master/docs/SIMULATION.md">計算の仕組み ↗</a>
+    <a class="manual" id="manual" href="calculation/">計算の仕組み →</a>
   </div></header>
   <div class="container layout">
     <nav class="catalog" aria-label="定番回路一覧">
@@ -76,6 +76,11 @@
           <div class="math"><div id="formula"></div><p id="work"></p></div>
         </section>
         </div>
+        <section class="experiment method" aria-labelledby="method-title">
+          <h2 id="method-title">計算の仕組み</h2>
+          <p id="method-text"></p>
+          <a id="method-chapter" href="calculation/">数式と計算手順を読む →</a>
+        </section>
         <section class="experiment">
           <h2>値を変えて比べる</h2>
           <p id="try"></p>

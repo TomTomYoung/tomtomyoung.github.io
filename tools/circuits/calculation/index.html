@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>計算の仕組み｜定番回路図鑑｜Altchan</title>
+  <meta name="description" content="回路図の線をどうやって数式にする？ 抵抗分圧の手計算から行列の消去、交流、充電、ダイオードの反復まで、数値を変えながら学ぶ AltSpice の解説。">
+  <link rel="canonical" href="https://tomtomyoung.github.io/tools/circuits/calculation/">
+  <link rel="icon" href="/altchan-pages/assets/cat.png">
+  <link rel="stylesheet" href="../guide.css?v=2">
+  <link rel="stylesheet" href="chapter.css">
+  <script defer src="../results.js"></script>
+  <script defer src="../schematics.js?v=2"></script>
+  <script defer src="chapter.js"></script>
+</head>
+<body>
+  <a class="skip" href="#article">本文へ</a>
+  <header><div class="container bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="32" height="32" alt="">Altchan</a>
+    <a class="crumb" href="/tools/#altspice">創作ツール</a>
+    <a class="manual" href="/AltSpice/" target="_blank" rel="noopener">AltSpice を開く ↗</a>
+  </div></header>
+  <div class="container book">
+    <nav class="toc" aria-label="計算の仕組みの目次">
+      <h2><a href="#article">計算の仕組み</a></h2>
+      <div id="sections">
+        <a href="#divider"><span>01</span>分圧を手で解く</a>
+        <a href="#matrix"><span>02</span>回路から行列を作る</a>
+        <a href="#solve"><span>03</span>行列を順に解く</a>
+        <a href="#sources"><span>04</span>電源と負帰還</a>
+        <a href="#ac"><span>05</span>交流の振幅と位相</a>
+        <a href="#transient"><span>06</span>時間を刻んで充電する</a>
+        <a href="#diode"><span>07</span>ダイオードと反復計算</a>
+        <a href="#models"><span>08</span>半導体のモデル</a>
+        <a href="#compare"><span>09</span>計算結果を比べる</a>
+      </div>
+      <label for="jump">目次</label><select id="jump" aria-label="計算の仕組みの目次"></select>
+      <a class="return" href="../">← 定番回路図鑑</a>
+    </nav>
+    <main id="article">
+      <div class="category">定番回路図鑑　/　数式とアルゴリズム</div>
+      <h1>計算の仕組み</h1>
+      <p class="intro">5 V の電源に同じ抵抗を2本直列につなぐと、なぜ中点は 2.5 V になるのでしょうか。まず手で答えを出してから、コンピュータが同じ答えを出すまでを追います。</p>
+      <p class="note">図鑑の値は <b>ngspice 46</b> で計算しています。ここで行列や反復の途中を追うのは、AltSpice の <b>「独自計算・学習」</b> で使う解法です。ngspice とは計算の手順や近似が異なります。</p>
+      <noscript>数式と解説はこのまま読めます。値を変えたり、図を操作したりするには JavaScript を有効にしてください。</noscript>
+
+      <section id="divider">
+        <h2><span>01</span>分圧を手で解く</h2>
+        <p>電源 V1 で IN を 5 V に固定し、抵抗 R1 と R2 の間の OUT を測ります。電圧の基準は接地記号の付いた GND です。ここを 0 V と決めます。</p>
+        <div class="demo split">
+          <div id="drawing"></div>
+          <div class="controls">
+            <h3>下側の抵抗 R2 を変える</h3>
+            <div class="choices" id="resistors" role="group" aria-label="抵抗 R2">
+              <button aria-pressed="false">4.7 kΩ</button><button aria-pressed="true">10 kΩ</button><button aria-pressed="false">22 kΩ</button>
+            </div>
+            <div id="division" aria-live="polite">
+              <div>出力電圧 <strong id="voltage">2.5 V</strong></div>
+              <p id="current">回路の電流　250 µA</p>
+              <p id="arithmetic">5 V × 10 / (10 + 10) = 2.5 V</p>
+            </div>
+            <a id="open-divider" href="/AltSpice/?lesson=divider&amp;v=1" target="_blank" rel="noopener">この設定を AltSpice で開く ↗</a>
+          </div>
+        </div>
+        <h3>OUT に流れ込んだ電流はどこへ行く？</h3>
+        <p>OUT には電圧を測る以外の負荷をつないでいません。R1 から来た電流はすべて R2 へ流れます。オームの法則でそれぞれの電流を「両端の電圧差 ÷ 抵抗値」と書けば、次の等式になります。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><msub><mi>R</mi><mn>2</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{V_{\rm in}-V_{\rm out}}{R_1}=\frac{V_{\rm out}}{R_2}</annotation></semantics></math></span></div>
+        <p>両辺に R1 と R2 を掛けて分母を消し、出力電圧を含む項を集めます。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_{\rm in}R_2=V_{\rm out}(R_1+R_2)</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mfrac><msub><mi>R</mi><mn>2</mn></msub><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_{\rm out}=V_{\rm in}\frac{R_2}{R_1+R_2}</annotation></semantics></math></span></div>
+        <p>抵抗が両方 10 kΩ なら、出力は入力の半分です。R2 を 22 kΩ にすると、電流は減っても R2 が全体に占める割合が増えるため、出力は 3.4375 V に上がります。</p>
+        <h3>電源の電流だけが負になる理由</h3>
+        <p>SPICE では素子の第1端子から第2端子へ流れる向きを正とします。V1 の正端子は IN です。電源から電流が出ていくとき、正端子に流れ込む向きを基準にした I(V1) は負になります。</p>
+        <p id="power" class="note">抵抗が各 10 kΩ のとき、電源が供給する 1.25 mW と、抵抗が消費する 0.625 mW ずつの合計は一致します。</p>
+      </section>
+
+      <section id="matrix">
+        <h2><span>02</span>回路から行列を作る</h2>
+        <p>出力に負荷を足すと、R1 の電流は途中で分かれます。分岐が増えても、<b>接続点に流れ込む電流の合計と、流れ出す電流の合計は等しい</b>という決まりは変わりません。これがキルヒホッフの電流則（KCL）です。</p>
+        <h3>回路図のどこを読み取るか</h3>
+        <p>導線で直接つながった部分を一つの「節点」と呼びます。回路図の線をどれだけ曲げても節点は同じです。SPICE の原文では次のように端子の名前で接続を表します。0 は GND、10k は 10,000 Ω を表します。</p>
+        <div class="listing"><pre id="deck">V1 IN 0 DC 5
+R1 IN OUT 10k
+R2 OUT 0 10k
+.OP</pre><div><b>V1</b>　IN と 0 の間に 5 V を加える<br><b>R1</b>　IN と OUT をつなぐ<br><b>R2</b>　OUT と 0 をつなぐ<br><b>.OP</b>　直流で落ち着いたときの値を解く</div></div>
+        <p>まず GND 以外の節点電圧を未知数にします。理想電圧源は電圧だけを指定するので、そこを流れる電流も未知数に加えます。このように未知数を選ぶ方法が<b>修正節点解析（MNA）</b>です。この回路では、IN と OUT の電圧、V1 の電流の計3個です。</p>
+        <h3>3個の未知数に対して、式を3本作る</h3>
+        <p>抵抗値の逆数をコンダクタンスと呼び、g₁ = 1/R1、g₂ = 1/R2 と書きます。各節点から出る電流を正とし、その和を 0 と置きます。最後に電源が決める電圧の式を加えます。</p>
+        <div class="equations">
+          <div><b>IN</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>I</mi><mrow><mi>V</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_1(V_{\rm in}-V_{\rm out})+I_{V1}=0</annotation></semantics></math></span></div>
+          <div><b>OUT</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>g</mi><mn>2</mn></msub><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_1(V_{\rm out}-V_{\rm in})+g_2 V_{\rm out}=0</annotation></semantics></math></span></div>
+          <div><b>V1</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">V_{\rm in}=5</annotation></semantics></math></span></div>
+        </div>
+        <p>同じ未知数の係数を縦にそろえます。各行は上の式1本に対応します。左から順に係数の表 A、未知数の列 x、右辺の列 b で、この形を <b>Ax = b</b> と書きます。</p>
+        <div class="eq wide"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>g</mi><mn>1</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><msub><mi>g</mi><mn>1</mn></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><msub><mi>g</mi><mn>1</mn></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>+</mo><msub><mi>g</mi><mn>2</mn></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>I</mi><mrow><mi>V</mi><mn>1</mn></mrow></msub></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\begin{bmatrix}g_1&amp;-g_1&amp;1\\-g_1&amp;g_1+g_2&amp;0\\1&amp;0&amp;0\end{bmatrix}\begin{bmatrix}V_{\rm in}\\V_{\rm out}\\I_{V1}\end{bmatrix}=\begin{bmatrix}0\\0\\5\end{bmatrix}</annotation></semantics></math></span></div>
+        <p>R1 は両端が未知なので、対角に +g₁ を2か所、対角の外に −g₁ を2か所足します。R2 は片側が 0 V なので OUT の対角に +g₂ を足すだけです。部品ごとに決まった位置へ係数を加える操作をスタンプと呼びます。</p>
+        <p class="note"><a href="../#load/1">負荷をつないだ分圧</a>では、OUT から GND に流れる経路がもう1本できます。そこで2行2列目に 1/RL を足します。R1、R2、RL がすべて 10 kΩ なら、下側の合成抵抗は 5 kΩ。出力は 5 × 5 / (10 + 5) ≈ 1.667 V です。</p>
+      </section>
+
+      <section id="solve">
+        <h2><span>03</span>行列を順に解く</h2>
+        <p>式を入れ替えたり、別の式の定数倍を引いたりしても、解は変わりません。この性質を使って、未知数を一つずつ減らすのがガウス消去法です。</p>
+        <div class="demo lab">
+          <h3>分圧回路の消去と代入</h3>
+          <div class="choices" id="steps-math" role="group" aria-label="消去と代入の段階">
+            <button aria-pressed="true">元の式</button><button aria-pressed="false">行交換</button><button aria-pressed="false">1列目</button><button aria-pressed="false">2列目</button><button aria-pressed="false">後退代入</button>
+          </div>
+          <div id="elimination" aria-live="polite">
+            <table><caption id="matrix-caption">R1 = R2 = 10 kΩ</caption>
+              <thead><tr><th>式</th><th>V(IN)</th><th>V(OUT)</th><th>I(V1)</th><th>右辺</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <p id="describe"></p>
+          </div>
+          <div class="pager"><button id="before" disabled>← 戻る</button><button id="after">行を交換する →</button></div>
+          <small>電圧は V、電流は mA、コンダクタンスは mS で表示します。AltSpice の行列では電流に A、コンダクタンスに S を使うので、0.1 mS は 0.0001 S です。丸める前の値で計算します。</small>
+        </div>
+        <h3>前進消去で、左下をゼロにする</h3>
+        <p>k 列目を処理するとき、まだ使っていない行のうち、その列の係数の絶対値が最大の行を k 行目に移します。小さな数で割るのを避けるための「部分ピボット選択」です。右辺も一緒に交換します。</p>
+        <p>次に k 行目を何倍すれば i 行目の係数と等しくなるかを求め、その倍数を i 行目から引きます。行全体に同じ操作をするので、右辺も更新します。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><msub><mi>A</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>A</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">m=\frac{A_{ik}}{A_{kk}}</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>←</mo><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mi>m</mi><msub><mi>A</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{ij}\leftarrow A_{ij}-m A_{kj}</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>←</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><mi>m</mi><msub><mi>b</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">b_i\leftarrow b_i-m b_k</annotation></semantics></math></span></div>
+        <h3>後退代入で、下の行から解く</h3>
+        <p>左下がすべて 0 になると、最後の式に残る未知数は1個です。それを解き、上の行へ順に代入します。下の式の Σ は、すでに値が分かった項を足すことを表します。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>&gt;</mo><mi>i</mi></mrow></munder><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mi>j</mi></msub></mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">x_i=\frac{b_i-\sum_{j&gt;i} A_{ij}x_j}{A_{ii}}</annotation></semantics></math></span></div>
+        <p>最後に元の式へ解を戻し、残差 Ax − b を確かめます。IN と OUT の式で測っているのは電流のずれ、電源の式では電圧のずれです。残差が小さくても、採用した部品モデルと実物の違いは残ります。</p>
+      </section>
+
+      <section id="sources">
+        <h2><span>04</span>電源と負帰還</h2>
+        <p>独立電流源は、流す電流を指定します。端子 p から n に電流 I を流すなら、右辺 b の p の行に −I、n の行に +I を足します。電圧源なら電流の未知数を追加し、端子間の電圧を決める式を1本立てます。</p>
+        <h3>出力を入力に戻しても解ける理由</h3>
+        <p><a href="../#invert/1">反転増幅回路</a>の E1 は、プラス入力とマイナス入力の電圧差を 10万倍にする電圧源です。プラス入力は 0 V、マイナス入力は FB。出力が上がると、帰還抵抗 RF を通して FB も上がり、出力を下げる方向に働きます。これを負帰還と呼びます。</p>
+        <p>入力端子に電流が流れ込まないとすると、FB の電流則と E1 の電圧の式を同時に満たす必要があります。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">B</mi></mrow></msub></mrow><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><msub><mi>R</mi><mi>F</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{V_{\rm in}-V_{\rm FB}}{R_1}=\frac{V_{\rm FB}-V_{\rm out}}{R_F}</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>100000</mn><mo stretchy="false">(</mo><mn>0</mn><mo>−</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">B</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_{\rm out}=100000(0-V_{\rm FB})</annotation></semantics></math></span></div>
+        <p>入力が 0.2 V、R1 が 10 kΩ、RF が 22 kΩ なら、連立して解いた出力は約 −0.439986 V。FB は約 4.40 µV です。FB をほぼ 0 V とみなすと、手計算の −0.44 V が得られます。ここで使った電圧源には実際のオペアンプの電源電圧による出力制限や周波数特性を含めていません。</p>
+        <details><summary>ほかの制御電源はどの式で表す？</summary>
+          <p>制御用端子の電圧差を v<sub>c</sub>、制御元の電圧源を流れる電流を i<sub>c</sub> とします。出力の電圧を v、電流を i とすると、次の関係になります。</p>
+          <table><thead><tr><th>記号</th><th>制御量 → 出力</th><th>関係式</th></tr></thead>
+            <tbody><tr><th>E</th><td>電圧 → 電圧</td><td>v = μv<sub>c</sub></td></tr>
+            <tr><th>G</th><td>電圧 → 電流</td><td>i = g<sub>m</sub>v<sub>c</sub></td></tr>
+            <tr><th>F</th><td>電流 → 電流</td><td>i = βi<sub>c</sub></td></tr>
+            <tr><th>H</th><td>電流 → 電圧</td><td>v = r<sub>m</sub>i<sub>c</sub></td></tr></tbody></table>
+          <p>μ と β は倍率、g<sub>m</sub> の単位は S、r<sub>m</sub> の単位は Ω です。E と H では出力側に枝電流の未知数も追加します。</p>
+        </details>
+      </section>
+
+      <section id="ac">
+        <h2><span>05</span>交流の振幅と位相</h2>
+        <p>直流で十分に時間がたつと、理想コンデンサには電流が流れず、理想コイルの両端には電圧差が生じません。交流では周期的に値が変わるので、電圧や電流の大きさに加え、山がいつ来るかを表す「位相」も必要です。</p>
+        <h3>周波数ごとに複素数の式を解く</h3>
+        <p>正弦波を複素数で表し、角周波数を ω = 2πf、虚数単位を j と書くと、時間微分は jω を掛ける操作になります。コンデンサの電流とコイルの電圧は次のように表せます。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>=</mo><mi>j</mi><mi>ω</mi><mi>C</mi><msub><mi>V</mi><mi>C</mi></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><mi>j</mi><mi>ω</mi><mi>L</mi><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">I_C=j\omega C V_C,\qquad V_L=j\omega L I_L</annotation></semantics></math></span></div>
+        <p><a href="../#lowpass/1">RC ローパス</a>は R と C を直列につなぎ、C の両端から出力を取ります。抵抗の電流と C の電流を等しく置き、出力と入力の比 H を求めます。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><mi>R</mi></mfrac><mo>=</mo><mi>j</mi><mi>ω</mi><mi>C</mi><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\frac{V_{\rm in}-V_{\rm out}}{R}=j\omega C V_{\rm out}</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>j</mi><mi>ω</mi><mi>R</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">H=\frac{V_{\rm out}}{V_{\rm in}}=\frac{1}{1+j\omega RC}</annotation></semantics></math></span></div>
+        <div class="demo lab">
+          <h3>入力と出力の山の位置を比べる</h3>
+          <p>R = 1 kΩ、C = 100 nF、入力振幅 1 V。横軸は入力の1周期です。</p>
+          <div class="choices" id="frequency" role="group" aria-label="入力周波数">
+            <button aria-pressed="true">1 kHz</button><button aria-pressed="false">遮断周波数</button><button aria-pressed="false">10 kHz</button>
+          </div>
+          <div id="waves"></div>
+          <div class="reading" id="ac-reading" aria-live="polite"></div>
+          <p>破線の入力より実線の出力の山が右にあれば、出力が遅れています。周波数を上げるほどコンデンサの両端に現れる電圧が小さくなります。</p>
+        </div>
+        <p>遮断周波数 f<sub>c</sub> = 1/(2πRC) は約 1,592 Hz。ここでは ωRC = 1 なので H = 0.5 − 0.5j となり、振幅比は約 0.707、電圧利得は −3.01 dB、位相は −45° です。</p>
+        <p>複素数を a + jb と書くと振幅は √(a² + b²)、位相は atan2(b, a) です。電圧利得は 20 log₁₀|H|、出力の dBV 表示は 20 log₁₀(|Vout| / 1 V) です。入力が 1 V 以外なら両者の数値は変わります。</p>
+        <p><a href="../#highpass/1">ハイパス</a>では抵抗側から出力を取るので電圧比は 1 − H です。<a href="../#resonance/1">直列 RLC</a>では ωL と 1/(ωC) が等しいときに両者の効果が打ち消し合います。計算点に共振周波数そのものが含まれなければ、グラフの最高点と理論値にはわずかに差が出ます。</p>
+      </section>
+
+      <section id="transient">
+        <h2><span>06</span>時間を刻んで充電する</h2>
+        <p><a href="../#charge/1">RC 充放電</a>の電源を 0 V から 5 V に切り替えると、直後は抵抗に大きな電流が流れます。コンデンサに電荷がたまると抵抗の両端電圧が下がり、流れ込む電流も減ります。</p>
+        <h3>一つ前の電圧を覚えておく</h3>
+        <p>コンデンサの電流は電圧の変化率の C 倍です。時刻を h 秒ずつ進め、今回の電圧を v<sub>k</sub>、前回を v<sub>k−1</sub> とします。今回の時刻での変化率を区間の差分で近似するのが後退オイラー法です。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>i</mi><mi>C</mi></msub><mo>=</mo><mi>C</mi><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mspace width="1em"/><mo>⟶</mo><mspace width="1em"/><msub><mi>i</mi><mrow><mi>C</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub><mo>≈</mo><mi>C</mi><mfrac><mrow><msub><mi>v</mi><mi>k</mi></msub><mo>−</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">i_C=C\frac{dv}{dt}\quad\longrightarrow\quad i_{C,k}\approx C\frac{v_k-v_{k-1}}{h}</annotation></semantics></math></span></div>
+        <p>抵抗から流れ込む電流 (5 − v<sub>k</sub>)/R と、この近似式を等しく置いて整理すると、前回値から今回値を求められます。初期電圧は 0 V とします。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mi>R</mi><mi>C</mi><mtext> </mtext><msub><mi>v</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>5</mn><mi>h</mi></mrow><mrow><mi>R</mi><mi>C</mi><mo>+</mo><mi>h</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">v_k=\frac{RC\,v_{k-1}+5h}{RC+h}</annotation></semantics></math></span></div>
+        <div class="demo lab">
+          <h3>1 ms 後の電圧は刻み幅でどう変わる？</h3>
+          <p>R = 1 kΩ、C = 1 µF。時定数 RC は 1 ms です。ここでは入力が瞬時に 5 V へ切り替わる理想的な段差を使います。</p>
+          <div class="choices" id="interval" role="group" aria-label="時間刻み">
+            <button aria-pressed="false">500 µs</button><button aria-pressed="true">100 µs</button><button aria-pressed="false">10 µs</button>
+          </div>
+          <div id="charge-plot"></div>
+          <div class="reading" id="rc-reading" aria-live="polite"></div>
+          <p id="rc-first"></p>
+        </div>
+        <p>理想的な段差での厳密解は次の式です。1 ms 後には約 3.1606 V、つまり最終値の約 63.2 % に達します。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>R</mi><mi>C</mi><mo stretchy="false">)</mo></mrow></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(t)=5\left(1-e^{-t/(RC)}\right)</annotation></semantics></math></span></div>
+        <p class="note">図鑑の回路では立ち上がりに 1 µs かかります。1 ms 後は ngspice で約 3.1597 V、独自計算の 10 µs 刻みで約 3.1514 V。ngspice は内部で刻みを変えます。独自計算は最初の 10 µs より前の変化を直接は計算しません。急な変化ほど刻みを小さくして確かめます。</p>
+        <h3>コイルは前回の電流を使う</h3>
+        <p>コイルでは、電流の変化率に比例した電圧が生じます。コンデンサでは前回の電圧、コイルでは前回の電流を右辺の既知の量として扱えば、毎回同じ形の連立方程式に戻せます。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mi>L</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub><mo>−</mo><mfrac><mi>L</mi><mi>h</mi></mfrac><msub><mi>i</mi><mi>k</mi></msub><mo>=</mo><mo>−</mo><mfrac><mi>L</mi><mi>h</mi></mfrac><msub><mi>i</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{L,k}-\frac{L}{h}i_k=-\frac{L}{h}i_{k-1}</annotation></semantics></math></span></div>
+        <p><a href="../#coil/1">RL 回路</a>で 22 mH と 22 Ω なら時定数 L/R は 1 ms です。1 V の理想的な段差を加えると、電流は 1 ms 後に約 28.73 mA、十分時間がたつと約 45.45 mA に近づきます。</p>
+        <p><a href="../#smooth/1">平滑回路</a>ではコンデンサの電圧を次の時刻へ引き継ぎながら、ダイオードの電流も求めます。図鑑のリップルは 80〜100 ms の計算点で最大電圧から最小電圧を引いた値です。図鑑の3条件では独自計算が反復上限に達したため、再計算には ngspice を使ってください。</p>
+      </section>
+
+      <section id="diode">
+        <h2><span>07</span>ダイオードと反復計算</h2>
+        <p>抵抗は両端の電圧を2倍にすると電流も2倍です。ダイオードでは、電圧が少し上がるだけで電流が何倍にも増えることがあります。そのため、最初から一定の抵抗値を入れて解くことができません。</p>
+        <h3>抵抗と LED に同じ電流が流れる点を探す</h3>
+        <p><a href="../#led/1">LED の電流制限</a>で、LED の両端電圧を v とします。抵抗の電流は (5 − v)/R。独自計算では LED の電流を次のショックレーの式で近似します。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>i</mi><mi>D</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>I</mi><mi>S</mi></msub><mrow><mo fence="true">(</mo><msup><mi>e</mi><mrow><mi>v</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>N</mi><msub><mi>V</mi><mi>T</mi></msub><mo stretchy="false">)</mo></mrow></msup><mo>−</mo><mn>1</mn><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">i_D(v)=I_S\left(e^{v/(NV_T)}-1\right)</annotation></semantics></math></span></div>
+        <p>I<sub>S</sub> は飽和電流、N は理想係数、V<sub>T</sub> は熱電圧です。この例では I<sub>S</sub> = 10⁻¹⁸ A、N = 2、温度 27 ℃、V<sub>T</sub> ≈ 25.86 mV です。</p>
+        <p>まず仮の電圧 u で電流と傾き g を求め、曲線をその点での接線に置き換えます。傾きは抵抗のコンダクタンスと同じように、残りの一定の項は電流源と同じように扱えます。</p>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>=</mo><mfrac><msub><mi>I</mi><mi>S</mi></msub><mrow><mi>N</mi><msub><mi>V</mi><mi>T</mi></msub></mrow></mfrac><msup><mi>e</mi><mrow><mi>u</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>N</mi><msub><mi>V</mi><mi>T</mi></msub><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">g=\frac{I_S}{NV_T}e^{u/(NV_T)}</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>i</mi><mi>D</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>≈</mo><mi>g</mi><mi>v</mi><mo>+</mo><mrow><mo fence="true">[</mo><msub><mi>i</mi><mi>D</mi></msub><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>−</mo><mi>g</mi><mi>u</mi><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">i_D(v)\approx g v+\left[i_D(u)-g u\right]</annotation></semantics></math></span></div>
+        <p>接線の電流と抵抗の電流が等しくなる v を求め、その値を次の仮の電圧に使います。これがニュートン法です。最初から電圧を上げすぎないよう、独自計算では1回の順方向の変化を 0.1 V までに抑えます。</p>
+        <div class="demo lab">
+          <h3>計算を1回ずつ進める</h3>
+          <p>電圧の修正が小さくなる様子を追うため、20回目から表示します。「初回へ」を押すと、仮の電圧 0 V から試せます。</p>
+          <div class="choices" id="led-r" role="group" aria-label="LED の直列抵抗">
+            <button aria-pressed="false">220 Ω</button><button aria-pressed="true">330 Ω</button><button aria-pressed="false">680 Ω</button>
+          </div>
+          <label class="range" for="iteration"><span>反復</span><input type="range" id="iteration" min="1" max="23" value="20"><output id="pass" for="iteration"></output></label>
+          <dl id="trial">
+            <div><dt>仮の電圧</dt><dd id="guessed"></dd></div>
+            <div><dt>抵抗の電流</dt><dd id="ri"></dd></div>
+            <div><dt>LED の電流</dt><dd id="di"></dd></div>
+          </dl>
+          <div class="reading" id="next-trial" aria-live="polite"></div>
+          <div class="pager"><button id="reset">初回へ</button><button id="one">次の1回 →</button><button id="last">収束時へ</button></div>
+          <small>ここでは LED 1本と抵抗1本なので、連立方程式を1変数に整理して計算しています。反復回数は回路や初期値によって変わります。</small>
+        </div>
+        <p>独自計算は、すべてのダイオードで更新幅を制限する前の電圧差が 10⁻¹⁰ V 未満になれば終了します。100回以内に収まらない場合には、途中の値を答えにせずエラーを表示します。</p>
+        <h3>整流や直流掃引でも同じ考え方を使う</h3>
+        <p><a href="../#full/1">ブリッジ全波整流</a>では4本のダイオードがあります。ある時刻の電源電圧を固定し、4本の接線を作って一緒に解き直します。収束したら次の時刻へ進みます。時間を進める回数と、同じ時刻で電圧を修正する回数は別です。</p>
+        <p>直流掃引では、時刻の代わりに電源の設定を順に変え、そのたびに直流の解を求めます。AltSpice で「ダイオードの電圧掃引」を開き、入力 1 V の点を見ると、この例では出力が約 0.62944 V になります。LED の例とはモデルも抵抗値も違います。</p>
+      </section>
+      <section id="models">
+        <h2><span>08</span>半導体のモデル</h2>
+        <p>回路図の記号だけでは半導体の電流は決まりません。ネットリストの <code>.MODEL</code> 行で、どの式とパラメータで素子を表すかを指定します。図鑑のトランジスタは動作を学ぶためのモデルです。</p>
+        <h3>NPN では何が電流の上限を決める？</h3>
+        <p><a href="../#npn/1">NPN スイッチ</a>のコレクタ抵抗は 1 kΩ、電源は 5 V です。ベース電流が増えるとコレクタ電流が増え、抵抗の電圧降下が大きくなります。出力が 0 V に近づくと抵抗の両端は約 5 V なので、流せる電流は約 5 mA。電流増幅率を掛け続ける近似には限界があります。</p>
+        <h3>MOSFET ではしきい値を超えたらどうなる？</h3>
+        <p><a href="../#mos/1">MOSFET スイッチ</a>のモデルではしきい値が 1.5 V です。ゲートを 2 V にしても、ドレイン電流は約 2.5 mA です。1 kΩ の抵抗で 2.5 V 下がるため、出力にはまだ 2.5 V 残ります。電流が流れ始めることと、出力をほぼ 0 V にできることは異なります。</p>
+        <p class="note">NPN と MOSFET は ngspice を選んでください。独自計算は R、L、C、独立電源、制御電源、簡易ダイオードに対応します。ダイオードの逆方向降伏、接合容量、内部の直列抵抗は簡易モデルに含めていません。</p>
+      </section>
+      <section id="compare">
+        <h2><span>09</span>計算結果を比べる</h2>
+        <h3>AltSpice で確かめる手順</h3>
+        <ol>
+          <li><a href="/AltSpice/?lesson=divider&amp;v=1" target="_blank" rel="noopener">10 kΩ ずつの分圧回路を開く ↗</a>。「回路計算」を押すと、標準の ngspice で計算します。</li>
+          <li>測定点 V(OUT) で 2.5 V を確認し、続けて「独自計算・学習」を押します。同じ入力を JavaScript が解き直し、2つの結果の差を表示します。</li>
+          <li>「部品ごとに式を作る」「連立方程式」「前進消去と後退代入」を順に開きます。R2 が OUT の係数に加えた 0.0001 S と、最初の行交換を確認できます。</li>
+        </ol>
+        <h3>何を変えて計算するか</h3>
+        <table class="modes">
+          <thead><tr><th>調べること</th><th>解析指示の例</th></tr></thead>
+          <tbody>
+          <tr><td>直流での電圧・電流</td><td><code>.OP</code></td></tr>
+          <tr><td>電源の値を変える</td><td><code>.DC V1 0 2 0.01</code></td></tr>
+          <tr><td>周波数を変える</td><td><code>.AC DEC 60 10 100k</code></td></tr>
+          <tr><td>時間変化を追う</td><td><code>.TRAN 10u 10m</code></td></tr>
+          </tbody>
+        </table>
+        <p>上の直流掃引は 0 V から 2 V まで 0.01 V 刻みです。交流は 10 Hz から 100 kHz まで、周波数が10倍になるごとに60区間です。過渡応答では 10 µs を刻み幅に指定して 10 ms まで追います。SPICE の m と M はどちらもミリ、百万倍は meg です。</p>
+        <h3>ngspice が出力する値と、独自計算が記録する値</h3>
+        <p>AltSpice は選んだ解析条件を加えたネットリストをブラウザの作業用メモリに書き、WebAssembly 版の ngspice を別の処理スレッドで実行します。計算結果のファイルから各点の電圧や電流を読み取ります。プログラムの初回取得には通信が必要です。計算用に回路の原文を外部へ送信する処理はありません。</p>
+        <p>独自計算では部品ごとの係数を加え、必要なら反復して、選んだ点の行列と消去の手順を再構成します。画面で追える途中式はこの独自計算のものです。未知数は最大64個で、行列の大きさと計算点数の組み合わせにも上限があります。</p>
+        <h3>2つの値の差を読む</h3>
+        <p>時刻や周波数がぴったり一致しない場合は、もう一方の前後2点を直線で結んで値を読みます。これを線形補間と呼びます。交流では実部と虚部を別々に補間し、複素数の差の絶対値を求めます。片方にしかない範囲は比較しません。</p>
+        <p>差が大きければ、まず測定点、単位、モデル、入力波形、時間刻みを確認します。行列を解けない場合は、GND までの直流の経路や矛盾する電圧源がないかを確かめます。計算に使った原文とログは計算画面から開けます。</p>
+        <p>「CSV 保存」は表示中の計算エンジンの全測定点を保存します。交流では実部、虚部、振幅、位相を区別します。抵抗の電流は両端の電圧差から、直流・過渡の消費電力は電圧差と電流の積からも求められます。</p>
+      </section>
+      <div class="turn"><a class="return" href="../">← 定番回路図鑑</a><a href="#article">冒頭へ ↑</a></div>
+      <footer><a href="/tools/#altspice">創作ツール</a><span>Altchan　/　AltSpice</span></footer>
+    </main>
+  </div>
+</body>
+</html>

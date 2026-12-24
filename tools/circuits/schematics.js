@@ -2,7 +2,7 @@
 
 // All drawings are authored at a common scale. The ids match SPICE references.
 // A highlighted step only changes the emphasis, never the electrical connections.
-function schematic(item,v,change,description) {
+function schematic(item,v,change,description,precision=4) {
   const id=item.id, val=item.cases[v].label;
   let art='';
   const text=(x,y,s,align='middle',cls='')=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>';
@@ -65,10 +65,10 @@ function schematic(item,v,change,description) {
     if (loaded) {
       wire('M292 66H425V100M425 176V210H352'); dot(292,210);
       part(425,138,'RL',val,90);
-    } else wire('M352 66H422');
+    } else wire(precision>4?'M352 66H404':'M352 66H422');
     node(x,66,'OUT');
     if (id==='divider'||loaded||id==='led') {
-      const voltage=Number(item.cases[v].dc['V(OUT)'].toPrecision(4));
+      const voltage=Number(item.cases[v].dc['V(OUT)'].toPrecision(precision));
       label(loaded?420:462,loaded?50:72,voltage+' V','middle','net');
     }
     if (id==='half'||pulse) label(207,190,id==='half'?'50 Hz':id==='coil'?'0 → 1 V':'0 → 5 → 0 V','middle','note');
