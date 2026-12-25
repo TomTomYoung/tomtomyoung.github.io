@@ -1,0 +1,36 @@
+.cad-works{margin:20px 0 15px;scroll-margin-top:90px}
+.cad-works #cad-heading{display:flex;align-items:baseline;gap:.85em;margin:0 0 10px;font-size:1.2rem;line-height:1.45}
+.cad-works #cad-heading a{color:var(--ink);text-underline-offset:4px}
+.cad-works #cad-heading span{font-size:.88rem;color:#435368}
+.cad-pair,.cad-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cad-entry{--paper:#e6f6f6;--tint:#17545b;border:1px solid var(--tint);background:var(--paper);box-shadow:2px 2px #c2cdcf}
+.cad-entry+.cad-entry{--paper:#fff0dd;--tint:#793421}
+.cad-works a.cad-open,.cad-works a.cad-print{display:flex;align-items:center;color:var(--tint);gap:13px;text-decoration:none;font-weight:700}
+.cad-works a.cad-open{padding-right:14px}
+.cad-works a.cad-print{justify-content:space-between;border-top:1px solid #9caeaf;padding:8px 14px;background:#fff;font-size:.86rem;min-height:42px}
+.cad-open img{display:block;width:115px;max-width:31%;height:auto;object-fit:cover;align-self:stretch;min-height:96px}
+.cad-open strong,.cad-open small,.cad-caption{display:block}
+.cad-open small{letter-spacing:.1em;font:700 .73rem/1.55 system-ui}
+.cad-open strong{font-size:1.18rem;line-height:1.5}
+.cad-caption{font-size:.84rem;font-weight:500;line-height:1.6}
+.cad-open b,.cad-print span{white-space:nowrap;flex:none;font-size:.83rem}
+.cad-open b{margin-left:auto;padding:8px 10px;background:var(--tint);color:#fff;border-radius:3px}
+.cad-entry a:is(:hover,:focus-visible) :is(strong,b),.cad-works a.cad-print:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+.cad-museum{padding-block:24px 40px;max-width:1060px}
+.cad-museum .crumb,.cad-museum .cad-end{font-size:.9rem}
+.cad-museum h1{margin:18px 0 5px;font-size:clamp(1.6rem,4vw,2.2rem)}
+.cad-museum p{margin:6px 0 10px;line-height:1.8}
+.cad-museum .cad-works a.cad-open{flex-wrap:wrap;padding:0 19px 16px;gap:12px}
+.cad-museum .cad-open img{width:calc(100% + 38px);max-width:none;height:clamp(230px,25vw,296px);margin:0 -19px 3px;object-fit:contain;background:#0e2030}
+.cad-museum .cad-entry+.cad-entry img{background:#ded5c9}
+.cad-museum .cad-open strong{font-size:1.45rem}
+.cad-museum .cad-open b{font-size:1rem;padding:10px 15px}
+.cad-museum a.cad-print{padding:12px 18px;font-size:.95rem}
+.cad-notes{gap:32px;margin:25px 0 16px}
+.cad-notes h2{font-size:1.15rem;margin:0 0 6px}
+.cad-notes section{padding:0}
+.cad-museum .pair{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+@media(max-width:1020px){.cad-works:not(.cad-museum .cad-works) .cad-pair{grid-template-columns:1fr}}
+@media(max-width:820px){.cad-pair,.cad-notes{grid-template-columns:1fr}.cad-notes{gap:14px}.cad-museum .cad-open img{height:202px}}
+@media(max-width:540px){.cad-works a.cad-open{gap:7px;padding-right:8px}.cad-open img{width:24%;min-height:84px}.cad-open strong{font-size:1.02rem}.cad-open b{font-size:.76rem;padding:7px}.cad-caption{font-size:.76rem}.cad-works a.cad-print{font-size:.8rem;padding:8px 10px;gap:4px}.cad-print span{font-size:.75rem}.cad-museum .cad-works a.cad-open{padding:0 12px 11px}.cad-museum .cad-open img{width:calc(100% + 24px);margin-inline:-12px}.cad-museum .cad-open strong{font-size:1.25rem}.cad-museum .cad-open b{font-size:.88rem;padding:9px 11px}.cad-museum .cad-caption{font-size:.83rem}}
+@media(max-width:390px){.cad-open b{font-size:.7rem}.cad-works .cad-caption{font-size:.72rem}.cad-open strong{font-size:.95rem}}

@@ -36,6 +36,7 @@
 @media(max-width:960px){#tofu-games{gap:10px;grid-template-columns:1fr}#tofu-games a{grid-template-columns:minmax(130px,30%) 1fr auto;gap:16px}#tofu-games img{grid-column:auto;height:56px}}
 @media(max-width:600px){#tofu-games a{grid-template-columns:1fr auto;padding:8px 12px;gap:3px 8px;font-size:.82rem}#tofu-games img{grid-column:1;object-position:left center;height:49px}#tofu-games b{grid-column:2;grid-row:1/3}}
 </style>
+  <link rel="stylesheet" href="/tools/altspice/works.css">
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -90,6 +91,27 @@
       <a href="/physics/tofu-pro-wrestling/"><img src="/physics/tofu-pro-wrestling/title.svg" alt="豆腐プロレス"><span>投げて狙う、3カウント</span><b>遊ぶ ▶</b></a>
       <a href="/physics/tofu-chinchiro/"><img src="/physics/tofu-chinchiro/title.svg" alt="豆腐チンチロリン"><span>8種の器と10素材のサイコロ</span><b>遊ぶ ▶</b></a>
     </nav>
+    <section class="cad-works" id="altspice-works" aria-labelledby="cad-heading">
+  <h2 id="cad-heading"><a href="/tools/altspice/">AltSpice 制作物</a><span>図面と3D</span></h2>
+  <div class="cad-pair">
+    <div class="cad-entry">
+      <a class="cad-open" href="/tools/altspice/umbrella/">
+        <img src="/tools/altspice/umbrella/preview.webp" alt="" width="780" height="693" loading="lazy">
+        <span><small>UM–02</small><strong>光る傘</strong><span class="cad-caption">点滅する先端を断面で見る</span></span>
+        <b>3Dで見る ▶</b>
+      </a>
+      <a class="cad-print" href="/tools/altspice/umbrella/UM02-LED.pdf">取付・配線図と点滅回路図 <span>PDF　2枚</span></a>
+    </div>
+    <div class="cad-entry">
+      <a class="cad-open" href="/tools/altspice/samurai/">
+        <img src="/tools/altspice/samurai/preview.webp" alt="" width="780" height="693" loading="lazy">
+        <span><small>YR–01</small><strong>緋縅の鎧武者</strong><span class="cad-caption">兜から足元まで360°回転</span></span>
+        <b>3Dで見る ▶</b>
+      </a>
+      <a class="cad-print" href="/tools/altspice/samurai/YR01.pdf">全身三面図と兜・胴の詳細図 <span>PDF　3枚</span></a>
+    </div>
+  </div>
+</section>
     <a class="shelf-banner theme-penlab" href="/tools/circuits/"><strong>定番回路図鑑　全16回路</strong><span>抵抗分圧からオペアンプまで、値を変えて波形を比較</span><b>図解で試す　▶</b></a>
     <a class="shelf-banner theme-penlab" href="/AltSpice/">
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -363,7 +385,7 @@
             <a class="go ref-link" href="/dictionary/#vector">辞典を読む</a>
           </div>
         </article>
-        <article class="work" id="repo-AltSpice" data-keywords="アルトスパイス スパイス 電子回路 電気回路 回路図記号 図面記号 回路記号 ベクター Vector 配管 計装 空調 製図 抵抗 コンデンサ RC フィルタ netlist .cir 定番回路図鑑 分圧 整流 増幅 ngspice 回路計算 過渡応答 周波数応答" data-group="創作ツール" data-live>
+        <article class="work" id="repo-AltSpice" data-keywords="CAD 光る傘 傘 かさ 長傘 LED 点滅 かぶと 鎧武者 鎧 武者 甲冑 兜 侍 サムライ よろいむしゃ 3D 三面図 UM-02 YR-01 アルトスパイス スパイス 電子回路 電気回路 回路図記号 図面記号 回路記号 ベクター Vector 配管 計装 空調 製図 抵抗 コンデンサ RC フィルタ netlist .cir 定番回路図鑑 分圧 整流 増幅 ngspice 回路計算 過渡応答 周波数応答" data-group="創作ツール" data-live>
           <h3><a href="/AltSpice/">AltSpice 回路図ワークベンチ</a></h3>
           <div class="slug">創作ツール / AltSpice</div>
           <p>回路図とSPICEネットリストを相互に変換。ngspiceで電圧・電流・波形を計算し、独自計算で数式と途中経過を確認できます。</p>
@@ -372,6 +394,9 @@
             <a class="go" href="/AltSpice/" aria-label="AltSpiceで回路例を開く">回路例を開く <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
             <a class="go" href="/tools/circuits/">定番回路図鑑</a>
             <a class="go" href="/tools/circuits/calculation/">計算の仕組み</a>
+            <a class="go" href="/tools/altspice/umbrella/">光る傘の3D</a>
+            <a class="go" href="/tools/altspice/samurai/">鎧武者の3D</a>
+            <a class="go" href="/tools/altspice/">制作物と図面</a>
             <a class="go" href="/tools/#altspice">回路例の使い方</a>
             <a class="go source" href="https://github.com/TomTomYoung/AltSpice" aria-label="AltSpice の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub</a>
           </div>

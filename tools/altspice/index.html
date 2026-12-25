@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AltSpice 制作物｜光る傘と緋縅の鎧武者｜Altchan</title>
+  <meta name="description" content="光る傘と緋縅の鎧武者の3Dモデルをブラウザで回して観察。LEDの取付図、点滅回路、甲冑の三面図と立体化に使った輪郭をA3のPDFで読めます。">
+  <link rel="canonical" href="https://tomtomyoung.github.io/tools/altspice/">
+  <meta property="og:title" content="光る傘と緋縅の鎧武者｜AltSpice 制作物">
+  <meta property="og:url" content="https://tomtomyoung.github.io/tools/altspice/">
+  <meta property="og:image" content="https://tomtomyoung.github.io/tools/altspice/samurai/preview.webp">
+  <link rel="icon" href="/altchan-pages/assets/cat.png">
+  <link rel="stylesheet" href="/altchan-pages/assets/site.css">
+  <link rel="stylesheet" href="/altchan-pages/assets/retro.css">
+  <link rel="stylesheet" href="/altchan.css">
+  <link rel="stylesheet" href="./works.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/" aria-current="page">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap cad-museum">
+  <div class="crumb"><a href="/">Altchan</a>　/　<a href="/tools/">創作ツール</a>　/　AltSpice</div>
+  <h1>AltSpice 制作物</h1>
+  <p>図面から立体にした2作品。画像を選ぶと、ブラウザで回したり拡大したりできます。</p>
+<section class="cad-works" id="altspice-works" aria-label="3Dモデルと図面">
+
+  <div class="cad-pair">
+    <div class="cad-entry">
+      <a class="cad-open" href="/tools/altspice/umbrella/">
+        <img src="/tools/altspice/umbrella/preview.webp" alt="" width="780" height="693" decoding="async">
+        <span><small>UM–02</small><strong>光る傘</strong><span class="cad-caption">点滅する先端を断面で見る</span></span>
+        <b>3Dで見る ▶</b>
+      </a>
+      <a class="cad-print" href="/tools/altspice/umbrella/UM02-LED.pdf">取付・配線図と点滅回路図 <span>PDF　2枚</span></a>
+    </div>
+    <div class="cad-entry">
+      <a class="cad-open" href="/tools/altspice/samurai/">
+        <img src="/tools/altspice/samurai/preview.webp" alt="" width="780" height="693" decoding="async">
+        <span><small>YR–01</small><strong>緋縅の鎧武者</strong><span class="cad-caption">兜から足元まで360°回転</span></span>
+        <b>3Dで見る ▶</b>
+      </a>
+      <a class="cad-print" href="/tools/altspice/samurai/YR01.pdf">全身三面図と兜・胴の詳細図 <span>PDF　3枚</span></a>
+    </div>
+  </div>
+</section>
+  <div class="cad-notes">
+    <section>
+      <h2>傘の先はどう光る？</h2>
+      <p>「点灯で停止」を押してから「外観」と「断面」を切り替えると、先端の半透明なキャップの中に赤色LEDが見えます。手元の単4形電池2本から、中棒の中を通して電気を送る設計です。</p>
+      <p>点滅の1周期は回路計算で約477ミリ秒。「×0.2」でゆっくり再生し、点灯時間と消灯時間の違いを波形で比べられます。</p>
+    </section>
+    <section>
+      <h2>鎧を後ろから見ると？</h2>
+      <p>「兜・面頬」から「背面」を選ぶと、首を守る五段の板が見えます。「胴・袖」に切り替えてもう一度「背面」を押すと、飾り結びが左右の袖まで伸びています。</p>
+      <p>足裏から鍬形の先まで1,980 mm。図面の3枚目には、胴の曲面を作るために高さを変えて測った10組の幅と奥行を載せています。</p>
+    </section>
+  </div>
+  <p class="cad-end">どちらも外観や構造を検討するためのモデルです。3DにはWebGL 2を使用します。図面はA3横のPDFで開けます。</p>
+  <div class="pair"><a href="/AltSpice/#cad">AltSpiceで製図する</a><a href="/tools/circuits/">定番回路図鑑を開く</a></div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>
