@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>豆腐チンチロリン</title>
+<meta name="theme-color" content="#572616">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5z M16 8q4 4 0 8M19 4q7 8 0 16"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C10 4 5 3 2 4v15q5-1 10 1 5-2 10-1V4q-6-1-10 2v14"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="die" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="6" fill="#fff6de" stroke="#781611" stroke-width="1.5"/><circle cx="20" cy="20" r="6.5" fill="#cb301d" stroke="none"/></symbol>
+</defs></svg>
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+<canvas id="board" aria-hidden="true"></canvas>
+<canvas id="stage" aria-label="どんぶりの中で転がるサイコロ3個"></canvas>
+<main>
+<header>
+ <div id="roundbox"><button id="menuBtn" aria-label="対戦設定"><svg><use href="#menu"/></svg><span id="modeText">CPU戦</span></button><span>第 <b id="number">1</b> 番 <small>／ 全5番</small></span></div>
+ <h1><img src="title.svg" alt="豆腐チンチロリン"></h1>
+ <div id="tools"><button id="help"><svg><use href="#book"/></svg>遊び方・役表</button><button id="sound" aria-label="音を消す" aria-pressed="true"><svg><use href="#speaker"/></svg></button></div>
+</header>
+<div id="players">
+<article id="p0" class="player human">
+ <canvas width="420" height="340" id="mascot0" aria-hidden="true"></canvas>
+ <div class="card">
+  <div class="name"><i>親</i><b>あなた</b></div>
+  <div class="score"><b>20</b> 点</div>
+  <div class="rolls"></div><div class="hand"></div>
+ </div>
+</article>
+<article id="p1" class="player">
+ <canvas width="420" height="340" id="mascot1" aria-hidden="true"></canvas>
+ <div class="card">
+  <div class="name"><i>子</i><b>招き猫</b><em>CPU</em></div>
+  <div class="score"><b>20</b> 点</div>
+  <div class="rolls"></div><div class="hand"></div>
+ </div>
+</article>
+</div>
+<section id="call" aria-live="polite"><div id="headline"></div><div id="message"></div></section>
+<div id="gauge" hidden><div id="bar"></div></div>
+<div id="charge" hidden>強さ</div>
+<div id="controls">
+ <div class="switch" id="stakeBox"><label id="stakeName">賭け点</label><div><button id="less" aria-label="賭け点を1点減らす">−</button><b id="stake">2点</b><button id="more" aria-label="賭け点を1点増やす">＋</button></div></div>
+ <div id="center"><button id="roll"><svg><use href="#die"/></svg><b>サイコロを振る</b></button><div id="hint">長押しで強く振れます</div></div>
+ <div id="gear">
+  <button id="chooseBowl"><span>どんぶり</span><strong><canvas width="138" height="124" aria-hidden="true"></canvas><b>染付鉢</b></strong></button>
+  <button id="chooseDice"><span>サイコロ</span><strong><canvas width="158" height="124" aria-hidden="true"></canvas><b>絹ごし</b></strong></button>
+ </div>
+</div>
+</main>
+<dialog id="dialog" aria-labelledby="title">
+ <button id="close" aria-label="閉じる">×</button>
+ <h2 id="title"></h2>
+ <div id="pick" hidden>
+  <div id="sample">
+   <canvas id="display" width="670" height="570" aria-label="選んだ器とサイコロのプレビュー"></canvas>
+   <div class="picked"><b id="wareName"></b><span id="diceNames"></span></div>
+   <div id="trialKeys"><button id="tryRoll">試し振り</button><button id="tryHard">強く振る</button></div>
+   <small id="tryLabel" aria-live="polite">持ち点は変わりません</small>
+  </div>
+  <div id="choices">
+   <div id="tabs"><button id="wareTab">どんぶり <small>8種</small></button><button id="diceTab">サイコロ <small>10種</small></button></div>
+   <div id="slots" hidden><button>3個まとめて</button><button>1個目</button><button>2個目</button><button>3個目</button></div>
+   <div id="gallery"></div>
+   <p id="traits" aria-live="polite"></p>
+  </div>
+  <div id="foot"><button id="randomize">おまかせ</button><button id="plain">元の豆腐セット</button><button id="use" class="primary">決定</button></div>
+ </div>
+ <div id="rules">
+  <p>親を交代しながら全5番。20点ずつで始め、最後に持ち点が多い方の勝ち。どちらかが0点になれば、その場で決着です。</p>
+  <h3>振り方</h3>
+  <p>賭け点を選び、下のボタンかどんぶりを押して離します。スペースキーも使えます。左上のメニューから2人対戦に切り替えられます。長押しすると勢いが増し、器の外に飛び出しやすくなります。</p>
+  <h3>器と素材を変える</h3>
+  <p>各番の開始前に「どんぶり」か「サイコロ」を押します。3個まとめて変更するか、番号を選び1個ずつ変更できます。選択画面の「試し振り」と「強く振る」で、持ち点を使わずに跳ね方の違いを試せます。「決定」で次の勝負に反映されます。同じ番は親も子も同じ組み合わせを使います。</p>
+  <h3>親が先に振ります</h3>
+  <p>同じ目が2個なら、残り1個が「目」です。親が6の目を出すと即勝ち、1の目で即負け。親が2〜5の目なら子も振り、大きい目が勝ち。同じなら引き分けです。</p>
+  <div id="chart"></div>
+  <p>目なしのときだけ、同じ人が合計3回まで振れます。役が出るか、器の外に1個でも落ちたらその時点で確定です。</p>
+  <p>勝者は相手から賭け点に倍率を掛けた点数を受け取ります。相手の持ち点が上限です。点数はこのゲーム内でのみ使います。</p>
+  <button class="primary" id="understood">勝負に戻る</button>
+ </div>
+ <div id="settings" hidden>
+  <p id="modeNote"></p>
+  <button id="cpuGame">CPUと対戦</button><button id="duoGame">2人で対戦</button>
+  <button id="restart">最初からやり直す</button>
+  <button id="history">これまでの勝負</button>
+ </div>
+ <div id="confirm" hidden><p id="warn"></p><button id="yes" class="primary">新しく始める</button><button id="no">戻る</button></div>
+ <div id="record" hidden><p id="totals"></p><div id="matches"></div><p id="legend"></p><button id="again" class="primary">もう一度遊ぶ</button><button id="return">勝負に戻る</button></div>
+</dialog>
+<script src="audio.js"></script>
+<script src="dice.js"></script>
+<script src="art.js"></script>
+<script src="ware.js"></script>
+<script src="picker.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
