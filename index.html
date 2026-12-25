@@ -24,6 +24,18 @@
   <script src="/altchan-pages/assets/catalog.js" defer></script>
   <script src="/altchan-pages/assets/visits.js" defer></script>
 <style>.physics-launch{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.physics-launch>div{color:#194766;border:1px solid currentColor;border-left:6px solid;background:#e6f5fc;box-shadow:2px 2px #c2cdcf;padding:5px 16px 10px}.physics-launch>div+div{background:#fff1d8;color:#773f18}.physics-launch a{color:inherit;font-weight:bold;text-underline-offset:3px}.physics-launch>.main-lab,.physics-launch .main-lab{display:flex;gap:14px;align-items:center;text-decoration:none}.physics-launch .main-lab:hover{text-decoration:underline}.physics-launch strong{font-size:clamp(1rem,1.8vw,1.25rem)}.physics-launch b{margin-left:auto;white-space:nowrap}.physics-launch>div>div{display:flex;gap:20px;flex-wrap:wrap;margin-left:84px;font-size:.91rem;margin-top:-8px}.physics-launch img{object-fit:contain}@media(max-width:840px){.physics-launch{grid-template-columns:1fr;gap:10px}}@media(max-width:460px){.physics-launch>div{padding:6px 9px}.physics-launch .main-lab{gap:7px}.physics-launch>div>div{margin-left:57px;gap:12px;margin-top:-4px}.physics-launch img{width:50px;height:45px}.physics-launch b{font-size:.81rem}}</style>
+<style>
+#tofu-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;scroll-margin-top:90px}
+#tofu-games a{background:var(--paper);color:var(--edge);border:1px solid;border-left-width:6px;box-shadow:2px 2px #c2cdcf;text-decoration:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:10px 14px;font-size:.9rem}
+#tofu-games a:first-child{--paper:#fff3df;--edge:#82391c}
+#tofu-games a:nth-child(2){--paper:#edeaff;--edge:#39296b}
+#tofu-games a:last-child{--paper:#e4f6f2;--edge:#185457}
+#tofu-games img{grid-column:1/-1;width:100%;height:76px;object-fit:contain}
+#tofu-games b{white-space:nowrap}
+#tofu-games a:is(:hover,:focus-visible){box-shadow:3px 3px #8da9b8;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:960px){#tofu-games{gap:10px;grid-template-columns:1fr}#tofu-games a{grid-template-columns:minmax(130px,30%) 1fr auto;gap:16px}#tofu-games img{grid-column:auto;height:56px}}
+@media(max-width:600px){#tofu-games a{grid-template-columns:1fr auto;padding:8px 12px;gap:3px 8px;font-size:.82rem}#tofu-games img{grid-column:1;object-position:left center;height:49px}#tofu-games b{grid-column:2;grid-row:1/3}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -73,7 +85,11 @@
   <div class="wrap">
     <div class="physics-launch"><div><a class="main-lab" href="/physics/tofu/"><img width="70" height="60" src="/physics/tofu/silk.webp" alt=""><strong>豆腐の物理演算</strong><b>遊ぶ ▶</b></a><div><a href="/dictionary/tofu/">辞典 27項目</a><a href="/physics/tofu/source.html">ソース全文</a></div></div>
 <div><a class="main-lab" href="/physics/animals/"><img width="70" height="60" src="/physics/animals/hamster.webp" alt=""><strong>動物の物理演算</strong><b>遊ぶ ▶</b></a><div><a href="/dictionary/animals/">辞典 41項目</a><a href="/physics/animals/source.html">ソース全文</a></div></div></div>
-    <a class="shelf-banner" href="/physics/tofu-sumo/"><strong>ぷるぷる豆腐相撲</strong><span>7素材で押し合い勝負。CPU戦・ふたりで対戦</span><b>遊ぶ　▶</b></a>
+    <nav id="tofu-games" aria-label="豆腐ゲーム3作品">
+      <a href="/physics/tofu-sumo/"><img src="/physics/tofu-sumo/title.svg" alt="ぷるぷる豆腐相撲"><span>7素材で押し合い勝負</span><b>遊ぶ ▶</b></a>
+      <a href="/physics/tofu-pro-wrestling/"><img src="/physics/tofu-pro-wrestling/title.svg" alt="豆腐プロレス"><span>投げて狙う、3カウント</span><b>遊ぶ ▶</b></a>
+      <a href="/physics/tofu-chinchiro/"><img src="/physics/tofu-chinchiro/title.svg" alt="豆腐チンチロリン"><span>8種の器と10素材のサイコロ</span><b>遊ぶ ▶</b></a>
+    </nav>
     <a class="shelf-banner theme-penlab" href="/tools/circuits/"><strong>定番回路図鑑　全16回路</strong><span>抵抗分圧からオペアンプまで、値を変えて波形を比較</span><b>図解で試す　▶</b></a>
     <a class="shelf-banner theme-penlab" href="/AltSpice/">
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -144,6 +160,18 @@
       </form>
       <div class="works">
 <article class="work" id="repo-tofu-sumo" data-group="アクション" data-live data-keywords="豆腐 ぷるぷる 相撲 すもう 物理演算 プリン 生卵 ふたり 2人対戦"><h3><a href="/physics/tofu-sumo/">ぷるぷる豆腐相撲</a></h3><div class="slug">アクション / tofu-sumo</div><p>絹ごし豆腐、プリン、生卵など7素材の相撲。相手を皿から押し出すか、傷みを100％にすると1本です。CPU戦と同じ端末での2人対戦に対応。</p><div class="pair"><a class="go" href="/physics/tofu-sumo/">対戦する ▶</a><a class="go" href="/physics/tofu-sumo/Tofu-Sumo.html" download>単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/physics/tofu-sumo">解説とソース</a></div></article>
+<article class="work" id="repo-tofu-pro-wrestling" data-group="アクション" data-live data-keywords="豆腐 とうふ プロレス レスリング リング 投げ つかみ 物理演算 プリン スライム ふたり 2人対戦">
+  <h3><a href="/physics/tofu-pro-wrestling/">豆腐プロレス</a></h3>
+  <div class="slug">アクション / tofu-pro-wrestling</div>
+  <p>7素材の選手がリングで激突。相手を投げて3カウントを取るか、体を崩してTKOを狙います。CPU戦と同じ端末での2人対戦に対応。</p>
+  <div class="pair"><a class="go" href="/physics/tofu-pro-wrestling/">対戦する ▶</a><a class="go" href="/physics/tofu-pro-wrestling/Tofu-Pro-Wrestling.html" download>単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/physics/tofu-pro-wrestling">解説とソース</a></div>
+</article>
+<article class="work" id="repo-tofu-chinchiro" data-group="パズル・卓上" data-live data-keywords="豆腐 とうふ ちんちろ チンチロリン サイコロ さいころ ダイス どんぶり 器 物理演算 プリン ふたり 2人対戦">
+  <h3><a href="/physics/tofu-chinchiro/">豆腐チンチロリン</a></h3>
+  <div class="slug">パズル・卓上 / tofu-chinchiro</div>
+  <p>どんぶりにサイコロを3個投げ、出た役で競う5番勝負。8種類の器と10種類の素材を組み合わせて、CPUや友達と対戦できます。</p>
+  <div class="pair"><a class="go" href="/physics/tofu-chinchiro/">遊ぶ ▶</a><a class="go" href="/physics/tofu-chinchiro/Tofu-Chinchiro.html" download>単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/physics/tofu-chinchiro">解説とソース</a></div>
+</article>
 <article class="work" id="repo-physics-tofu" data-group="言葉・実験" data-live data-keywords="物理演算 物理実験室 ぷるぷる プリン 卵 ゼリー 箸 破断"><h3><a href="/physics/tofu/">豆腐の物理演算</a></h3><div class="slug">言葉・実験 / tofu</div><p>絹ごしと木綿をつまみ、包丁で切って、切れ端を一つずつ持ち上げます。プリン、こんにゃく、ところてん、スライム、生卵も試せます。つついた音と着地音も聞き比べられます。</p><div class="pair"><a class="go" href="/physics/tofu/">遊ぶ ▶</a><a class="go" href="/dictionary/tofu/">辞典で読む</a><a class="go" href="/physics/tofu/source.html">ソース全文</a></div></article>
 <article class="work" id="repo-physics-animals" data-group="言葉・実験" data-live data-keywords="物理演算 物理実験室 動物 猫 ねこ ポメ 犬 お腹 箸 ごはん 餌やり BGM"><h3><a href="/physics/animals/">動物の物理演算</a></h3><div class="slug">言葉・実験 / animals</div><p>頭や背中を撫でて、ころんと寝転んだら、頭やお腹をもう何度か撫でます。あくびをしたら、寝息と胸の動きに注目してください。タップで起こすと、寝ぼけながら伸びをします。「ごはん」を押すと、ハムスターはにんじんを持ち、猫はペーストを舐め、ポメラニアンはスイカをかじります。</p><div class="pair"><a class="go" href="/physics/animals/">遊ぶ ▶</a><a class="go" href="/dictionary/animals/">辞典で読む</a><a class="go" href="/physics/animals/source.html">ソース全文</a></div></article>
         <article class="work" id="repo-adv" data-keywords="ひかりがえり ダンジョン 帰らない灯番 篝火 巡回路" data-group="探索・物語" data-live>

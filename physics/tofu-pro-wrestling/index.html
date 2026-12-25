@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080e25">
+<title>豆腐プロレス ｜ TOFU PRO WRESTLING</title>
+<link rel="icon" href="silk.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 4q7 8 0 16"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 9l6 6 M16 15l6-6"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7m7-14 7 7-7 7"/></symbol>
+</defs></svg>
+<canvas aria-label="赤コーナーと青コーナーの選手が戦うプロレスリング"></canvas>
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+<main>
+<div id="tools"><button id="help"><b>?</b> 遊び方</button><button id="sound" aria-label="音を消す" aria-pressed="true"><svg><use href="#speaker"/></svg></button><button id="pause" aria-label="一時停止" hidden>Ⅱ</button></div>
+<section id="home">
+<div class="logo"><div>★　TOFU PRO WRESTLING　★</div><img src="title.svg" alt="豆腐プロレス"></div>
+<div id="names">
+<button id="red"><i>1P</i><strong>絹ごし豆腐</strong><svg><use href="#swap"/></svg></button>
+<button id="blue"><i>CPU</i><strong>木綿豆腐</strong><svg><use href="#swap"/></svg></button>
+</div>
+<div id="options">
+<div class="modes"><button id="solo" aria-pressed="true">CPU対戦</button><button id="pair" aria-pressed="false">2人対戦</button></div>
+<button id="level">強さ　ふつう <span>▾</span></button><span id="local" hidden>同じキーボードで対戦</span>
+</div>
+<button class="gold" id="start">試合開始 <svg><use href="#go"/></svg></button>
+</section>
+<section id="match" hidden>
+<div id="hud"><div class="bar" id="bar0"><div><i>1P</i> <b></b> <em></em></div><span><s></s></span><small><s></s></small></div>
+<output id="time">90</output><div class="bar" id="bar1"><div><i>CPU</i> <b></b> <em></em></div><span><s></s></span><small><s></s></small></div></div>
+<div id="banner" aria-live="polite"></div>
+<div id="kick" hidden><div id="kickhint"></div><div class="track"><span></span><i></i></div></div>
+<div id="action">
+<div id="tip"></div>
+<div id="pad"></div>
+</div></section>
+</main>
+<dialog id="modal" aria-labelledby="headline">
+<button id="close" aria-label="閉じる">×</button>
+<h2 id="headline"></h2>
+<div id="how" hidden>
+<p>相手をダウンさせて押さえ込み、<strong>3カウント</strong>で勝利。先に相手の耐久力をゼロにしてもTKO勝ちです。90秒たつと残り耐久力で判定します。</p>
+<div id="keys"></div>
+<dl><dt>打撃</dt><dd>近くでチョップ。連続で3発当てるとダウン。ジャンプ中はボディプレス、ロープの反動中はラリアット。</dd>
+<dt>つかみ</dt><dd>近くでつかみ、もう一度押すと後方に投げます。つかんで打撃でボディスラム。方向＋つかみでロープに振れます。</dd>
+<dt>必殺技</dt><dd>攻防で金色のゲージが満タンになると、つかみを2回押す投げが選手固有の必殺技に変わります。</dd>
+<dt>守り</dt><dd>ガード中も投げられます。つかまれた直後にガードを押すと切り返せます。スライムのつかみは例外です。</dd>
+<dt>フォール</dt><dd>ダウンした相手のそばでつかみ。返すときは白い線が緑の中に入る瞬間に打撃。各カウントに1回挑戦できます。</dd></dl>
+<button id="understood" class="gold">戻る</button>
+</div>
+<div id="roster" hidden></div>
+<div id="levels" hidden></div>
+<div id="end" hidden><p id="verdict"></p>
+<button id="again" class="gold"></button><button id="retry">試合をやり直す</button><button id="back">選手選択に戻る</button></div>
+</dialog>
+<script src="food.js"></script>
+<script src="arena.js"></script>
+<script src="show.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
