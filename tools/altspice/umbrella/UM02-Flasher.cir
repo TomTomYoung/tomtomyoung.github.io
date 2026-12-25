@@ -1,0 +1,37 @@
+* UM-02 | flashing ferrule | ngspice transient | AltSpice
+* BT1 + SW1 closed at 1 ms (3 V step). Plot I(R3), V(CT), V(OUT).
+V1 VCC 0 PWL(0 0 1m 0 1.2m 3)
+* Pin groups: GND(1) CT(2+6) OUT(3) CTRL(5) DIS(7) VCC(4+8)
+XU1 0 CT OUT CV DIS VCC TIMER
+R1 VCC DIS 220k
+R2 DIS CT 47k
+C1 CT 0 2.2u
+R3 VCC A 560
+D1 A OUT RED
+C2 CV 0 10n
+C3 VCC 0 100n
+C4 VCC 0 1u
+* Approximate 1.75 V at 2 mA (nominal 27 degC).
+.model RED D(IS=4.85e-18 N=2 RS=5)
+* Ideal difference stages, MOS switches and a lag for hysteresis.
+* Only valid with pins 2+6, 4+8 joined. Not a vendor model.
+.subckt TIMER GND1 TRIG OUT CV DIS VS
+Rhi VS CV 100k
+Rlo CV GND1 200k
+Eref REF AUX CV GND1 0.5
+Eadd AUX GND1 Q GND1 0.3333333
+Ecomp CMP H TRIG REF 400
+Ehalf H GND1 VS GND1 0.5
+Mhi DRV CMP VS VS PM W=10u L=1u
+Mlo DRV CMP GND1 GND1 NM W=10u L=1u
+Rlag DRV Q 1k
+Clag Q GND1 10n
+Einv INV GND1 VS Q 1
+Mdis DIS INV GND1 GND1 NM W=10u L=1u
+Ebuf DRIVE GND1 Q GND1 1
+Rout DRIVE OUT 47
+.model PM PMOS(LEVEL=1 VTO=-0.8 KP=0.0013)
+.model NM NMOS(LEVEL=1 VTO=0.8 KP=0.0013)
+.ends TIMER
+.tran 500u 2.4
+.end

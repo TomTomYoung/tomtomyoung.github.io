@@ -1,0 +1,91 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光る傘｜AltSpice 制作物｜Altchan</title>
+<link rel="icon" href="/altchan-pages/assets/cat.png">
+<meta name="description" content="長傘の先端に組み込んだ赤色LEDを3Dで観察。外観と断面を切り替え、点滅回路と取付図を確認できます。">
+<link rel="canonical" href="https://tomtomyoung.github.io/tools/altspice/umbrella/">
+<meta property="og:title" content="光る傘｜Altchan">
+<meta property="og:description" content="長傘の先端に組み込んだ赤色LEDを3Dで観察。外観と断面を切り替え、点滅回路と取付図を確認できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tomtomyoung.github.io/tools/altspice/umbrella/">
+<meta property="og:image" content="https://tomtomyoung.github.io/tools/altspice/umbrella/preview.webp">
+<style>.return{color:#285965;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:650;display:inline-flex;align-items:center;min-height:36px;white-space:nowrap}.return:hover{color:#a33123}@media(max-width:550px){.return{font-size:12px;min-height:32px}}</style>
+<style>
+*{box-sizing:border-box}body,h1,p{margin:0}body{font-family:"Segoe UI","Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif;color:#102c3e;background:#f4f7f7;font-size:15px;min-height:100dvh;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}button{background:white;color:inherit;border:1px solid #d3dfe3;font-weight:650;font-family:inherit;font-size:14px;cursor:pointer;padding:0 14px;height:41px;border-radius:8px;white-space:nowrap}button:hover{border-color:#008471;color:#007569;background:#ebf7f6}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid #e8ae4e}button[aria-pressed=true],.primary{background:#007267;color:white;border-color:#007267}header,nav,.flex,.label,.cluster,footer,.bt{display:flex;align-items:center;gap:10px}header,footer{background:#fff;justify-content:space-between;padding:14px 3vw}h1{font-size:22px;line-height:1.38}header b{display:block;letter-spacing:.11em;color:#007569;font:700 12px/1.45 system-ui}header .flex{gap:14px}.glyph{background:#05786b;color:#fff;border-radius:11px;height:44px;width:44px;padding:7px}svg{display:block}main{flex:1;display:flex;flex-direction:column}.canvas{position:relative;background:radial-gradient(ellipse at 32% 38%,#1b394c,#0b1b2b 90%);color:#e7f6fc;display:grid;grid-template-columns:59fr 41fr;flex:1;min-height:410px}.unit{display:flex;flex-direction:column;position:relative}.unit+ .unit{border-left:1px solid #8ab9cb41;background:radial-gradient(ellipse at 50% 42%,#20626537,#0d202938 80%)}
+.label{justify-content:space-between;padding:0 2.6vw;height:65px;font-size:16px;font-weight:650}i{color:#85d6d1;font:600 12px/1.4 system-ui;margin-right:9px;letter-spacing:.05em}
+.canvas button{background:#213b4d;border:1px solid #527082;color:white;height:36px;padding:0 13px;font-size:13px}
+.canvas button:hover{border-color:#9aedda}.canvas button[aria-pressed=true]{color:#123442;background:#d1f5ec;border-color:#d1f5ec}
+.cluster{gap:6px}
+.stage{flex:1;position:relative;min-height:290px;overflow:hidden}
+canvas{position:absolute;cursor:grab;inset:0}canvas:active{cursor:grabbing}
+.hint{text-align:center;padding:14px 8px 19px;font-size:13px;color:#b4c9d4;min-height:51px}
+#loading{position:absolute;inset:0;z-index:3;display:grid;place-content:center;background:#10293d;text-align:center;font-weight:600}
+#panel{display:grid;grid-template-columns:1fr 1.3fr auto;align-items:center;padding:22px 3vw;gap:4vw;background:white}
+.group{display:flex;align-items:center;gap:5px}.group button{min-width:70px}
+.bt{justify-content:space-between;margin-bottom:10px}.bt b{font-size:15px}.meta{font-size:12px;color:#537085;line-height:1.55}
+#wave{width:100%;height:48px;position:relative;background:linear-gradient(90deg,#ffedea 14.98%,#f1f5f7 14.98%);border-radius:4px}
+#wave svg{width:100%;height:100%}#cursor{position:absolute;background:#132b3d;top:0;height:100%;width:2px}.waveinfo{display:flex;justify-content:space-between;color:#526977;font-size:13px}
+.waveinfo strong{font-weight:650;color:#b33230}
+#value{font-size:28px;line-height:1.4;min-width:70px;font-weight:650}
+.meter{min-width:120px;border-left:1px solid #d1dfe5;padding-left:2vw}#status{display:inline-flex;align-items:center;gap:7px;color:#537083;font-weight:650;font-size:14px}
+#status:before{content:"";width:10px;height:10px;border-radius:50%;background:#b2c0c7}#status.active{color:#c6322b}#status.active:before{background:#ed342a;box-shadow:0 0 9px #ec574092}
+footer{background:#f0f5f6;border-top:1px solid #d7e3e7;padding:11px 3vw;color:#566e7d;font-size:13px}
+footer button{font-size:12px;height:34px;background:transparent;color:#22475b}
+dialog{width:min(96vw,1340px);max-width:97vw;max-height:95dvh;height:93dvh;border:0;padding:0;background:#e6eef0;border-radius:10px;color:#132f46}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#031529ac}dialog .label{flex-shrink:0;background:white}#sheet{display:block;margin:auto}#scroll{overflow:auto;flex:1}
+[hidden]{display:none!important}
+@media(max-width:990px){#panel{gap:2vw;grid-template-columns:1fr 1fr auto}#panel button{min-width:0;padding:0 10px}.meter{min-width:96px}.label{padding:0 17px}nav button{padding:0 11px}footer{font-size:12px}.hint{font-size:12px}.group{gap:4px}}
+@media(max-width:780px){
+ header{align-items:stretch;flex-direction:column;padding:12px 15px;gap:11px}h1{font-size:18px}header b{font-size:10px}.glyph{width:35px;height:35px;padding:5px}.flex{gap:8px}
+ nav{gap:5px}nav button{flex:1;padding:0 7px;font-size:13px;height:36px}
+ .canvas{grid-template-columns:56fr 44fr;min-height:317px}.label{height:72px;align-items:center;flex-direction:column;justify-content:center;font-size:14px;gap:6px;padding:0 5px}
+ .canvas button{height:32px;font-size:12px;padding:0 9px}.stage{min-height:218px}.hint{padding:8px 9px 9px;font-size:11px;line-height:1.55}
+ #panel{padding:13px 15px;grid-template-columns:1fr 74px;gap:13px 9px}#panel button{padding:0 9px;height:37px;font-size:13px}#panel .bt{margin-bottom:6px}
+ .wave{grid-column:1/-1;grid-row:2}.wave .bt{font-size:13px}.meter{border-left:none;min-width:74px;text-align:right;padding-left:0}.meter .meta{display:none}#value{font-size:21px;min-width:48px}.meter div{font-size:12px}
+ #status{font-size:12px}.meta{font-size:11px}#wave{height:34px}.waveinfo{font-size:12px}
+ footer{flex-direction:column;padding:9px 14px;gap:8px;align-items:start;font-size:11px;line-height:1.55}footer button{height:32px}
+ dialog .label{height:57px;flex-direction:row;justify-content:space-between;padding:0 11px}
+}
+@media(max-width:390px){#panel button{padding:0 7px;font-size:12px}.group{gap:3px}.canvas button{padding:0 8px}nav button{font-size:12px}#status{font-size:11px}.bt b{font-size:14px}.hint{font-size:10.5px}#panel{padding:12px 11px}}
+</style><!-- The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<style>
+.download{color:#22475b;display:inline-flex;align-items:center;justify-content:center;font-size:12px;height:34px;border-radius:8px;border:1px solid #d3dfe3;white-space:nowrap;padding:0 12px;text-decoration:none;font-weight:650}.download:hover{text-decoration:underline}nav .download{height:41px;background:#007267;color:white;font-size:14px;border:0}
+@media(max-width:780px){nav .download{flex:1;font-size:13px;padding:0 6px;height:36px}.download{padding:0 8px}}@media(max-width:374px){nav .download,.download{font-size:11px}#panel{gap:6px;padding:10px 7px}#panel button{padding:0 5px}.meter{min-width:62px}}
+</style></head>
+<body>
+<header><div class="flex"><a class="return" href="../" title="AltSpiceの制作物に戻る">‹ 制作物</a><svg class="glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M16 2v3M2 16C4 2 27 1 30 16Q26 13 23 16Q16 12 9 16Q5 13 2 16M9 16Q10 7 16 5Q22 7 23 16M16 15v10a3.5 3.5 0 0 1-7 0"/></svg><div><b>AltSpice　/　UM–02</b><h1>光る傘</h1></div></div><nav><button id="page1">取付・配線図</button><button id="page2">点滅回路図</button><a class="download" download href="UM02-LED.pdf">PDF 保存</a></nav></header>
+<main><div class="canvas">
+<section class="unit"><div class="label"><span><i>01</i>長傘の外観</span><button id="reset">向きを戻す</button></div><div class="stage" id="wide"></div><div class="hint">ドラッグで回転　／　ホイール・ピンチで拡大</div></section>
+<section class="unit"><div class="label"><span><i>02</i>石突きの拡大</span><div class="cluster"><button id="ext">外観</button><button id="cut">断面</button></div></div><div class="stage" id="local"></div><div class="hint" id="desc"></div></section>
+<div id="loading">モデルを読み込んでいます</div></div>
+<div id="panel">
+<div><div class="bt"><b>発光の確認</b><span class="meta">単4形 2本　3 V</span></div>
+<div class="group"><button id="play">点滅</button><button id="hold">点灯で停止</button><button id="off">消灯</button><button id="slow" aria-pressed="false">×0.2</button></div></div>
+<div class="wave"><div class="bt"><b>1 周期　477 ms</b><span class="meta">ngspice 計算値　2.10 Hz</span></div>
+<div id="wave"><svg viewBox="0 0 600 45" preserveAspectRatio="none"><path d="M0 38V7H89.87V38H600" fill="none" stroke="#00796d" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div id="cursor"></div></div>
+<div class="waveinfo"><strong>点灯 71.5 ms</strong><span>消灯 405.7 ms</span></div></div>
+<div class="meter"><span id="status">消灯</span><div><span id="value">0.00</span> mA</div><span class="meta">LED 電流の目安</span></div>
+</div></main>
+<footer><span>開傘時の外形と発光のイメージです。明るさは模式表示です。点灯での停止と低速再生は表示専用です。</span><div class="cluster"><a class="download" download href="UM02-Ferrule.step">石突きの STEP 保存</a><a class="download" download href="UM02-Flasher.cir">回路の .cir 保存</a></div></footer>
+<dialog id="dialog"><div class="label"><span id="sheetTitle"></span><div class="cluster"><button id="zoom">拡大</button><button id="close">閉じる</button></div></div><div id="scroll"><img id="sheet" alt=""></div></dialog>
+<script type="application/json" id="time">{"start": 0.6454415975862008, "period": 0.47722786854172544, "on": 0.07148248993099507, "current": 2.0551183142821516}</script>
+<script type="module" src="./viewer.js"></script></body></html>
