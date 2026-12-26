@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>証明をノードで読む｜基礎編　／　Lv.0〜9｜アルちゃんの数学教室</title>
+<meta name="description" content="「二乗すると 9」から「答えは 3」と言えるでしょうか。式と根拠を一つずつつなぎ、条件を外すとどこで証明が止まるかを調べます。"><link rel="canonical" href="https://tomtomyoung.github.io/proof/">
+<link rel="stylesheet" href="/proof/reader.css"><script defer src="/proof/reader.js"></script>
+</head><body id="top">
+<header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/math50/">数学教室のプリント</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　基礎編　／　Lv.0〜9</div>
+<h1>証明をノードで読む</h1><p>「二乗すると 9」から「答えは 3」と言えるでしょうか。式と根拠を一つずつつなぎ、条件を外すとどこで証明が止まるかを調べます。</p><nav><a class="start" href="#lv0">Lv.0 から読む　↓</a><a class="demo" href="#lab">条件を変えて試す　↓</a></nav></div><div class="sketch"><svg viewBox="0 0 336 205" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#7ebdb1" stroke-width="1.5"><path d="M168 40V57H79V75m-4-5 4 5 4-5 M168 57H257V75m-4-5 4 5 4-5"/><path d="M257 117V174H225m5-4-5 4 5 4"/><path stroke-dasharray="4 4" d="M79 117V152"/><path stroke="#ffc87d" stroke-width="2" d="M73 151l12 12m0-12-12 12"/></g><g text-anchor="middle" font-size="17" fill="#f2fffa"><rect x="70.5" y="1" width="195" height="39" rx="7" fill="#205653" stroke="#75b3a7"/><text x="168" y="27" fill="#f4fffe">x² = 9</text><rect x="5.0" y="77" width="148" height="39" rx="7" fill="#215956" stroke="#75b3a7"/><text x="79" y="103" fill="#f4fffe">x = −3</text><rect x="183.0" y="77" width="148" height="39" rx="7" fill="#215956" stroke="#75b3a7"/><text x="257" y="103" fill="#f4fffe">x = 3</text><rect x="113.0" y="156" width="110" height="39" rx="7" fill="#ffe0a3" stroke="#75b3a7"/><text x="168" y="182" fill="#133b35">x = 3</text><text x="168" y="140" font-size="12" fill="#ccf3e9">x > 0 を満たすのはどちら？</text></g></svg></div></div></div></header>
+<nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/" aria-current="page">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lv0">Lv.0　記号を一つ置く</option><option value="#lv1">Lv.1　記号と対象を結ぶ</option><option value="#lv2">Lv.2　演算の入力と出力</option><option value="#lv3">Lv.3　式の組み立て</option><option value="#lv4">Lv.4　真偽と全パターン</option><option value="#lv5">Lv.5　推論規則と根拠</option><option value="#lv6">Lv.6　証明の順序</option><option value="#lv7">Lv.7　二つの証明を比べる</option><option value="#lv8">Lv.8　公理と理論</option><option value="#lv9">Lv.9　別の体系で確かめる</option><option value="#practice">実践　説明を作り分ける</option><option value="#application">応用　微分と謎解き</option><option value="#quiz">練習　三問で確認する</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lv0"><b>Lv.0</b>記号を一つ置く</a>
+<a href="#lv1"><b>Lv.1</b>記号と対象を結ぶ</a>
+<a href="#lv2"><b>Lv.2</b>演算の入力と出力</a>
+<a href="#lv3"><b>Lv.3</b>式の組み立て</a>
+<a href="#lv4"><b>Lv.4</b>真偽と全パターン</a>
+<a href="#lv5"><b>Lv.5</b>推論規則と根拠</a>
+<a href="#lv6"><b>Lv.6</b>証明の順序</a>
+<a href="#lv7"><b>Lv.7</b>二つの証明を比べる</a>
+<a href="#lv8"><b>Lv.8</b>公理と理論</a>
+<a href="#lv9"><b>Lv.9</b>別の体系で確かめる</a>
+<a href="#practice"><b>実践</b>説明を作り分ける</a>
+<a href="#application"><b>応用</b>微分と謎解き</a>
+<a href="#quiz"><b>練習</b>三問で確認する</a>
+</nav></aside><main>
+<div class="intro"><p><strong>「二乗すると 9 だから、答えは 3」</strong>。この説明には一つ抜けているところがある。−3 を二乗しても 9 になる。では「正の数を考えている」と最初に断れば、その情報は計算のどの一行で使われるのか。</p>
+<p>説明をノードに分けるときは、<strong>何が書かれたか、何を指すか、どの根拠を使って何を導いたか</strong>を別々に記録する。こうすると「正の数」という条件を消したときに、有効なままの行と、根拠を失う行を指し示せる。</p>
+<p>Lv.0〜3 で式を組み、Lv.4〜6 で一つの証明を完成させる。Lv.7 で別の証明とつなぎ、Lv.8〜9 で証明を支える数の性質を入れ替える。最後に、同じ記録から短い解説と途中を省かない解説を実際に作る。</p>
+<p><a href="/proof/model/">生成編　Lv.10〜20｜結論から操作を選び、証明を組み立てる</a> では、「素数は無限にある」を例に、使える操作を変えるとどんな別解が見つかるかを試せる。</p>
+<p><strong>全通りをどう数えるか。</strong> 各段階で、何を動かし、何が同じなら一件と数えるかを先に決める。有限なら全件を並べ、成立しない場合も理由を付けて残す。例えば、同じ 7 行の証明には、根拠の順序を守る書き方が 20 通りある。Lv.6 ではその 20 通りを一つずつ読める。</p>
+<p><strong>読み方。</strong> 例えば式の違いは Lv.3、真偽の全パターンは Lv.4、どの順で説明できるかは Lv.6、追加条件で何が消えるかは Lv.7 から読める。3 入力の 256 個の表だけは、見出しを開くと全件が表示される。</p></div>
+<section id="lv0"><h2><a href="#lv0">Lv.0</a><span>記号を一つ置く</span></h2>
+<p>紙に <strong>x</strong> と一つだけ書く。これを最初のノードとする。ノードとは、一つずつ指し示して記録できる単位のこと。ここで分かるのは「この場所に x と書いた」ということだけだ。数なのか、座標軸の名前なのかはまだ決めていない。</p>
+<h3>もう一つ、同じ字を書く</h3>
+<p>二つの x に、左から順に s₁ と s₂ という名札を付ける。s₁ と s₂ は書いた場所が違う。字の形は同じだ。片方を消してももう片方は残る。このように、ある位置に書かれた記号一つひとつを <strong>記号の出現</strong> と呼ぶ。</p>
+<p>次に s₁ と s₂ の間に「·」、右に「=」と「9」を置く。左から読むと「x · x = 9」となる。「次にどの記号があるか」という関係を記録すれば、この並びを再現できる。ノードとノードの関係を表す線を <strong>辺</strong> と呼ぶ。</p>
+<p><strong>この段階の検査。</strong> 右の x だけを y に書き換えられるか。二つを最初から一個の記録にまとめてしまうと、片方だけを選べない。一方、二つの x が同じ数を表すのかどうかは、文字の並びだけではまだ決まらない。</p>
+<h3>「x · x = 9」の全 5 出現と 4 本の辺</h3>
+<p>空白を数えず、同じ字が別の位置にあれば別の出現とする。先に付けた s₁、s₂ は二つの x の名札のままにし、後から加えた三つを s₃、s₄、s₅ と呼ぶ。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">左から</th><th scope="col">名札</th><th scope="col">字</th><th scope="col">直後の名札</th></tr>
+</thead><tbody><tr><td>1</td><td>s₁</td><td>x</td><td>s₃</td></tr>
+<tr><td>2</td><td>s₃</td><td>·</td><td>s₂</td></tr>
+<tr><td>3</td><td>s₂</td><td>x</td><td>s₄</td></tr>
+<tr><td>4</td><td>s₄</td><td>=</td><td>s₅</td></tr>
+<tr><td>5</td><td>s₅</td><td>9</td><td>なし</td></tr>
+</tbody></table></div>
+<p>字の種類は <strong>x、·、=、9 の 4 種</strong>。出現は 5 個。「すぐ次」を示す辺は s₁→s₃、s₃→s₂、s₂→s₄、s₄→s₅ の 4 本。最後だけ次がないので、空でない長さ n の一列なら、この辺は常に n − 1 本になる。</p>
+<h3>このページで使う基本記号 17 種</h3>
+<p>実数の加法・乗法・大小関係と、等号のある一階論理を扱うための書き方を一つ固定する。ここでは、次の <strong>17 種の字</strong> から式を組む。数学で使える記号全体に 17 という上限があるわけではない。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">用途</th><th scope="col">基本の字をすべて列記</th><th scope="col">個数</th></tr>
+</thead><tbody><tr><td>変数名を作る</td><td>v、′</td><td>2</td></tr>
+<tr><td>定数</td><td>0、1</td><td>2</td></tr>
+<tr><td>数の演算</td><td>−、+、·</td><td>3</td></tr>
+<tr><td>数の関係</td><td>=、&lt;</td><td>2</td></tr>
+<tr><td>偽と論理結合</td><td>⊥、∧、∨、→</td><td>4</td></tr>
+<tr><td>量化</td><td>∀、∃</td><td>2</td></tr>
+<tr><td>式の区切り</td><td>（、）</td><td>2</td></tr>
+</tbody></table></div>
+<p>変数は v の後ろに ′ を 0 個以上付けて作る。最初の三つ v、v′、v′′ を本文では x、y、z と読みやすく書く。2 は 1 + 1、3 は (1 + 1) + 1、二乗は同じものの積と読む。基本の字の種類を増やさずに、新しい名前や大きな数をいくらでも書ける。「−」は一つの数の符号を反転する記号として使う。引き算の書き方は Lv.2 で定める。</p>
+</section>
+<section id="lv1"><h2><a href="#lv1">Lv.1</a><span>対象を決め、二つの記号を同じ変数に結ぶ</span></h2>
+<p>ここで初めて「この問題で x は一つの実数を表す」と決める。実数には 0、負の数、分数なども入る。正か負かは決めていない。</p>
+<p><strong>変数</strong>には、どの範囲から値を選ぶかを記録する。<strong>定数</strong>には、この問題で変えない値を対応させる。「9」という字は実数の九を指す。x にも九を入れられるが、値が偶然一致しても、変数と定数の役割はそれぞれ残る。</p>
+<figure class="diagram"><figcaption>二つの x が参照するもの</figcaption><div class="roll" tabindex="0"><svg role="img" aria-label="左の x から「指す」を通って 変数 xへ。右の x から「指す」を通って 変数 xへ。変数 x から「値の範囲」を通って 実数へ。記号 9 から「指す」を通って 定数の九へ。定数の九 から「属する」を通って 実数へ" style="width:252px;min-width:201px"
+ viewBox="0.00 0.00 219.26 187.76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(2.88 184.88)">
+
+
+<g id="node1" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M45,-182C45,-182 12,-182 12,-182 6,-182 0,-176 0,-170 0,-170 0,-158 0,-158 0,-152 6,-146 12,-146 12,-146 45,-146 45,-146 51,-146 57,-152 57,-158 57,-158 57,-170 57,-170 57,-176 51,-182 45,-182"/>
+<text text-anchor="middle" x="28.5" y="-160.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">左の x</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M111,-109C111,-109 78,-109 78,-109 72,-109 66,-103 66,-97 66,-97 66,-85 66,-85 66,-79 72,-73 78,-73 78,-73 111,-73 111,-73 117,-73 123,-79 123,-85 123,-85 123,-97 123,-97 123,-103 117,-109 111,-109"/>
+<text text-anchor="middle" x="94.5" y="-87.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">変数 x</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M44.48,-145.81C53.39,-136.22 64.6,-124.17 74.14,-113.91"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="75.91,-115.34 78.67,-109.03 72.58,-112.24 75.91,-115.34"/>
+<text text-anchor="middle" x="79" y="-124.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">指す</text>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M149.5,-36C149.5,-36 119.5,-36 119.5,-36 113.5,-36 107.5,-30 107.5,-24 107.5,-24 107.5,-12 107.5,-12 107.5,-6 113.5,0 119.5,0 119.5,0 149.5,0 149.5,0 155.5,0 161.5,-6 161.5,-12 161.5,-12 161.5,-24 161.5,-24 161.5,-30 155.5,-36 149.5,-36"/>
+<text text-anchor="middle" x="134.5" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">実数</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M96.87,-72.86C98.48,-64.92 101.15,-55.58 105.5,-48 106.86,-45.64 108.45,-43.33 110.19,-41.12"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="111.95,-42.57 114.45,-36.15 108.49,-39.61 111.95,-42.57"/>
+<text text-anchor="middle" x="130" y="-51.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">値の範囲</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M116,-182C116,-182 83,-182 83,-182 77,-182 71,-176 71,-170 71,-170 71,-158 71,-158 71,-152 77,-146 83,-146 83,-146 116,-146 116,-146 122,-146 128,-152 128,-158 128,-158 128,-170 128,-170 128,-176 122,-182 116,-182"/>
+<text text-anchor="middle" x="99.5" y="-160.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">右の x</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M98.29,-145.81C97.65,-136.74 96.86,-125.48 96.16,-115.6"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="98.43,-115.35 95.7,-109.03 93.89,-115.67 98.43,-115.35"/>
+<text text-anchor="middle" x="109" y="-124.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">指す</text>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M192.5,-182C192.5,-182 158.5,-182 158.5,-182 152.5,-182 146.5,-176 146.5,-170 146.5,-170 146.5,-158 146.5,-158 146.5,-152 152.5,-146 158.5,-146 158.5,-146 192.5,-146 192.5,-146 198.5,-146 204.5,-152 204.5,-158 204.5,-158 204.5,-170 204.5,-170 204.5,-176 198.5,-182 192.5,-182"/>
+<text text-anchor="middle" x="175.5" y="-160.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">記号 9</text>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M201.5,-109C201.5,-109 149.5,-109 149.5,-109 143.5,-109 137.5,-103 137.5,-97 137.5,-97 137.5,-85 137.5,-85 137.5,-79 143.5,-73 149.5,-73 149.5,-73 201.5,-73 201.5,-73 207.5,-73 213.5,-79 213.5,-85 213.5,-85 213.5,-97 213.5,-97 213.5,-103 207.5,-109 201.5,-109"/>
+<text text-anchor="middle" x="175.5" y="-87.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">定数の九</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M175.5,-145.81C175.5,-136.74 175.5,-125.48 175.5,-115.6"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="177.78,-115.53 175.5,-109.03 173.23,-115.53 177.78,-115.53"/>
+<text text-anchor="middle" x="188" y="-124.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">指す</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M166.88,-72.63C162.97,-64.98 158.17,-55.95 153.5,-48 152.27,-45.9 150.95,-43.75 149.61,-41.6"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="151.45,-40.25 146.03,-36 147.61,-42.7 151.45,-40.25"/>
+<text text-anchor="middle" x="179" y="-51.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">属する</text>
+</g>
+</g>
+</svg>
+</div></figure>
+<p>変数 x に −3 を入れると、左も右も −3 になる。左に 3、右に −3 を入れたければ、もう一つ独立した変数を用意する必要がある。図の二本の矢印をたどると、二つの出現が <strong>同じ変数を参照する</strong> と分かる。</p>
+<h3>同じ字でも別の変数になるとき</h3>
+<p>別の問題で「x は月曜日の売上」と書いてあっても、こちらの x に −3 を入れたことで月曜日の売上は変わらない。文字の意味が有効な範囲を <strong>スコープ</strong> と呼ぶ。グラフでは各出現から、その出現を定義した場所へ辺を張る。同じ綴りを全文検索して一つにまとめると、別の問題にまで値が漏れる。</p>
+<p><strong>検査。</strong> 一問の中で二つの x が連動し、別の問いの x は変わらないか。Lv.0 の「一文字だけ書き換える」と、Lv.1 の「一つの変数に値を入れる」は、ここで違う結果を生む。</p>
+<h3>二か所の参照先を選ぶ全 4 通り</h3>
+<p>二つの位置それぞれから、変数 x、y のどちらか一つを指す。参照先の名前を区別すると 2 × 2 = <strong>4 通り</strong>。右端は x に 3、y に −3 を入れた場合である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">左・右の参照先</th><th scope="col">同じ変数か</th><th scope="col">入る値の組</th></tr>
+</thead><tbody><tr><td>x、x</td><td>同じ</td><td>(3, 3)</td></tr>
+<tr><td>x、y</td><td>異なる</td><td>(3, −3)</td></tr>
+<tr><td>y、x</td><td>異なる</td><td>(−3, 3)</td></tr>
+<tr><td>y、y</td><td>同じ</td><td>(−3, −3)</td></tr>
+</tbody></table></div>
+<p>名前を付け替えて一致する形をまとめると「同じ」「異なる」の <strong>2 通り</strong>。x と y に同じ数を入れても参照先が一つになるわけではない。</p>
+<h3>三か所の変数が同じものを指すかで分けた全 5 通り</h3>
+<p>「x · x + 3 · x」には変数を書く位置が三つある。左から見て、初めて出た変数に順に a、b、c と仮の名前を付ける。位置の順番を保ち、名前の違いだけを無視する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">参照の形</th><th scope="col">共有する位置</th></tr>
+</thead><tbody><tr><td>aaa</td><td>1、2、3 のすべて</td></tr>
+<tr><td>aab</td><td>1 と 2 だけ</td></tr>
+<tr><td>aba</td><td>1 と 3 だけ</td></tr>
+<tr><td>abb</td><td>2 と 3 だけ</td></tr>
+<tr><td>abc</td><td>共有なし</td></tr>
+</tbody></table></div>
+<p>最初の二か所が同じなら三つ目の選択は a、b。異なるなら a、b、c。これで 2 + 3 = <strong>5 通り</strong> が尽きる。元の式は aaa である。</p>
+</section>
+<section id="lv2"><h2><a href="#lv2">Lv.2</a><span>演算に入力と出力を持たせる</span></h2>
+<p>「·」を実数の掛け算と読む。掛け算は実数を二つ受け取り、実数を一つ返す。演算に渡す値を <strong>引数</strong> と呼び、受け取れる入力全体の集合を <strong>定義域</strong> と呼ぶ。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>:</mo><mi>ℝ</mi><mo>×</mo><mi>ℝ</mi><mo>→</mo><mi>ℝ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">m:\mathbb R\times\mathbb R\longrightarrow\mathbb R,\qquad m(a,b)=a\cdot b</annotation></semantics></math></p></div>
+<p>この書き方で左の ℝ × ℝ は「実数を二つ並べた組全体」、矢印の右の ℝ は出力先である。掛け算という規則は一つでも、どの値をどこへ入れたかによって、適用ごとに異なる記録ができる。</p>
+<h3>一つの変数を二回使う</h3>
+<p>x · x の場合、掛け算の第1入力と第2入力は両方とも x を参照する。二本の辺を「x から掛け算へ」という一本にまとめると、何個の入力に使ったかが失われる。そこで各辺に <strong>第1入力、第2入力</strong> という役割を付ける。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>,</mo><mi>−</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">s(x)=m(x,x),\qquad s(-3)=m(-3,-3)=9</annotation></semantics></math></p></div>
+<p>この入力の組み方を「二乗」と名付ける。掛け算には入力が二つあるが、二乗で外から決める値は一つで済む。3 と −3 は同じ 9 に移るので、出力の 9 だけを見ても元の入力は決まらない。</p>
+<h3>入力の順序と、演算できる条件</h3>
+<p>掛け算では 2 と 3 を入れ替えても 6 になる。引き算なら 2 − 3 は −1、3 − 2 は 1 になる。入力の順序を記録しておけば、同じ仕組みで両方を表せる。</p>
+<p>さらに実数の割り算には「第2入力が 0 でない」という条件がある。1 ÷ 0 は実数の値を持たない。<strong>未定義、値がまだ分からない、主張が偽である</strong>という三つの状態は、この先も区別する。</p>
+<h3>数を表す式の全 6 形式</h3>
+<p>Lv.0 の基本記号を使う。以下で s と t は、すでに組み立てた数の式を表す。式の一番外側に注目すると、次の <strong>6 形式</strong> がすべてである。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">入力数</th><th scope="col">形式</th><th scope="col">意味</th></tr>
+</thead><tbody><tr><td>0</td><td>v に ′ を任意個付けたもの</td><td>変数を読む</td></tr>
+<tr><td>0</td><td>0</td><td>零</td></tr>
+<tr><td>0</td><td>1</td><td>一</td></tr>
+<tr><td>1</td><td>(−t)</td><td>加えて 0 になる数を取る</td></tr>
+<tr><td>2</td><td>(s + t)</td><td>和</td></tr>
+<tr><td>2</td><td>(s · t)</td><td>積</td></tr>
+</tbody></table></div>
+<p>引き算 s − t は s + (−t) として作れる。割り算、絶対値、平方根は適用範囲を確かめ、定義を使って扱う。例えば u ÷ v の値が w だとは、v ≠ 0 かつ v · w = u ということだ。</p>
+<h3>実数の四則演算で符号はどうなるか</h3>
+<p>入力を負、零、正に分ける。記号 −、0、+ は結果の符号、「三通り」は −、0、+ がすべて可能という意味である。各行が一つの入力の組で、全 9 行 × 4 演算を調べる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">a、b</th><th scope="col">a + b</th><th scope="col">a − b</th><th scope="col">a · b</th><th scope="col">a ÷ b</th></tr>
+</thead><tbody><tr><td>−、−</td><td>−</td><td>三通り</td><td>+</td><td>+</td></tr>
+<tr><td>−、0</td><td>−</td><td>−</td><td>0</td><td>未定義</td></tr>
+<tr><td>−、+</td><td>三通り</td><td>−</td><td>−</td><td>−</td></tr>
+<tr><td>0、−</td><td>−</td><td>+</td><td>0</td><td>0</td></tr>
+<tr><td>0、0</td><td>0</td><td>0</td><td>0</td><td>未定義</td></tr>
+<tr><td>0、+</td><td>+</td><td>−</td><td>0</td><td>0</td></tr>
+<tr><td>+、−</td><td>三通り</td><td>+</td><td>−</td><td>−</td></tr>
+<tr><td>+、0</td><td>+</td><td>+</td><td>0</td><td>未定義</td></tr>
+<tr><td>+、+</td><td>+</td><td>三通り</td><td>+</td><td>+</td></tr>
+</tbody></table></div>
+<p>「三通り」も決着まで分けられる。和では絶対値の大きい方の符号になり、同じ大きさなら 0。差では a &lt; b なら負、a = b なら 0、a &gt; b なら正になる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">x</th><th scope="col">−x</th><th scope="col">x²</th><th scope="col">絶対値</th><th scope="col">√x</th></tr>
+</thead><tbody><tr><td>負</td><td>正</td><td>正</td><td>正</td><td>実数では未定義</td></tr>
+<tr><td>零</td><td>零</td><td>零</td><td>零</td><td>零</td></tr>
+<tr><td>正</td><td>負</td><td>正</td><td>正</td><td>正</td></tr>
+</tbody></table></div>
+<p>x² と絶対値の列は、元が負の行と正の行で一致する。出力が正という情報だけから入力の符号を戻せない理由を、この三行で確認できる。</p>
+</section>
+<section id="lv3"><h2><a href="#lv3">Lv.3</a><span>演算を組み合わせて式を作る</span></h2>
+<p>定数と変数は、それだけでも数を表す式になる。ある演算が受け取れる式を必要な個数だけそろえ、その演算を施すと、また一つの式ができる。この作り方を繰り返せば、式が長くなっても同じ手順で読める。</p>
+<p>まず x · x を x² と略す。次に同じ x を使って 3x を作る。二つの結果を足すと、次の式ができる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">t(x)=x^2+3x</annotation></semantics></math></p></div>
+<figure class="diagram"><figcaption>式の作り方を根からたどる</figcaption><div class="roll" tabindex="0"><svg role="img" aria-label="和 から「左」を通って 二乗へ。和 から「右」を通って 積へ。二乗 から「底」を通って 左の xへ。二乗 から「指数」を通って 2へ。積 から「左」を通って 3へ。積 から「右」を通って 右の xへ。左の x から「参照」を通って 同じ変数 xへ。右の x から「参照」を通って 同じ変数 xへ" style="width:312px;min-width:249px"
+ viewBox="0.00 0.00 270.76 260.76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(2.88 257.88)">
+
+
+<g id="node1" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M147.5,-255C147.5,-255 117.5,-255 117.5,-255 111.5,-255 105.5,-249 105.5,-243 105.5,-243 105.5,-231 105.5,-231 105.5,-225 111.5,-219 117.5,-219 117.5,-219 147.5,-219 147.5,-219 153.5,-219 159.5,-225 159.5,-231 159.5,-231 159.5,-243 159.5,-243 159.5,-249 153.5,-255 147.5,-255"/>
+<text text-anchor="middle" x="132.5" y="-233.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">和</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M113.5,-182C113.5,-182 83.5,-182 83.5,-182 77.5,-182 71.5,-176 71.5,-170 71.5,-170 71.5,-158 71.5,-158 71.5,-152 77.5,-146 83.5,-146 83.5,-146 113.5,-146 113.5,-146 119.5,-146 125.5,-152 125.5,-158 125.5,-158 125.5,-170 125.5,-170 125.5,-176 119.5,-182 113.5,-182"/>
+<text text-anchor="middle" x="98.5" y="-160.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">二乗</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M124.27,-218.81C119.84,-209.57 114.32,-198.04 109.53,-188.03"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="111.51,-186.91 106.65,-182.03 107.41,-188.87 111.51,-186.91"/>
+<text text-anchor="middle" x="125" y="-197.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">左</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M181.5,-182C181.5,-182 151.5,-182 151.5,-182 145.5,-182 139.5,-176 139.5,-170 139.5,-170 139.5,-158 139.5,-158 139.5,-152 145.5,-146 151.5,-146 151.5,-146 181.5,-146 181.5,-146 187.5,-146 193.5,-152 193.5,-158 193.5,-158 193.5,-170 193.5,-170 193.5,-176 187.5,-182 181.5,-182"/>
+<text text-anchor="middle" x="166.5" y="-160.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">積</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M140.73,-218.81C145.16,-209.57 150.68,-198.04 155.47,-188.03"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="157.59,-188.87 158.35,-182.03 153.49,-186.91 157.59,-188.87"/>
+<text text-anchor="middle" x="159" y="-197.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">右</text>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M45,-109C45,-109 12,-109 12,-109 6,-109 0,-103 0,-97 0,-97 0,-85 0,-85 0,-79 6,-73 12,-73 12,-73 45,-73 45,-73 51,-73 57,-79 57,-85 57,-85 57,-97 57,-97 57,-103 51,-109 45,-109"/>
+<text text-anchor="middle" x="28.5" y="-87.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">左の x</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M81.55,-145.81C72.1,-136.22 60.22,-124.17 50.1,-113.91"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="51.47,-112.06 45.29,-109.03 48.23,-115.25 51.47,-112.06"/>
+<text text-anchor="middle" x="77" y="-124.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">底</text>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M113.5,-109C113.5,-109 83.5,-109 83.5,-109 77.5,-109 71.5,-103 71.5,-97 71.5,-97 71.5,-85 71.5,-85 71.5,-79 77.5,-73 83.5,-73 83.5,-73 113.5,-73 113.5,-73 119.5,-73 125.5,-79 125.5,-85 125.5,-85 125.5,-97 125.5,-97 125.5,-103 119.5,-109 113.5,-109"/>
+<text text-anchor="middle" x="98.5" y="-87.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">2</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M98.5,-145.81C98.5,-136.74 98.5,-125.48 98.5,-115.6"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="100.78,-115.53 98.5,-109.03 96.23,-115.53 100.78,-115.53"/>
+<text text-anchor="middle" x="111" y="-124.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">指数</text>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M181.5,-109C181.5,-109 151.5,-109 151.5,-109 145.5,-109 139.5,-103 139.5,-97 139.5,-97 139.5,-85 139.5,-85 139.5,-79 145.5,-73 151.5,-73 151.5,-73 181.5,-73 181.5,-73 187.5,-73 193.5,-79 193.5,-85 193.5,-85 193.5,-97 193.5,-97 193.5,-103 187.5,-109 181.5,-109"/>
+<text text-anchor="middle" x="166.5" y="-87.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">3</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M166.5,-145.81C166.5,-136.74 166.5,-125.48 166.5,-115.6"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="168.78,-115.53 166.5,-109.03 164.23,-115.53 168.78,-115.53"/>
+<text text-anchor="middle" x="173" y="-124.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">左</text>
+</g>
+
+<g id="node7" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M253,-109C253,-109 220,-109 220,-109 214,-109 208,-103 208,-97 208,-97 208,-85 208,-85 208,-79 214,-73 220,-73 220,-73 253,-73 253,-73 259,-73 265,-79 265,-85 265,-85 265,-97 265,-97 265,-103 259,-109 253,-109"/>
+<text text-anchor="middle" x="236.5" y="-87.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">右の x</text>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M183.45,-145.81C192.9,-136.22 204.78,-124.17 214.9,-113.91"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="216.77,-115.25 219.71,-109.03 213.53,-112.06 216.77,-115.25"/>
+<text text-anchor="middle" x="214" y="-124.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">右</text>
+</g>
+
+<g id="node8" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M163,-36C163,-36 102,-36 102,-36 96,-36 90,-30 90,-24 90,-24 90,-12 90,-12 90,-6 96,0 102,0 102,0 163,0 163,0 169,0 175,-6 175,-12 175,-12 175,-24 175,-24 175,-30 169,-36 163,-36"/>
+<text text-anchor="middle" x="132.5" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">同じ変数 x</text>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M53.41,-72.99C67.97,-63.06 86.46,-50.43 101.89,-39.89"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="103.35,-41.66 107.43,-36.11 100.78,-37.9 103.35,-41.66"/>
+<text text-anchor="middle" x="103" y="-51.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">参照</text>
+</g>
+
+<g id="edge8" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M211.59,-72.99C197.03,-63.06 178.54,-50.43 163.11,-39.89"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="164.22,-37.9 157.57,-36.11 161.65,-41.66 164.22,-37.9"/>
+<text text-anchor="middle" x="206" y="-51.4" font-family="Noto Sans CJK JP" font-size="12.00" fill="#355864">参照</text>
+</g>
+</g>
+</svg>
+</div></figure>
+<p><strong>上から読むと式の構造、下から計算すると式の値が分かる。</strong> x に −3 を入れると、左の枝は 9、右の枝は −9、和は 0 になる。x に 3 を入れると、左は同じ 9、右は 9、和は 18 になる。二乗で消えた符号の違いが、もう一つの枝には残っている。</p>
+<h3>見た目、作り方、値の三通りの一致</h3>
+<p>「x²」と「x · x」は違う表記だが、二乗の定義を展開すると同じ掛け算になる。「x² + 3x」と「x(x + 3)」は展開前の構造が違う。どの実数を入れても値が一致することは、掛け算の分配法則で確かめられる。</p>
+<p>「x²」と「3x」は x = 3 でどちらも 9 になる。ところが x = −3 では 9 と −9 に分かれる。たまたま一致した一回の計算結果を根拠に、二つの式を常に交換できると扱うと誤る。</p>
+<p><strong>検査。</strong> x² + 3x の一番外側の演算は足し算である。これだけでは真か偽かを尋ねられない。「その値が 10 に等しい」と言うには、もう一種類のつなぎ方が要る。</p>
+<h3>x · x + 3 · x の括弧の付け方は全 5 通り</h3>
+<p>数と演算記号の並びを固定し、二つの入力を取る演算を一つずつ括弧で囲む。普通の優先順位をいったん外し、余分な括弧は数えない。区切りを置けるのは三つの演算記号のどれかである。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">一番外の演算</th><th scope="col">括弧をすべて書いた式</th><th scope="col">整理した値</th></tr>
+</thead><tbody><tr><td>左の ·</td><td>(x · (x + (3 · x)))</td><td>4x²</td></tr>
+<tr><td>左の ·</td><td>(x · ((x + 3) · x))</td><td>x³ + 3x²</td></tr>
+<tr><td>中央の +</td><td>((x · x) + (3 · x))</td><td>x² + 3x</td></tr>
+<tr><td>右の ·</td><td>((x · (x + 3)) · x)</td><td>x³ + 3x²</td></tr>
+<tr><td>右の ·</td><td>(((x · x) + 3) · x)</td><td>x³ + 3x</td></tr>
+</tbody></table></div>
+<p>左右の端で分けると残り三項の括り方が各 2 通り、中央なら 1 通り。合計 <strong>5 通り</strong>。通常の優先順位で読む元の式は 3 行目である。2 行目と 4 行目は掛け算の結合法則で一致するので、すべての実数で同じ値を取るものをまとめると <strong>4 種</strong> になる。x = 2 を入れるだけでも、上から 16、20、10、20、14 となり、ほかにまとめられないことを確かめられる。</p>
+<h3>元の式で計算に使える部分</h3>
+<p>3 行目の部分式を位置ごとに数えると、左の積の左の x、左の積の右の x、定数 3、右の積の x、左の積 x · x、右の積 3 · x、全体の和の <strong>7 個</strong>。同じ変数への参照をまとめると、x、3、x · x、3 · x、全体の和の <strong>5 個</strong> が残る。入力の辺は三つの二項演算に二本ずつで 6 本のままである。</p>
+</section>
+<section id="lv4"><h2><a href="#lv4">Lv.4</a><span>式を比べて、真偽を問える形にする</span></h2>
+<p>「x² + 3x」に「= 10」を加えると、数の値についての問いができる。等号は左右の式が表す値を比べる。x = 2 なら左辺は 4 + 6 で 10 に等しい。x = 3 なら 9 + 9 で 10 に等しくない。</p>
+<p><strong>この等式を満たす値もすべて出す。</strong> x² + 3x = 10 を整理すると (x − 2)(x + 5) = 0。よって実数の解は <strong>2 と −5 の 2 個</strong>。2 以外を見落とさずに済む理由は、Lv.7 で確かめる積の性質にある。</p>
+<h3>値の入っていない x をどう読むか</h3>
+<p>本題の x² = 9 に戻る。x の決め方によって真偽が変わるので、これを <strong>開いた論理式</strong> として記録する。まだ値を指定しておらず、「すべて」や「ある」の対象にもしていない x を <strong>自由変数</strong> と呼ぶ。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">x の扱い</th><th scope="col">読み方</th><th scope="col">判定の根拠</th></tr>
+</thead><tbody><tr><td>3 を代入</td><td>3² = 9</td><td>真。3 × 3 は 9</td></tr>
+<tr><td>2 を代入</td><td>2² = 9</td><td>偽。2 × 2 は 4</td></tr>
+<tr><td>ある実数 x</td><td>二乗が 9 になる実数がある</td><td>真。3 が一例</td></tr>
+<tr><td>すべての実数 x</td><td>どの実数も二乗が 9 になる</td><td>偽。2 が反例</td></tr>
+</tbody></table></div>
+<p>「ある」を ∃、「すべて」を ∀ で書く。この二つを <strong>量化記号</strong> と呼ぶ。どちらも自分の及ぶ範囲にある x を束縛し、その範囲の x が何を指すかを決める。自由変数の残らない論理式を <strong>文</strong> と呼ぶ。ここでは、文や、値を指定して真偽を問えるようにした内容を命題として扱う。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exists x\in\mathbb R\ (x^2=9),\qquad
+\forall x\in\mathbb R\ (x^2=9)</annotation></semantics></math></p></div>
+<p>一つの例で「ある」を示せる。一つの反例で「すべて」を退けられる。「3 を入れたら合った」と言える段階で、−3 の可能性はまだ残っている。</p>
+<h3>論理式を作る 8 形式</h3>
+<p>s、t は数を表す式、P、Q はすでに作った論理式、v は変数名とする。最も外側に何があるかで分類すると、Lv.0 の基本記号で作れる論理式は次で尽きる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">形式</th><th scope="col">意味</th></tr>
+</thead><tbody><tr><td>(s = t)</td><td>二つの値が等しい</td></tr>
+<tr><td>(s &lt; t)</td><td>左の値が右より小さい</td></tr>
+<tr><td>⊥</td><td>常に偽</td></tr>
+<tr><td>(P ∧ Q)</td><td>両方とも真</td></tr>
+<tr><td>(P ∨ Q)</td><td>少なくとも一方が真</td></tr>
+<tr><td>(P → Q)</td><td>P が真で Q が偽のときだけ偽</td></tr>
+<tr><td>(∀v P)</td><td>すべての v について P</td></tr>
+<tr><td>(∃v P)</td><td>P を満たす v がある</td></tr>
+</tbody></table></div>
+<p>以下では、否定 ¬P を P → ⊥、同値 P ↔ Q を (P → Q) ∧ (Q → P) と略す。≠ は等号の否定、s &gt; t は t &lt; s、s ≥ t は ¬(s &lt; t)、s ≤ t は ¬(t &lt; s) と読む。本文の ⇒、⇔ はそれぞれ →、↔ と同じ意味で使う。</p>
+<h3>「すべて」と「ある」の組み合わせ</h3>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">P を満たすもの</th><th scope="col">∀v P</th><th scope="col">∃v P</th></tr>
+</thead><tbody><tr><td>一つもないが、調べる対象はある</td><td>偽</td><td>偽</td></tr>
+<tr><td>満たすものと満たさないものが両方ある</td><td>偽</td><td>真</td></tr>
+<tr><td>調べる対象が一つ以上あり、全員が満たす</td><td>真</td><td>真</td></tr>
+<tr><td>調べる範囲が空集合</td><td>真</td><td>偽</td></tr>
+</tbody></table></div>
+<p>最後の行は「空集合の中に反例がない」「空集合の中に証人もいない」を合わせたもの。実数全体など空でない領域を使う通常の一階論理では、最後の行は範囲を空集合に限定したときにだけ現れる。</p>
+<h3>真理関数の全列挙　入力 0 個、1 個、2 個</h3>
+<p>偽を 0、真を 1 と書く。入力が 0 個なら、出力は <strong>0 と 1 の 2 通り</strong>。入力が 1 個なら、入力 0、1 に対する答えを順に書くと、<strong>00（常に偽）、01（そのまま）、10（否定）、11（常に真）</strong> の 4 通りである。</p>
+<p>入力が 2 個なら、(P, Q) が <strong>00、01、10、11</strong> の順に答えを 4 桁で書く。例えば 0001 は、最後の組だけで真になる。「どちらも真」の意味である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">4 桁の出力</th><th scope="col">式の一例</th><th scope="col">真になる条件・読み方</th></tr>
+</thead><tbody><tr><td>0000</td><td>常に偽</td><td>一度も真にならない</td></tr>
+<tr><td>0001</td><td>P ∧ Q</td><td>両方が真</td></tr>
+<tr><td>0010</td><td>P ∧ ¬Q</td><td>P だけが真</td></tr>
+<tr><td>0011</td><td>P</td><td>P と同じ</td></tr>
+<tr><td>0100</td><td>¬P ∧ Q</td><td>Q だけが真</td></tr>
+<tr><td>0101</td><td>Q</td><td>Q と同じ</td></tr>
+<tr><td>0110</td><td>(P ∧ ¬Q) ∨ (¬P ∧ Q)</td><td>真偽が異なる</td></tr>
+<tr><td>0111</td><td>P ∨ Q</td><td>少なくとも片方が真</td></tr>
+<tr><td>1000</td><td>¬(P ∨ Q)</td><td>両方が偽</td></tr>
+<tr><td>1001</td><td>P ↔ Q</td><td>真偽が一致</td></tr>
+<tr><td>1010</td><td>¬Q</td><td>Q の否定</td></tr>
+<tr><td>1011</td><td>Q → P</td><td>Q ならば P</td></tr>
+<tr><td>1100</td><td>¬P</td><td>P の否定</td></tr>
+<tr><td>1101</td><td>P → Q</td><td>P ならば Q</td></tr>
+<tr><td>1110</td><td>¬(P ∧ Q)</td><td>両方が真の場合だけ偽</td></tr>
+<tr><td>1111</td><td>常に真</td><td>必ず真になる</td></tr>
+</tbody></table></div>
+<p>4 か所のそれぞれで、0 と 1 の二択だから 2⁴ = <strong>16 通り</strong>。同じ意味を持つ式の綴りは何通りあっても、この表では同じ行に入る。一般に入力 n 個の真偽の並びは 2ⁿ 通り、それぞれに真偽を一つずつ与える関数は次の個数になる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mi>f</mi><mo>:</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mi>n</mi></msup><mo>→</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo><mo>=</mo><msup><mn>2</mn><mrow><mspace width="0.167em"></mspace><msup><mn>2</mn><mi>n</mi></msup></mrow></msup></mrow><annotation encoding="application/x-tex">\#\{f:\{0,1\}^n\to\{0,1\}\}=2^{\,2^n}</annotation></semantics></math></p></div>
+<h3>一つの問いを三つに分ける</h3>
+<p>ここから x を一つの任意の実数として固定し、同じ x について三つの論理式に名前を付ける。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mspace width="0.222em"></mspace><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mspace width="0.222em"></mspace><mi>x</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mspace width="0.222em"></mspace><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">A(x):\ x^2=9,\quad B(x):\ x&gt;0,\quad Q(x):\ x=3</annotation></semantics></math></p></div>
+<p>A と B を仮定し、Q を結論の候補にする。最終的に証明したい文は次のものだ。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.222em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall x\in\mathbb R\ \bigl((A(x)\land B(x))\Rightarrow Q(x)\bigr)</annotation></semantics></math></p></div>
+<p>「∧」は両方が成り立つこと、「⇒」は左が成り立てば右も成り立つことを表す。これを崩すには <strong>A と B がともに真で Q が偽</strong> になる数が一つ要る。−3 は A を満たすが B を満たさない。したがって元の文の反例にはならず、B を外した文の反例にはなる。</p>
+<p><strong>ここでの注意。</strong> 式の中に「⇒」と書いただけで、仮定から結論へ行けることを証明したことにはならない。次の段階で、その一歩を記録する。</p>
+<h3>A、B、Q の 8 通りのうち、どれが実現するか</h3>
+<p>左端の三桁は順に A「x² = 9」、B「x &gt; 0」、Q「x = 3」。反例の有無を調べるため、ここでは三つの値をまず自由に並べ、そのあと同じ実数 x から生じるかを調べる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">ABQ</th><th scope="col">(A ∧ B) → Q</th><th scope="col">同じ実数での実現範囲、または不成立の理由</th></tr>
+</thead><tbody><tr><td>000</td><td>真</td><td>x ≤ 0 かつ x ≠ −3。例えば 0</td></tr>
+<tr><td>001</td><td>真</td><td>不可。3 なら二乗は 9 で、正でもある</td></tr>
+<tr><td>010</td><td>真</td><td>x &gt; 0 かつ x ≠ 3。例えば 1</td></tr>
+<tr><td>011</td><td>真</td><td>不可。3 の二乗は 9 なので A は真</td></tr>
+<tr><td>100</td><td>真</td><td>x = −3</td></tr>
+<tr><td>101</td><td>真</td><td>不可。3 は正なので B は真</td></tr>
+<tr><td>110</td><td>偽</td><td>不可。二乗が 9 で正なら 3。根拠は Lv.6、7</td></tr>
+<tr><td>111</td><td>真</td><td>x = 3</td></tr>
+</tbody></table></div>
+<p><strong>式の形だけを見れば 110 が反例になる。</strong> ところが実数についてのこの問いでは、110 を実現する x がない。その理由を示すことがこれから作る証明である。110 行を初めから除いて証明を済ませると、結論を先取りすることになる。</p>
+<details id="truth"><summary>全件表　3 入力の真理関数 256 個</summary>
+<p>八桁の左から、上表の 000、001、010、011、100、101、110、111 に対する出力を一つずつ書いた。これで 1 個の真理関数を省略せずに指定できる。各行の右欄には 16 個すべてを並べた。</p>
+<p>左欄は、実際の x で生じる 000、010、100、111 の四か所だけを抜き出した値である。残りの四か所は任意に決められるので、同じ左欄に 2⁴ = 16 個ずつ入る。16 行 × 16 個で全部で 256 個になる。</p>
+<div class="roll gridtable" tabindex="0"><table class="bits"><thead><tr><th scope="col">実現する 4 行の出力</th><th scope="col">全 8 行の出力を 1 個ずつ列記</th></tr>
+</thead><tbody><tr><td>0000</td><td>00000000 00000010 00000100 00000110 00010000 00010010 00010100 00010110 01000000 01000010 01000100 01000110 01010000 01010010 01010100 01010110</td></tr>
+<tr><td>0001</td><td>00000001 00000011 00000101 00000111 00010001 00010011 00010101 00010111 01000001 01000011 01000101 01000111 01010001 01010011 01010101 01010111</td></tr>
+<tr><td>0010</td><td>00001000 00001010 00001100 00001110 00011000 00011010 00011100 00011110 01001000 01001010 01001100 01001110 01011000 01011010 01011100 01011110</td></tr>
+<tr><td>0011</td><td>00001001 00001011 00001101 00001111 00011001 00011011 00011101 00011111 01001001 01001011 01001101 01001111 01011001 01011011 01011101 01011111</td></tr>
+<tr><td>0100</td><td>00100000 00100010 00100100 00100110 00110000 00110010 00110100 00110110 01100000 01100010 01100100 01100110 01110000 01110010 01110100 01110110</td></tr>
+<tr><td>0101</td><td>00100001 00100011 00100101 00100111 00110001 00110011 00110101 00110111 01100001 01100011 01100101 01100111 01110001 01110011 01110101 01110111</td></tr>
+<tr><td>0110</td><td>00101000 00101010 00101100 00101110 00111000 00111010 00111100 00111110 01101000 01101010 01101100 01101110 01111000 01111010 01111100 01111110</td></tr>
+<tr><td>0111</td><td>00101001 00101011 00101101 00101111 00111001 00111011 00111101 00111111 01101001 01101011 01101101 01101111 01111001 01111011 01111101 01111111</td></tr>
+<tr><td>1000</td><td>10000000 10000010 10000100 10000110 10010000 10010010 10010100 10010110 11000000 11000010 11000100 11000110 11010000 11010010 11010100 11010110</td></tr>
+<tr><td>1001</td><td>10000001 10000011 10000101 10000111 10010001 10010011 10010101 10010111 11000001 11000011 11000101 11000111 11010001 11010011 11010101 11010111</td></tr>
+<tr><td>1010</td><td>10001000 10001010 10001100 10001110 10011000 10011010 10011100 10011110 11001000 11001010 11001100 11001110 11011000 11011010 11011100 11011110</td></tr>
+<tr><td>1011</td><td>10001001 10001011 10001101 10001111 10011001 10011011 10011101 10011111 11001001 11001011 11001101 11001111 11011001 11011011 11011101 11011111</td></tr>
+<tr><td>1100</td><td>10100000 10100010 10100100 10100110 10110000 10110010 10110100 10110110 11100000 11100010 11100100 11100110 11110000 11110010 11110100 11110110</td></tr>
+<tr><td>1101</td><td>10100001 10100011 10100101 10100111 10110001 10110011 10110101 10110111 11100001 11100011 11100101 11100111 11110001 11110011 11110101 11110111</td></tr>
+<tr><td>1110</td><td>10101000 10101010 10101100 10101110 10111000 10111010 10111100 10111110 11101000 11101010 11101100 11101110 11111000 11111010 11111100 11111110</td></tr>
+<tr><td>1111</td><td>10101001 10101011 10101101 10101111 10111001 10111011 10111101 10111111 11101001 11101011 11101101 11101111 11111001 11111011 11111101 11111111</td></tr>
+</tbody></table></div>
+<p>例えば (A ∧ B) → Q は <strong>11111101</strong>、常に真を返す関数は <strong>11111111</strong>。二つは 110 でだけ異なる。表ではどちらも左欄が 1111 の行にある。実数に関するこの三つの判定しか使わない限り、この違いは観測できない。</p>
+</details>
+</section>
+<section id="lv5"><h2><a href="#lv5">Lv.5</a><span>どの規則をどこで使ったかを残す</span></h2>
+<p>「実数を二乗したものの平方根を取れば元に戻る」と考えてみる。−3 を入れると、二乗して 9、そこから √9 を取ると 3 になる。元の −3 には戻らない。平方根の記号 √ は、二乗して中身になる数のうち <strong>0 以上の方</strong> を指すからだ。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></msqrt><mo>=</mo><mn>3</mn><mo>,</mo><mspace width="2.0em"></mspace><msqrt><msup><mi>x</mi><mn>2</mn></msup></msqrt><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\sqrt{(-3)^2}=3,\qquad \sqrt{x^2}=|x|</annotation></semantics></math></p></div>
+<p>絶対値 |x| は、x が 0 以上なら x、負なら −x と定める。どちらの場合も |x| は 0 以上で、二乗は x² になる。だから √(x²) を |x| に書き換えられる。</p>
+<h3>一般の規則と、今回の適用を分ける</h3>
+<p>等しい二つの値に、両方で定義された同じ関数を施せば、結果も等しい。これが何度も使える規則である。今回は左右に x² と 9 を選び、関数に √ を選ぶ。実数の二乗と 9 はどちらも 0 以上なので、両辺で使える。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>u</mi><mo>=</mo><mi>v</mi><mspace width="1.0em"></mspace><mi>u</mi><mo>≥</mo><mn>0</mn><mspace width="1.0em"></mspace><mi>v</mi><mo>≥</mo><mn>0</mn></mrow><mrow><msqrt><mi>u</mi></msqrt><mo>=</mo><msqrt><mi>v</mi></msqrt></mrow></mfrac><mspace width="2.0em"></mspace><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mspace width="1.0em"></mspace><msup><mi>x</mi><mn>2</mn></msup><mo>≥</mo><mn>0</mn><mspace width="1.0em"></mspace><mn>9</mn><mo>≥</mo><mn>0</mn></mrow><mrow><msqrt><msup><mi>x</mi><mn>2</mn></msup></msqrt><mo>=</mo><msqrt><mn>9</mn></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{u=v\quad u\ge0\quad v\ge0}{\sqrt{u}=\sqrt{v}}
+\qquad
+\frac{x^2=9\quad x^2\ge0\quad 9\ge0}{\sqrt{x^2}=\sqrt9}</annotation></semantics></math></p></div>
+<p>分数に似た横線は推論を表す。線の上に必要な根拠を並べ、下にその適用で得たものを書く。左に一般形、右に今回の適用を示した。<strong>この証明で一度使った規則の記録</strong> が推論ノードになる。</p>
+<figure class="diagram"><figcaption>平方根を取るための三つの入力</figcaption><div class="roll" tabindex="0"><svg role="img" aria-label="x² = 9 から 両辺に √ を適用へ。x² ≥ 0 から 両辺に √ を適用へ。9 ≥ 0 から 両辺に √ を適用へ。両辺に √ を適用 から √(x²) = √9へ。√(x²) = √9 から 左右を書き換えるへ。√(x²) = |x| から 左右を書き換えるへ。√9 = 3 から 左右を書き換えるへ。左右を書き換える から |x| = 3へ" style="width:368px;min-width:294px"
+ viewBox="0.00 0.00 320.26 281.76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(2.88 278.88)">
+
+
+<g id="node1" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M42,-276C42,-276 12,-276 12,-276 6,-276 0,-270 0,-264 0,-264 0,-252 0,-252 0,-246 6,-240 12,-240 12,-240 42,-240 42,-240 48,-240 54,-246 54,-252 54,-252 54,-264 54,-264 54,-270 48,-276 42,-276"/>
+<text text-anchor="middle" x="27" y="-254.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">x² = 9</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M148,-216C148,-216 48,-216 48,-216 42,-216 36,-210 36,-204 36,-204 36,-192 36,-192 36,-186 42,-180 48,-180 48,-180 148,-180 148,-180 154,-180 160,-186 160,-192 160,-192 160,-204 160,-204 160,-210 154,-216 148,-216"/>
+<text text-anchor="middle" x="98" y="-194.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">両辺に √ を適用</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M47.92,-239.91C55.36,-233.83 63.84,-226.9 71.68,-220.5"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="73.39,-222.04 76.99,-216.17 70.51,-218.52 73.39,-222.04"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M131,-156C131,-156 65,-156 65,-156 59,-156 53,-150 53,-144 53,-144 53,-132 53,-132 53,-126 59,-120 65,-120 65,-120 131,-120 131,-120 137,-120 143,-126 143,-132 143,-132 143,-144 143,-144 143,-150 137,-156 131,-156"/>
+<text text-anchor="middle" x="98" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">√(x²) = √9</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M98,-179.91C98,-174.53 98,-168.49 98,-162.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="100.28,-162.67 98,-156.17 95.73,-162.67 100.28,-162.67"/>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M115.5,-276C115.5,-276 80.5,-276 80.5,-276 74.5,-276 68.5,-270 68.5,-264 68.5,-264 68.5,-252 68.5,-252 68.5,-246 74.5,-240 80.5,-240 80.5,-240 115.5,-240 115.5,-240 121.5,-240 127.5,-246 127.5,-252 127.5,-252 127.5,-264 127.5,-264 127.5,-270 121.5,-276 115.5,-276"/>
+<text text-anchor="middle" x="98" y="-254.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">x² ≥ 0</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M98,-239.91C98,-234.53 98,-228.49 98,-222.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="100.28,-222.67 98,-216.17 95.73,-222.67 100.28,-222.67"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M184,-276C184,-276 154,-276 154,-276 148,-276 142,-270 142,-264 142,-264 142,-252 142,-252 142,-246 148,-240 154,-240 154,-240 184,-240 184,-240 190,-240 196,-246 196,-252 196,-252 196,-264 196,-264 196,-270 190,-276 184,-276"/>
+<text text-anchor="middle" x="169" y="-254.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">9 ≥ 0</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M148.08,-239.91C140.64,-233.83 132.16,-226.9 124.32,-220.5"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="125.49,-218.52 119.01,-216.17 122.61,-222.04 125.49,-218.52"/>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M252,-96C252,-96 144,-96 144,-96 138,-96 132,-90 132,-84 132,-84 132,-72 132,-72 132,-66 138,-60 144,-60 144,-60 252,-60 252,-60 258,-60 264,-66 264,-72 264,-72 264,-84 264,-84 264,-90 258,-96 252,-96"/>
+<text text-anchor="middle" x="198" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">左右を書き換える</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M127.46,-119.91C138.45,-113.54 151.04,-106.23 162.52,-99.58"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="163.92,-101.4 168.4,-96.17 161.64,-97.46 163.92,-101.4"/>
+</g>
+
+<g id="node9" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M213,-36C213,-36 183,-36 183,-36 177,-36 171,-30 171,-24 171,-24 171,-12 171,-12 171,-6 177,0 183,0 183,0 213,0 213,0 219,0 225,-6 225,-12 225,-12 225,-24 225,-24 225,-30 219,-36 213,-36"/>
+<text text-anchor="middle" x="198" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">|x| = 3</text>
+</g>
+
+<g id="edge8" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M198,-59.91C198,-54.53 198,-48.49 198,-42.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="200.28,-42.67 198,-36.17 195.73,-42.67 200.28,-42.67"/>
+</g>
+
+<g id="node7" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M227,-156C227,-156 169,-156 169,-156 163,-156 157,-150 157,-144 157,-144 157,-132 157,-132 157,-126 163,-120 169,-120 169,-120 227,-120 227,-120 233,-120 239,-126 239,-132 239,-132 239,-144 239,-144 239,-150 233,-156 227,-156"/>
+<text text-anchor="middle" x="198" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">√(x²) = |x|</text>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M198,-119.91C198,-114.53 198,-108.49 198,-102.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="200.28,-102.67 198,-96.17 195.73,-102.67 200.28,-102.67"/>
+</g>
+
+<g id="node8" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M302.5,-156C302.5,-156 265.5,-156 265.5,-156 259.5,-156 253.5,-150 253.5,-144 253.5,-144 253.5,-132 253.5,-132 253.5,-126 259.5,-120 265.5,-120 265.5,-120 302.5,-120 302.5,-120 308.5,-120 314.5,-126 314.5,-132 314.5,-132 314.5,-144 314.5,-144 314.5,-150 308.5,-156 302.5,-156"/>
+<text text-anchor="middle" x="284" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">√9 = 3</text>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M258.66,-119.91C249.38,-113.65 238.78,-106.5 229.06,-99.95"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="230.11,-97.91 223.45,-96.17 227.57,-101.69 230.11,-97.91"/>
+</g>
+</g>
+</svg>
+</div></figure>
+<p>図の abs(x) は |x| を表す。四角は使う内容、角の丸い枠は推論の一回分である。ここから先の証明図では、矢印は「根拠として使う」「結果として得る」という向きに読む。Lv.3 の「部分式を指す」矢印とは役割が違う。</p>
+<h3>接続できていても誤る例</h3>
+<p>x² = 9 から x = 3 を直接出す推論ノードを書くこと自体はできる。その規則には −3 という反例がある。正しい接続かどうかを調べるには、入力の本数に加えて、同じ変数が対応しているか、適用条件を満たすか、規則どおりの出力かも確認する。</p>
+<p>例えば、x² = 9 と <strong>y &gt; 0</strong> から x = 3 を出してはいけない。x = −3、y = 1 とすれば、二つの前提がそろい結論だけが外れる。Lv.1 の参照先の違いが、ここで証明の成否を分ける。</p>
+<h3>このページで採用する推論規則 17 形式</h3>
+<p>ここでは、等号を含む古典一階論理の自然演繹を一つの書き方に固定する。<strong>規則の型</strong> と、文字に具体的な式を入れた <strong>一回の適用</strong> は分ける。後者は無限に作れる。左右を選べる操作は別の行とし、否定は Lv.4 の略記で展開する。</p>
+<p>入力欄の「P を仮定して Q」は、P を仮に使える範囲を開き、その中で Q まで導いたことを示す。その範囲を閉じると、当該の仮定は外で使えない。P、Q、C は論理式、s、t は数を表す式である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">番号・規則</th><th scope="col">必要なもの</th><th scope="col">得られるもの</th></tr>
+</thead><tbody><tr><td>01 仮定</td><td>P を仮定として置く</td><td>その範囲で P</td></tr>
+<tr><td>02 ∧ 導入</td><td>P と Q</td><td>P ∧ Q</td></tr>
+<tr><td>03 ∧ 除去・左</td><td>P ∧ Q</td><td>P</td></tr>
+<tr><td>04 ∧ 除去・右</td><td>P ∧ Q</td><td>Q</td></tr>
+<tr><td>05 ∨ 導入・左</td><td>P</td><td>P ∨ Q</td></tr>
+<tr><td>06 ∨ 導入・右</td><td>Q</td><td>P ∨ Q</td></tr>
+<tr><td>07 ∨ 除去</td><td>P ∨ Q、P を仮定して C、Q を仮定して C</td><td>両方の仮定を閉じて C</td></tr>
+<tr><td>08 → 導入</td><td>P を仮定して Q</td><td>仮定を閉じて P → Q</td></tr>
+<tr><td>09 → 除去</td><td>P → Q と P</td><td>Q</td></tr>
+<tr><td>10 ⊥ 除去</td><td>矛盾 ⊥</td><td>任意の C</td></tr>
+<tr><td>11 二重否定除去</td><td>¬¬P</td><td>P</td></tr>
+<tr><td>12 ∀ 導入</td><td>任意の新しい a について P(a)</td><td>∀x P(x)</td></tr>
+<tr><td>13 ∀ 除去</td><td>∀x P(x)</td><td>P(t)</td></tr>
+<tr><td>14 ∃ 導入</td><td>P(t)</td><td>∃x P(x)</td></tr>
+<tr><td>15 ∃ 除去</td><td>∃x P(x)、新しい a で P(a) を仮定して C</td><td>仮定を閉じて C</td></tr>
+<tr><td>16 等号導入</td><td>t が正しく作られた項</td><td>t = t</td></tr>
+<tr><td>17 等号除去</td><td>s = t と P(s)</td><td>P(t)</td></tr>
+</tbody></table></div>
+<p><strong>置換と範囲の条件。</strong> P(t) は P(x) の自由な x に t を代入した式である。代入した式の変数を既存の量化記号が捕まえる場合は、先に束縛変数を改名する。12 の a は未解除の仮定に依存しない新しい名前。15 の a は枝の外の仮定にも結論 C にも現れない新しい名前である。11 がこの書き方で古典論理を選ぶ箇所になる。</p>
+<p><strong>表にない操作も中身を開ける。</strong> 例えば「s = t なら t = s」は 18 番目の基本規則を増やさずに作れる。16 で s = s を得る。P(x) を「x = s」として 17 を使う。左辺の s だけが t に替わり、t = s が出る。</p>
+<p>数の公理は証明に初めから与えた前提として扱う。Lv.5 の平方根の操作は、実数で平方根が一意に決まることなどを使う数学上の推論である。上の表が示すのは、その中で論理式をどう扱うかである。</p>
+<p>量化に伴う変数の条件は <a href="https://www.proof.cit.tum.de/teaching/logic/SS22/assets/proof-fol.pdf#page=13">ミュンヘン工科大学の自然演繹規則</a>、等号による置換は <a href="https://homepage.iis.sinica.edu.tw/~bywang/courses/comp-logic/chapter-2-1.pdf#page=24">中央研究院の述語論理講義</a> で確認できる。番号と分け方はこのページ用である。</p>
+<h4>全件表　平方根を取る推論の入力 8 通り</h4>
+<p>Lv.5 の一歩の入力を、① u = v、② u ≥ 0、③ v ≥ 0 とする。ここでの 1 は根拠が手元にあること、0 は根拠がまだないこと。0 の行でも、各文が偽だと決まったわけではない。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">①②③</th><th scope="col">直ちに適用できるか</th><th scope="col">次に必要なもの</th></tr>
+</thead><tbody><tr><td>000</td><td>できない</td><td>等号と、少なくとも一方の非負性</td></tr>
+<tr><td>001</td><td>できない</td><td>等号があれば②を導ける</td></tr>
+<tr><td>010</td><td>できない</td><td>等号があれば③を導ける</td></tr>
+<tr><td>011</td><td>できない</td><td>等号</td></tr>
+<tr><td>100</td><td>できない</td><td>②、③のどちらか一つ。もう一方は等号で移せる</td></tr>
+<tr><td>101</td><td>できない</td><td>①と③から②を導く</td></tr>
+<tr><td>110</td><td>できない</td><td>①と②から③を導く</td></tr>
+<tr><td>111</td><td>できる</td><td>追加なし</td></tr>
+</tbody></table></div>
+<p>指定した一歩に必要な入力は三つある。ただし、等号による置換まで許すと、独立に用意する根拠の最小の組は <strong>①と②、①と③の 2 通り</strong> である。</p>
+</section>
+<section id="lv6"><h2><a href="#lv6">Lv.6</a><span>推論をつないで一つの証明を閉じる</span></h2>
+<p>一回の推論で得た結果を、次の推論の根拠として使う。最初の仮定から目的の結論まで、各行の根拠をさかのぼれるようにする。</p>
+<h3>どこで「正の数」を使うか</h3>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">行</th><th scope="col">得た内容</th><th scope="col">根拠</th></tr>
+</thead><tbody><tr><td>1</td><td>x² = 9</td><td>仮定 A</td></tr>
+<tr><td>2</td><td>x &gt; 0</td><td>仮定 B</td></tr>
+<tr><td>3</td><td>√(x²) = √9</td><td>1 と、両辺が 0 以上であること</td></tr>
+<tr><td>4</td><td>絶対値が 3</td><td>3 と、Lv.5 の二つの書き換え</td></tr>
+<tr><td>5</td><td>x ≥ 0</td><td>2。正なら 0 以上</td></tr>
+<tr><td>6</td><td>絶対値が x</td><td>5 と絶対値の定義</td></tr>
+<tr><td>7</td><td>x = 3</td><td>4 の左辺を 6 で置き換える</td></tr>
+</tbody></table></div>
+<p><strong>B を直接使うのは 5 行目。B が計算結果に合流するのは 7 行目。</strong> 3、4 行目は B を使わずに読める。同じ文章の中で先に述べられた事実でも、後の行がすべてそれに依存するわけではない。</p>
+<figure class="diagram"><figcaption>独立に進められる二つの枝</figcaption><div class="roll" tabindex="0"><svg role="img" aria-label="1　二乗が 9 から 3・4　平方根を取って整理へ。2　正である から 5・6　絶対値の定義を使うへ。3・4　平方根を取って整理 から 絶対値は 3へ。5・6　絶対値の定義を使う から 絶対値は元の数に等しいへ。絶対値は 3 から 7　等しいものを置換へ。絶対値は元の数に等しい から 7　等しいものを置換へ。7　等しいものを置換 から x = 3へ" style="width:345px;min-width:276px"
+ viewBox="0.00 0.00 299.76 293.76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(2.88 290.88)">
+
+
+<g id="node1" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M115.5,-288C115.5,-288 45.5,-288 45.5,-288 39.5,-288 33.5,-282 33.5,-276 33.5,-276 33.5,-264 33.5,-264 33.5,-258 39.5,-252 45.5,-252 45.5,-252 115.5,-252 115.5,-252 121.5,-252 127.5,-258 127.5,-264 127.5,-264 127.5,-276 127.5,-276 127.5,-282 121.5,-288 115.5,-288"/>
+<text text-anchor="middle" x="80.5" y="-266.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">1　二乗が 9</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M149,-228C149,-228 12,-228 12,-228 6,-228 0,-222 0,-216 0,-216 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 149,-186 149,-186 155,-186 161,-192 161,-198 161,-198 161,-216 161,-216 161,-222 155,-228 149,-228"/>
+<text text-anchor="middle" x="80.5" y="-210.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">3・4　平方根を取って</text>
+<text text-anchor="middle" x="80.5" y="-195.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">整理する</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M80.5,-251.68C80.5,-246.42 80.5,-240.5 80.5,-234.77"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="82.78,-234.66 80.5,-228.16 78.23,-234.66 82.78,-234.66"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M126.5,-159C126.5,-159 64.5,-159 64.5,-159 58.5,-159 52.5,-153 52.5,-147 52.5,-147 52.5,-135 52.5,-135 52.5,-129 58.5,-123 64.5,-123 64.5,-123 126.5,-123 126.5,-123 132.5,-123 138.5,-129 138.5,-135 138.5,-135 138.5,-147 138.5,-147 138.5,-153 132.5,-159 126.5,-159"/>
+<text text-anchor="middle" x="95.5" y="-137.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">絶対値は 3</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M85.25,-185.75C86.74,-179.38 88.4,-172.28 89.95,-165.69"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="92.17,-166.17 91.44,-159.32 87.74,-165.13 92.17,-166.17"/>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M271,-288C271,-288 198,-288 198,-288 192,-288 186,-282 186,-276 186,-276 186,-264 186,-264 186,-258 192,-252 198,-252 198,-252 271,-252 271,-252 277,-252 283,-258 283,-264 283,-264 283,-276 283,-276 283,-282 277,-288 271,-288"/>
+<text text-anchor="middle" x="234.5" y="-266.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">2　正である</text>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M282,-228C282,-228 187,-228 187,-228 181,-228 175,-222 175,-216 175,-216 175,-198 175,-198 175,-192 181,-186 187,-186 187,-186 282,-186 282,-186 288,-186 294,-192 294,-198 294,-198 294,-216 294,-216 294,-222 288,-228 282,-228"/>
+<text text-anchor="middle" x="234.5" y="-210.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">5・6　絶対値の</text>
+<text text-anchor="middle" x="234.5" y="-195.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">定義を使う</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M234.5,-251.68C234.5,-246.42 234.5,-240.5 234.5,-234.77"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="236.78,-234.66 234.5,-228.16 232.23,-234.66 236.78,-234.66"/>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M281,-162C281,-162 172,-162 172,-162 166,-162 160,-156 160,-150 160,-150 160,-132 160,-132 160,-126 166,-120 172,-120 172,-120 281,-120 281,-120 287,-120 293,-126 293,-132 293,-132 293,-150 293,-150 293,-156 287,-162 281,-162"/>
+<text text-anchor="middle" x="226.5" y="-144.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">絶対値は元の数に</text>
+<text text-anchor="middle" x="226.5" y="-129.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">等しい</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M231.97,-185.75C231.3,-180.38 230.56,-174.5 229.85,-168.84"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="232.11,-168.51 229.04,-162.34 227.59,-169.07 232.11,-168.51"/>
+</g>
+
+<g id="node7" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M222.5,-96C222.5,-96 92.5,-96 92.5,-96 86.5,-96 80.5,-90 80.5,-84 80.5,-84 80.5,-72 80.5,-72 80.5,-66 86.5,-60 92.5,-60 92.5,-60 222.5,-60 222.5,-60 228.5,-60 234.5,-66 234.5,-72 234.5,-72 234.5,-84 234.5,-84 234.5,-90 228.5,-96 222.5,-96"/>
+<text text-anchor="middle" x="157.5" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">7　等しいものを置換</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M113.1,-122.68C119.97,-115.93 127.92,-108.11 135.18,-100.96"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="137.03,-102.33 140.07,-96.15 133.84,-99.09 137.03,-102.33"/>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M203.52,-119.69C196.65,-113.61 189.09,-106.93 182.12,-100.76"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="183.3,-98.77 176.92,-96.17 180.28,-102.18 183.3,-98.77"/>
+</g>
+
+<g id="node8" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M172.5,-36C172.5,-36 142.5,-36 142.5,-36 136.5,-36 130.5,-30 130.5,-24 130.5,-24 130.5,-12 130.5,-12 130.5,-6 136.5,0 142.5,0 142.5,0 172.5,0 172.5,0 178.5,0 184.5,-6 184.5,-12 184.5,-12 184.5,-24 184.5,-24 184.5,-30 178.5,-36 172.5,-36"/>
+<text text-anchor="middle" x="157.5" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">x = 3</text>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M157.5,-59.91C157.5,-54.53 157.5,-48.49 157.5,-42.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="159.78,-42.67 157.5,-36.17 155.23,-42.67 159.78,-42.67"/>
+</g>
+</g>
+</svg>
+</div></figure>
+<p><strong>条件を一つ外す。</strong> 2 を消すと 5、6 はこの根拠を失い、7 は入力が一つ足りなくなる。1、3、4 という A の枝は残る。逆に 1 を消すと 5、6 は残り、値が 3 である根拠が消える。x = 1 が、正の数という条件だけでは足りないことを示す。</p>
+<h3>7 行の直接の依存関係</h3>
+<p>数の定義や既知の法則は毎回使えるものとし、行番号だけを追う。直接の辺は <strong>1→3、3→4、2→5、5→6、4→7、6→7 の 6 本</strong>。1 から 4 へのつながりは 3 を経由するので、直接の辺としては重ねて数えない。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">出発点</th><th scope="col">到達する行をすべて列記</th><th scope="col">x の値の範囲</th></tr>
+</thead><tbody><tr><td>なし</td><td>なし</td><td>すべての実数</td></tr>
+<tr><td>A のみ</td><td>1、3、4</td><td>−3、3</td></tr>
+<tr><td>B のみ</td><td>2、5、6</td><td>正の実数全体</td></tr>
+<tr><td>A と B</td><td>1、2、3、4、5、6、7</td><td>3</td></tr>
+</tbody></table></div>
+<h4>全件表　証明を途中まで書いた状態 17 通り</h4>
+<p>根拠より先に結果を書かない。一度書いた行は残す。同じ行がそろっていれば、書いた順番が違っても同じ状態と数える。例えば 125 は 1、2、5 がそろった状態である。</p>
+<p>左の枝は「なし、1、13、134」の 4 段階。右の枝は「なし、2、25、256」の 4 段階。行と列の交点に、すでに書いた行番号を小さい順に記した。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">左枝 ＼ 右枝</th><th scope="col">なし</th><th scope="col">2</th><th scope="col">25</th><th scope="col">256</th></tr>
+</thead><tbody><tr><td>なし</td><td>空</td><td>2</td><td>25</td><td>256</td></tr>
+<tr><td>1</td><td>1</td><td>12</td><td>125</td><td>1256</td></tr>
+<tr><td>13</td><td>13</td><td>123</td><td>1235</td><td>12356</td></tr>
+<tr><td>134</td><td>134</td><td>1234</td><td>12345</td><td>123456</td></tr>
+</tbody></table></div>
+<p>表の 16 状態に、右下でだけ加えられる 7 を書いた完成状態 <strong>1234567</strong> を足して 17 状態。例として 14 は 3 が抜けているため、どこにも現れない。</p>
+<h4>全件表　証明の全 7 行を書ける順序 20 通り</h4>
+<p>今度は順番の違いも区別する。下の数字列は左から順に実行する。例えば 1342567 なら A の計算を終えてから B を読み、最後に両者を合わせる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">番号</th><th scope="col">行の順序</th><th scope="col">番号</th><th scope="col">行の順序</th></tr>
+</thead><tbody><tr><td>1</td><td>1234567</td><td>11</td><td>2134567</td></tr>
+<tr><td>2</td><td>1235467</td><td>12</td><td>2135467</td></tr>
+<tr><td>3</td><td>1235647</td><td>13</td><td>2135647</td></tr>
+<tr><td>4</td><td>1253467</td><td>14</td><td>2153467</td></tr>
+<tr><td>5</td><td>1253647</td><td>15</td><td>2153647</td></tr>
+<tr><td>6</td><td>1256347</td><td>16</td><td>2156347</td></tr>
+<tr><td>7</td><td>1324567</td><td>17</td><td>2513467</td></tr>
+<tr><td>8</td><td>1325467</td><td>18</td><td>2513647</td></tr>
+<tr><td>9</td><td>1325647</td><td>19</td><td>2516347</td></tr>
+<tr><td>10</td><td>1342567</td><td>20</td><td>2561347</td></tr>
+</tbody></table></div>
+<p>最後の 7 は固定。残りの 6 か所から 1、3、4 を入れる 3 か所を選ぶと、空いた場所に 2、5、6 が順に入る。この対応に重複はない。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>6</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>6</mn><mi>!</mi></mrow><mrow><mn>3</mn><mi>!</mi><mspace width="0.167em"></mspace><mn>3</mn><mi>!</mi></mrow></mfrac><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\binom{6}{3}=\frac{6!}{3!\,3!}=20</annotation></semantics></math></p></div>
+<p>冒頭で仮定を 1、2 の順に提示する条件まで入れると、残るのは <strong>1234567、1235467、1235647、1253467、1253647、1256347 の 6 通り</strong>。20 は一つの証明の並べ方の数であり、別々の証明法が 20 個あるという意味にはならない。</p>
+<h3>仮定の下で分かったことを定理にする</h3>
+<p>実数についてすでに使ってよい定義と法則を T と書く。ここまでの結論を、仮定を明記して書くと次の形になる。記号 ⊢ は「左の材料から右を証明できる」と読む。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>,</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>⊢</mo><mspace width="0.222em"></mspace><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T,A(x),B(x)\ \vdash\ Q(x)</annotation></semantics></math></p></div>
+<p>最初に A と B の両方を仮に認め、その中で Q を導いた。そこで「両方を仮定する」という作業を終え、二つの条件を「ならば」の前に置く。この操作を <strong>仮定の解除</strong> と呼ぶ。条件は文の中に残る。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mspace width="0.222em"></mspace><mo>⊢</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T\ \vdash\ (A(x)\land B(x))\Rightarrow Q(x)</annotation></semantics></math></p></div>
+<p>x は任意に選んだ実数で、残っている前提 T にこの x 固有の情報はない。したがって、すべての実数 x について言える。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mspace width="0.222em"></mspace><mo>⊢</mo><mspace width="0.222em"></mspace><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.222em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo>∧</mo><mi>x</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>3</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T\ \vdash\ \forall x\in\mathbb R\
+\bigl((x^2=9\land x&gt;0)\Rightarrow x=3\bigr)</annotation></semantics></math></p></div>
+<p>初めに x を 3 に固定して確かめただけなら、この最後の一般化はできない。一つの値の代入と、任意の値を相手にした証明の差がここに現れる。</p>
+<h3>証明を別の問題へ移してみる</h3>
+<p>「4 の倍数は偶数である」を同じ手順で扱う。整数全体を ℤ と書く。任意の整数 n を選び、n が 4 の倍数だと仮定する。定義により n = 4k を満たす整数 k が少なくとも一つある。そのうち一つをこの証明の中だけで k と呼ぶ。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>4</mn><mi>k</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>⋅</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n=4k=(2\cdot2)k=2(2k)</annotation></semantics></math></p></div>
+<p>整数同士の積は整数なので、m = 2k は整数である。すると n = 2m を満たす整数 m を一つ示せた。これが「偶数である」の定義を満たす。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mi>ℤ</mi><mspace width="0.222em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>∃</mo><mi>k</mi><mo>∈</mo><mi>ℤ</mi><mspace width="0.222em"></mspace><mi>n</mi><mo>=</mo><mn>4</mn><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>∃</mo><mi>m</mi><mo>∈</mo><mi>ℤ</mi><mspace width="0.222em"></mspace><mi>n</mi><mo>=</mo><mn>2</mn><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall n\in\mathbb Z\ 
+\bigl((\exists k\in\mathbb Z\ n=4k)
+\Rightarrow(\exists m\in\mathbb Z\ n=2m)\bigr)</annotation></semantics></math></p></div>
+<p>ここで必要だったのは、2 をくくる式変形と、くくった残りが整数だという保証である。後者を外すと、3 = 2 × 1.5 とも書けてしまう。どの範囲の数を一つ示す必要があるかは、結論側の定義が決めている。</p>
+<h3>整数を 4 で割った余りから見る</h3>
+<p>整数 n は一意に n = 4k + r、0 ≤ r &lt; 4 と書ける。負の整数にも同じ規則を使う。例えば −1 = 4 × (−1) + 3 である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">余り r</th><th scope="col">整数の形</th><th scope="col">4 の倍数か</th><th scope="col">偶数か</th></tr>
+</thead><tbody><tr><td>0</td><td>2(2k)</td><td>はい</td><td>はい</td></tr>
+<tr><td>1</td><td>2(2k) + 1</td><td>いいえ</td><td>いいえ</td></tr>
+<tr><td>2</td><td>2(2k + 1)</td><td>いいえ</td><td>はい</td></tr>
+<tr><td>3</td><td>2(2k + 1) + 1</td><td>いいえ</td><td>いいえ</td></tr>
+</tbody></table></div>
+<p>4 の倍数に当たるのは 0 の行だけで、そこでは常に偶数である。逆の「偶数なら 4 の倍数」は、余り 2 の行で破れる。整数は無限にあるが、この二つの性質は余り四つを調べれば決着する。</p>
+</section>
+<section id="lv7"><h2><a href="#lv7">Lv.7</a><span>別の証明をつなぎ、定理を使い回す</span></h2>
+<p>さきほどの証明は平方根と絶対値を使った。ここでは x² = 9 の両辺から 9 を引き、積の形に変える。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2-9=0,\qquad (x-3)(x+3)=0</annotation></semantics></math></p></div>
+<p>実数の積が 0 なら、少なくとも一方が 0 である。実際、一つ目が 0 でなければ、その数で等式の両辺を割って二つ目が 0 だと分かる。これで x = 3 または x = −3 を得る。x &gt; 0 から x ≠ −3 が言えるので、x = 3 が残る。</p>
+<h3>一つの証明の中の「両方」と、証明を選ぶ「どちらか」</h3>
+<figure class="diagram"><figcaption>同じ結論に至る二つの証明</figcaption><div class="roll" tabindex="0"><svg role="img" aria-label="A　x² = 9 から 絶対値は 3へ。A　x² = 9 から x = 3 または −3へ。B　x &gt; 0 から 絶対値は xへ。B　x &gt; 0 から x ≠ −3へ。絶対値は 3 から 置換するへ。絶対値は x から 置換するへ。x = 3 または −3 から −3 を除くへ。x ≠ −3 から −3 を除くへ。置換する から Q　x = 3へ。−3 を除く から Q　x = 3へ" style="width:448px;min-width:359px"
+ viewBox="0.00 0.00 390.26 221.76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(2.88 218.88)">
+
+
+<g id="node1" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M124.5,-216C124.5,-216 73.5,-216 73.5,-216 67.5,-216 61.5,-210 61.5,-204 61.5,-204 61.5,-192 61.5,-192 61.5,-186 67.5,-180 73.5,-180 73.5,-180 124.5,-180 124.5,-180 130.5,-180 136.5,-186 136.5,-192 136.5,-192 136.5,-204 136.5,-204 136.5,-210 130.5,-216 124.5,-216"/>
+<text text-anchor="middle" x="99" y="-194.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">A　x² = 9</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M74,-156C74,-156 12,-156 12,-156 6,-156 0,-150 0,-144 0,-144 0,-132 0,-132 0,-126 6,-120 12,-120 12,-120 74,-120 74,-120 80,-120 86,-126 86,-132 86,-132 86,-144 86,-144 86,-150 80,-156 74,-156"/>
+<text text-anchor="middle" x="43" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">絶対値は 3</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M82.5,-179.91C76.74,-173.95 70.2,-167.17 64.12,-160.87"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="65.73,-159.26 59.57,-156.17 62.45,-162.42 65.73,-159.26"/>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M198,-156C198,-156 112,-156 112,-156 106,-156 100,-150 100,-144 100,-144 100,-132 100,-132 100,-126 106,-120 112,-120 112,-120 198,-120 198,-120 204,-120 210,-126 210,-132 210,-132 210,-144 210,-144 210,-150 204,-156 198,-156"/>
+<text text-anchor="middle" x="155" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">x = 3 または −3</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M115.5,-179.91C121.26,-173.95 127.8,-167.17 133.88,-160.87"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="135.55,-162.42 138.43,-156.17 132.27,-159.26 135.55,-162.42"/>
+</g>
+
+<g id="node7" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M188,-96C188,-96 136,-96 136,-96 130,-96 124,-90 124,-84 124,-84 124,-72 124,-72 124,-66 130,-60 136,-60 136,-60 188,-60 188,-60 194,-60 200,-66 200,-72 200,-72 200,-84 200,-84 200,-90 194,-96 188,-96"/>
+<text text-anchor="middle" x="162" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">置換する</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M78.06,-119.91C91.5,-113.36 106.95,-105.83 120.9,-99.03"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="121.93,-101.06 126.78,-96.17 119.94,-96.97 121.93,-101.06"/>
+</g>
+
+<g id="node8" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M281.5,-96C281.5,-96 226.5,-96 226.5,-96 220.5,-96 214.5,-90 214.5,-84 214.5,-84 214.5,-72 214.5,-72 214.5,-66 220.5,-60 226.5,-60 226.5,-60 281.5,-60 281.5,-60 287.5,-60 293.5,-66 293.5,-72 293.5,-72 293.5,-84 293.5,-84 293.5,-90 287.5,-96 281.5,-96"/>
+<text text-anchor="middle" x="254" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">−3 を除く</text>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M184.17,-119.91C195.05,-113.54 207.51,-106.23 218.87,-99.58"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="220.24,-101.42 224.7,-96.17 217.94,-97.49 220.24,-101.42"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M333,-216C333,-216 287,-216 287,-216 281,-216 275,-210 275,-204 275,-204 275,-192 275,-192 275,-186 281,-180 287,-180 287,-180 333,-180 333,-180 339,-180 345,-186 345,-192 345,-192 345,-204 345,-204 345,-210 339,-216 333,-216"/>
+<text text-anchor="middle" x="310" y="-194.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">B　x &gt; 0</text>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M297.5,-156C297.5,-156 236.5,-156 236.5,-156 230.5,-156 224.5,-150 224.5,-144 224.5,-144 224.5,-132 224.5,-132 224.5,-126 230.5,-120 236.5,-120 236.5,-120 297.5,-120 297.5,-120 303.5,-120 309.5,-126 309.5,-132 309.5,-132 309.5,-144 309.5,-144 309.5,-150 303.5,-156 297.5,-156"/>
+<text text-anchor="middle" x="267" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">絶対値は x</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M297.33,-179.91C293.08,-174.18 288.28,-167.7 283.76,-161.61"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="285.43,-160.03 279.73,-156.17 281.77,-162.74 285.43,-160.03"/>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M372.5,-156C372.5,-156 335.5,-156 335.5,-156 329.5,-156 323.5,-150 323.5,-144 323.5,-144 323.5,-132 323.5,-132 323.5,-126 329.5,-120 335.5,-120 335.5,-120 372.5,-120 372.5,-120 378.5,-120 384.5,-126 384.5,-132 384.5,-132 384.5,-144 384.5,-144 384.5,-150 378.5,-156 372.5,-156"/>
+<text text-anchor="middle" x="354" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">x ≠ −3</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M322.96,-179.91C327.31,-174.18 332.23,-167.7 336.85,-161.61"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="338.86,-162.72 340.98,-156.17 335.24,-159.97 338.86,-162.72"/>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M236.06,-119.91C224.42,-113.48 211.06,-106.1 198.92,-99.4"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="199.87,-97.32 193.08,-96.17 197.67,-101.3 199.87,-97.32"/>
+</g>
+
+<g id="edge8" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M324.54,-119.91C313.55,-113.54 300.96,-106.23 289.48,-99.58"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="290.36,-97.46 283.6,-96.17 288.08,-101.4 290.36,-97.46"/>
+</g>
+
+<g id="node9" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M231.5,-36C231.5,-36 184.5,-36 184.5,-36 178.5,-36 172.5,-30 172.5,-24 172.5,-24 172.5,-12 172.5,-12 172.5,-6 178.5,0 184.5,0 184.5,0 231.5,0 231.5,0 237.5,0 243.5,-6 243.5,-12 243.5,-12 243.5,-24 243.5,-24 243.5,-30 237.5,-36 231.5,-36"/>
+<text text-anchor="middle" x="208" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">Q　x = 3</text>
+</g>
+
+<g id="edge9" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M175.55,-59.91C180.1,-54.18 185.24,-47.7 190.07,-41.61"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="192.13,-42.67 194.39,-36.17 188.56,-39.85 192.13,-42.67"/>
+</g>
+
+<g id="edge10" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M240.45,-59.91C235.9,-54.18 230.76,-47.7 225.93,-41.61"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="227.44,-39.85 221.61,-36.17 223.87,-42.67 227.44,-39.85"/>
+</g>
+</g>
+</svg>
+</div></figure>
+<p>この図では途中の計算を短くまとめた。<strong>一個の推論に入る根拠は全部要る（AND）。同じ結論に届く複数の証明は、一つ完成すれば足りる（OR）。</strong> 図の右側に書いた「x = 3 または −3」は数の候補の話で、図の左右にある二本の証明は根拠の選び方の話だ。数え方が違う。</p>
+<h4>全件表　二つの証明の最後の一歩は、どのときに使えるか</h4>
+<p>左の証明の入力を U「絶対値が 3」、W「絶対値が x」、右を V「x = 3 または x = −3」、Z「x ≠ −3」とする。桁の順は U、W、V、Z。1 はその根拠をすでに示したこと、0 はまだ示していないことを表す。ほかの推論を追加する直前の状態を比べる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">UWVZ</th><th scope="col">今使える側</th><th scope="col">UWVZ</th><th scope="col">今使える側</th></tr>
+</thead><tbody><tr><td>0000</td><td>不可</td><td>1000</td><td>不可</td></tr>
+<tr><td>0001</td><td>不可</td><td>1001</td><td>不可</td></tr>
+<tr><td>0010</td><td>不可</td><td>1010</td><td>不可</td></tr>
+<tr><td>0011</td><td>右のみ</td><td>1011</td><td>右のみ</td></tr>
+<tr><td>0100</td><td>不可</td><td>1100</td><td>左のみ</td></tr>
+<tr><td>0101</td><td>不可</td><td>1101</td><td>左のみ</td></tr>
+<tr><td>0110</td><td>不可</td><td>1110</td><td>左のみ</td></tr>
+<tr><td>0111</td><td>右のみ</td><td>1111</td><td>両方</td></tr>
+</tbody></table></div>
+<p>左のみ 3 通り、右のみ 3 通り、両方 1 通り、どちらも使えない状態が 9 通り。<strong>片方ずつから根拠を一つ選んでも、この二つの最終操作には足りない。</strong> 例えば 1010 は U と V がそろっていても、負の候補がまだ消えていない。</p>
+<h3>条件を替えて、どの証明が残るか試す</h3>
+<p>A は x² = 9 に固定する。まず <strong>条件なし</strong> を選び、次に <strong>x ≠ −3</strong> を選ぶ。右の証明だけが最後まで通る理由を、左の証明が B から取り出そうとする情報と見比べる。</p>
+<div class="lab" id="lab"><div id="math-proof-lanes" role="group" aria-label="二つの証明を比較する">
+  <div style="margin-bottom:calc(var(--font-size-base)*.5)">追加条件 B</div>
+  <div class="viz-controls" role="group" aria-label="追加条件 B を選ぶ">
+    <button type="button" class="btn" aria-pressed="true" data-id="pos">x &gt; 0</button>
+    <button type="button" class="btn" aria-pressed="false" data-id="all">条件なし</button>
+    <button type="button" class="btn" aria-pressed="false" data-id="except">x ≠ −3</button>
+    <button type="button" class="btn" aria-pressed="false" data-id="nonneg">x ≥ 0</button>
+    <button type="button" class="btn" aria-pressed="false" data-id="neg">x &lt; 0</button>
+    <button type="button" class="btn" aria-pressed="false" data-id="zero">x = 0</button>
+  </div>
+  <svg class="proofmap" role="img" aria-label="証明図" style="width:100%;display:block" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="text-center" aria-live="polite" aria-atomic="true" data-caption></div>
+</div>
+<style>
+#math-proof-lanes .proofmap text{fill:var(--foreground);font-family:inherit;text-anchor:middle;dominant-baseline:central}
+#math-proof-lanes .proofmap .tag{fill:color-mix(in srgb,var(--foreground) 78%,var(--muted-foreground))}
+#math-proof-lanes .proofmap .bold{font-weight:500}
+#math-proof-lanes .proofmap .rail{fill:none;stroke:var(--muted-foreground);stroke-width:1.25}
+#math-proof-lanes .proofmap .inactive{stroke-dasharray:4 4}
+#math-proof-lanes .proofmap .node{fill:var(--muted)}
+#math-proof-lanes .proofmap .ok{fill:var(--viz-series-1);fill-opacity:.15}
+#math-proof-lanes .proofmap .warn{fill:var(--viz-series-2);fill-opacity:.16}
+</style>
+<script>
+(()=>{
+const root=document.getElementById("math-proof-lanes")
+const svg=root.querySelector(".proofmap")
+const keys=[...root.querySelectorAll("button")]
+const caption=root.querySelector("[data-caption]")
+const rules={
+ pos:{test:x=>x>0,sign:1},
+ nonneg:{test:x=>x>=0,sign:1},
+ neg:{test:x=>x<0,sign:-1},
+ all:{test:x=>true},
+ except:{test:x=>x!==-3},
+ zero:{test:x=>x===0,sign:0}
+}
+let active="pos"
+function draw(){
+ const cond=rules[active], roots=[-3,3], remains=roots.filter(cond.test)
+ const pretty=x=>x<0?"−3":"3"
+ const n=remains.length,unique=n===1
+ const a=unique && cond.sign!==undefined, b=unique
+ const proofCount=Number(a)+Number(b)
+ const outcome=n===2?"x = −3 または 3":unique?"x = "+pretty(remains[0]):"解なし"
+ const leftNote=cond.sign===1?"|x| = x":cond.sign===-1?"|x| = −x":cond.sign===0?"|x| = 0":"符号が未確定"
+ const rightNote=n===2?"両方とも残る":unique?(remains[0]===3?"−3 を除外":"3 を除外"):"両方とも除外"
+ const leftResult=a?"x = "+pretty(3*cond.sign):n===0?"3 ≠ 0 で矛盾":"ここで停止"
+ const rightResult=b?"x = "+pretty(remains[0]):n===0?"候補なし":"一つに絞れない"
+ const state=unique?"解は 1 個、値が決まる証明は "+proofCount+" 通り":n===2?"解は 2 個。どちらの方法でも一つに絞れない":"解は 0 個。A と B を同時に満たす実数はない"
+ const W=Math.floor(root.getBoundingClientRect().width)
+ if(W<80)return
+ const fs=parseFloat(getComputedStyle(root).fontSize)||14
+ const u=fs/14, H=Math.round(375*u)
+ svg.setAttribute("viewBox","0 0 "+W+" "+H)
+ svg.setAttribute("height",H)
+ svg.replaceChildren()
+ const create=(tag,p={},s)=>{
+   const e=document.createElementNS("http://www.w3.org/2000/svg",tag)
+   Object.keys(p).forEach(k=>e.setAttribute(k,p[k]))
+   if(s!==undefined)e.textContent=s
+   svg.appendChild(e);return e
+ }
+ const describe="A は x² = 9。絶対値では "+leftNote+"、"+leftResult+"。因数分解では "+rightNote+"、"+rightResult+"。"+state
+ svg.setAttribute("aria-label",describe)
+ const label=(x,y,t,cls="")=>create("text",{x,y:y*u,class:cls},t)
+ const box=(x,y,w,h,cls="node")=>create("rect",{x:x-w/2,y:(y-h/2)*u,width:w,height:h*u,rx:8,class:cls})
+ const path=(d,muted)=>create("path",{d,class:"rail"+(muted?" inactive":"")})
+ function join(x,y,to,ty,muted=false){
+   const mid=(y+ty)/2*u
+   path("M"+x+" "+y*u+" V"+mid+" H"+to+" V"+(ty-2)*u,muted)
+   path("M"+(to-3.5)+" "+(ty-6)*u+" L"+to+" "+(ty-1)*u+" L"+(to+3.5)+" "+(ty-6)*u)
+ }
+ const mid=W/2, dx=Math.min(W*.25,154*u), w=Math.min(2*dx-10,235*u)
+ const l=mid-dx, r=mid+dx, head=Math.min(W-14,184*u)
+ box(mid,30,head,36)
+ label(mid,30,"A　x² = 9","bold")
+ join(mid-15,48,l,79)
+ join(mid+15,48,r,79)
+ function lane(x,method,equation,step,res,done){
+   box(x,105,w,52)
+   label(x,94,method,"tag text-small")
+   label(x,115,equation,"bold")
+   join(x,131,x,155)
+   box(x,180,w,50)
+   label(x,169,active==="all"?"追加条件なし":"B　"+keys.find(k=>k.dataset.id===active).textContent,"tag text-small")
+   label(x,190,step)
+   join(x,205,x,233,!done&&n>0)
+   box(x,252,w,38,done?"ok":n?"node":"warn")
+   label(x,252,res,"bold")
+   if(done||!unique&&(x>mid||!n))join(x,271,mid+(x<mid?-16:16),309,!done&&n>0)
+ }
+ lane(l,"平方根と絶対値","|x| = 3",leftNote,leftResult,a)
+ lane(r,"因数分解","x = 3 または −3",rightNote,rightResult,b)
+ box(mid,334,Math.min(W-12,256*u),50,unique?"ok":n?"node":"warn")
+ label(mid,323,active==="all"?"A を満たす実数":"A と B を満たす実数","tag text-small")
+ label(mid,344,outcome,"bold")
+ caption.textContent=state
+}
+keys.forEach(k=>k.addEventListener("click",()=>{
+ active=k.dataset.id
+ keys.forEach(j=>j.setAttribute("aria-pressed",String(k===j)))
+ draw()
+}))
+let old=-1
+new ResizeObserver(entries=>{let w=entries[0].contentRect.width;if(old!==w){old=w;draw()}}).observe(root)
+draw()
+})()
+</script>
+</div>
+<p>左では B だけで x の符号を判定してから絶対値を外す。x ≠ −3 だけでは、例えば 1 も −1 も許される。右では A が与えた候補から −3 を除ければ十分だ。したがって <strong>答えは一つでも、使える証明の本数は変わる</strong>。図で数えるのはここで用意した二通りだけである。</p>
+<h3>仮定が本当に必要かを調べる</h3>
+<p>x &gt; 0 を x ≥ 0 に緩めても結論は変わらない。さらに A を固定すれば、負の数を全部除く必要すらなく、−3 一個を除けば足りる。A があるときだけ成り立つ関係を式にすると、次のようになる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>=</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>≠</mo><mi>−</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x^2=9\ \Rightarrow\ \bigl((x=3)\Leftrightarrow(x\ne-3)\bigr)</annotation></semantics></math></p></div>
+<p>「⇔」は両向きに導けるという意味だ。右から左は今の因数分解で示した。左から右は 3 と −3 が異なることから分かる。A を忘れて「−3 以外はすべて 3」と読めば、1 が直ちに反例になる。</p>
+<p><strong>重要な区別。</strong> ある根拠を消して、手元の証明が壊れた。これだけで分かるのは、その証明が使えなくなったことまでだ。結論そのものが前提からは従わないと言うには、残る前提を満たし結論を破る例を一つ見つければよい。</p>
+<h3>どんな追加条件でも、残る解の集合は 4 通り</h3>
+<p>A「x² = 9」を固定すると、追加条件 C の影響は −3 と 3 がそれぞれ C を満たすかで決まる。C の書き方がどれほど複雑でも、下の四行のどれかに入る。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">C(−3)、C(3)</th><th scope="col">残る解</th><th scope="col">このページにある条件</th></tr>
+</thead><tbody><tr><td>00</td><td>解なし</td><td>x = 0</td></tr>
+<tr><td>01</td><td>3 のみ</td><td>x &gt; 0、x ≥ 0、x ≠ −3</td></tr>
+<tr><td>10</td><td>−3 のみ</td><td>x &lt; 0</td></tr>
+<tr><td>11</td><td>−3 と 3</td><td>条件なし、x ≠ 0</td></tr>
+</tbody></table></div>
+<p>条件を何個か同時に課すときは、それぞれの行で共通して残る解を取る。例えば「正」と「負」はそれぞれ単独なら解を一つ選べるが、両方を求めると共通の解はない。</p>
+<h4>全件表　追加条件 6 個の選び方 64 通り</h4>
+<p>上の図にある五つの式と、巻末の問1の式を使う。a は x &gt; 0、b は x ≥ 0、c は x &lt; 0、d は x ≠ −3、e は x = 0、f は x ≠ 0。各式を採用するかどうかを選び、採用した条件はすべて同時に課す。「条件なし」はどれも選ばない場合である。</p>
+<p>行の見出しで a、b、c を、列の見出しで d、e、f を選ぶ。例えば行 <strong>bc</strong>、列 <strong>df</strong> なら、b、c、d、f の四つが有効になる。表の「両方」は −3 と 3、「解なし」は両方とも残らないことを表す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">行 ＼ 列</th><th scope="col">選択なし</th><th scope="col">d</th><th scope="col">e</th><th scope="col">f</th></tr>
+</thead><tbody><tr><td>選択なし</td><td>両方</td><td>3</td><td>解なし</td><td>両方</td></tr>
+<tr><td>a</td><td>3</td><td>3</td><td>解なし</td><td>3</td></tr>
+<tr><td>b</td><td>3</td><td>3</td><td>解なし</td><td>3</td></tr>
+<tr><td>c</td><td>−3</td><td>解なし</td><td>解なし</td><td>−3</td></tr>
+<tr><td>ab</td><td>3</td><td>3</td><td>解なし</td><td>3</td></tr>
+<tr><td>ac</td><td>解なし</td><td>解なし</td><td>解なし</td><td>解なし</td></tr>
+<tr><td>bc</td><td>解なし</td><td>解なし</td><td>解なし</td><td>解なし</td></tr>
+<tr><td>abc</td><td>解なし</td><td>解なし</td><td>解なし</td><td>解なし</td></tr>
+</tbody></table></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">行 ＼ 列</th><th scope="col">de</th><th scope="col">df</th><th scope="col">ef</th><th scope="col">def</th></tr>
+</thead><tbody><tr><td>選択なし</td><td>解なし</td><td>3</td><td>解なし</td><td>解なし</td></tr>
+<tr><td>a</td><td>解なし</td><td>3</td><td>解なし</td><td>解なし</td></tr>
+<tr><td>b</td><td>解なし</td><td>3</td><td>解なし</td><td>解なし</td></tr>
+<tr><td>c</td><td>解なし</td><td>解なし</td><td>解なし</td><td>解なし</td></tr>
+<tr><td>ab</td><td>解なし</td><td>3</td><td>解なし</td><td>解なし</td></tr>
+<tr><td>ac</td><td>解なし</td><td>解なし</td><td>解なし</td><td>解なし</td></tr>
+<tr><td>bc</td><td>解なし</td><td>解なし</td><td>解なし</td><td>解なし</td></tr>
+<tr><td>abc</td><td>解なし</td><td>解なし</td><td>解なし</td><td>解なし</td></tr>
+</tbody></table></div>
+<p><strong>全 64 件の内訳。</strong> 3 だけ残るものは 14 件、−3 だけ残るものは 2 件、両方残るものは 2 件、解なしは 46 件。表を数えなくても、次のように検算できる。</p>
+<p>e を採用する 32 件は必ず解なし。e を採用しない場合、a、b、d のどれかを採る選び方は 7 通りある。そこで c を加えると解なし、加えなければ 3 だけが残る。どちらも f の有無で 2 倍になり、各 14 件。a、b、d を全部外すと、c の有無で「−3 のみ」と「両方」に分かれ、f の有無で各 2 件である。</p>
+<p><strong>必要最小限の組も尽くせる。</strong> 一つでも条件を外すとその結果を保てなくなる組だけを挙げる。解を 3 にする組は a、b、d の三つ。−3 にする組は c の一つ。解なしにする組は e、ac、bc、cd の四つ。両方を残す最小の組は何も選ばない一つである。</p>
+<h3>証明済みの部分に名前を付ける</h3>
+<p>3 を任意の実数 a に置き換えても、積への変形は同じようにできる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mspace width="0.222em"></mspace><mo>⇔</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="0.222em"></mspace><mo>⇔</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>=</mo><mi>a</mi><mo>∨</mo><mi>x</mi><mo>=</mo><mi>−</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x^2=a^2\ \Longleftrightarrow\ (x-a)(x+a)=0
+\ \Longleftrightarrow\ (x=a\lor x=-a)</annotation></semantics></math></p></div>
+<p>この結果を補題として保存する。補題は別の証明の途中で使うための定理である。a = 5 を代入すれば x² = 25 の候補が得られる。a = 0 では二つの書き方が同じ 0 を指す。<strong>枝の本数をそのまま異なる解の数としてはいけない。</strong></p>
+<p>新しい証明からは「補題を a = 5 で使用」という参照を一つ張ればよい。読者が理由を尋ねたときだけ、補題の内部にある因数分解と積の性質を開けるようにする。</p>
+</section>
+<section id="lv8"><h2><a href="#lv8">Lv.8</a><span>どの法則を出発点にしたかを記録する</span></h2>
+<p>「積が 0 なら一方が 0」と言えたのはなぜか。さきほどは「0 でない方で割ればよい」と答えた。では、その割り算はどこから来たのか。理由を一段ずつさかのぼると、今回の議論で何を出発点とするかを決める必要がある。</p>
+<h3>一つの推論を法則まで分解する</h3>
+<p>実数には、0 でない数 u に対して、掛けると 1 になる数 u⁻¹ がある。これを <strong>逆数</strong> と呼ぶ。ここではこの性質を使ってよいと決める。uv = 0 なら、u = 0 の場合はすでに目的を満たす。u ≠ 0 の場合だけ逆数を使う。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>u</mi><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>u</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mi>u</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mn>0</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>u</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mn>1</mn><mo>⋅</mo><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+uv &amp;= 0\\
+u^{-1}(uv)&amp;=u^{-1}0\\
+(u^{-1}u)v&amp;=0\\
+1\cdot v&amp;=0\\
+v&amp;=0
+\end{aligned}</annotation></semantics></math></p></div>
+<p>2 行目で等しいものに同じ操作をした。3 行目で積の括弧を移す結合法則と、何を 0 に掛けても 0 になる性質を使った。4 行目で逆数、5 行目で 1 の性質を使った。u = 0 の場合にも同じ計算を行うと、存在しない逆数を使ってしまう。</p>
+<p>「何を 0 に掛けても 0」も一段開ける。分配法則から r · 0 = r(0 + 0) = r · 0 + r · 0。両端から r · 0 を引けば 0 = r · 0 が出る。どの法則まで開くかによって、同じ証明を短くも詳しくもできる。</p>
+<h3>公理、定義、仮定、定理を分ける</h3>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">役割</th><th scope="col">この例での扱い</th><th scope="col">どこで使えるか</th></tr>
+</thead><tbody><tr><td>公理</td><td>0 でない元には乗法の逆元があると採用する</td><td>その公理を置く理論で使う</td></tr>
+<tr><td>定義</td><td>x² を x · x の略記と定める</td><td>この定義が有効な範囲で展開できる</td></tr>
+<tr><td>仮定</td><td>今調べる x が x² = 9 を満たすと置く</td><td>この条件が有効な証明の中で使う</td></tr>
+<tr><td>定理</td><td>積が 0 なら一方が 0 と証明する</td><td>必要な前提を満たす場面で再利用できる</td></tr>
+</tbody></table></div>
+<p>どの記号を使うか、どう組んだものを式と認めるかを定めたものが、この議論の <strong>言語</strong> である。そこに出発点として採用した文の集まりを置く。そこから選んだ推論規則で何を導けるかを考える。このページでは、出発点の集まりを T と書き、その帰結も含めて数学の <strong>理論</strong> を扱う。</p>
+<p>一方、記号の指す対象と演算を具体的に決め、採用した公理がすべて成り立つようにしたものを、その理論の <strong>モデル</strong> と呼ぶ。例えば、有理数も実数も、足し算と掛け算に関する体の公理を満たす。<strong>体</strong> では、足し算・掛け算に結合法則と交換法則があり、掛け算は足し算に対して分配できる。足しても値を変えない 0 と掛けても値を変えない 1 は異なる。各数に足して 0 にする相手があり、0 以外の各数に掛けて 1 にする相手がある。</p>
+<h3>体の公理 10 項目</h3>
+<p>数を扱う言語として、0、1、−、+、·、= を使う。加法・乗法は二つの元から一つの元を、符号の反転は一つの元から一つの元を返す。この条件は演算の定義に含める。以下の a、b、c は、特に ∃ で指定したものを除き、すべての元を動く。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">番号</th><th scope="col">公理</th><th scope="col">内容</th></tr>
+</thead><tbody><tr><td>F1</td><td>(a + b) + c = a + (b + c)</td><td>加法の結合</td></tr>
+<tr><td>F2</td><td>a + b = b + a</td><td>加法の交換</td></tr>
+<tr><td>F3</td><td>a + 0 = a</td><td>加法の単位元</td></tr>
+<tr><td>F4</td><td>a + (−a) = 0</td><td>加法の逆元</td></tr>
+<tr><td>F5</td><td>(a · b) · c = a · (b · c)</td><td>乗法の結合</td></tr>
+<tr><td>F6</td><td>a · b = b · a</td><td>乗法の交換</td></tr>
+<tr><td>F7</td><td>a · 1 = a</td><td>乗法の単位元</td></tr>
+<tr><td>F8</td><td>a ≠ 0 → ∃b (a · b = 1)</td><td>0 以外の乗法の逆元</td></tr>
+<tr><td>F9</td><td>a · (b + c) = a · b + a · c</td><td>分配法則</td></tr>
+<tr><td>F10</td><td>0 ≠ 1</td><td>零と一の区別</td></tr>
+</tbody></table></div>
+<p>逆数を取る操作は F8 に基づく。Lv.8 の最初の等式変形に出た括弧の移動が F5、掛けた 1 を消す処理が F7 である。F6 によって左右を入れ替えられるので、もう一方の分配法則は F9 から導ける。</p>
+<h3>順序体にするために加える 5 項目</h3>
+<p>比較の基本記号には &lt; を使う。この選択では次の五つを加える。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">番号</th><th scope="col">公理</th><th scope="col">内容</th></tr>
+</thead><tbody><tr><td>O1</td><td>¬(a &lt; a)</td><td>自分より小さくはない</td></tr>
+<tr><td>O2</td><td>(a &lt; b ∧ b &lt; c) → a &lt; c</td><td>推移する</td></tr>
+<tr><td>O3</td><td>a &lt; b ∨ a = b ∨ b &lt; a</td><td>どの二つも比較できる</td></tr>
+<tr><td>O4</td><td>a &lt; b → a + c &lt; b + c</td><td>同じ数の加算で順序を保つ</td></tr>
+<tr><td>O5</td><td>(0 &lt; a ∧ 0 &lt; b) → 0 &lt; a · b</td><td>正の数の積は正</td></tr>
+</tbody></table></div>
+<p>O1 と O2 があるので、O3 の選択肢が同時に二つ成り立つことはない。この 10 + 5 項目は一つの公理の書き方である。例えば <a href="https://pi.math.cornell.edu/~zbnorwood/3110-s19/axioms-for-reals.pdf">コーネル大学の実数の公理表</a> は ≤ を基準に順序を記述する。記号の選び方で行数が変わる。</p>
+<p><strong>実数についてさらに使う性質。</strong> 空でなく上に有界な実数の部分集合は、最小の上界を実数の中に持つ。これを上限性質という。すべての部分集合にわたるこの言い方では、Lv.0 で定めた「数だけを変数とする言語」の外に出る。順序体の 15 項目だけから実数についての性質がすべて出るわけではない。</p>
+<h3>証明できることと、実際に成り立つこと</h3>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊢</mo><mi>P</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo>⊨</mo><mi>P</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>⊨</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">T\vdash P,\qquad M\models P,\qquad T\models P</annotation></semantics></math></p></div>
+<p>左は「T から規則に従って P を証明できる」、中央は「具体的なモデル M で文 P が真」、右は「T を満たすどのモデルでも文 P が真」を表す。各規則が真な前提から真な結論だけを導くなら、正しい証明を一行ずつ追うことで左から右が言える。これを推論体系の <strong>健全性</strong> という。</p>
+<p>一つの具体例で真だっただけでは、右までは言えない。例えば「二乗すると 2 になる数が存在する」は実数で真だが、有理数で偽である。なぜそう言えるかを次で確かめる。</p>
+</section>
+<section id="lv9"><h2><a href="#lv9">Lv.9</a><span>理論を替えて、証明のどこまで持ち運べるか調べる</span></h2>
+<h3>① 使える法則を増やす</h3>
+<p>体の言語にどの二つの数も比べられる全順序を加え、大小が足し算や正の数の掛け算と両立するように公理を置くと、順序体の議論ができる。例えば a &lt; b なら両辺に同じ c を足しても a + c &lt; b + c である。0 &lt; 1 も成り立つので、0 &lt; 3、−3 &lt; 0 と順に言える。</p>
+<figure class="diagram"><figcaption>体の法則と大小関係を使う場所</figcaption><div class="roll" tabindex="0"><svg role="img" aria-label="体の法則 から 積が 0 なら一方が 0へ。積が 0 なら一方が 0 から 二乗が等しいときの候補へ。体の法則 から 順序体の法則へ。大小関係と計算の両立 から 順序体の法則へ。順序体の法則 から 正なら −3 ではないへ。二乗が等しいときの候補 から 候補を絞るへ。正なら −3 ではない から 候補を絞るへ。候補を絞る から 正で二乗が 9 なら 3へ" style="width:386px;min-width:309px"
+ viewBox="0.00 0.00 335.76 281.76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(2.88 278.88)">
+
+
+<g id="node1" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M140.5,-276C140.5,-276 88.5,-276 88.5,-276 82.5,-276 76.5,-270 76.5,-264 76.5,-264 76.5,-252 76.5,-252 76.5,-246 82.5,-240 88.5,-240 88.5,-240 140.5,-240 140.5,-240 146.5,-240 152.5,-246 152.5,-252 152.5,-252 152.5,-264 152.5,-264 152.5,-270 146.5,-276 140.5,-276"/>
+<text text-anchor="middle" x="114.5" y="-254.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">体の法則</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M163.5,-216C163.5,-216 45.5,-216 45.5,-216 39.5,-216 33.5,-210 33.5,-204 33.5,-204 33.5,-192 33.5,-192 33.5,-186 39.5,-180 45.5,-180 45.5,-180 163.5,-180 163.5,-180 169.5,-180 175.5,-186 175.5,-192 175.5,-192 175.5,-204 175.5,-204 175.5,-210 169.5,-216 163.5,-216"/>
+<text text-anchor="middle" x="104.5" y="-194.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">積が 0 なら一方が 0</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M111.55,-239.91C110.63,-234.53 109.58,-228.49 108.59,-222.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="110.81,-222.19 107.46,-216.17 106.32,-222.96 110.81,-222.19"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M289.5,-216C289.5,-216 209.5,-216 209.5,-216 203.5,-216 197.5,-210 197.5,-204 197.5,-204 197.5,-192 197.5,-192 197.5,-186 203.5,-180 209.5,-180 209.5,-180 289.5,-180 289.5,-180 295.5,-180 301.5,-186 301.5,-192 301.5,-192 301.5,-204 301.5,-204 301.5,-210 295.5,-216 289.5,-216"/>
+<text text-anchor="middle" x="249.5" y="-194.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">順序体の法則</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M152.82,-240.53C168.65,-233.73 187.13,-225.79 203.67,-218.69"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="204.59,-220.77 209.67,-216.11 202.8,-216.59 204.59,-220.77"/>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M163,-156C163,-156 12,-156 12,-156 6,-156 0,-150 0,-144 0,-144 0,-132 0,-132 0,-126 6,-120 12,-120 12,-120 163,-120 163,-120 169,-120 175,-126 175,-132 175,-132 175,-144 175,-144 175,-150 169,-156 163,-156"/>
+<text text-anchor="middle" x="87.5" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">二乗が等しいときの候補</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M99.49,-179.91C97.91,-174.53 96.14,-168.49 94.46,-162.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="96.54,-161.76 92.53,-156.17 92.18,-163.04 96.54,-161.76"/>
+</g>
+
+<g id="node7" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M205.5,-96C205.5,-96 139.5,-96 139.5,-96 133.5,-96 127.5,-90 127.5,-84 127.5,-84 127.5,-72 127.5,-72 127.5,-66 133.5,-60 139.5,-60 139.5,-60 205.5,-60 205.5,-60 211.5,-60 217.5,-66 217.5,-72 217.5,-72 217.5,-84 217.5,-84 217.5,-90 211.5,-96 205.5,-96"/>
+<text text-anchor="middle" x="172.5" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">候補を絞る</text>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M112.54,-119.91C121.71,-113.65 132.19,-106.5 141.8,-99.95"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="143.26,-101.71 147.34,-96.17 140.69,-97.95 143.26,-101.71"/>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M316,-156C316,-156 201,-156 201,-156 195,-156 189,-150 189,-144 189,-144 189,-132 189,-132 189,-126 195,-120 201,-120 201,-120 316,-120 316,-120 322,-120 328,-126 328,-132 328,-132 328,-144 328,-144 328,-150 322,-156 316,-156"/>
+<text text-anchor="middle" x="258.5" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">正なら −3 ではない</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M252.15,-179.91C252.99,-174.53 253.92,-168.49 254.82,-162.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="257.09,-162.94 255.84,-156.17 252.59,-162.24 257.09,-162.94"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M318,-276C318,-276 181,-276 181,-276 175,-276 169,-270 169,-264 169,-264 169,-252 169,-252 169,-246 175,-240 181,-240 181,-240 318,-240 318,-240 324,-240 330,-246 330,-252 330,-252 330,-264 330,-264 330,-270 324,-276 318,-276"/>
+<text text-anchor="middle" x="249.5" y="-254.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">大小関係と計算の両立</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M249.5,-239.91C249.5,-234.53 249.5,-228.49 249.5,-222.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="251.78,-222.67 249.5,-216.17 247.23,-222.67 251.78,-222.67"/>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M233.16,-119.91C223.88,-113.65 213.28,-106.5 203.56,-99.95"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="204.61,-97.91 197.95,-96.17 202.07,-101.69 204.61,-97.91"/>
+</g>
+
+<g id="node8" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M231.5,-36C231.5,-36 113.5,-36 113.5,-36 107.5,-36 101.5,-30 101.5,-24 101.5,-24 101.5,-12 101.5,-12 101.5,-6 107.5,0 113.5,0 113.5,0 231.5,0 231.5,0 237.5,0 243.5,-6 243.5,-12 243.5,-12 243.5,-24 243.5,-24 243.5,-30 237.5,-36 231.5,-36"/>
+<text text-anchor="middle" x="172.5" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">正で二乗が 9 なら 3</text>
+</g>
+
+<g id="edge8" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M172.5,-59.91C172.5,-54.53 172.5,-48.49 172.5,-42.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="174.78,-42.67 172.5,-36.17 170.23,-42.67 174.78,-42.67"/>
+</g>
+</g>
+</svg>
+</div></figure>
+<p>体の法則をそのまま保持していれば、因数分解の部分は同じ証明を使える。「正だから」という部分にだけ順序の情報が要る。順序を持ち込まずに述べたいなら、前提そのものを x ≠ −3 にした文を使える。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>x</mi><mspace width="0.222em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo>∧</mo><mi>x</mi><mo>≠</mo><mi>−</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>3</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall x\ \bigl((x^2=9\land x\ne-3)\Rightarrow x=3\bigr)</annotation></semantics></math></p></div>
+<p>この形では「3 と −3 は必ず異なる」という性質さえ使っていない。二つの候補のうち後者を仮定で退けるだけで済む。ここでは一つの定理を、必要な法則が少ない形へ書き換えた。</p>
+<h3>② 同じ法則を満たす二つの対象を比べる</h3>
+<p>有理数と実数はどちらも順序体である。x² = 9 が正の解を持つことは、どちらでも 3 を一つ示せばよい。ところが 9 を 2 に替えると違いが出る。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>x</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exists x\ (x^2=2)</annotation></semantics></math></p></div>
+<p>実数では、非負の実数には非負の平方根があるという実数の定理を使い、√2 を選べばよい。有理数で同じことができるかは、次のように調べる。</p>
+<p><strong>まず小さな補題を作る。</strong> 整数 n が奇数なら n = 2k + 1 と書ける。その二乗は 2(2k² + 2k) + 1 でやはり奇数。どの整数も偶数か奇数の片方なので、n² が偶数なら n は偶数である。</p>
+<p><strong>次に存在を仮定する。</strong> 有理数に解があれば、それを共通の因数を約分しきった分数 p/q で書ける。p、q は整数で q ≠ 0 とする。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>/</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>q</mi><mn>2</mn></msup><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mi>p</mi><mo>=</mo><mn>2</mn><mi>k</mi><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>∈</mo><mi>ℤ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(p/q)^2=2\ \Rightarrow\ p^2=2q^2
+\ \Rightarrow\ p=2k\quad(k\in\mathbb Z)</annotation></semantics></math></p></div>
+<p>p² が偶数なので、補題を p に使った。p = 2k を元の式に戻すと、もう一度同じ補題が使える。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mi>k</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>q</mi><mn>2</mn></msup><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><msup><mi>q</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>k</mi><mn>2</mn></msup><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mi>q</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> は偶数</mtext></mrow></mrow><annotation encoding="application/x-tex">4k^2=2q^2\ \Rightarrow\ q^2=2k^2
+\ \Rightarrow\ q\text{ は偶数}</annotation></semantics></math></p></div>
+<p>p も q も 2 で割れる。約分しきったという条件と両立しない。矛盾を生んだ「有理数に解がある」という仮定を退ける。これが <strong>背理法</strong> の一例だ。証明の最後に残るのは解が存在しないという結論で、仮定の中だけで選んだ p、q は外へ持ち出せない。</p>
+<p>この二例から、順序体の公理だけでは「二乗が 2 の数が存在する」も、その否定も、健全な推論で証明できないと分かる。前者には有理数、後者には実数という反例がある。<strong>正の解があれば一つに決まることと、正の解があることは別々に証明する。</strong></p>
+<h3>③ 似た演算に替えて、壊れる一行を見つける</h3>
+<p>今度は数を二つ並べた組を使い、足し算も掛け算も各成分で行う。例えば (2, 3) と (4, 5) の積は (8, 15) である。ここでは 0、3、9 をそれぞれ (0, 0)、(3, 3)、(9, 9) と読む。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo>,</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(3,-3),\qquad x^2=(9,9)</annotation></semantics></math></p></div>
+<p>二乗は確かに 9 になった。ところが x は (3, 3) でも (−3, −3) でもない。Lv.7 のどこで止まるかを計算する。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>−</mo><mn>3</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>+</mo><mn>3</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+x-3&amp;=(0,-6)\\
+x+3&amp;=(6,0)\\
+(x-3)(x+3)&amp;=(0,0)
+\end{aligned}</annotation></semantics></math></p></div>
+<p><strong>因数分解は正しい。壊れたのは「積が 0 だから片方が 0」という一行だ。</strong> 両方の組がそれぞれ片方の成分に 0 を持つので、どちらの組も (0, 0) ではないのに、積は (0, 0) になる。この計算体系は体の公理を満たさない。Lv.8 で使った逆数を (0, −6) に対して作れないからである。</p>
+<p>理論同士をつなぐときは、記号の読み替えと、移したい証明が使った法則の確認を一組にする。どの法則が保存されるかを調べれば、同じ形の式が書ける場所と、同じ証明まで通用する場所を区別できる。</p>
+<h3>三つの計算体系で二つの方程式を解く</h3>
+<p>有理数全体を ℚ、実数全体を ℝ、成分ごとに計算する実数の対全体を ℝ² とする。数 a を対に移すときは (a, a) と読む。r は √2 を表す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">対象</th><th scope="col">x² = 9 の全解</th><th scope="col">x² = 2 の全解</th></tr>
+</thead><tbody><tr><td>ℚ</td><td>−3、3</td><td>なし</td></tr>
+<tr><td>ℝ</td><td>−3、3</td><td>−r、r</td></tr>
+<tr><td>ℝ²</td><td>(−3, −3)、(−3, 3)、(3, −3)、(3, 3)</td><td>(−r, −r)、(−r, r)、(r, −r)、(r, r)</td></tr>
+</tbody></table></div>
+<p>対では一つ目と二つ目の成分が独立に方程式を満たす必要があり、各 2 通りを組み合わせて 4 通り。対角線上の二組だけを書いてしまうと、左右で符号が違う二組が落ちる。</p>
+<h3>対の積が零になる 9 パターン</h3>
+<p>u、v を実数の対とする。一つの成分について、積が 0 になるのは「両方 0」「u 側だけ 0」「v 側だけ 0」の三つ。これを二つの成分で独立に選ぶ。表の ＊ はその位置が 0 以外の任意の実数であることを表し、別の ＊ と同じ値である必要はない。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">u</th><th scope="col">v</th><th scope="col">どちらが零の対か</th></tr>
+</thead><tbody><tr><td>(0, 0)</td><td>(0, 0)</td><td>両方</td></tr>
+<tr><td>(0, 0)</td><td>(0, ＊)</td><td>u だけ</td></tr>
+<tr><td>(0, 0)</td><td>(＊, 0)</td><td>u だけ</td></tr>
+<tr><td>(0, 0)</td><td>(＊, ＊)</td><td>u だけ</td></tr>
+<tr><td>(0, ＊)</td><td>(0, 0)</td><td>v だけ</td></tr>
+<tr><td>(＊, 0)</td><td>(0, 0)</td><td>v だけ</td></tr>
+<tr><td>(＊, ＊)</td><td>(0, 0)</td><td>v だけ</td></tr>
+<tr><td>(0, ＊)</td><td>(＊, 0)</td><td>どちらも零の対ではない</td></tr>
+<tr><td>(＊, 0)</td><td>(0, ＊)</td><td>どちらも零の対ではない</td></tr>
+</tbody></table></div>
+<p>3 × 3 = 9 通りのうち、最後の <strong>2 通りだけ</strong> が「積が零なら一方が零」の反例になる。先ほどの (0, −6) と (6, 0) は下から 2 行目に入る。これで、一例として見つけた失敗がどの形で起きるのかまで分かる。</p>
+</section>
+<section id="practice"><h2><a href="#practice">実践</a><span>同じ証明から、相手に合わせた説明を作る</span></h2>
+<h3>1　何を一つのノードとして保存するか</h3>
+<p>Lv.6 の 7 行をもう一度使う。数式を組むグラフには、変数、定数、演算と、それらを組み立てた式を置く。証明のグラフではその式を参照し、根拠と適用した規則を結ぶ。両者を分けておけば、x = 3 という同じ文が、一方の問題では仮定、別の問題では結論になっても混同しない。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>R</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mo>⊆</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>×</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∪</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>×</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G=(P,R,E),\qquad E\subseteq (P\times R)\cup(R\times P)</annotation></semantics></math></p></div>
+<p>P に「この仮定の下で使える論理式」を置き、R に規則を一回適用した記録を置く。E が両者を結ぶ辺である。入力の辺をすべて必要と決めることで、二つの根拠を使う置換を、片方だけで済ませる誤りを検出できる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記録</th><th scope="col">保存する内容</th><th scope="col">Lv.6 の最後の一歩</th></tr>
+</thead><tbody><tr><td>入力</td><td>どの行を何に使ったか</td><td>4 が書き換え先、6 が置換の根拠</td></tr>
+<tr><td>規則</td><td>操作の名前と適用箇所</td><td>等式の左辺にある絶対値を x に置換</td></tr>
+<tr><td>出力</td><td>得られた式と有効範囲</td><td>A、B の下で x = 3</td></tr>
+<tr><td>検査</td><td>入力の同一性と条件</td><td>4 と 6 の x が同じ実数を指す</td></tr>
+</tbody></table></div>
+<p>場合分けや背理法では、どの仮定を開き、どこで解除したかも残す。ある枝でだけ使えた命題を、隣の枝の根拠に流用してはいけない。</p>
+<h3>2　途中を省いても根拠が消えない仕組み</h3>
+<p>読者がすでに使えると確認した内容を K、問題で与えた条件を H、示したい内容を Q とする。規則をまとめた一歩には、その中身をたどれる証明を結び付けておく。</p>
+<p>1. Q を出力する推論を探す。Lv.7 なら置換と候補の除外の二通りがある。</p>
+<p>2. 一つを選び、その入力をすべて小さな問いにする。置換なら「なぜ絶対値が 3 なのか」「なぜ絶対値が x なのか」の二問になる。</p>
+<p>3. H や K にある事実に届いたら、その枝を止める。読者が使えない規則は、根拠の分かる小さな手順へ開く。開けず、ほかの道もなければ、不足している根拠を明記する。</p>
+<p>4. 集めた手順を、入力が示された後でだけ結果が出る順に並べる。共通の根拠は一度示し、別の枝からも参照する。</p>
+<p>5. できた説明を先頭からたどり直す。結論を先に仮定した箇所、失効した条件、理由のない書き換えがないかを確認する。</p>
+<p><strong>循環を見つける例。</strong> 「正だから x = 3。なぜ正かというと x = 3 だから」と説明しても、二つの主張が互いを支えるだけで、x² = 9 から始められない。探索中に同じ条件の同じ問いへ戻ったら、その経路はいったん閉じ、ほかの根拠を探す。別の根拠が一つでもあれば、その問い全体を捨てる必要はない。</p>
+<h3>3　実際に生成される三つの説明</h3>
+<p><strong>絶対値をすでに使える人へ。</strong> x² = 9 の両辺の平方根を取ると |x| = 3。x &gt; 0 なので |x| = x。よって x = 3。</p>
+<p><strong>「なぜ −3 ではいけないのか」と尋ねた人へ。</strong> 3 も −3 も二乗すると 9 です。x² − 9 を (x − 3)(x + 3) と書けば、積が 0 になるのは x が 3 か −3 のときだけです。問題で選べるのは正の数です。−3 はこの条件に合わず、3 は二つの条件を満たします。</p>
+<p><strong>「なぜ √(x²) は x にならないのか」と尋ねた人へ。</strong> x に −3 を入れてみます。二乗すると 9、√9 は 3 です。√ は 0 以上の方を選ぶので、負の数を入れると元の数とは符号が反対になります。正なら元の数、0 なら 0、負なら符号を逆にした数。これをまとめて |x| と書きます。今回の x は正なので、ここで初めて |x| を x と読めます。</p>
+<p>最初は二つの書き換えをそのまま使った。二つ目は解の候補を全部示す経路を選んだ。三つ目では、質問の対象になった一歩を開いた。<strong>読者の疑問によって、証明の選択と、開く範囲の両方が変わる。</strong></p>
+<h3>4　有限のグラフで、前提を外した影響を計算する</h3>
+<p>使える推論をあらかじめ有限個だけ用意し、変数の対応と適用条件の検査を済ませておく。ここでは同じ仮定の範囲内で、新しい仮定の導入や解除を含まない部分だけを扱う。初めに使える事実を S₀ とし、推論 r の必要な入力を I(r)、出力を o(r) と書く。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>S</mi><mi>i</mi></msub><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∣</mo><mi>r</mi><mo>∈</mo><mi>R</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊆</mo><msub><mi>S</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S_{i+1}=S_i\cup\{o(r)\mid r\in R,\ I(r)\subseteq S_i\}</annotation></semantics></math></p></div>
+<p>一回ごとに、必要な入力が全部そろった推論の出力を加える。新しいものがなくなれば終了する。有限個の記録に対して追加しか行わないので必ず止まる。</p>
+<p>Lv.6 の定義や既知の法則は常に使えるものとし、表の行番号だけを追う。各回では、直前の回までに得たものだけを入力にする。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">回</th><th scope="col">A と B から始めた場合</th><th scope="col">B を外して再計算した場合</th></tr>
+</thead><tbody><tr><td>最初</td><td>1、2</td><td>1</td></tr>
+<tr><td>1 回目に追加</td><td>3、5</td><td>3</td></tr>
+<tr><td>2 回目に追加</td><td>4、6</td><td>4</td></tr>
+<tr><td>3 回目に追加</td><td>7</td><td>追加なし</td></tr>
+<tr><td>到達した結論</td><td>x = 3</td><td>絶対値が 3 まで</td></tr>
+</tbody></table></div>
+<p>条件を外したときには、残った出発点から計算し直せば、代わりの証明が生きている結論は残る。出発点のない循環は自分だけでは立ち上がらない。停止時に Q がない場合の記録は「登録した範囲では未導出」とする。これだけで Q が偽だとは判定しない。</p>
+<h3>5　列挙をどこで終えられるか</h3>
+<p><strong>有限で、最後の一件まで書けるもの。</strong> この問題の解、ある式に実際に現れるノードと辺、有限個の真偽入力の全組合せ、固定した有限個の条件の全部分集合、固定した有限証明の行の並べ方。対象と数え方を決めれば、漏れがないかを総数で検査できる。</p>
+<p><strong>終わりはないが、どの一件にも順番が回ってくるもの。</strong> 以下では最初の数件と、任意の一件まで到達できる手順を一緒に書く。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">対象</th><th scope="col">列挙の手順</th></tr>
+</thead><tbody><tr><td>自然数（0 を含める）</td><td>0、1、2、3 と一つずつ増やす</td></tr>
+<tr><td>整数</td><td>0、1、−1、2、−2、3、−3 と絶対値順に並べる</td></tr>
+<tr><td>有理数</td><td>p/q で q &gt; 0、既約、零は 0/1 とする。分子の絶対値と分母の和を 1 から増やし、同じ和では p の小さい順に並べる</td></tr>
+<tr><td>変数名</td><td>v、v′、v′′ と ′ を一つずつ増やす</td></tr>
+<tr><td>式</td><td>基本記号 17 種の列を短い順、同じ長さなら Lv.0 の表の字順で調べる。Lv.2 と 4 の作り方に合うものだけを残す</td></tr>
+<tr><td>証明</td><td>規則番号、式、参照する行、開いた仮定を有限の記号で書く。短い記録から順に、各行の正しさを機械的に検査できる体系で正しいものだけを残す</td></tr>
+</tbody></table></div>
+<p>例えば、有理数はこの順だと 0、−1、1、−2、−1/2、1/2、2 と始まる。最初に分母 1 の分数を全部終わらせようとすると、分母 2 に永久に移れない。和を固定すれば各回の候補は有限で、どの既約分数も自分の和の回に必ず現れる。</p>
+<p><strong>順番の付け方をどう工夫しても一列にできないもの。</strong> 区間 (0, 1) にある実数をすべて並べたと仮定する。小数表示は末尾に 9 が続かない方を使う。新しい数の小数第 n 位を、一覧の n 番目の数の第 n 位が 1 なら 2、それ以外なら 1 とする。できた数は 1 と 2 だけで書かれ、どの n 番目の数とも少なくとも第 n 位で違う。したがって必ず一つ抜ける。<a href="https://courses.grainger.illinois.edu/cs173/fa2025/ALL-lectures/Lectures/countability3.html">イリノイ大学の対角線論法の解説</a> では同じ原理を無限の 0、1 列で確認できる。</p>
+<p><strong>値が無限にあっても、問いへの答えで分けた組は有限になり得る。</strong> Lv.4 で実数を全部並べずに四つの真偽の組を取り出せたのは、各組に入る x の条件を範囲で示せたからだ。列挙したのが値、式、証明、判定結果のどれかを、最後まで区別する。</p>
+</section>
+<section id="application"><h2><a href="#application">応用</a><span>違う問題に移しても残る構造</span></h2>
+<h3>微分で「0 で割っていない」と分かる場所</h3>
+<p>関数 f(x) = x² の、点 a での変化の割合を調べる。a から h だけ離れた点までの平均変化率を作る。最初は <strong>h ≠ 0</strong> とする。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac><mo>=</mo><mfrac><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac><mo>=</mo><mfrac><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>h</mi><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>≠</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{f(a+h)-f(a)}{h}
+=\frac{(a+h)^2-a^2}{h}
+=\frac{h(2a+h)}{h}=2a+h
+\quad(h\ne0)</annotation></semantics></math></p></div>
+<p>最後の等号を支えるのが h ≠ 0 である。この条件を落として h = 0 を入れると、左端は 0 ÷ 0 で未定義になる。右端の 2a + h には 0 を入れられる。二つの式が等しい範囲を記録しないと、式を短くしたときに元の定義域を見失う。</p>
+<p>微分係数は、h を 0 に近づけたときの平均変化率の極限である。極限を求めるには、0 自身を除くその近くで値が一致すれば足りる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">f&#39;(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}
+=\lim_{h\to0}(2a+h)=2a</annotation></semantics></math></p></div>
+<p>最後の極限も一段開ける。どんなに小さな正の許容誤差 ε を指定されても、0 &lt; |h| &lt; ε なら、平均変化率と 2a との差の絶対値は |(2a + h) − 2a| = |h| &lt; ε になる。これで 0 で割る行を一つも作らずに値が決まる。</p>
+<h4>h の符号で分ける 3 通り</h4>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">h</th><th scope="col">元の商</th><th scope="col">2a + h と 2a の比較</th></tr>
+</thead><tbody><tr><td>h &lt; 0</td><td>定義できる</td><td>2a より小さい</td></tr>
+<tr><td>h = 0</td><td>未定義</td><td>右の式だけは 2a と等しい</td></tr>
+<tr><td>h &gt; 0</td><td>定義できる</td><td>2a より大きい</td></tr>
+</tbody></table></div>
+<p>両側からの極限が同じ 2a に決まっても、中央の行の元の商は未定義のままである。</p>
+<h3>謎解きで、何が一つに決まったのか</h3>
+<p>三文字の謎解きで、三文字のうち一文字目と三文字目だけを読むと「さら」になったとする。元の語は「さくら」かもしれないし「さはら」かもしれない。二乗して 9 になる数が 3 と −3 の両方あるのと、情報が失われる位置を対応させられる。</p>
+<p>問いを「元の語は何か」にすると答えは決まらない。「元の語の末尾は何か」なら「ら」に決まる。x² = 9 だけでも、x の値は決まらず、|x| の値は決まる。<strong>すべての候補で、実際に問われた部分だけを比べる。</strong></p>
+<h4>三文字のうちどの位置を残すか</h4>
+<p>位置は先頭から 1、2、3。選んだ位置を元の順で一度ずつ読む。元の語を「さくら」として、8 通りを比べる。復元の判定では読み取った位置も知らされ、各文字は独立に変えられるとする。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">残す位置</th><th scope="col">見える文字</th><th scope="col">末尾が決まるか</th><th scope="col">元の三文字が決まるか</th></tr>
+</thead><tbody><tr><td>なし</td><td>空文字</td><td>いいえ</td><td>いいえ</td></tr>
+<tr><td>1</td><td>さ</td><td>いいえ</td><td>いいえ</td></tr>
+<tr><td>2</td><td>く</td><td>いいえ</td><td>いいえ</td></tr>
+<tr><td>3</td><td>ら</td><td>はい</td><td>いいえ</td></tr>
+<tr><td>1、2</td><td>さく</td><td>いいえ</td><td>いいえ</td></tr>
+<tr><td>1、3</td><td>さら</td><td>はい</td><td>いいえ</td></tr>
+<tr><td>2、3</td><td>くら</td><td>はい</td><td>いいえ</td></tr>
+<tr><td>1、2、3</td><td>さくら</td><td>はい</td><td>はい</td></tr>
+</tbody></table></div>
+<p>末尾を特定できる選び方は 4 通り、全文字を復元できる選び方は 1 通り。語を辞書に制限する、文字の位置を知らせない、同じ位置を何度も読むといった条件を加えた場合は、別の問題になる。</p>
+<h3>トリックで、推論が外れた位置を特定する</h3>
+<p>切符を数える場面を考えよう。実際には二枚を重ねて入れた。見えた輪郭は一つだった。記録係は「一枚だけ入れた」と判断した。この三つを別々に置く。</p>
+<figure class="diagram"><figcaption>観察と判断をつなぐ仮定</figcaption><div class="roll" tabindex="0"><svg role="img" aria-label="実際に二枚を重ねた から 輪郭が一つ見えたへ。一枚だけを入れた場合 から 輪郭が一つ見えたへ。輪郭が一つ見えた から 記録係が枚数を判断へ。輪郭数と枚数を同一視 から 記録係が枚数を判断へ。記録係が枚数を判断 から 一枚だけと認識へ" style="width:407px;min-width:326px"
+ viewBox="0.00 0.00 354.26 227.76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(2.88 224.88)">
+
+
+<g id="node1" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M92,-222C92,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-192 0,-192 0,-186 6,-180 12,-180 12,-180 92,-180 92,-180 98,-180 104,-186 104,-192 104,-192 104,-210 104,-210 104,-216 98,-222 92,-222"/>
+<text text-anchor="middle" x="52" y="-204.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">実際に二枚を</text>
+<text text-anchor="middle" x="52" y="-189.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">重ねた</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M161.5,-156C161.5,-156 52.5,-156 52.5,-156 46.5,-156 40.5,-150 40.5,-144 40.5,-144 40.5,-132 40.5,-132 40.5,-126 46.5,-120 52.5,-120 52.5,-120 161.5,-120 161.5,-120 167.5,-120 173.5,-126 173.5,-132 173.5,-132 173.5,-144 173.5,-144 173.5,-150 167.5,-156 161.5,-156"/>
+<text text-anchor="middle" x="107" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">輪郭が一つ見えた</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M70.31,-179.69C75.69,-173.73 81.58,-167.19 87.05,-161.12"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="88.86,-162.52 91.52,-156.17 85.48,-159.47 88.86,-162.52"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M248.5,-96C248.5,-96 125.5,-96 125.5,-96 119.5,-96 113.5,-90 113.5,-84 113.5,-84 113.5,-72 113.5,-72 113.5,-66 119.5,-60 125.5,-60 125.5,-60 248.5,-60 248.5,-60 254.5,-60 260.5,-66 260.5,-72 260.5,-72 260.5,-84 260.5,-84 260.5,-90 254.5,-96 248.5,-96"/>
+<text text-anchor="middle" x="187" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">記録係が枚数を判断</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M130.57,-119.91C139.12,-113.71 148.88,-106.64 157.85,-100.13"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="159.39,-101.82 163.32,-96.17 156.72,-98.14 159.39,-101.82"/>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M196,-222C196,-222 130,-222 130,-222 124,-222 118,-216 118,-210 118,-210 118,-192 118,-192 118,-186 124,-180 130,-180 130,-180 196,-180 196,-180 202,-180 208,-186 208,-192 208,-192 208,-210 208,-210 208,-216 202,-222 196,-222"/>
+<text text-anchor="middle" x="163" y="-204.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">一枚だけを</text>
+<text text-anchor="middle" x="163" y="-189.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">入れた場合</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M144.35,-179.69C138.88,-173.73 132.88,-167.19 127.31,-161.12"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="128.83,-159.42 122.76,-156.17 125.48,-162.49 128.83,-159.42"/>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M234,-36C234,-36 140,-36 140,-36 134,-36 128,-30 128,-24 128,-24 128,-12 128,-12 128,-6 134,0 140,0 140,0 234,0 234,0 240,0 246,-6 246,-12 246,-12 246,-24 246,-24 246,-30 240,-36 234,-36"/>
+<text text-anchor="middle" x="187" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">一枚だけと認識</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M187,-59.91C187,-54.53 187,-48.49 187,-42.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="189.28,-42.67 187,-36.17 184.73,-42.67 189.28,-42.67"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M336.5,-156C336.5,-156 199.5,-156 199.5,-156 193.5,-156 187.5,-150 187.5,-144 187.5,-144 187.5,-132 187.5,-132 187.5,-126 193.5,-120 199.5,-120 199.5,-120 336.5,-120 336.5,-120 342.5,-120 348.5,-126 348.5,-132 348.5,-132 348.5,-144 348.5,-144 348.5,-150 342.5,-156 336.5,-156"/>
+<text text-anchor="middle" x="268" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">輪郭数と枚数を同一視</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M244.14,-119.91C235.48,-113.71 225.6,-106.64 216.51,-100.13"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="217.58,-98.1 210.97,-96.17 214.93,-101.8 217.58,-98.1"/>
+</g>
+</g>
+</svg>
+</div></figure>
+<p>輪郭が一つ見えたという観察は正しい。誤りは、その輪郭から枚数を一意に戻せるとしたところにある。枚数が分からないままなら判断保留であり、別の事象を採用した時点で誤認になる。図の上の二本は同じ観察を生む別々の場合で、同時に起こった二つの事実を意味しない。</p>
+<p>数学の証明では反例のある規則を退ける。トリックを設計するときは、その規則を誰が、どの情報の下で信じたのかを残す。事実から観察が生じる関係と、観察を根拠に人が結論を選ぶ関係に、異なる名前を付けておく理由がここにある。</p>
+<h4>輪郭が一つ見えたときの判断は全 8 通り</h4>
+<p>実際の枚数を一枚か二枚とする。観察者が一枚の可能性を残すか、二枚の可能性を残すかをそれぞれ選ぶ。候補の集合は空集合を含めて 4 種。実際の 2 通りと組み合わせると次の 8 通りである。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">実際</th><th scope="col">一枚だけ</th><th scope="col">二枚だけ</th><th scope="col">両方を残す</th><th scope="col">両方を退ける</th></tr>
+</thead><tbody><tr><td>一枚</td><td>正しく特定</td><td>誤認</td><td>未特定</td><td>候補なし</td></tr>
+<tr><td>二枚</td><td>誤認</td><td>正しく特定</td><td>未特定</td><td>候補なし</td></tr>
+</tbody></table></div>
+<p>二枚を一枚と思わせる仕掛けが狙うのは、下段の「一枚だけ」の一か所である。「両方を残す」は判断保留。「両方を退ける」は、あり得ると考えた範囲に説明が見つからない状態である。いずれも一枚だと決めた段階には達していない。</p>
+</section>
+<section id="quiz"><h2><a href="#quiz">練習</a><span>自分で確かめる三問</span></h2>
+<p><strong>問1　x² = 9 に x ≠ 0 を足した。x = 3 と決まるか。</strong>　決まらない。−3 も 0 ではない。候補が一つも減らないので、この追加条件は値を一つに絞る役に立たない。</p>
+<p><strong>問2　x² = x の両辺を x で割って x = 1 とした。どの行を直すか。</strong>　割り算の直前で x = 0 と x ≠ 0 に分ける。前者は元の式を満たす。後者は割って x = 1。したがって解は 0 と 1 である。x(x − 1) = 0 と変形する別解なら、割り算自体が要らない。</p>
+<p><strong>問3　x² = 9 だけが分かる。x² + 3x は一つに決まるか。</strong>　x = 3 なら 18、x = −3 なら 0。Lv.3 で計算した二つの値がそのまま反例になる。x² までなら答えが一致し、3x の枝を足した瞬間に分かれる。</p>
+<p><strong>最初の問いへの答え。</strong> 「二乗が 9」という情報で、絶対値は 3 まで決まる。「正」という情報で、その絶対値が元の数に等しいと分かる。二つを合わせたところで初めて x = 3 が出る。説明のノード化で残したいのは、この一歩に、どの情報が、何のために必要だったかである。</p>
+</section>
+<nav class="end"><a href="#top">↑ この章の冒頭</a><a href="/proof/model/">次は Lv.10　証明を組み立てる →</a><a href="/proof/builder.html">証明生成器を開く →</a></nav>
+</main></div></body></html>

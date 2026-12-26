@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>証明を組み立てる｜生成編　／　Lv.10〜20｜アルちゃんの数学教室</title>
+<meta name="description" content="「素数は無限にある」をどう証明するか。結論から必要な条件を逆算し、階乗を使う方法と使わない方法を見つけます。"><link rel="canonical" href="https://tomtomyoung.github.io/proof/model/">
+<link rel="stylesheet" href="/proof/reader.css"><script defer src="/proof/reader.js"></script>
+</head><body id="top">
+<header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/math50/">数学教室のプリント</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　生成編　／　Lv.10〜20</div>
+<h1>証明を組み立てる</h1><p>「素数は無限にある」をどう証明するか。結論から必要な条件を逆算し、階乗を使う方法と使わない方法を見つけます。</p><nav><a class="start" href="#lv10">Lv.10 から読む　↓</a><a class="demo" href="#lab">操作を選んで試す　↓</a></nav></div><div class="sketch"><svg viewBox="0 0 336 205" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#7ebdb1" stroke-width="1.5"><path d="M168 40V57H79V75m-4-5 4 5 4-5 M168 57H257V75m-4-5 4 5 4-5"/><path d="M79 117V174H102m-5-4 5 4-5 4 M257 117V174H234m5-4-5 4 5 4"/></g><g text-anchor="middle" font-size="17" fill="#f2fffa"><rect x="70.5" y="1" width="195" height="39" rx="7" fill="#205653" stroke="#75b3a7"/><text x="168" y="27" fill="#f4fffe">5 より大きい素数</text><rect x="5.0" y="77" width="148" height="39" rx="7" fill="#215956" stroke="#75b3a7"/><text x="79" y="103" fill="#f4fffe">5! + 1 = 121</text><rect x="183.0" y="77" width="148" height="39" rx="7" fill="#215956" stroke="#75b3a7"/><text x="257" y="103" fill="#f4fffe">60 + 1 = 61</text><rect x="103.0" y="156" width="130" height="39" rx="7" fill="#ffe0a3" stroke="#75b3a7"/><text x="168" y="182" fill="#133b35">11　　　　61</text><text x="168" y="140" font-size="12" fill="#ccf3e9">最小の約数を選ぶ（2 以上）</text></g></svg></div></div></div></header>
+<nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/" aria-current="page">生成編<small>　Lv.10〜20</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lv10">Lv.10　一つの数を探す</option><option value="#lv11">Lv.11　条件を一つに結ぶ</option><option value="#lv12">Lv.12　六つの操作</option><option value="#lv13">Lv.13　結論から逆算する</option><option value="#lv14">Lv.14　素数の無限性の証明</option><option value="#lv15">Lv.15　九つの性質と28規則</option><option value="#lv16">Lv.16　証明を組み立てる</option><option value="#lv17">Lv.17　証明の検査</option><option value="#lv18">Lv.18　奇数の平方数</option><option value="#lv19">Lv.19　見つからない理由</option><option value="#lv20">Lv.20　探索・検査・説明</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lv10"><b>Lv.10</b>一つの数を探す</a>
+<a href="#lv11"><b>Lv.11</b>条件を一つに結ぶ</a>
+<a href="#lv12"><b>Lv.12</b>六つの操作</a>
+<a href="#lv13"><b>Lv.13</b>結論から逆算する</a>
+<a href="#lv14"><b>Lv.14</b>素数の無限性の証明</a>
+<a href="#lv15"><b>Lv.15</b>九つの性質と28規則</a>
+<a href="#lv16"><b>Lv.16</b>証明を組み立てる</a>
+<a href="#lv17"><b>Lv.17</b>証明の検査</a>
+<a href="#lv18"><b>Lv.18</b>奇数の平方数</a>
+<a href="#lv19"><b>Lv.19</b>見つからない理由</a>
+<a href="#lv20"><b>Lv.20</b>探索・検査・説明</a>
+</nav></aside><main>
+<div class="intro"><p><strong>「どんな整数 n ≥ 2 に対しても、n より大きい素数を一つ示せ。」</strong> ここでいきなり「n! に 1 を足す」と書くと、証明の中でいちばん知りたい、どうやってその手を思いついたかが抜けてしまう。</p>
+<p>この問いから出発して、必要な性質を一つずつ分解し、使える操作を選ぶ。途中で階乗を禁止すると、同じ目的を果たす別の操作が残る。さらに 1 を足す操作も禁止すると、どの要求が満たせずに止まったかが分かる。</p>
+<p><a href="/proof/">基礎編　Lv.0〜9</a> で作った証明の記録を使う。初めて読む場合は Lv.10 から順に、先に動かしてみたい場合は <a href="#lab">Lv.16 の実験</a> から始められる。</p></div>
+<section id="lv10"><h2><a href="#lv10">Lv.10</a><span>結論に出てくる一つの数を探す</span></h2>
+<p>いちばん小さな問いから始める。n を 2 以上の任意の整数とする。求めるのは n より大きい整数 x 一つだけだ。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><msub><mi>ℤ</mi><mrow><mo>≥</mo><mn>2</mn></mrow></msub><mspace width="0.222em"></mspace><mo>∃</mo><mi>x</mi><mo>∈</mo><msub><mi>ℤ</mi><mrow><mo>≥</mo><mn>2</mn></mrow></msub><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>&gt;</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\forall n\in\mathbb Z_{\ge 2}\ \exists x\in\mathbb Z_{\ge 2}\ (x&gt;n)</annotation></semantics></math></p></div>
+<p>まず n を一つ固定する。5 や 100 といった具体的な値には決めない。x の場所を空けたまま、そこへ入れる式を探す。n 自身なら n &gt; n が成り立たず、1 を足すと n + 1 &gt; n が成り立つ。これで x の空欄を n + 1 で埋められる。</p>
+<p>存在を証明するために実際に示した対象を <strong>証人</strong> と呼ぶ。ここでは n が変わると選ぶ値も変わるので、証人を与える式は n を使ってよい。</p>
+<h3>量化の順序は二通りある</h3>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>∀</mo><mi>n</mi><mspace width="0.222em"></mspace><mo>∃</mo><mi>x</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>&gt;</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>∃</mo><mi>x</mi><mspace width="0.222em"></mspace><mo>∀</mo><mi>n</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>&gt;</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+&amp;\forall n\ \exists x\ (x&gt;n)\\
+&amp;\exists x\ \forall n\ (x&gt;n)
+\end{aligned}</annotation></semantics></math></p></div>
+<p>上は今証明した。下では初めに一つだけ決めた x を、後から与えられるすべての n に使う必要がある。n に x 自身を選ぶと x &gt; x となるので、下は偽である。証人の式にどの変数を使ってよいかは、問いの中での順番から決まる。</p>
+</section>
+<section id="lv11"><h2><a href="#lv11">Lv.11</a><span>二つの条件を同じ数に結び付ける</span></h2>
+<p>今度は「n より大きい」という条件に「素数である」を足す。整数 p が素数であるとは、p ≥ 2 で、正の約数が 1 と p の二つに限られることだ。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>≥</mo><mn>2</mn><mspace width="0.222em"></mspace><mo>∃</mo><mi>p</mi><mspace width="0.222em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>p</mi><mo>&gt;</mo><mi>n</mi><mspace width="0.222em"></mspace><mo>∧</mo><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\forall n\ge 2\ \exists p\ \bigl(p&gt;n\ \land\ \mathrm{Prime}(p)\bigr)</annotation></semantics></math></p></div>
+<p>この章では、特に断らない限り n と証人は 2 以上の整数とする。n = 5 の場合を見よう。「5 より大きい」だけなら 6 でよい。「素数である」だけなら 5 でよい。しかし、この二つの答えを横に並べても、求める数は一つも得られていない。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">n = 5 に対する条件</th><th scope="col">素数ではない</th><th scope="col">素数である</th></tr>
+</thead><tbody><tr><td>5 以下</td><td>4</td><td>2、3、5</td></tr>
+<tr><td>5 より大きい</td><td>6、8、9、10</td><td>7</td></tr>
+</tbody></table></div>
+<p>表は 2 から 10 までの 9 個を一つずつ、重複なく分類した。目的の欄は右下だけである。証明を探す間も「大きい」と「素数」の両方に、同じ式を入れる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>∃</mo><mi>x</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mrow><mo stretchy="true" form="prefix">(</mo><mo>∃</mo><mi>x</mi><mspace width="0.222em"></mspace><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>∃</mo><mi>y</mi><mspace width="0.222em"></mspace><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+&amp;\exists x\ (H(x)\land R(x))\\
+&amp;(\exists x\ H(x))\land(\exists y\ R(y))
+\end{aligned}</annotation></semantics></math></p></div>
+<p>H は「n より大きい」、R は「素数である」を表す。上から下は同じ証人を二度使えば出る。下から上は一般には出ない。例えば探す範囲を 2 から 6 までにすれば、下は真で上は偽である。</p>
+<p><strong>生成の最初の規則。</strong> 条件を二つに分けても、求める対象の空欄は一つに保つ。前章で二度書いた x を同じ変数に結び付けたことが、今度は別人の答案をつないでしまう誤りを防ぐ。</p>
+</section>
+<section id="lv12"><h2><a href="#lv12">Lv.12</a><span>使える操作を一つずつ登録する</span></h2>
+<p>n + 1 は必ず n より大きい。しかし n = 3 を代入すると 4 になり、素数の条件が破れる。ここで棄却するのは「n + 1 をそのまま最終回答にする」という案である。1 を足す操作は、別の位置で使えるように残す。</p>
+<h3>探索に使う全 6 操作</h3>
+<p>どの操作も、2 以上の整数 t を一つ受け取り、2 以上の整数を一つ返すように選んだ。各行には一つの操作だけを登録する。二つ以上をどう組み合わせるかは探索に任せる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">t に行う操作</th><th scope="col">t = 5 での結果</th></tr>
+</thead><tbody><tr><td>S</td><td>1 を足す</td><td>6</td></tr>
+<tr><td>D</td><td>2 倍する</td><td>10</td></tr>
+<tr><td>Q</td><td>二乗する</td><td>25</td></tr>
+<tr><td>F</td><td>1 から t までの整数を全部掛ける</td><td>120</td></tr>
+<tr><td>L</td><td>1 から t までの最小公倍数を取る</td><td>60</td></tr>
+<tr><td>P</td><td>t の正の約数のうち 2 以上で最小のものを取る</td><td>5</td></tr>
+</tbody></table></div>
+<p>共通の入力範囲が効く。S、D、Q の結果は t より大きい。F と L の結果は t 自身の正の倍数なので t 以上。P では t が必ず候補で、2 から t までの有限個の候補に最小がある。したがってどの出力にも次の操作をつなげられる。</p>
+<p><strong>文字列は実行する順に左から読む。</strong> 出発点は常に n。DS は 2 倍した後に 1 を足すので 2n + 1。SD は 1 を足した後に 2 倍するので 2n + 2。この二つを取り違えると奇数と偶数が逆転する。操作を一つもしない式は n と書く。</p>
+<h3>何が起きれば「生成した」と言えるか</h3>
+<p>入力するのは問い、許す操作、各操作について証明してある性質、試す長さである。完成した操作列は入力しない。出力には証人を与える式に加え、どの規則をどの式に使ったかを付ける。この章では操作を 0 回から 3 回までの範囲で使い、同じ操作を繰り返してもよい。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>6</mn><mo>+</mo><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>6</mn><mn>3</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>36</mn><mo>+</mo><mn>216</mn><mo>=</mo><mn>259</mn></mrow><annotation encoding="application/x-tex">1+6+6^2+6^3=1+6+36+216=259</annotation></semantics></math></p></div>
+<p><strong>259 は今回の上限で数えた式の綴りの数。</strong> すべての数学的構成の数ではない。例えば SS と D は n = 2 で両方とも 4 だが、n = 3 では 5 と 6 に分かれる。式の名前が違う場合は別候補として残す。</p>
+</section>
+<section id="lv13"><h2><a href="#lv13">Lv.13</a><span>結論から一手ずつ逆算する</span></h2>
+<h3>最後の操作には何を置けるか</h3>
+<p>「素数である」を保証したい。六つの操作を単独で最後に使ったとき、任意の入力 t ≥ 2 に対してそれだけで素数を保証できるか、一つずつ試す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">最後の操作</th><th scope="col">任意の入力で保証できるか</th><th scope="col">根拠</th></tr>
+</thead><tbody><tr><td>S</td><td>できない</td><td>t = 3 で 4</td></tr>
+<tr><td>D</td><td>できない</td><td>t = 2 で 4</td></tr>
+<tr><td>Q</td><td>できない</td><td>t = 2 で 4</td></tr>
+<tr><td>F</td><td>できない</td><td>t = 3 で 6</td></tr>
+<tr><td>L</td><td>できない</td><td>t = 3 で 6</td></tr>
+<tr><td>P</td><td>できる</td><td>最小の約数が合成数だと、さらに小さな約数がある</td></tr>
+</tbody></table></div>
+<p>そこで、まず求める数を p = P(t) と置く。t は未定である。表が示すのは <strong>入力について追加の情報がなくても</strong> 使える選択肢である。例えば t の取り方を限定した場合まで S で終わる証明を否定したことにはならない。</p>
+<h3>P(t) が n 以下になるのはどんなときか</h3>
+<p>p は t の 2 以上の最小の約数である。p が n 以下なら、2 から n までのどこかに t を割り切る数がある。逆に、その範囲に t の約数が一つでもあれば、最小の p はその数以下になる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>n</mi><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mo>∀</mo><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>∤</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(t)&gt;n\quad\Longleftrightarrow\quad
+\forall k\in\{2,\ldots,n\}\ (k\nmid t)</annotation></semantics></math></p></div>
+<p>ここで、まだ決めていない t を作る目的が初めて分かる。<strong>2 から n までのどの整数でも割り切れない数</strong> を作ればよい。この性質を X(t) と呼ぶ。</p>
+<h3>一度、正反対の条件を作ってみる</h3>
+<p>割り切れないことを k ごとに別々に示す代わりに、どの k で割っても余りを 1 にそろえる。t を u + 1 と書いたとき、余りを 1 にする条件を一行ずつ逆にたどる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>t</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>k</mi><msub><mi>q</mi><mi>k</mi></msub><mo>+</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>t</mi><mo>−</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>k</mi><msub><mi>q</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>u</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>k</mi><msub><mi>q</mi><mi>k</mi></msub></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+t&amp;=kq_k+1\\
+t-1&amp;=kq_k\\
+u&amp;=kq_k
+\end{aligned}</annotation></semantics></math></p></div>
+<p>k ごとに商 qₖ は違ってよい。u は同じ数でなければならない。したがって u に必要な性質は「2 から n までのすべての整数で割り切れる」になる。これを M(u) と書く。</p>
+<p>ここで <strong>X を満たす方法として、余りを 1 にそろえる方法を一つ選んだ</strong>。X そのものは余りがすべて 1 であることまで要求しない。例えば n = 5 で t = 59 は 2、3、4、5 で割った余りが順に 1、2、3、4。どれも 0 ではない。</p>
+<h3>最後に公倍数を作る方法が決まる</h3>
+<p>n そのものから一手だけで M を保証できる操作を全部調べる。P と S に二手を使ったので、今回ここに残っているのは一手である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">最初の操作</th><th scope="col">M を保証するか</th><th scope="col">根拠</th></tr>
+</thead><tbody><tr><td>S</td><td>しない</td><td>n = 2 で 3 は 2 の倍数でない</td></tr>
+<tr><td>D</td><td>しない</td><td>n = 4 で 8 は 3 の倍数でない</td></tr>
+<tr><td>Q</td><td>しない</td><td>n = 3 で 9 は 2 の倍数でない</td></tr>
+<tr><td>F</td><td>する</td><td>各 k が積の中に現れる</td></tr>
+<tr><td>L</td><td>する</td><td>最小公倍数の定義</td></tr>
+<tr><td>P</td><td>しない</td><td>n = 3 で 3 は 2 の倍数でない</td></tr>
+</tbody></table></div>
+<figure class="diagram"><figcaption>結論から必要な操作へ</figcaption><div class="roll" tabindex="0"><svg role="img" aria-label="n を超える素数 p から 最後を P と置くへ。最後を P と置く から 入力 t に小さな約数がないへ。入力 t に小さな約数がない から どの余りも 1 にそろえる案へ。どの余りも 1 にそろえる案 から 一つ前の u は公倍数へ。一つ前の u は公倍数 から F で積を作るへ。一つ前の u は公倍数 から L で最小公倍数を取るへ。F で積を作る から FSPへ。L で最小公倍数を取る から LSPへ" style="width:319px;min-width:255px"
+ viewBox="0.00 0.00 277.26 401.76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(2.88 398.88)">
+
+
+<g id="node1" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M172.5,-396C172.5,-396 69.5,-396 69.5,-396 63.5,-396 57.5,-390 57.5,-384 57.5,-384 57.5,-372 57.5,-372 57.5,-366 63.5,-360 69.5,-360 69.5,-360 172.5,-360 172.5,-360 178.5,-360 184.5,-366 184.5,-372 184.5,-372 184.5,-384 184.5,-384 184.5,-390 178.5,-396 172.5,-396"/>
+<text text-anchor="middle" x="121" y="-374.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">n を超える素数 p</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M168.5,-336C168.5,-336 73.5,-336 73.5,-336 67.5,-336 61.5,-330 61.5,-324 61.5,-324 61.5,-312 61.5,-312 61.5,-306 67.5,-300 73.5,-300 73.5,-300 168.5,-300 168.5,-300 174.5,-300 180.5,-306 180.5,-312 180.5,-312 180.5,-324 180.5,-324 180.5,-330 174.5,-336 168.5,-336"/>
+<text text-anchor="middle" x="121" y="-314.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">最後を P と置く</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M121,-359.91C121,-354.53 121,-348.49 121,-342.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="123.28,-342.67 121,-336.17 118.73,-342.67 123.28,-342.67"/>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M202.5,-276C202.5,-276 39.5,-276 39.5,-276 33.5,-276 27.5,-270 27.5,-264 27.5,-264 27.5,-252 27.5,-252 27.5,-246 33.5,-240 39.5,-240 39.5,-240 202.5,-240 202.5,-240 208.5,-240 214.5,-246 214.5,-252 214.5,-252 214.5,-264 214.5,-264 214.5,-270 208.5,-276 202.5,-276"/>
+<text text-anchor="middle" x="121" y="-254.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">入力 t に小さな約数がない</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M121,-299.91C121,-294.53 121,-288.49 121,-282.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="123.28,-282.67 121,-276.17 118.73,-282.67 123.28,-282.67"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M202.5,-216C202.5,-216 39.5,-216 39.5,-216 33.5,-216 27.5,-210 27.5,-204 27.5,-204 27.5,-192 27.5,-192 27.5,-186 33.5,-180 39.5,-180 39.5,-180 202.5,-180 202.5,-180 208.5,-180 214.5,-186 214.5,-192 214.5,-192 214.5,-204 214.5,-204 214.5,-210 208.5,-216 202.5,-216"/>
+<text text-anchor="middle" x="121" y="-194.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">どの余りも 1 にそろえる案</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M121,-239.91C121,-234.53 121,-228.49 121,-222.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="123.28,-222.67 121,-216.17 118.73,-222.67 123.28,-222.67"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M182.5,-156C182.5,-156 59.5,-156 59.5,-156 53.5,-156 47.5,-150 47.5,-144 47.5,-144 47.5,-132 47.5,-132 47.5,-126 53.5,-120 59.5,-120 59.5,-120 182.5,-120 182.5,-120 188.5,-120 194.5,-126 194.5,-132 194.5,-132 194.5,-144 194.5,-144 194.5,-150 188.5,-156 182.5,-156"/>
+<text text-anchor="middle" x="121" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">一つ前の u は公倍数</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M121,-179.91C121,-174.53 121,-168.49 121,-162.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="123.28,-162.67 121,-156.17 118.73,-162.67 123.28,-162.67"/>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M88,-96C88,-96 12,-96 12,-96 6,-96 0,-90 0,-84 0,-84 0,-72 0,-72 0,-66 6,-60 12,-60 12,-60 88,-60 88,-60 94,-60 100,-66 100,-72 100,-72 100,-84 100,-84 100,-90 94,-96 88,-96"/>
+<text text-anchor="middle" x="50" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">F で積を作る</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M100.08,-119.91C92.64,-113.83 84.16,-106.9 76.32,-100.5"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="77.49,-98.52 71.01,-96.17 74.61,-102.04 77.49,-98.52"/>
+</g>
+
+<g id="node7" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M259.5,-96C259.5,-96 126.5,-96 126.5,-96 120.5,-96 114.5,-90 114.5,-84 114.5,-84 114.5,-72 114.5,-72 114.5,-66 120.5,-60 126.5,-60 126.5,-60 259.5,-60 259.5,-60 265.5,-60 271.5,-66 271.5,-72 271.5,-72 271.5,-84 271.5,-84 271.5,-90 265.5,-96 259.5,-96"/>
+<text text-anchor="middle" x="193" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">L で最小公倍数を取る</text>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M142.21,-119.91C149.76,-113.83 158.36,-106.9 166.31,-100.5"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="168.06,-102.02 171.69,-96.17 165.2,-98.47 168.06,-102.02"/>
+</g>
+
+<g id="node8" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M65,-36C65,-36 35,-36 35,-36 29,-36 23,-30 23,-24 23,-24 23,-12 23,-12 23,-6 29,0 35,0 35,0 65,0 65,0 71,0 77,-6 77,-12 77,-12 77,-24 77,-24 77,-30 71,-36 65,-36"/>
+<text text-anchor="middle" x="50" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">FSP</text>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M50,-59.91C50,-54.53 50,-48.49 50,-42.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="52.28,-42.67 50,-36.17 47.73,-42.67 52.28,-42.67"/>
+</g>
+
+<g id="node9" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M208,-36C208,-36 178,-36 178,-36 172,-36 166,-30 166,-24 166,-24 166,-12 166,-12 166,-6 172,0 178,0 178,0 208,0 208,0 214,0 220,-6 220,-12 220,-12 220,-24 220,-24 220,-30 214,-36 208,-36"/>
+<text text-anchor="middle" x="193" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">LSP</text>
+</g>
+
+<g id="edge8" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M193,-59.91C193,-54.53 193,-48.49 193,-42.73"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="195.28,-42.67 193,-36.17 190.73,-42.67 195.28,-42.67"/>
+</g>
+</g>
+</svg>
+</div></figure>
+<p>この図の矢印は「これを示すために何を探すか」という向きである。証明として提出するときは逆に、F または L で公倍数を作るところから書く。</p>
+</section>
+<section id="lv14"><h2><a href="#lv14">Lv.14</a><span>逆算した手順を前から証明し直す</span></h2>
+<p>探索では「こんな数が欲しい」という希望を置いてよい。証明を書くときは、得たい結論を根拠の側に混ぜない。ここでは逆算で現れた三つの事実を、使う前にそれぞれ示す。</p>
+<h3>補題 1　P(t) は必ず素数になる</h3>
+<p>t ≥ 2 とし、正の約数のうち 2 以上で最小のものを p とする。p が合成数なら p = ab、2 ≤ a &lt; p となる整数 a、b がある。p は t の約数なので、ある整数 c を使って t = pc = a(bc) と書ける。すると a も t の約数になる。これは p の最小性に反する。よって p は素数である。</p>
+<p>ここで素数が無限にあるとは仮定していない。調べているのは 2 から t までの有限範囲だけだ。</p>
+<h3>補題 2　公倍数に 1 を足せば、範囲内の約数をすべて除ける</h3>
+<p>u は 2 から n までの全整数の公倍数とする。範囲内の任意の k を一つ選ぶ。ある整数 q があって u = kq。よって u + 1 = kq + 1 となる。k ≥ 2 なので余り 1 は 0 にならない。どの k を選んでも同じ議論が使える。</p>
+<h3>補題 3　範囲内に約数がなければ P(t) は n より大きい</h3>
+<p>P(t) は t の約数で、2 以上である。P(t) ≤ n と仮定すると、2 から n の間に t の約数が一つあることになる。X(t) と矛盾する。したがって P(t) &gt; n である。</p>
+<h3>組み立てた証明</h3>
+<p>任意の整数 n ≥ 2 を固定する。1 から n までの整数を掛けた u = n! は、2 から n までの全整数の公倍数である。t = u + 1 に補題 2 を使うと、この範囲には t の約数がない。ここで p = P(t) と置く。補題 1 より p は素数、補題 3 より p &gt; n である。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>!</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mi>p</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">p=P(n!+1),\qquad \mathrm{Prime}(p)\land p&gt;n</annotation></semantics></math></p></div>
+<p>もし素数が有限個なら、2 が素数なので空ではなく、最大の素数 m がある。今示した結果を n = m に使うと m より大きい素数が得られ、最大性に矛盾する。<strong>したがって素数は無限に存在する。</strong></p>
+<h3>別解では何行が変わるか</h3>
+<p>最初に u = L(n) と置くと、最小公倍数の定義から同じ M(u) が得られる。それ以降の三つの補題はそのまま使える。n = 5 では途中で作る数と最終的な証人の両方が変わる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作列</th><th scope="col">公倍数 u</th><th scope="col">t = u + 1</th><th scope="col">2 以上の最小の約数 p</th></tr>
+</thead><tbody><tr><td>FSP</td><td>120</td><td>121 = 11 × 11</td><td>11</td></tr>
+<tr><td>LSP</td><td>60</td><td>61</td><td>61</td></tr>
+</tbody></table></div>
+<p>121 の正の約数は 1、11、121。61 の正の約数は 1、61 である。61 が合成数なら √61 以下に素因数がある。候補は 2、3、5、7 の四つで、余りは順に 1、1、1、5。ここで全候補を除ける。二通りの証明は、n より大きい素数を出すことを保証し、最小のものを出すことまでは保証しない。5 の次の素数は 7 である。</p>
+<h3>1 を足す意味を六つの計算で確かめる</h3>
+<p>n = 5、u = 120 で、足す数を 0 から 5 まで動かす。「自分で選んだ p が 5 より大きい」という条件と、「その数に 5 より大きい素因数が一つでもある」という条件を区別する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">足す数</th><th scope="col">作った数の素因数分解</th><th scope="col">最小の p</th><th scope="col">5 を超える素因数の全種類</th></tr>
+</thead><tbody><tr><td>0</td><td>120 = 2³ × 3 × 5</td><td>2</td><td>なし</td></tr>
+<tr><td>1</td><td>121 = 11²</td><td>11</td><td>11</td></tr>
+<tr><td>2</td><td>122 = 2 × 61</td><td>2</td><td>61</td></tr>
+<tr><td>3</td><td>123 = 3 × 41</td><td>3</td><td>41</td></tr>
+<tr><td>4</td><td>124 = 2² × 31</td><td>2</td><td>31</td></tr>
+<tr><td>5</td><td>125 = 5³</td><td>5</td><td>なし</td></tr>
+</tbody></table></div>
+<p>2、3、4 を足した行にも大きな素因数はある。しかし P は最小のものを選ぶので、大きい方を証人として拾えない。<strong>目的に必要なものが存在することと、選んだ操作で実際に取り出せることは、別々に検査する。</strong></p>
+</section>
+<section id="lv15"><h2><a href="#lv15">Lv.15</a><span>すべての候補に同じ規則を使う</span></h2>
+<h3>記録する性質は全 9 種</h3>
+<p>以下では、式 t に対して証明できた性質を記号で記録する。例えば F は階乗を作る操作、M は公倍数であるという性質である。式を作る操作と、その式について分かることを分ける。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">t について言えること</th></tr>
+</thead><tbody><tr><td>G</td><td>t ≥ n</td></tr>
+<tr><td>H</td><td>t &gt; n</td></tr>
+<tr><td>M</td><td>2 から n までの全整数が t を割り切る</td></tr>
+<tr><td>X</td><td>2 から n までのどの整数も t を割り切らない</td></tr>
+<tr><td>R</td><td>t は素数</td></tr>
+<tr><td>C</td><td>t は合成数</td></tr>
+<tr><td>W</td><td>t は整数の平方</td></tr>
+<tr><td>E</td><td>t は偶数</td></tr>
+<tr><td>O</td><td>t は奇数</td></tr>
+</tbody></table></div>
+<h3>探索に登録する全 28 規則</h3>
+<p>すべての行で n ≥ 2 と t ≥ 2 は確認済みとする。「追加なし」の行でもこの共通条件は有効である。前章の自然演繹の規則を使って整数の性質を証明し、繰り返し使うまとまりにこの章専用の番号を振った。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">番号</th><th scope="col">必要な性質</th><th scope="col">得られる性質</th><th scope="col">理由</th></tr>
+</thead><tbody><tr><td>01</td><td>追加なし</td><td>G(n)</td><td>n ≥ n</td></tr>
+<tr><td>02</td><td>G(t)</td><td>H(S(t))</td><td>1 を足すと増える</td></tr>
+<tr><td>03</td><td>G(t)</td><td>H(D(t))</td><td>正の数の 2 倍は元より大きい</td></tr>
+<tr><td>04</td><td>G(t)</td><td>H(Q(t))</td><td>t ≥ 2 なら t² &gt; t</td></tr>
+<tr><td>05</td><td>G(t)</td><td>G(F(t))</td><td>階乗は t の正の倍数</td></tr>
+<tr><td>06</td><td>G(t)</td><td>G(L(t))</td><td>最小公倍数も t の正の倍数</td></tr>
+<tr><td>07</td><td>H(t)</td><td>H(F(t))</td><td>F(t) ≥ t &gt; n</td></tr>
+<tr><td>08</td><td>H(t)</td><td>H(L(t))</td><td>L(t) ≥ t &gt; n</td></tr>
+<tr><td>09</td><td>H(t)</td><td>G(t)</td><td>大きければ以上でもある</td></tr>
+<tr><td>10</td><td>G(t)</td><td>M(F(t))</td><td>2 から n のすべてが積に入る</td></tr>
+<tr><td>11</td><td>G(t)</td><td>M(L(t))</td><td>必要な範囲を含む公倍数</td></tr>
+<tr><td>12</td><td>M(t)</td><td>M(D(t))</td><td>2 倍しても公倍数</td></tr>
+<tr><td>13</td><td>M(t)</td><td>M(Q(t))</td><td>t 倍しても公倍数</td></tr>
+<tr><td>14</td><td>M(t)</td><td>X(S(t))</td><td>補題 2</td></tr>
+<tr><td>15</td><td>X(t)</td><td>H(P(t))</td><td>補題 3</td></tr>
+<tr><td>16</td><td>追加なし</td><td>R(P(t))</td><td>補題 1</td></tr>
+<tr><td>17</td><td>追加なし</td><td>E(D(t))</td><td>2 倍の定義</td></tr>
+<tr><td>18</td><td>M(t)</td><td>E(t)</td><td>2 が対象に含まれる</td></tr>
+<tr><td>19</td><td>E(t)</td><td>O(S(t))</td><td>2k + 1 は奇数</td></tr>
+<tr><td>20</td><td>O(t)</td><td>E(S(t))</td><td>2k + 2 は 2(k + 1)</td></tr>
+<tr><td>21</td><td>E(t)</td><td>E(Q(t))</td><td>(2k)² = 2(2k²)</td></tr>
+<tr><td>22</td><td>O(t)</td><td>O(Q(t))</td><td>(2k + 1)² = 2(2k² + 2k) + 1</td></tr>
+<tr><td>23</td><td>X(t)</td><td>O(t)</td><td>2 で割り切れない</td></tr>
+<tr><td>24</td><td>R(t) と H(t)</td><td>O(t)</td><td>2 を超える素数は奇数</td></tr>
+<tr><td>25</td><td>追加なし</td><td>W(Q(t))</td><td>平方数の定義</td></tr>
+<tr><td>26</td><td>W(t)</td><td>C(t)</td><td>t ≥ 2 で平方なら絶対値 2 以上の整数の積</td></tr>
+<tr><td>27</td><td>E(t) と H(t)</td><td>C(t)</td><td>2 を超える偶数には真の約数 2 がある</td></tr>
+<tr><td>28</td><td>追加なし</td><td>C(D(t))</td><td>2 と t がともに 2 以上</td></tr>
+</tbody></table></div>
+<h3>同じ規則を二方向に読む</h3>
+<p>規則 14 を前から読むと、公倍数 t が分かっていれば t + 1 に小さな約数がないと分かる。後ろから読むと、X(S(t)) を証明したければ M(t) を示す道が一本見つかる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>14</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{M(t)}{X(S(t))}\quad(14)</annotation></semantics></math></p></div>
+<p>後ろ向きの探索で M(t) を新たな問いにすることは、X(S(t)) から M(t) を推論することとは違う。n = 5、t = 58 なら 59 は X を満たすが、58 は 3 で割り切れない。後ろ向きにたどった辺は、前から検査できたときにだけ証明の辺になる。</p>
+</section>
+<section id="lv16"><h2><a href="#lv16">Lv.16</a><span>証明を組み立てる</span></h2>
+<p>「n を超える数」で目標を選ぶと、使える操作だけで長さ 3 までの式を作り直す。最初は素数が選ばれている。<strong>階乗 F のチェックを外すと LSP が残る。続けて最小公倍数 L を外すと、どの条件で止まったかが表示される。</strong> 戻すときは同じ欄を選ぶ。</p>
+<p>図の左側が、実際に作る式と操作の順番。右側の数字は Lv.15 の規則番号である。「証明できた式」の欄で別の式を選べる。n の値を代入せず、任意の n ≥ 2 に対する根拠がそろうかを調べている。</p>
+<script type="application/json" id="counts">[["なし", [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["S", [3, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["D", [3, 3, 0], [0, 0, 0], [3, 3, 0], [0, 0, 0]], ["SD", [14, 8, 3], [0, 0, 0], [8, 8, 0], [0, 0, 0]], ["Q", [3, 0, 0], [0, 0, 0], [3, 0, 0], [3, 0, 0]], ["SQ", [14, 0, 0], [0, 0, 0], [7, 0, 0], [7, 0, 0]], ["DQ", [14, 11, 0], [0, 0, 0], [14, 11, 0], [7, 4, 0]], ["SDQ", [39, 19, 6], [0, 0, 0], [27, 19, 1], [13, 5, 1]], ["F", [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["SF", [11, 5, 3], [0, 0, 0], [5, 5, 0], [0, 0, 0]], ["DF", [11, 11, 0], [0, 0, 0], [11, 11, 0], [0, 0, 0]], ["SDF", [36, 25, 8], [0, 0, 0], [25, 25, 0], [0, 0, 0]], ["QF", [11, 8, 0], [0, 0, 0], [11, 8, 0], [7, 4, 0]], ["SQF", [36, 16, 6], [0, 0, 0], [24, 16, 1], [13, 5, 1]], ["DQF", [36, 33, 0], [0, 0, 0], [36, 33, 0], [13, 10, 0]], ["SDQF", [81, 53, 14], [0, 0, 0], [62, 53, 2], [21, 12, 2]], ["L", [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["SL", [11, 5, 3], [0, 0, 0], [5, 5, 0], [0, 0, 0]], ["DL", [11, 11, 0], [0, 0, 0], [11, 11, 0], [0, 0, 0]], ["SDL", [36, 25, 8], [0, 0, 0], [25, 25, 0], [0, 0, 0]], ["QL", [11, 8, 0], [0, 0, 0], [11, 8, 0], [7, 4, 0]], ["SQL", [36, 16, 6], [0, 0, 0], [24, 16, 1], [13, 5, 1]], ["DQL", [36, 33, 0], [0, 0, 0], [36, 33, 0], [13, 10, 0]], ["SDQL", [81, 53, 14], [0, 0, 0], [62, 53, 2], [21, 12, 2]], ["FL", [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["SFL", [25, 14, 8], [0, 0, 0], [14, 14, 0], [0, 0, 0]], ["DFL", [25, 25, 0], [0, 0, 0], [25, 25, 0], [0, 0, 0]], ["SDFL", [70, 52, 15], [0, 0, 0], [52, 52, 0], [0, 0, 0]], ["QFL", [25, 22, 0], [0, 0, 0], [25, 22, 0], [13, 10, 0]], ["SQFL", [70, 42, 14], [0, 0, 0], [51, 42, 2], [21, 12, 2]], ["DQFL", [70, 67, 0], [0, 0, 0], [70, 67, 0], [21, 18, 0]], ["SDQFL", [141, 103, 24], [0, 0, 0], [113, 103, 3], [31, 21, 3]], ["P", [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["SP", [3, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["DP", [3, 3, 0], [0, 0, 0], [3, 3, 0], [0, 0, 0]], ["SDP", [14, 8, 3], [0, 0, 0], [8, 8, 0], [0, 0, 0]], ["QP", [3, 0, 0], [0, 0, 0], [3, 0, 0], [3, 0, 0]], ["SQP", [14, 0, 0], [0, 0, 0], [7, 0, 0], [7, 0, 0]], ["DQP", [14, 11, 0], [0, 0, 0], [14, 11, 0], [7, 4, 0]], ["SDQP", [39, 19, 6], [0, 0, 0], [27, 19, 1], [13, 5, 1]], ["FP", [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["SFP", [12, 5, 4], [1, 0, 1], [5, 5, 0], [0, 0, 0]], ["DFP", [11, 11, 0], [0, 0, 0], [11, 11, 0], [0, 0, 0]], ["SDFP", [37, 25, 9], [1, 0, 1], [25, 25, 0], [0, 0, 0]], ["QFP", [11, 8, 0], [0, 0, 0], [11, 8, 0], [7, 4, 0]], ["SQFP", [37, 16, 7], [1, 0, 1], [24, 16, 1], [13, 5, 1]], ["DQFP", [36, 33, 0], [0, 0, 0], [36, 33, 0], [13, 10, 0]], ["SDQFP", [82, 53, 15], [1, 0, 1], [62, 53, 2], [21, 12, 2]], ["LP", [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["SLP", [12, 5, 4], [1, 0, 1], [5, 5, 0], [0, 0, 0]], ["DLP", [11, 11, 0], [0, 0, 0], [11, 11, 0], [0, 0, 0]], ["SDLP", [37, 25, 9], [1, 0, 1], [25, 25, 0], [0, 0, 0]], ["QLP", [11, 8, 0], [0, 0, 0], [11, 8, 0], [7, 4, 0]], ["SQLP", [37, 16, 7], [1, 0, 1], [24, 16, 1], [13, 5, 1]], ["DQLP", [36, 33, 0], [0, 0, 0], [36, 33, 0], [13, 10, 0]], ["SDQLP", [82, 53, 15], [1, 0, 1], [62, 53, 2], [21, 12, 2]], ["FLP", [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], ["SFLP", [27, 14, 10], [2, 0, 2], [14, 14, 0], [0, 0, 0]], ["DFLP", [25, 25, 0], [0, 0, 0], [25, 25, 0], [0, 0, 0]], ["SDFLP", [72, 52, 17], [2, 0, 2], [52, 52, 0], [0, 0, 0]], ["QFLP", [25, 22, 0], [0, 0, 0], [25, 22, 0], [13, 10, 0]], ["SQFLP", [72, 42, 16], [2, 0, 2], [51, 42, 2], [21, 12, 2]], ["DQFLP", [70, 67, 0], [0, 0, 0], [70, 67, 0], [21, 18, 0]], ["SDQFLP", [143, 103, 26], [2, 0, 2], [113, 103, 3], [31, 21, 3]]]</script><div class="lab" id="lab"><div id="witness-builder" role="group" aria-label="目標と許す操作から証明を生成する">
+  <div class="wb-goals">
+    <label class="form-label">n を超える数
+      <select class="form-select" id="wb-kind">
+        <option value="R">素数</option><option value="C">合成数</option><option value="W">平方数</option><option value="">指定なし</option>
+      </select>
+    </label>
+    <label class="form-label">偶奇
+      <select class="form-select" id="wb-parity">
+        <option value="">指定なし</option><option value="E">偶数</option><option value="O">奇数</option>
+      </select>
+    </label>
+  </div>
+  <div class="wb-label">使える操作</div>
+  <div class="wb-ops" role="group" aria-label="許可する操作">
+    <label class="form-check"><input type="checkbox" value="F" class="form-check-input" checked><span class="form-check-label">階乗 F</span></label>
+    <label class="form-check"><input type="checkbox" value="L" class="form-check-input" checked><span class="form-check-label">最小公倍数 L</span></label>
+    <label class="form-check"><input type="checkbox" value="S" class="form-check-input" checked><span class="form-check-label">1 を足す S</span></label>
+    <label class="form-check"><input type="checkbox" value="D" class="form-check-input" checked><span class="form-check-label">2 倍 D</span></label>
+    <label class="form-check"><input type="checkbox" value="Q" class="form-check-input" checked><span class="form-check-label">二乗 Q</span></label>
+    <label class="form-check"><input type="checkbox" value="P" class="form-check-input" checked><span class="form-check-label">最小約数 P</span></label>
+  </div>
+  <label class="form-label wb-select"><span id="wb-label" class="tabular-nums"></span>
+    <select id="wb-path" class="form-select" aria-label="証明に使う式"></select>
+  </label>
+  <svg class="wb-graph tabular-nums" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="操作ごとの証明"></svg>
+  <div class="sr-only" id="wb-voice" aria-live="polite"></div>
+</div>
+<style>
+#witness-builder {container-type:inline-size}
+#witness-builder .wb-goals,#witness-builder .wb-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--font-size-base)*.5)}
+#witness-builder .wb-goals label,#witness-builder .wb-select{min-width:0}
+#witness-builder .wb-ops{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+#witness-builder .wb-label,#witness-builder .wb-select{margin-top:calc(var(--font-size-base)*.8)}
+#witness-builder .wb-label{margin-bottom:calc(var(--font-size-base)*.5)}
+#witness-builder .wb-graph{width:100%;display:block}
+#witness-builder .wb-graph text{fill:var(--foreground);text-anchor:middle;dominant-baseline:central}
+#witness-builder .wb-graph .medium{font-weight:500}
+#witness-builder .wb-graph .hint{fill:var(--muted-foreground)}
+#witness-builder .wb-graph .edge{stroke:var(--muted-foreground);stroke-width:1.3;stroke-linejoin:round;fill:none}
+@container (max-width:460px){#witness-builder .wb-ops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script>
+(()=>{
+function makeProver() {
+  const ops = 'SDQFLP'
+  const kinds = ['', 'R', 'C', 'W']
+  const parity = ['', 'E', 'O']
+  // 行は [末尾演算, 必要な性質, 出力する性質]。= は同じ式。@ は n。
+  const rules = [
+    ['@','','G'],
+    ['S','G','H'], ['D','G','H'], ['Q','G','H'],
+    ['F','G','G'], ['L','G','G'], ['F','H','H'], ['L','H','H'],
+    ['=','H','G'],
+    ['F','G','M'], ['L','G','M'], ['D','M','M'], ['Q','M','M'],
+    ['S','M','X'], ['P','X','H'], ['P','','R'],
+    ['D','','E'], ['=','M','E'], ['S','E','O'], ['S','O','E'],
+    ['Q','E','E'], ['Q','O','O'], ['=','X','O'], ['=','RH','O'],
+    ['Q','','W'], ['=','W','C'], ['=','EH','C'], ['D','','C']
+  ]
+  function inputs(word, id, out) {
+    const rule = rules[id-1]
+    if (!rule || rule[2] !== out) return null
+    const [op, pre] = rule
+    if (op !== '=' && op !== (word.slice(-1) || '@')) return null
+    const arg = op === '=' ? word : word.slice(0,-1)
+    return [...pre].map(p => p + arg)
+  }
+  const memo = new Map()
+  function prove(key) {
+    if (memo.has(key)) return memo.get(key)
+    const word = key.slice(1)
+    for (let id=1; id<=rules.length; id++) {
+      const req = inputs(word, id, key[0])
+      if (req && req.every(prove)) {
+        const node = {key, id, req}
+        memo.set(key, node)
+        return node
+      }
+    }
+    memo.set(key, null)
+    return null
+  }
+  function terms(allowed=ops) {
+    let row = [''], all = ['']
+    const alphabet = [...ops].filter(ch => allowed.includes(ch))
+    for (let i=1; i<=3; i++) {
+      row = row.flatMap(w => alphabet.map(c => w+c))
+      all.push(...row)
+    }
+    return all
+  }
+  function check(proof, kind, sign, allowed=ops) {
+    if (!kinds.includes(kind) || !parity.includes(sign)) return false
+    const legal = w => typeof w==='string' && w.length<=3 &&
+      [...w].every(c=>ops.includes(c) && allowed.includes(c))
+    if (!legal(proof.word)) return false
+    const seen = new Set()
+    for (const {key,id,req} of proof.steps) {
+      if (!Number.isInteger(id) || seen.has(key) || !legal(key.slice(1))) return false
+      const need = inputs(key.slice(1),id,key[0])
+      if (!need || need.length!==req.length ||
+          !need.every((v,i)=>v===req[i] && seen.has(v))) return false
+      seen.add(key)
+    }
+    return [...('H'+kind+sign)].every(p=>seen.has(p+proof.word))
+  }
+  function solve(kind='R',sign='',allowed=ops) {
+    if (!kinds.includes(kind) || !parity.includes(sign)) throw Error('目標が範囲外')
+    const proofs = [], pool = terms(allowed)
+    for (const word of pool) {
+      const goals = [...('H'+kind+sign)].map(p=>p+word)
+      if (!goals.every(prove)) continue
+      const used = new Set(), steps = []
+      function visit(key) {
+        if (used.has(key)) return
+        const node=prove(key)
+        node.req.forEach(visit)
+        steps.push({key:node.key,id:node.id,req:node.req.slice()})
+        used.add(key)
+      }
+      goals.forEach(visit)
+      const record={word,steps}
+      if (!check(record,kind,sign,allowed)) throw Error('再検査に失敗')
+      proofs.push(record)
+    }
+    const status = proofs.length ? 'proved' :
+      kind==='R' && sign==='E' ? 'impossible' : 'unresolved'
+    return {status,examined:pool.length,proofs}
+  }
+  return {solve, check, terms, rules, kinds, parity, ops}
+}
+const root=document.getElementById('witness-builder')
+const $=id=>root.querySelector('#wb-'+id)
+const graph=root.querySelector('.wb-graph')
+const engine=makeProver()
+const choices=[...root.querySelectorAll('input[type=checkbox]')]
+const labels={G:'n 以上',H:'n を超える',M:'公倍数',X:'2～n に約数なし',R:'素数',W:'平方数',C:'合成数',E:'偶数',O:'奇数'}
+const opNames={S:'1 を足す',Q:'二乗',D:'2 倍',F:'階乗',L:'最小公倍数',P:'最小約数'}
+let result,allowed
+function expression(w){
+ let t='n'
+ for(const c of w){
+   const x=t.length===1?t:'('+t+')'
+   t={S:t+' + 1',D:'2'+x,Q:x+'²',F:x+'!',L:'L('+t+')',P:'P('+t+')'}[c]
+ }
+ return t.replaceAll(" + ","+")
+}
+function reason(){
+ const kind=$('kind').value,sign=$('parity').value,can=x=>allowed.includes(x)
+ if(result.status==='impossible')return ['条件が矛盾','偶数の素数は 2 だけ','n は 2 以上','2 は n を超えない']
+ if(kind==='R'){
+   if(!can('P'))return ['未導出','素数を示す規則 16','P が使えない','最小約数を選べない']
+   if(!can('S'))return ['未導出','範囲内の約数を除く規則 14','S が使えない','公倍数に 1 を足せない']
+   if(!can('F')&&!can('L'))return ['未導出','公倍数を作る規則 10・11','F と L が使えない','公倍数を用意できない']
+ }
+ if(kind==='W'&&!can('Q'))return ['未導出','平方数を作る規則 25','Q が使えない','二乗する経路がない']
+ if(!can('S')&&!can('D')&&!can('Q'))return ['未導出','n を超える式が見つからない','S・D・Q がすべて使用不可','長さ 3 までを検査済み']
+ if(sign==='O'&&!can('S'))return ['未導出','奇数を保証する根拠がない','S が使えない','長さ 3 までを検査済み']
+ return ['未導出','条件を満たす証明がない','許した操作を 3 回まで使用','この範囲での探索終了']
+}
+function render(){
+ const W=Math.floor(root.getBoundingClientRect().width)
+ if(W<10)return
+ const u=parseFloat(getComputedStyle(root).fontSize)/14
+ const height=341*u,mid=W/2
+ const proof=result.proofs[$('path').selectedIndex]
+ graph.replaceChildren()
+ graph.setAttribute('viewBox','0 0 '+W+' '+height)
+ graph.setAttribute('height',height)
+ const create=(tag,attrs,str)=>{
+  const item=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs))item.setAttribute(k,v)
+  if(str!==undefined)item.textContent=str
+  graph.appendChild(item);return item
+ }
+ const text=(x,y,t,cls='')=>create('text',{x,y:y*u,class:cls},t)
+ const box=(x,y,w,h,color)=>create('rect',{x:x-w/2,y:(y-h/2)*u,width:w,height:h*u,rx:8,fill:color})
+ const tone='color-mix(in srgb,var(--viz-series-1) 13%, transparent)'
+ const msg=[$('label').textContent]
+ if(!proof){
+   const parts=reason()
+   box(mid,66,Math.min(310*u,W-6),62,'var(--muted)')
+   text(mid,66,parts[0],'medium')
+   text(mid,139,parts[1])
+   text(mid,180,parts[2])
+   text(mid,245,parts[3],'medium')
+   msg.push(...parts)
+ }else{
+   const word=proof.word
+   const spread=Math.min(131,258/word.length)
+   const x1=W*.222,x2=W*.508
+   for(let i=0;i<=word.length;i++){
+    const prefix=word.slice(0,i),y=45+(258-spread*word.length)/2+spread*i
+    const rows=proof.steps.filter(s=>s.key.slice(1)===prefix).map(s=>String(s.id).padStart(2,'0')+' '+labels[s.key[0]])
+    const name=i?word[i-1]+'  '+opNames[word[i-1]]:'出発点'
+    const str=expression(prefix)
+    if(i){
+     const a=(y-spread+33)*u,b=(y-34)*u
+     create('path',{d:'M '+x1+' '+a+' V '+b+' M '+(x1-4)+' '+(b-5)+' L '+x1+' '+b+' L '+(x1+4)+' '+(b-5),class:'edge'})
+    }
+    box(x1,y,W*.433,62,i===word.length?tone:'var(--muted)')
+    text(x1,y-12,name,'text-small')
+    text(x1,y+12,str,'medium')
+    create('path',{d:'M '+(W*.439)+' '+(y*u)+' H '+(W*.475),class:'edge'})
+    const split=W>475*u
+    const lines=split&&rows.length>=3?[rows.slice(0,2).join('　'),rows.slice(2).join('　')]:rows
+    const spacing=lines.length>=4?16:20
+    lines.forEach((v,j)=>{text(x2,y+spacing*(j-(lines.length-1)/2),v,lines.length>=4?'text-small':'').style.textAnchor='start'})
+    msg.push(name+' '+str+'、'+rows.join('、'))
+   }
+ }
+ const voice=msg.join('。')
+ $('voice').textContent=voice
+ graph.setAttribute('aria-label',voice)
+}
+function rebuild(){
+ allowed=choices.filter(x=>x.checked).map(x=>x.value).join('')
+ result=engine.solve($('kind').value,$('parity').value,allowed)
+ $('label').textContent='証明できた式 '+result.proofs.length+' 件 ／ 候補 '+result.examined+' 件'
+ const select=$('path')
+ select.replaceChildren()
+ result.proofs.forEach(({word})=>select.add(new Option(word+'　'+expression(word),word)))
+ if(!result.proofs.length)select.add(new Option(result.status==='impossible'?'条件が矛盾':'この範囲では未導出',''))
+ select.disabled=!result.proofs.length
+ render()
+}
+choices.concat([$('kind'),$('parity')]).forEach(e=>e.addEventListener('change',rebuild))
+$('path').addEventListener('change',render)
+rebuild()
+let old=0
+new ResizeObserver(([e])=>{if(old!==e.contentRect.width){old=e.contentRect.width;render()}}).observe(root)
+})()
+</script>
+</div>
+<a class="cta" id="handoff" href="/proof/builder.html">この条件で証明文と根拠を開く　→</a>
+<h3>目標の選び方と結果の全 12 通り</h3>
+<p>すべての操作を許す。数の種類は指定なし、素数、合成数、平方数の 4 通り。偶奇は指定なし、偶数、奇数の 3 通り。どの場合も H は必須である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">n を超える対象</th><th scope="col">必要な性質</th><th scope="col">証明できた式の数</th><th scope="col">最初の結果</th></tr>
+</thead><tbody><tr><td>整数</td><td>H</td><td>143</td><td>S</td></tr>
+<tr><td>偶数</td><td>HE</td><td>103</td><td>D</td></tr>
+<tr><td>奇数</td><td>HO</td><td>26</td><td>DS</td></tr>
+<tr><td>素数</td><td>HR</td><td>2</td><td>FSP</td></tr>
+<tr><td>偶数の素数</td><td>HRE</td><td>0</td><td>条件が矛盾</td></tr>
+<tr><td>奇数の素数</td><td>HRO</td><td>2</td><td>FSP</td></tr>
+<tr><td>合成数</td><td>HC</td><td>113</td><td>D</td></tr>
+<tr><td>偶数の合成数</td><td>HCE</td><td>103</td><td>D</td></tr>
+<tr><td>奇数の合成数</td><td>HCO</td><td>3</td><td>DSQ</td></tr>
+<tr><td>平方数</td><td>HW</td><td>31</td><td>Q</td></tr>
+<tr><td>偶数の平方数</td><td>HWE</td><td>21</td><td>DQ</td></tr>
+<tr><td>奇数の平方数</td><td>HWO</td><td>3</td><td>DSQ</td></tr>
+</tbody></table></div>
+<p>数える単位は式の綴りである。同じ式を証明する別経路が複数あっても一件とし、同じ問いで複数の規則が使えるときは番号が早いものを先に試す。式自体は短い順、同じ長さなら S、D、Q、F、L、P の順で選ぶ。最初の結果が最小の数を与えるとは限らない。</p>
+<h3>「素数」を選んだ場合に 64 設定すべてをどう判定するか</h3>
+<p>操作の有効・無効は 2⁶ = 64 通りある。素数を示す経路は FSP と LSP の二つだから、使える S、P と F、L の組で次のように分かれる。「なし」はその組で二つとも使わないこと。横線は未導出を表す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">許可する F、L ＼ 許可する S、P</th><th scope="col">なし</th><th scope="col">S</th><th scope="col">P</th><th scope="col">S と P</th></tr>
+</thead><tbody><tr><td>なし</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>F</td><td>—</td><td>—</td><td>—</td><td>FSP</td></tr>
+<tr><td>L</td><td>—</td><td>—</td><td>—</td><td>LSP</td></tr>
+<tr><td>F と L</td><td>—</td><td>—</td><td>—</td><td>FSP、LSP</td></tr>
+</tbody></table></div>
+<p>どのセルにも D、Q の選び方が「両方なし」「D だけ」「Q だけ」「D と Q」の 4 通りずつある。長さ 3 の素数探索では結果が同じなので、16 × 4 の全 64 設定をこの表で引ける。<strong>2 本とも残るのは 4 設定、1 本だけ残るのは 8 設定、未導出は 52 設定</strong>。</p>
+<details id="settings"><summary>全件表　12 目標 × 64 通りの操作設定</summary>
+<p>少なくとも一つ証明できたのは <strong>350 設定</strong>。未導出は 354 設定、条件が矛盾するのは 64 設定だ。矛盾する 64 件はどれも「n より大きい偶数の素数」を要求している。</p>
+<p>種類を選ぶと、操作の組み合わせ全 64 通りについて、偶奇の指定ごとに証明できた式の数が並ぶ。表の数字を選ぶと、その条件で証明生成器が開く。0 の場合はそこで理由を確認できる。「なし」では n そのものだけを調べる。</p>
+<div class="types"><label>数の種類 <select id="tablekind"><option value="">指定なし</option><option value="R" selected>素数</option><option value="C">合成数</option><option value="W">平方数</option></select></label>
+<a href="/proof/settings.csv" download>全768設定と式をCSVで保存</a></div>
+<div class="matrix roll" tabindex="0"><table><thead><tr><th>許可操作</th><th>偶奇不問</th><th>偶数</th><th>奇数</th></tr></thead><tbody id="matrixBody"></tbody></table></div>
+</details>
+
+<details id="terms"><summary>全件表　259 式を証明できた性質ごとに読む</summary>
+<p>性質の組は、全 9 種について各式から導けるものを集めた。例えば GHRO は n 以上、n より大きい、素数、奇数の四つが分かったという意味である。H と R を両方含む行だけ読めば、素数の答えをすべて取り出せる。</p>
+<div class="roll gridtable" tabindex="0"><table class="bits"><thead><tr><th scope="col">性質</th><th scope="col">件数</th><th scope="col">該当する式をすべて列記</th></tr>
+</thead><tbody><tr><td>G</td><td>1</td><td>n</td></tr>
+<tr><td>GH</td><td>7</td><td>S、SS、QS、SSS、SQS、QSS、QQS</td></tr>
+<tr><td>GHCE</td><td>18</td><td>D、SD、DD、QD、SSD、SDD、SQD、DSS、DSD、DDD、DQD、QSD、QDD、QQD、FSS、FSD、LSS、LSD</td></tr>
+<tr><td>GHCW</td><td>7</td><td>Q、SQ、QQ、SSQ、SQQ、QSQ、QQQ</td></tr>
+<tr><td>GME</td><td>14</td><td>F、L、FF、FL、LF、LL、FFF、FFL、FLF、FLL、LFF、LFL、LLF、LLL</td></tr>
+<tr><td>R</td><td>41</td><td>P、SP、DP、QP、FP、LP、PP、SSP、SDP、SQP、SFP、SLP、SPP、DSP、DDP、DQP、DFP、DLP、DPP、QSP、QDP、QQP、QFP、QLP、QPP、FDP、FQP、FFP、FLP、FPP、LDP、LQP、LFP、LLP、LPP、PSP、PDP、PQP、PFP、PLP、PPP</td></tr>
+<tr><td>GHMCE</td><td>64</td><td>SF、SL、DF、DL、QF、QL、FD、LD、SSF、SSL、SDF、SDL、SQF、SQL、SFD、SFF、SFL、SLD、SLF、SLL、DSF、DSL、DDF、DDL、DQF、DQL、DFD、DFF、DFL、DLD、DLF、DLL、QSF、QSL、QDF、QDL、QQF、QQL、QFD、QFF、QFL、QLD、QLF、QLL、FSF、FSL、FDD、FDF、FDL、FQD、FQF、FQL、FFD、FLD、LSF、LSL、LDD、LDF、LDL、LQD、LQF、LQL、LFD、LLD</td></tr>
+<tr><td>GHO</td><td>5</td><td>DS、SDS、DDS、DQS、QDS</td></tr>
+<tr><td>GHCWE</td><td>5</td><td>DQ、SDQ、DDQ、DQQ、QDQ</td></tr>
+<tr><td>GHXO</td><td>16</td><td>FS、LS、SFS、SLS、DFS、DLS、QFS、QLS、FDS、FQS、FFS、FLS、LDS、LQS、LFS、LLS</td></tr>
+<tr><td>GHMCWE</td><td>16</td><td>FQ、LQ、SFQ、SLQ、DFQ、DLQ、QFQ、QLQ、FDQ、FQQ、FFQ、FLQ、LDQ、LQQ、LFQ、LLQ</td></tr>
+<tr><td>∅</td><td>35</td><td>PS、PF、PL、SPS、SPF、SPL、DPS、DPF、DPL、QPS、QPF、QPL、FPS、FPF、FPL、LPS、LPF、LPL、PSS、PSF、PSL、PDF、PDL、PQS、PQF、PQL、PFS、PFF、PFL、PLS、PLF、PLL、PPS、PPF、PPL</td></tr>
+<tr><td>CE</td><td>12</td><td>PD、SPD、DPD、QPD、FPD、LPD、PSD、PDD、PQD、PFD、PLD、PPD</td></tr>
+<tr><td>CW</td><td>11</td><td>PQ、SPQ、DPQ、QPQ、FPQ、LPQ、PSQ、PQQ、PFQ、PLQ、PPQ</td></tr>
+<tr><td>GHCWO</td><td>3</td><td>DSQ、FSQ、LSQ</td></tr>
+<tr><td>GHRO</td><td>2</td><td>FSP、LSP</td></tr>
+<tr><td>O</td><td>1</td><td>PDS</td></tr>
+<tr><td>CWE</td><td>1</td><td>PDQ</td></tr>
+</tbody></table></div>
+<p>「∅」の 35 件も、2 以上の整数を作ることは分かっている。ここでの ∅ は九つの性質のどれも登録した規則で導けなかったという意味だ。例えば PS は P(n) + 1 である。n = 3 なら 4、n = 4 なら 3 なので、奇数にも偶数にも固定できない。</p>
+</details>
+</section>
+<section id="lv17"><h2><a href="#lv17">Lv.17</a><span>作った証明を出発点から検査する</span></h2>
+<h3>素数の二つの答えに使った全ノード</h3>
+<p>左から実行してきた操作列を括弧の中に書く。M(F) は F(n) が公倍数だという意味である。各行の左端が新しい事実で、その右に適用した規則と根拠を示す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">得た事実</th><th scope="col">使用規則</th><th scope="col">この行に必要な先行事実</th></tr>
+</thead><tbody><tr><td>G(n)</td><td>01</td><td>n ≥ 2 を共通に仮定</td></tr>
+<tr><td>M(F)</td><td>10</td><td>G(n)</td></tr>
+<tr><td>M(L)</td><td>11</td><td>G(n)</td></tr>
+<tr><td>X(FS)</td><td>14</td><td>M(F)</td></tr>
+<tr><td>X(LS)</td><td>14</td><td>M(L)</td></tr>
+<tr><td>H(FSP)</td><td>15</td><td>X(FS)</td></tr>
+<tr><td>H(LSP)</td><td>15</td><td>X(LS)</td></tr>
+<tr><td>R(FSP)</td><td>16</td><td>FSP の最後が P、入力が 2 以上</td></tr>
+<tr><td>R(LSP)</td><td>16</td><td>LSP の最後が P、入力が 2 以上</td></tr>
+</tbody></table></div>
+<p>各解はそれぞれ 5 行を使い、出発点の 1 行を共有する。手元にあるべき事実は合計 9 個。最後に、H と R が同じ式にそろった行を選んで存在を示す。</p>
+<figure class="diagram"><figcaption>二つの証明が共有する事実</figcaption><div class="roll" tabindex="0"><svg role="img" aria-label="n ≥ n から F は公倍数へ。n ≥ n から L は公倍数へ。F は公倍数 から FS に範囲内の約数なしへ。L は公倍数 から LS に範囲内の約数なしへ。FS に範囲内の約数なし から FSP は n を超えるへ。LS に範囲内の約数なし から LSP は n を超えるへ。P は素数を返す から FSP は素数へ。P は素数を返す から LSP は素数へ。FSP は n を超える から 同じ FSPへ。FSP は素数 から 同じ FSPへ。LSP は n を超える から 同じ LSPへ。LSP は素数 から 同じ LSPへ。同じ FSP から 求める素数が存在へ。同じ LSP から 求める素数が存在へ" style="width:468px;min-width:374px"
+ viewBox="0.00 0.00 406.76 353.76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(2.88 350.88)">
+
+
+<g id="node1" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M214,-348C214,-348 183,-348 183,-348 177,-348 171,-342 171,-336 171,-336 171,-324 171,-324 171,-318 177,-312 183,-312 183,-312 214,-312 214,-312 220,-312 226,-318 226,-324 226,-324 226,-336 226,-336 226,-342 220,-348 214,-348"/>
+<text text-anchor="middle" x="198.5" y="-326.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">n ≥ n</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M179.5,-288C179.5,-288 117.5,-288 117.5,-288 111.5,-288 105.5,-282 105.5,-276 105.5,-276 105.5,-264 105.5,-264 105.5,-258 111.5,-252 117.5,-252 117.5,-252 179.5,-252 179.5,-252 185.5,-252 191.5,-258 191.5,-264 191.5,-264 191.5,-276 191.5,-276 191.5,-282 185.5,-288 179.5,-288"/>
+<text text-anchor="middle" x="148.5" y="-266.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">F は公倍数</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M183.77,-311.91C178.73,-306.06 173.01,-299.43 167.67,-293.24"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="169.27,-291.6 163.3,-288.17 165.82,-294.58 169.27,-291.6"/>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M317.5,-288C317.5,-288 255.5,-288 255.5,-288 249.5,-288 243.5,-282 243.5,-276 243.5,-276 243.5,-264 243.5,-264 243.5,-258 249.5,-252 255.5,-252 255.5,-252 317.5,-252 317.5,-252 323.5,-252 329.5,-258 329.5,-264 329.5,-264 329.5,-276 329.5,-276 329.5,-282 323.5,-288 317.5,-288"/>
+<text text-anchor="middle" x="286.5" y="-266.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">L は公倍数</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M224.43,-311.91C234.01,-305.6 244.98,-298.37 255,-291.76"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="256.28,-293.64 260.45,-288.17 253.78,-289.84 256.28,-293.64"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M114,-228C114,-228 29,-228 29,-228 23,-228 17,-222 17,-216 17,-216 17,-198 17,-198 17,-192 23,-186 29,-186 29,-186 114,-186 114,-186 120,-186 126,-192 126,-198 126,-198 126,-216 126,-216 126,-222 120,-228 114,-228"/>
+<text text-anchor="middle" x="71.5" y="-210.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">FS に範囲内の</text>
+<text text-anchor="middle" x="71.5" y="-195.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">約数なし</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M126.64,-251.68C119.13,-245.73 110.57,-238.95 102.47,-232.53"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="103.46,-230.42 96.95,-228.16 100.64,-233.98 103.46,-230.42"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M389,-228C389,-228 304,-228 304,-228 298,-228 292,-222 292,-216 292,-216 292,-198 292,-198 292,-192 298,-186 304,-186 304,-186 389,-186 389,-186 395,-186 401,-192 401,-198 401,-198 401,-216 401,-216 401,-222 395,-228 389,-228"/>
+<text text-anchor="middle" x="346.5" y="-210.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">LS に範囲内の</text>
+<text text-anchor="middle" x="346.5" y="-195.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">約数なし</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M303.53,-251.68C309.28,-245.84 315.8,-239.21 322.01,-232.9"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="323.73,-234.39 326.67,-228.16 320.49,-231.2 323.73,-234.39"/>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M77,-162C77,-162 12,-162 12,-162 6,-162 0,-156 0,-150 0,-150 0,-132 0,-132 0,-126 6,-120 12,-120 12,-120 77,-120 77,-120 83,-120 89,-126 89,-132 89,-132 89,-150 89,-150 89,-156 83,-162 77,-162"/>
+<text text-anchor="middle" x="44.5" y="-144.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">FSP は n を</text>
+<text text-anchor="middle" x="44.5" y="-129.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">超える</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M62.96,-185.75C60.64,-180.26 58.1,-174.24 55.67,-168.47"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="57.7,-167.44 53.08,-162.34 53.51,-169.21 57.7,-167.44"/>
+</g>
+
+<g id="node7" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M386,-162C386,-162 321,-162 321,-162 315,-162 309,-156 309,-150 309,-150 309,-132 309,-132 309,-126 315,-120 321,-120 321,-120 386,-120 386,-120 392,-120 398,-126 398,-132 398,-132 398,-150 398,-150 398,-156 392,-162 386,-162"/>
+<text text-anchor="middle" x="353.5" y="-144.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">LSP は n を</text>
+<text text-anchor="middle" x="353.5" y="-129.8" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">超える</text>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M348.71,-185.75C349.3,-180.38 349.95,-174.5 350.56,-168.84"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="352.83,-169.05 351.28,-162.34 348.31,-168.55 352.83,-169.05"/>
+</g>
+
+<g id="node11" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M173,-96C173,-96 122,-96 122,-96 116,-96 110,-90 110,-84 110,-84 110,-72 110,-72 110,-66 116,-60 122,-60 122,-60 173,-60 173,-60 179,-60 185,-66 185,-72 185,-72 185,-84 185,-84 185,-90 179,-96 173,-96"/>
+<text text-anchor="middle" x="147.5" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">同じ FSP</text>
+</g>
+
+<g id="edge9" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M78.51,-119.86C89.59,-113.3 101.89,-106.01 113,-99.43"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="114.26,-101.33 118.69,-96.06 111.94,-97.41 114.26,-101.33"/>
+</g>
+
+<g id="node12" class="node">
+
+<path fill="#fff3da" stroke="#d3ac66" stroke-width="1.15" d="M276,-96C276,-96 225,-96 225,-96 219,-96 213,-90 213,-84 213,-84 213,-72 213,-72 213,-66 219,-60 225,-60 225,-60 276,-60 276,-60 282,-60 288,-66 288,-72 288,-72 288,-84 288,-84 288,-90 282,-96 276,-96"/>
+<text text-anchor="middle" x="250.5" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#624211">同じ LSP</text>
+</g>
+
+<g id="edge11" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M319.49,-119.86C308.41,-113.3 296.11,-106.01 285,-99.43"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="286.06,-97.41 279.31,-96.06 283.74,-101.33 286.06,-97.41"/>
+</g>
+
+<g id="node8" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M258.5,-225C258.5,-225 166.5,-225 166.5,-225 160.5,-225 154.5,-219 154.5,-213 154.5,-213 154.5,-201 154.5,-201 154.5,-195 160.5,-189 166.5,-189 166.5,-189 258.5,-189 258.5,-189 264.5,-189 270.5,-195 270.5,-201 270.5,-201 270.5,-213 270.5,-213 270.5,-219 264.5,-225 258.5,-225"/>
+<text text-anchor="middle" x="212.5" y="-203.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">P は素数を返す</text>
+</g>
+
+<g id="node9" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M180,-159C180,-159 115,-159 115,-159 109,-159 103,-153 103,-147 103,-147 103,-135 103,-135 103,-129 109,-123 115,-123 115,-123 180,-123 180,-123 186,-123 192,-129 192,-135 192,-135 192,-147 192,-147 192,-153 186,-159 180,-159"/>
+<text text-anchor="middle" x="147.5" y="-137.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">FSP は素数</text>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M195.08,-188.85C187.36,-181.24 178.17,-172.2 169.95,-164.1"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="171.19,-162.14 164.97,-159.2 168,-165.38 171.19,-162.14"/>
+</g>
+
+<g id="node10" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M283,-159C283,-159 218,-159 218,-159 212,-159 206,-153 206,-147 206,-147 206,-135 206,-135 206,-129 212,-123 218,-123 218,-123 283,-123 283,-123 289,-123 295,-129 295,-135 295,-135 295,-147 295,-147 295,-153 289,-159 283,-159"/>
+<text text-anchor="middle" x="250.5" y="-137.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">LSP は素数</text>
+</g>
+
+<g id="edge8" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M222.68,-188.85C227.03,-181.53 232.16,-172.88 236.83,-165.02"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="238.93,-165.95 240.29,-159.2 235.01,-163.63 238.93,-165.95"/>
+</g>
+
+<g id="edge10" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M147.5,-122.68C147.5,-116.58 147.5,-109.6 147.5,-103.04"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="149.78,-102.65 147.5,-96.15 145.23,-102.65 149.78,-102.65"/>
+</g>
+
+<g id="edge12" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M250.5,-122.68C250.5,-116.58 250.5,-109.6 250.5,-103.04"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="252.78,-102.65 250.5,-96.15 248.23,-102.65 252.78,-102.65"/>
+</g>
+
+<g id="node13" class="node">
+
+<path fill="#ebf6f3" stroke="#9dc8bf" stroke-width="1.15" d="M253,-36C253,-36 144,-36 144,-36 138,-36 132,-30 132,-24 132,-24 132,-12 132,-12 132,-6 138,0 144,0 144,0 253,0 253,0 259,0 265,-6 265,-12 265,-12 265,-24 265,-24 265,-30 259,-36 253,-36"/>
+<text text-anchor="middle" x="198.5" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#153f43">求める素数が存在</text>
+</g>
+
+<g id="edge13" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M162.53,-59.91C167.67,-54.06 173.5,-47.43 178.94,-41.24"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="180.82,-42.55 183.41,-36.17 177.4,-39.55 180.82,-42.55"/>
+</g>
+
+<g id="edge14" class="edge">
+
+<path fill="none" stroke="#5d8484" d="M235.18,-59.91C229.94,-54.06 223.99,-47.43 218.44,-41.24"/>
+<polygon fill="#5d8484" stroke="#5d8484" points="219.92,-39.49 213.89,-36.17 216.54,-42.52 219.92,-39.49"/>
+</g>
+</g>
+</svg>
+</div></figure>
+<h3>検査で何を落とすか</h3>
+<p>例えば FSP を答えにした証明で「FSP が n より大きい」と「LSP が素数である」をそのまま最後の二行に置いてみる。各行の内容は個別には正しい。n = 5 なら前者の値は 11、後者は 61 である。二つの式が違うので、最後の合流だけが失敗する。</p>
+<p>検査器は各行について、式に許可されていない操作がないか、規則の結論と一致するか、入力が指定された順で全部そろうか、その入力が前の行で得られたかを調べる。最後に、出力した式に対して要求された性質を一つずつ照合する。</p>
+<h4>誤った記録を与えた検査 10 件</h4>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">元の FSP の記録に加えた変更</th><th scope="col">退ける理由</th></tr>
+</thead><tbody><tr><td>最後の R(FSP) を削る</td><td>素数の根拠がない</td></tr>
+<tr><td>答えの欄だけ LSP に替える</td><td>LSP についての根拠がない</td></tr>
+<tr><td>M(F) の規則を 10 から 11 に替える</td><td>11 は L に適用する規則</td></tr>
+<tr><td>X(FS) の入力を M(L) に替える</td><td>途中で式が変わっている</td></tr>
+<tr><td>H(FSP) の根拠を空にする</td><td>規則 15 が要求する X(FS) がない</td></tr>
+<tr><td>すべての行を逆順にする</td><td>未導出の事実を先に使っている</td></tr>
+<tr><td>既存の G(n) を末尾でもう一度登録する</td><td>この記録形式では一つの事実を一度だけ登録する</td></tr>
+<tr><td>R(FSP) を R(LSP) に替える</td><td>最後の二つの性質が同じ式にそろわない</td></tr>
+<tr><td>証明を変えず F の使用を禁止する</td><td>許可されていない操作がある</td></tr>
+<tr><td>証明を変えず偶数も要求する</td><td>E(FSP) がない</td></tr>
+</tbody></table></div>
+<p>7 行目は記録の重複を防ぐための形式上の検査である。同じ事実を文章で二度説明すること自体には論理的な誤りはない。</p>
+</section>
+<section id="lv18"><h2><a href="#lv18">Lv.18</a><span>別の問いに移して、同じ操作がどう使われるかを見る</span></h2>
+<h3>問い　どんな n よりも大きい奇数の平方数を作れるか</h3>
+<p>求める性質は H、W、O。W を作れる規則は 25 だけなので、最後は Q になる。奇数を二乗すれば奇数になる規則 22 がある。したがって、一段前で n 以上の奇数を作れればよい。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mspace width="0.222em"></mspace><mo>←</mo><mspace width="0.222em"></mspace><mi>t</mi><mo>≥</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mspace width="0.222em"></mspace><mo>←</mo><mspace width="0.222em"></mspace><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mspace width="0.222em"></mspace><mo>←</mo><mspace width="0.222em"></mspace><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+W(Q(t))&amp;\ \leftarrow\ t\ge2\\
+O(Q(t))&amp;\ \leftarrow\ O(t)\\
+H(Q(t))&amp;\ \leftarrow\ G(t)
+\end{aligned}</annotation></semantics></math></p></div>
+<p>残り二手で使える道を調べる。まず偶数を作ってから S で 1 を足す。最初の一手で偶数を保証でき、かつ n 以上を保てる操作は D、F、L の三つである。実際に成功した全候補は次のとおり。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作列</th><th scope="col">証人</th><th scope="col">n = 5 での値</th></tr>
+</thead><tbody><tr><td>DSQ</td><td>(2n + 1)²</td><td>121</td></tr>
+<tr><td>FSQ</td><td>(n! + 1)²</td><td>14,641</td></tr>
+<tr><td>LSQ</td><td>(L(n) + 1)²</td><td>3,721</td></tr>
+</tbody></table></div>
+<h3>DSQ の記録から説明を書く</h3>
+<p>任意の整数 n ≥ 2 を取る。2n は偶数だから、2n + 1 は奇数である。その二乗は平方数であり、展開すると次のようになる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(2n+1)^2=4n^2+4n+1=2(2n^2+2n)+1</annotation></semantics></math></p></div>
+<p>したがって奇数である。さらに 2n + 1 &gt; n ≥ 2 だから、二乗した値は 2n + 1 よりも大きい。以上から n より大きい奇数の平方数が一つ得られた。</p>
+<p>同じ三つの式は「n より大きい奇数の合成数」にも使える。平方数であると分かった直後に規則 26 を一度使う。式の生成はやり直さず、必要な結論に応じて根拠の枝を一本増やせばよい。</p>
+<p><strong>同じ数が違う仕事をする。</strong> n = 5 のとき、素数を探す FSP では 121 は途中で作る数であり、最後の答えは 11 である。奇数の平方数を探す DSQ では 121 自体が答えになる。数そのものに「答え」という性質が付いているわけではない。</p>
+</section>
+<section id="lv19"><h2><a href="#lv19">Lv.19</a><span>証明が見つからないときの三つの判断</span></h2>
+<p>ある式が失敗したこと、探した範囲で成功がなかったこと、問いに答えが存在しないことを区別する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">何を調べたか</th><th scope="col">得た根拠</th><th scope="col">言ってよいこと</th></tr>
+</thead><tbody><tr><td>式 S で常に素数を出せるか</td><td>n = 3 で 4 になる</td><td>その式を棄却できる</td></tr>
+<tr><td>F と L を使わずに n より大きい素数を示せるか</td><td>許した 4 操作で長さ 3 までの 85 式を調べ、成功 0 件</td><td>この範囲では未導出</td></tr>
+<tr><td>n より大きい偶数の素数があるか</td><td>偶数の素数は 2 に限られ、n ≥ 2</td><td>条件が矛盾する</td></tr>
+</tbody></table></div>
+<p>図が「条件が矛盾」と答えるのは、今回の 12 目標のうち「偶数の素数」の一つだけである。これには次の独立した証明を登録した。偶数 p が 2 を超えれば p = 2k で k ≥ 2 となり合成数。よって偶数で素数なら p = 2。これは p &gt; n ≥ 2 と両立しない。</p>
+<h3>探索に入っていない別解を手で作る</h3>
+<p>今度は S を外す。規則 14 が使えず、公倍数から X へ進めない。ここで「何が足りないか」を式で調べると、余りを 1 にする必要はなく、0 を避けるだけでよかった。</p>
+<p>公倍数 u から 1 を引くと、各 k について余りは k − 1 になる。しかし n = 2、u = 2 なら u − 1 = 1 であり、P の入力条件に違反する。この失敗は、2 倍してから 1 を引くと直る。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>k</mi><msub><mi>q</mi><mi>k</mi></msub><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mn>2</mn><mi>u</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msub><mi>q</mi><mi>k</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u=kq_k\quad\Longrightarrow\quad
+2u-1=k(2q_k-1)+(k-1)</annotation></semantics></math></p></div>
+<p>2 ≤ k ≤ n なので、余り k − 1 は 1 以上 k 未満。しかも u ≥ 2 なので 2u − 1 ≥ 3。よって次の両方で、補題 1 と 3 を使える。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mi>!</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(2n!-1),\qquad P(2L(n)-1)</annotation></semantics></math></p></div>
+<p>n = 5 で L を使うと 2 × 60 − 1 = 119 = 7 × 17。最小の約数 7 が得られる。これは、選べる六操作に含まれていない「1 を引く」を人が補った別解である。Lv.16 の成功件数には入れていない。</p>
+<p><strong>新しい操作を足す理由。</strong> この例では「どの k でも割り切れない」「入力が必ず 2 以上」の二つが残るように、手順を改めた。どの条件を壊したかを残しておくと、新しい候補に何を保証させるべきかが決まる。</p>
+</section>
+<section id="lv20"><h2><a href="#lv20">Lv.20</a><span>探索、検査、説明をつなぐ</span></h2>
+<h3>この実装が自動で決めること</h3>
+<p>1. 選ばれた目標を、一つの式に同時に必要な性質の集合に変換する。例えば「奇数の平方数」なら H、W、O を要求する。</p>
+<p>2. 使用可能な文字だけを使い、長さ 0、1、2、3 のすべての式を短い順に作る。</p>
+<p>3. 各式で要求された性質を出力できる規則を探す。その入力を新しい問いにする。一つの規則に複数の入力があれば全部を調べ、同じ結論を出せる別規則があれば順に試す。</p>
+<p>4. 証明できた事実と、今回の規則では証明できなかった事実を保存する。同じ問いが現れたら以前の判定を再利用する。</p>
+<p>5. 成功した証明を入力から順に並べ直し、参照先、規則、操作の許可、最後に必要な性質を検査する。検査を通ったものだけを答えに残す。</p>
+<p>6. 各行の規則に対応する文に、実際に使った式を入れる。結論を作るときは最後に選んだ同じ式を使う。</p>
+<p>この実装は先に全候補を作り、各候補の証明を後ろ向きに探索する。Lv.13 の説明では、最終操作から候補を絞る順番を使った。二つが同じ答えになるかを全件で確かめられる。</p>
+<h3>なぜこの探索は止まるのか</h3>
+<p>調べる問いは一つの式と一つの性質の組なので、最多でも 259 × 9 = 2,331 組である。さらに、式を変える規則を後ろにたどると末尾の操作が一つ減る。式の長さが変わらない規則だけを抜き出すと次の六つしかない。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">規則</th><th scope="col">証明したい性質</th><th scope="col">同じ式で先に必要な性質</th></tr>
+</thead><tbody><tr><td>09</td><td>G</td><td>H</td></tr>
+<tr><td>18</td><td>E</td><td>M</td></tr>
+<tr><td>23</td><td>O</td><td>X</td></tr>
+<tr><td>24</td><td>O</td><td>R と H</td></tr>
+<tr><td>26</td><td>C</td><td>W</td></tr>
+<tr><td>27</td><td>C</td><td>E と H</td></tr>
+</tbody></table></div>
+<p>この六つの中で同じ式をたどり続ける最長の道は C から E、さらに M へ進む二段である。元の問いに戻る道はない。式の長さが減らない経路もここで終わる。</p>
+<h3>生成した証明文を比べる</h3>
+<p>ここでは検査に使った記録を、日本語に変換した例を二つ示す。H から G への言い換えのように、文章に重ねて書く必要がない一歩は記録だけに残した。</p>
+<p><strong>最小公倍数を使った素数の証明</strong></p>
+<blockquote>n を 2 以上の任意の整数とする。L(n) は最小公倍数の定義から 2 から n までの各整数で割り切れる。L(n)+1 は 2 から n までのどの整数で割っても 1 余る。よって L(n)+1 の 2 以上の最小の約数 P(L(n)+1) は n より大きい。P(L(n)+1) が合成数なら、さらに小さい 2 以上の約数があるので、最小性に反する。したがって素数である。以上より、P(L(n)+1) は n を超え、素数である。</blockquote>
+<p><strong>奇数の平方数の証明</strong></p>
+<blockquote>n を 2 以上の任意の整数とする。n は n 以上で正なので、2 倍した 2n は n を超える。2n に 1 を足した 2n+1 は n より大きい。2n+1 は n 以上で 2 以上だから、(2n+1)² は n より大きい。(2n+1)² は 2n+1 を二乗した平方数である。2n は 2 の倍数である。偶数に 1 を足した 2n+1 は奇数である。奇数の平方 (2n+1)² は奇数である。以上より、(2n+1)² は n を超え、奇数であり、平方数でもある。</blockquote>
+<p>前者では、公倍数、余り、約数の最小性が登場する。後者では、大小と偶奇を別の枝で示している。同じ探索手順でも、最後に何を要求したかによって説明に必要な根拠が変わる。</p>
+<h3>検証範囲</h3>
+<p>6 操作の有効・無効 64 通りと、12 目標の全 768 設定を検査した。後ろ向きに規則を探す実装と、短い式から順に得られる性質を積み上げる別実装で、<strong>成功した式の一覧が全設定で一致</strong> した。設定ごとの成功件数を足した延べ 7,200 件で、規則の再検査と説明文の生成を実行した。同じ式が違う設定で現れた分も数えている。</p>
+<p>規則そのものの根拠は Lv.14、15 に示した整数の性質である。二つの実装が一致したことだけで、その根拠の正しさや、数学全体に対する探索の完全性を証明したことにはならない。</p>
+<p><strong>人が決めた部分。</strong> 問いの形式、許す六操作、性質の九分類、28 規則、長さの上限、偶数の素数が不可能という判定、説明の文型を人が与えた。操作の組み合わせと必要な根拠の選択はプログラムが行う。未登録の操作や補題を自力で発明する段階は、まだ含めていない。</p>
+<details id="source"><summary>JavaScript ソース　探索と検査、証明文の生成</summary>
+<p><a download href="/proof/prover.js">実行例付きの JavaScript を保存</a></p>
+<p>次のコードは外部ライブラリを必要としない。makeProver が探索器を作る。solve の第 1 引数は種類、第 2 引数は偶奇、第 3 引数は有効にする操作の文字列である。空文字は種類や偶奇の指定を外す。入力を省略すると「素数、偶奇の指定なし、全操作」になる。下の例では、F を禁止して LSP の証明を出す。</p>
+<pre class="roll" tabindex="0"><code>function makeProver() {
+  const ops = &#x27;SDQFLP&#x27;
+  const kinds = [&#x27;&#x27;, &#x27;R&#x27;, &#x27;C&#x27;, &#x27;W&#x27;]
+  const parity = [&#x27;&#x27;, &#x27;E&#x27;, &#x27;O&#x27;]
+  // 行は [末尾演算, 必要な性質, 出力する性質]。= は同じ式。@ は n。
+  const rules = [
+    [&#x27;@&#x27;,&#x27;&#x27;,&#x27;G&#x27;],
+    [&#x27;S&#x27;,&#x27;G&#x27;,&#x27;H&#x27;], [&#x27;D&#x27;,&#x27;G&#x27;,&#x27;H&#x27;], [&#x27;Q&#x27;,&#x27;G&#x27;,&#x27;H&#x27;],
+    [&#x27;F&#x27;,&#x27;G&#x27;,&#x27;G&#x27;], [&#x27;L&#x27;,&#x27;G&#x27;,&#x27;G&#x27;], [&#x27;F&#x27;,&#x27;H&#x27;,&#x27;H&#x27;], [&#x27;L&#x27;,&#x27;H&#x27;,&#x27;H&#x27;],
+    [&#x27;=&#x27;,&#x27;H&#x27;,&#x27;G&#x27;],
+    [&#x27;F&#x27;,&#x27;G&#x27;,&#x27;M&#x27;], [&#x27;L&#x27;,&#x27;G&#x27;,&#x27;M&#x27;], [&#x27;D&#x27;,&#x27;M&#x27;,&#x27;M&#x27;], [&#x27;Q&#x27;,&#x27;M&#x27;,&#x27;M&#x27;],
+    [&#x27;S&#x27;,&#x27;M&#x27;,&#x27;X&#x27;], [&#x27;P&#x27;,&#x27;X&#x27;,&#x27;H&#x27;], [&#x27;P&#x27;,&#x27;&#x27;,&#x27;R&#x27;],
+    [&#x27;D&#x27;,&#x27;&#x27;,&#x27;E&#x27;], [&#x27;=&#x27;,&#x27;M&#x27;,&#x27;E&#x27;], [&#x27;S&#x27;,&#x27;E&#x27;,&#x27;O&#x27;], [&#x27;S&#x27;,&#x27;O&#x27;,&#x27;E&#x27;],
+    [&#x27;Q&#x27;,&#x27;E&#x27;,&#x27;E&#x27;], [&#x27;Q&#x27;,&#x27;O&#x27;,&#x27;O&#x27;], [&#x27;=&#x27;,&#x27;X&#x27;,&#x27;O&#x27;], [&#x27;=&#x27;,&#x27;RH&#x27;,&#x27;O&#x27;],
+    [&#x27;Q&#x27;,&#x27;&#x27;,&#x27;W&#x27;], [&#x27;=&#x27;,&#x27;W&#x27;,&#x27;C&#x27;], [&#x27;=&#x27;,&#x27;EH&#x27;,&#x27;C&#x27;], [&#x27;D&#x27;,&#x27;&#x27;,&#x27;C&#x27;]
+  ]
+  function inputs(word, id, out) {
+    const rule = rules[id-1]
+    if (!rule || rule[2] !== out) return null
+    const [op, pre] = rule
+    if (op !== &#x27;=&#x27; &amp;&amp; op !== (word.slice(-1) || &#x27;@&#x27;)) return null
+    const arg = op === &#x27;=&#x27; ? word : word.slice(0,-1)
+    return [...pre].map(p =&gt; p + arg)
+  }
+  const memo = new Map()
+  function prove(key) {
+    if (memo.has(key)) return memo.get(key)
+    const word = key.slice(1)
+    for (let id=1; id&lt;=rules.length; id++) {
+      const req = inputs(word, id, key[0])
+      if (req &amp;&amp; req.every(prove)) {
+        const node = {key, id, req}
+        memo.set(key, node)
+        return node
+      }
+    }
+    memo.set(key, null)
+    return null
+  }
+  function terms(allowed=ops) {
+    let row = [&#x27;&#x27;], all = [&#x27;&#x27;]
+    const alphabet = [...ops].filter(ch =&gt; allowed.includes(ch))
+    for (let i=1; i&lt;=3; i++) {
+      row = row.flatMap(w =&gt; alphabet.map(c =&gt; w+c))
+      all.push(...row)
+    }
+    return all
+  }
+  function check(proof, kind, sign, allowed=ops) {
+    if (!kinds.includes(kind) || !parity.includes(sign)) return false
+    const legal = w =&gt; typeof w===&#x27;string&#x27; &amp;&amp; w.length&lt;=3 &amp;&amp;
+      [...w].every(c=&gt;ops.includes(c) &amp;&amp; allowed.includes(c))
+    if (!legal(proof.word)) return false
+    const seen = new Set()
+    for (const {key,id,req} of proof.steps) {
+      if (!Number.isInteger(id) || seen.has(key) || !legal(key.slice(1))) return false
+      const need = inputs(key.slice(1),id,key[0])
+      if (!need || need.length!==req.length ||
+          !need.every((v,i)=&gt;v===req[i] &amp;&amp; seen.has(v))) return false
+      seen.add(key)
+    }
+    return [...(&#x27;H&#x27;+kind+sign)].every(p=&gt;seen.has(p+proof.word))
+  }
+  function solve(kind=&#x27;R&#x27;,sign=&#x27;&#x27;,allowed=ops) {
+    if (!kinds.includes(kind) || !parity.includes(sign)) throw Error(&#x27;目標が範囲外&#x27;)
+    const proofs = [], pool = terms(allowed)
+    for (const word of pool) {
+      const goals = [...(&#x27;H&#x27;+kind+sign)].map(p=&gt;p+word)
+      if (!goals.every(prove)) continue
+      const used = new Set(), steps = []
+      function visit(key) {
+        if (used.has(key)) return
+        const node=prove(key)
+        node.req.forEach(visit)
+        steps.push({key:node.key,id:node.id,req:node.req.slice()})
+        used.add(key)
+      }
+      goals.forEach(visit)
+      const record={word,steps}
+      if (!check(record,kind,sign,allowed)) throw Error(&#x27;再検査に失敗&#x27;)
+      proofs.push(record)
+    }
+    const status = proofs.length ? &#x27;proved&#x27; :
+      kind===&#x27;R&#x27; &amp;&amp; sign===&#x27;E&#x27; ? &#x27;impossible&#x27; : &#x27;unresolved&#x27;
+    return {status,examined:pool.length,proofs}
+  }
+  return {solve, check, terms, rules, kinds, parity, ops}
+}
+function explain(engine, proof, kind, sign, allowed=engine.ops) {
+  if (!engine.check(proof,kind,sign,allowed)) throw Error(&#x27;根拠を再確認&#x27;)
+  function term(w) {
+    let t=&#x27;n&#x27;
+    for (const op of w) {
+      const b=t===&#x27;n&#x27;?t:&#x27;(&#x27;+t+&#x27;)&#x27;
+      t={S:t+&#x27;+1&#x27;, D:&#x27;2&#x27;+b, Q:b+&#x27;²&#x27;,F:b+&#x27;!&#x27;,L:&#x27;L(&#x27;+t+&#x27;)&#x27;,P:&#x27;P(&#x27;+t+&#x27;)&#x27;}[op]
+    }
+    return t
+  }
+  const target={R:&#x27;素数&#x27;,C:&#x27;合成数&#x27;,W:&#x27;平方数&#x27;,&#x27;&#x27;:&#x27;整数&#x27;}[kind]
+  const qualifier={E:&#x27;偶数&#x27;,O:&#x27;奇数&#x27;,&#x27;&#x27;:&#x27;&#x27;}[sign]
+  const said=[&#x27;n を 2 以上の任意の整数とする。&#x27;]
+  for(const {key,id} of proof.steps){
+    const w=key.slice(1),v=term(w),t=term(w.slice(0,-1))
+    const line={
+      1:&#x27;&#x27;, 2:t+&#x27; に 1 を足した &#x27;+v+&#x27; は n より大きい。&#x27;,
+      3:t+&#x27; は n 以上で正なので、2 倍した &#x27;+v+&#x27; は n を超える。&#x27;,
+      4:t+&#x27; は n 以上で 2 以上だから、&#x27;+v+&#x27; は n より大きい。&#x27;,
+      5:v+&#x27; は &#x27;+t+&#x27; の正の倍数だから n 以上である。&#x27;,
+      6:v+&#x27; は &#x27;+t+&#x27; の正の倍数だから n 以上である。&#x27;,
+      7:v+&#x27; は &#x27;+t+&#x27; 以上なので n を超える。&#x27;,
+      8:v+&#x27; は &#x27;+t+&#x27; 以上なので n を超える。&#x27;,
+      9:&#x27;&#x27;,
+      10:v+&#x27; の積には 2 から n までのすべての整数が含まれ、各整数で割り切れる。&#x27;,
+      11:v+&#x27; は最小公倍数の定義から 2 から n までの各整数で割り切れる。&#x27;,
+      12:&#x27;公倍数を 2 倍した &#x27;+v+&#x27; も同じ範囲の公倍数になる。&#x27;,
+      13:&#x27;公倍数を二乗した &#x27;+v+&#x27; も同じ範囲の公倍数になる。&#x27;,
+      14:v+&#x27; は 2 から n までのどの整数で割っても 1 余る。&#x27;,
+      15:&#x27;よって &#x27;+t+&#x27; の 2 以上の最小の約数 &#x27;+v+&#x27; は n より大きい。&#x27;,
+      16:v+&#x27; が合成数なら、さらに小さい 2 以上の約数があるので、最小性に反する。したがって素数である。&#x27;,
+      17:v+&#x27; は 2 の倍数である。&#x27;,
+      18:v+&#x27; は特に 2 で割り切れるので偶数である。&#x27;,
+      19:&#x27;偶数に 1 を足した &#x27;+v+&#x27; は奇数である。&#x27;,
+      20:&#x27;奇数に 1 を足した &#x27;+v+&#x27; は偶数である。&#x27;,
+      21:&#x27;偶数の平方 &#x27;+v+&#x27; は偶数である。&#x27;,
+      22:&#x27;奇数の平方 &#x27;+v+&#x27; は奇数である。&#x27;,
+      23:v+&#x27; は 2 で割り切れず奇数である。&#x27;,
+      24:v+&#x27; は 2 を超える素数なので奇数である。&#x27;,
+      25:v+&#x27; は &#x27;+t+&#x27; を二乗した平方数である。&#x27;,
+      26:v+&#x27; は 2 以上の整数の平方だから合成数である。&#x27;,
+      27:v+&#x27; は 2 より大きい偶数なので合成数である。&#x27;,
+      28:v+&#x27; は 2 と &#x27;+t+&#x27; の積で、両因子が 2 以上なので合成数である。&#x27;
+    }[id]
+    if(line)said.push(line)
+  }
+  const result=qualifier ? (kind ? qualifier+&#x27;であり、&#x27;+target+&#x27;でもある&#x27; : qualifier+&#x27;である&#x27;) : target+&#x27;である&#x27;
+  said.push(&#x27;以上より、&#x27;+term(proof.word)+&#x27; は n を超え、&#x27;+result+&#x27;。&#x27;)
+  return said.join(&#x27;&#x27;)
+}
+const engine=makeProver()
+const out=engine.solve(&#x27;R&#x27;,&#x27;&#x27;,&#x27;SDQLP&#x27;)
+for (const proof of out.proofs) {
+  console.log(proof.word,explain(engine,proof,&#x27;R&#x27;,&#x27;&#x27;,&#x27;SDQLP&#x27;))
+}</code></pre>
+<p>戻り値の proofs が証明の一覧、word が操作列、steps が根拠を先に並べた記録である。例えば XFS は「FS に X が成り立つ」の意味である。実装で使う @ は操作が未適用の n、= は同じ式の別の性質を調べる指定である。</p>
+</details>
+<h3>この章を一問で確かめる</h3>
+<p><strong>問い。</strong> 素数を指定し、最小公倍数だけを禁止する。さらに奇数という条件を足すと、どの操作を増やす必要があるか。</p>
+<p><strong>答え。</strong> 操作の追加は不要。残る FSP は 2 以上の n を超える素数を与える。したがって 2 を超える素数は奇数だという規則 24 を一行だけ足せばよい。新しい要求を満たすために、数の作り方を変える場合と、すでにある数の性質をもう一つ証明すれば済む場合がある。</p>
+</section>
+<nav class="end"><a href="#top">↑ この章の冒頭</a><a href="/proof/">← 基礎編に戻る</a><a href="/proof/builder.html">証明生成器を開く →</a></nav>
+</main></div></body></html>

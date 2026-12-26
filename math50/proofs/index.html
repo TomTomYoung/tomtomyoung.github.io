@@ -17,7 +17,7 @@ header{background:#fff;border-top:5px solid var(--teal)}
 .brand,.between,.dock,.navrow,.chaphead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
 .brand b{letter-spacing:.07em}.brand a{text-decoration:none;font-weight:700}
-.brand span{display:flex;gap:24px}
+.brand span{display:flex;gap:4px 20px;flex-wrap:wrap;justify-content:flex-end}.brand span a{white-space:nowrap}.brand b{flex-shrink:0}@media(max-width:660px){.brand{flex-wrap:wrap}.brand span{justify-content:flex-start;font-size:12px}}
 .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;padding:30px 0 32px}
 h1,h2,h3,h4,p{margin:0}
 h1{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;line-height:1.35;letter-spacing:.035em;font-size:clamp(31px,3.1vw,43px);margin:6px 0 11px}
@@ -118,7 +118,7 @@ dialog h3{font-size:15px;color:var(--teal);margin:20px 0 7px}
 @page{size:A4;margin:17mm}
 @media print{.noprint,aside,dialog,header,.navrow,.chaphead a,.stuck,figure input{display:none!important}body{background:white;font-size:11pt}main,.stage,.wrap,.stage.wrap{display:block;width:100%;margin:0}article,.sources{padding:0;margin:0;border:0;box-shadow:none;break-before:page}article:first-child{break-before:auto}article p,.sources p,article .notice{font-size:11pt;line-height:1.75}h2,h3,.chaphead{break-after:avoid}figure,.display,table,a.source{break-inside:avoid}.formula{font-size:14pt}.display{overflow:visible}a,a.in{color:inherit;text-decoration:none}.chaphead .num{color:var(--ink);background:none}a.source{font-size:10pt}.pick button:not([aria-pressed=true]){display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body id="top">
-<header><div class="wrap"><div class="brand"><b>アルちゃんの数学教室</b><span><a href="https://tomtomyoung.github.io/math50/">問題・解答プリント ↗</a><a href="https://tomtomyoung.github.io/">ホーム ↗</a></span></div>
+<header><div class="wrap"><div class="brand"><b>アルちゃんの数学教室</b><span><a href="/proof/">証明をノードで読む</a><a href="https://tomtomyoung.github.io/math50/">問題・解答プリント ↗</a><a href="https://tomtomyoung.github.io/">ホーム ↗</a></span></div>
 <div class="hero"><div><div class="eyeline">数学補足　／　全10巻・50講</div><h1>動画の式を証明する</h1>
 <p>「なぜその式になるのか」を、定義から順に追います。研究原稿の不等式を使うときは、どの１行を仮定したかを明記しました。「目次・検索」に総集編の再生時刻を入れると、その場面の講を探せます。</p>
 <a class="jump primary" href="#l1">第１講から読む　↓</a>　<a class="jump" href="#references">原稿と検証記録</a></div>
