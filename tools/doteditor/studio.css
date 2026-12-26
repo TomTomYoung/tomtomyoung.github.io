@@ -1,0 +1,2976 @@
+:root {
+    color-scheme: dark;
+    --base: #14161b;
+    --panel: #1d2026;
+    --edge: #31353f;
+    --text: #e5e7ec;
+    --muted: #a4aab8;
+    --accent: #ffac54;
+    --button: #292d35;
+    --burn: #392c22;
+    font:
+        13px/1.5 'Segoe UI',
+        'Noto Sans JP',
+        'Noto Sans CJK JP',
+        sans-serif;
+    color: var(--text);
+    background: var(--base);
+}
+* {
+    box-sizing: border-box;
+}
+body,
+h2,
+p {
+    margin: 0;
+}
+body {
+    height: 100dvh;
+    min-height: 650px;
+    display: grid;
+    grid-template-rows: 62px 1fr;
+}
+button,
+input,
+select,
+a {
+    font: inherit;
+    color: inherit;
+    outline-offset: 2px;
+    accent-color: var(--accent);
+}
+:focus-visible {
+    outline: 2px solid var(--accent);
+}
+button,
+a,
+select,
+input[type='range'],
+input[type='color'] {
+    cursor: pointer;
+}
+button,
+a,
+select {
+    transition:
+        background 0.13s,
+        color 0.13s;
+}
+button,
+.row,
+.actions,
+.brand,
+header,
+h2,
+.foot,
+footer,
+.zoom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+button {
+    white-space: nowrap;
+    justify-content: center;
+    height: 32px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: 500;
+}
+button:has(svg:only-child):empty {
+    width: 32px;
+}
+button[data-i]:not(.withText) {
+    width: 32px;
+    padding: 0;
+}
+svg {
+    flex-shrink: 0;
+}
+button:hover:not(:disabled),
+.actions button:not(.primary):hover {
+    background: #383d47;
+}
+button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+button[aria-pressed='true'] {
+    background: var(--burn);
+    color: var(--accent);
+    border-color: #745132;
+}
+button.primary,
+button#play {
+    font-weight: 700;
+    background: var(--accent);
+    color: #25190d;
+}
+button.primary:hover:not(:disabled),
+button#play:hover {
+    background: #ffc37e;
+}
+input:not([type='range'], [type='checkbox']),
+select {
+    background: #14171d;
+    border: 1px solid #393d48;
+    border-radius: 5px;
+    padding: 5px 7px;
+    min-width: 0;
+    height: 31px;
+}
+input[type='number'] {
+    width: 73px;
+    font:
+        13px ui-monospace,
+        monospace;
+    font-variant-numeric: tabular-nums;
+}
+input[type='number']:not(:hover):not(:focus)::-webkit-inner-spin-button {
+    appearance: none;
+}
+input[type='range'] {
+    min-width: 10px;
+    width: 100%;
+    height: 5px;
+    margin: 0;
+}
+input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+}
+input[type='color'] {
+    width: 31px;
+    padding: 3px !important;
+}
+input[type='color']::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+input[type='color']::-webkit-color-swatch {
+    border: none;
+    border-radius: 3px;
+}
+small,
+p,
+.foot,
+a,
+label,
+.row span,
+output {
+    color: var(--muted);
+}
+small {
+    font-weight: 400;
+    font-size: 12px;
+}
+p {
+    font-size: 12px;
+    line-height: 1.65;
+}
+a {
+    text-decoration: none;
+}
+a:hover {
+    color: var(--accent);
+}
+[hidden] {
+    display: none !important;
+}
+header {
+    background: #191c21;
+    border-bottom: 1px solid var(--edge);
+    padding: 0 20px;
+    gap: 14px;
+}
+.brand {
+    font:
+        bold 20px 'Segoe UI',
+        sans-serif;
+    letter-spacing: -0.8px;
+    color: white;
+}
+.brand svg {
+    color: var(--accent);
+}
+.mode {
+    border-left: 1px solid #434750;
+    padding-left: 14px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: #c8ccd5;
+}
+#title {
+    margin: 0 auto;
+    max-width: 230px;
+    width: 20%;
+    text-align: center;
+    background: transparent;
+    border-color: transparent;
+    font-weight: 600;
+    font-size: 15px;
+    text-overflow: ellipsis;
+}
+#title:hover,
+#title:focus {
+    background: var(--base);
+    border-color: var(--edge);
+}
+.actions {
+    gap: 6px;
+}
+.actions button.withText,
+footer button,
+#equal {
+    background: var(--button);
+    border-color: #3d424d;
+}
+.actions button.primary,
+footer button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+main {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: clamp(202px, 17vw, 258px) minmax(0, 1fr) clamp(248px, 20vw, 308px);
+    grid-template-rows: minmax(0, 1fr) 190px;
+    gap: 1px;
+    background: var(--edge);
+}
+main > *,
+aside section {
+    min-width: 0;
+    min-height: 0;
+    background: var(--panel);
+}
+aside {
+    overflow: auto;
+    scrollbar-width: thin;
+}
+aside section {
+    padding: 16px;
+    border-bottom: 1px solid var(--edge);
+}
+h2 {
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    font-weight: 600;
+    min-height: 26px;
+    gap: 9px;
+}
+h2 button {
+    margin-left: auto;
+}
+.left {
+    display: flex;
+    flex-direction: column;
+}
+.layers {
+    flex: 1;
+    min-height: 166px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+}
+.left h2 {
+    padding-left: 4px;
+}
+#layers {
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: thin;
+}
+.layer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    padding: 7px 4px 7px 8px;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+}
+.layer.current {
+    border-color: #ac7546;
+    background: #352a23;
+}
+.layer > button:first-child {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-start;
+    height: 40px;
+    padding: 0;
+    text-align: left;
+}
+.layer span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.layer canvas,
+.examples canvas {
+    background: #111317;
+    border-radius: 4px;
+    width: 36px;
+    height: 36px;
+}
+.layer small,
+.examples small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+}
+.layer:not(.show) canvas {
+    opacity: 0.4;
+}
+.layerbar {
+    justify-content: space-between;
+    gap: 0;
+}
+.examples {
+    padding: 12px;
+    flex-shrink: 0;
+    border-top: 1px solid var(--edge);
+    margin-top: -1px;
+}
+.examples button {
+    height: 64px;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 4px;
+    gap: 12px;
+    width: 100%;
+    margin-top: 5px;
+}
+.examples canvas {
+    width: 54px;
+    height: 54px;
+}
+.foot {
+    justify-content: space-between;
+    padding: 9px 15px;
+    font-size: 12px;
+}
+#help {
+    border: 1px solid #555b66;
+    height: 23px;
+    width: 23px;
+    border-radius: 50%;
+}
+.stage {
+    display: grid;
+    grid-template-rows: 48px minmax(0, 1fr) 58px;
+    background: #121419;
+}
+.tools,
+.transport {
+    padding: 0 14px;
+    background: #191c22;
+    gap: 4px;
+}
+.spacer {
+    flex: 1;
+}
+#bg .checker {
+    width: 15px;
+    height: 15px;
+    border-radius: 2px;
+    background: repeating-conic-gradient(#979ca7 0 25%, #484f59 0 50%) 0/8px 8px;
+}
+#size {
+    font: 12px monospace;
+    background: #242830;
+    color: #c6cbd4;
+}
+#stage {
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(#272a33 0.8px, transparent 1px) 0 0/16px 16px;
+    isolation: isolate;
+}
+#art {
+    position: absolute;
+    box-shadow:
+        0 0 0 1px #414650,
+        0 8px 26px #0004;
+    background: #08090b;
+}
+#art.check {
+    background: repeating-conic-gradient(#232730 0 25%, #1b1e25 0 50%) 0/22px 22px;
+}
+#art.light {
+    background: #ebedf1;
+}
+canvas {
+    image-rendering: pixelated;
+    display: block;
+    flex-shrink: 0;
+}
+#view {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: move;
+}
+#modeHint,
+.zoom {
+    position: absolute;
+    bottom: 12px;
+    background: #1c1f25ed;
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    gap: 0;
+}
+#modeHint {
+    padding: 6px;
+    color: var(--accent);
+    left: 12px;
+}
+.zoom {
+    right: 13px;
+}
+.zoom button {
+    height: 28px;
+    padding: 0 4px;
+    font: 12px monospace;
+}
+.zoom svg {
+    width: 14px;
+}
+.transport,
+.toggles {
+    gap: 8px;
+}
+#play {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+}
+#clock {
+    font:
+        12px ui-monospace,
+        monospace;
+    color: #d4d8df;
+    white-space: nowrap;
+}
+.toggles {
+    margin-left: auto;
+}
+#speed {
+    width: 73px;
+}
+.right section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+}
+#key {
+    font-size: 12px;
+    gap: 5px;
+    background: #30333a;
+    color: var(--accent);
+}
+#key[aria-pressed='true'] {
+    background: var(--burn);
+}
+.right .row,
+dialog .row {
+    justify-content: space-between;
+}
+.pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+.pair label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.pair label input {
+    width: 0;
+    flex: 1;
+}
+.slider {
+    display: grid;
+    grid-template-columns: 54px 1fr 38px;
+    gap: 6px;
+    align-items: center;
+    min-height: 23px;
+}
+output {
+    text-align: right;
+    font: 12px monospace;
+    color: #dee1e9;
+}
+#blend {
+    width: 57%;
+}
+.timeline {
+    grid-column: 1/-1;
+    padding: 10px 17px;
+    display: grid;
+    grid-template-rows: 35px 17px 1fr;
+    gap: 4px;
+    background: #191c21;
+}
+.timelineBar {
+    gap: 18px;
+}
+.timelineBar label {
+    white-space: nowrap;
+    font-size: 12px;
+}
+.timelineBar input[type='number'] {
+    width: 63px;
+    margin-left: 4px;
+}
+.edit {
+    padding-left: 14px;
+    border-left: 1px solid #3b404c;
+    gap: 3px;
+}
+#seek {
+    align-self: center;
+}
+#frames {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 1px 0 4px;
+}
+#frames button {
+    position: relative;
+    min-width: 64px;
+    max-width: 98px;
+    flex: 1;
+    height: 100%;
+    max-height: 112px;
+    background: #23262e;
+    border: 1px solid #363b45;
+    flex-direction: column;
+    padding: 4px;
+    gap: 1px;
+    font: 11px monospace;
+    color: #abb0be;
+}
+#frames button:hover,
+#frames button.over {
+    border-color: #d2d6dd;
+}
+#frames .current {
+    background: var(--burn);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+#frames canvas {
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    flex: 1;
+    object-fit: contain;
+    pointer-events: none;
+}
+#frames span {
+    align-self: stretch;
+    text-align: left;
+    padding-left: 3px;
+}
+#frames b {
+    float: right;
+    color: var(--accent);
+}
+dialog {
+    background: #21242b;
+    color: var(--text);
+    width: min(460px, 95vw);
+    max-height: 91dvh;
+    overflow: auto;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #434753;
+    box-shadow: 0 24px 80px #0009;
+}
+dialog::backdrop {
+    background: #07080bc7;
+}
+dialog h2 {
+    font-size: 17px;
+}
+dialog > * + *,
+#source > * + *,
+#gridOptions > * + * {
+    margin-top: 13px;
+}
+dialog p {
+    font-size: 13px;
+}
+footer {
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+#drop {
+    display: grid;
+    text-align: center;
+    gap: 4px;
+    border: 1px dashed #676c7c;
+    border-radius: 7px;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 12px;
+}
+#drop b {
+    color: var(--accent);
+    font-size: 14px;
+}
+#sheetView {
+    background: #111317;
+    display: grid;
+    place-items: center;
+}
+#sheet {
+    max-width: 100%;
+    max-height: 18vh;
+    object-fit: contain;
+}
+#fileName {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+#download h2 {
+    display: block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+#formatInfo {
+    min-height: 3.3em;
+}
+.exportOptions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: 42px;
+    align-items: center;
+}
+#exportSpec {
+    grid-area: 1/1;
+    font-variant-numeric: tabular-nums;
+}
+#columnsRow {
+    grid-area: 1/2;
+}
+#columns {
+    width: 62px;
+}
+@media (max-width: 460px) {
+    #formatInfo {
+        min-height: 4.95em;
+    }
+    .exportOptions {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+        grid-template-rows: 40px 32px;
+    }
+    #columnsRow {
+        grid-area: 2/1;
+    }
+}
+#format {
+    width: 100%;
+    height: 38px;
+}
+#status {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #303845;
+    border: 1px solid #555e6b;
+    padding: 8px 17px;
+    border-radius: 6px;
+    box-shadow: 0 3px 18px #0008;
+    pointer-events: none;
+    z-index: 100;
+}
+.error {
+    color: #ffac9c;
+}
+.error:empty {
+    display: none;
+}
+@media (max-height: 810px) {
+    .right section {
+        gap: 8px;
+        padding: 10px 13px;
+    }
+    .examples button {
+        height: 51px;
+    }
+    .examples canvas {
+        width: 43px;
+        height: 43px;
+    }
+    .examples {
+        padding: 8px;
+    }
+    .foot {
+        padding-block: 6px;
+    }
+    main {
+        grid-template-rows: minmax(0, 1fr) 173px;
+    }
+}
+@media (max-width: 1120px) {
+    .mode {
+        display: none;
+    }
+    .tools,
+    .transport {
+        gap: 2px;
+        padding: 0 6px;
+    }
+    .transport .row {
+        gap: 2px;
+    }
+    .timelineBar {
+        gap: 6px;
+    }
+    #clock {
+        font-size: 11px;
+    }
+    .tools button {
+        padding: 0 5px;
+    }
+    .right section {
+        padding-inline: 12px;
+    }
+}
+@media (max-width: 925px) {
+    body {
+        height: auto;
+        display: block;
+    }
+    header {
+        padding: 8px;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+    .actions {
+        margin-left: auto;
+    }
+    .brand {
+        font-size: 17px;
+    }
+    main {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: max(400px, 59vh) auto auto;
+    }
+    .stage,
+    .timeline {
+        grid-column: 1/-1;
+    }
+    .stage {
+        grid-row: 1;
+    }
+    .timeline {
+        grid-row: 2;
+        grid-template-rows: auto 17px 108px;
+        padding: 8px;
+    }
+    .left,
+    .right {
+        grid-row: 3;
+    }
+    .left {
+        min-width: 0;
+    }
+    .layers {
+        max-height: 260px;
+    }
+    .timelineBar {
+        flex-wrap: wrap;
+    }
+    .timelineBar h2 {
+        font-size: 13px;
+    }
+}
+@media (max-width: 590px) {
+    header .actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 1px;
+    }
+    #title {
+        flex: 1;
+    }
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: max(350px, 51vh) auto auto auto;
+    }
+    .right {
+        grid-row: 4;
+    }
+    .left {
+        grid-row: 3;
+        display: grid;
+        grid-template-columns: 55% 45%;
+    }
+    .examples button {
+        gap: 4px;
+        font-size: 12px;
+    }
+    .examples small {
+        font-size: 9px;
+    }
+    .layerbar button {
+        padding: 0 3px;
+    }
+    .foot {
+        grid-column: 1/-1;
+    }
+    .stage {
+        grid-template-rows: 40px 1fr 48px;
+    }
+    .transport button,
+    .tools button {
+        font-size: 11px;
+        padding: 2px;
+    }
+    .transport #speed {
+        width: 52px;
+        padding: 0;
+        font-size: 11px;
+    }
+    .transport button[data-i]:not(.withText),
+    .tools button[data-i]:not(.withText) {
+        width: 26px;
+    }
+    #size {
+        font-size: 10px;
+    }
+    .timelineBar .spacer {
+        display: none;
+    }
+    .timelineBar {
+        justify-content: space-between;
+    }
+    .timelineBar input[type='number'] {
+        width: 51px;
+    }
+    .edit {
+        padding-left: 3px;
+        gap: 1px;
+    }
+    .edit button {
+        padding: 0 3px;
+    }
+    .tools button svg {
+        width: 14px;
+    }
+    #clock {
+        font-size: 10px;
+    }
+}
+@media (max-width: 1050px) and (min-width: 926px), (max-width: 420px) {
+    #home {
+        display: none;
+    }
+    .transport {
+        padding-inline: 3px;
+    }
+}
+@media (max-width: 380px) {
+    .transport #clock {
+        font-size: 9px;
+    }
+    .transport #onion svg,
+    .tools button.withText svg,
+    .actions button.withText svg {
+        display: none;
+    }
+    .timelineBar .edit button:not(.withText) {
+        width: 24px;
+    }
+    .actions button.withText {
+        padding: 0 7px;
+    }
+}
+#showSpells {
+    height: 35px;
+    padding: 0 10px;
+    color: var(--accent);
+    background: #342a21;
+    border: 1px solid #62462d;
+    font-size: 12px;
+    justify-content: space-between;
+}
+#showSpells strong {
+    font: 600 12px monospace;
+}
+#gallery,
+#ngSamplesDialog {
+    width: min(940px, 96vw);
+    max-width: none;
+    max-height: 96dvh;
+    padding: 0;
+    background: #15171d;
+    border-color: #393d46;
+    scrollbar-width: thin;
+}
+.galleryBar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    background: #1e2127;
+    border-bottom: 1px solid var(--edge);
+}
+.galleryBar span {
+    font-size: 12px;
+    color: #b6bcc6;
+}
+.galleryBar button {
+    background: #313641;
+    font-size: 12px;
+}
+#spellCards,
+#ngCards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 10px;
+}
+#spellCards button,
+#ngCards button {
+    height: clamp(118px, calc((95dvh - 106px) / 4), 222px);
+    flex-direction: column;
+    background: #0b0e15;
+    border: 1px solid #2a303b;
+    border-radius: 7px;
+    padding: 4px 4px 5px;
+    gap: 0;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+}
+#spellCards button:hover,
+#spellCards button:focus-visible,
+#ngCards button:hover,
+#ngCards button:focus-visible {
+    border-color: var(--accent);
+    background: #121825;
+    color: var(--accent);
+}
+#spellCards canvas,
+#ngCards canvas {
+    flex: 1;
+    min-height: 0;
+    height: 0;
+    width: 100%;
+    object-fit: contain;
+}
+@media (max-width: 640px) {
+    .galleryBar {
+        gap: 6px;
+        padding: 8px;
+    }
+    .galleryBar span {
+        display: none;
+    }
+    .galleryBar h2 {
+        font-size: 14px;
+    }
+    #spellCards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #spellCards button {
+        height: 156px;
+    }
+    #showSpells {
+        padding: 0 4px;
+        gap: 3px;
+        font-size: 11px;
+    }
+}
+
+#showSketch,
+#gallerySketch {
+    color: var(--accent);
+    background: #352a20;
+    border: 1px solid #714c2d;
+}
+#sketch {
+    margin: auto;
+    width: min(1230px, 97vw);
+    height: min(845px, 96dvh);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 1px solid #464b55;
+    background: #171a20;
+    box-shadow: 0 24px 80px #000b;
+    color: var(--text);
+}
+#sketch[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+}
+#sketch::backdrop {
+    background: #080b10d9;
+}
+#sketch > * {
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+}
+.skTop,
+.skBottom,
+.skTransport,
+.skBar,
+.skDims,
+#sketch label,
+#skFields label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.skTop,
+.skBottom {
+    flex-shrink: 0;
+    grid-column: 1/-1;
+    background: #21252d;
+    padding: 12px 17px;
+    gap: 10px;
+}
+.skTop {
+    border-bottom: 1px solid var(--edge);
+}
+.skTop h2 {
+    margin-right: 12px;
+}
+.skTop h2 svg {
+    color: var(--accent);
+}
+#skExamples {
+    width: min(28vw, 215px);
+    font-weight: 600;
+}
+#sketch .skTop button:not(#skClose),
+#sketch #skRun,
+#skShuffle {
+    background: #30353f;
+    border-color: #404650;
+}
+#sketch .skTop button:hover,
+#skShuffle:hover,
+#sketch #skRun:hover {
+    background: #434a58;
+}
+#skClose {
+    margin-left: 6px;
+}
+.skSource,
+.skOutput {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.skSource {
+    border-right: 1px solid var(--edge);
+}
+.skOutput {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.skBar {
+    padding: 8px 15px;
+    background: #1b1f26;
+    border-bottom: 1px solid var(--edge);
+}
+.skBar h3,
+#skGuide h3 {
+    font-size: 13px;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+.skBar label,
+.skDims label {
+    white-space: nowrap;
+    font-size: 12px;
+}
+#sketch input[type='checkbox'] {
+    margin: 0;
+    width: 14px;
+    height: 14px;
+}
+#sketch button:not(.primary) {
+    font-size: 12px;
+}
+#sketch .skBar button {
+    height: 29px;
+}
+#sketch .skBar button[aria-pressed] {
+    color: var(--muted);
+    background: none;
+    border: 0;
+    position: relative;
+}
+#sketch .skBar button[aria-pressed='true'] {
+    color: var(--accent);
+    font-weight: bold;
+}
+#sketch .skBar button[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+}
+#skRun svg {
+    color: var(--accent);
+    width: 13px;
+}
+:is(#skEditor, #ngEditor) {
+    position: relative;
+    overflow: hidden;
+    background: #11151b;
+}
+:is(#skEditor, #ngEditor) pre,
+:is(#skCode, #ngCode) {
+    position: absolute;
+    border: 0;
+    margin: 0;
+    padding: 14px;
+    height: 100%;
+    font:
+        14px/1.65 Consolas,
+        'SFMono-Regular',
+        'Noto Sans Mono CJK JP',
+        monospace;
+    white-space: pre;
+    font-variant-ligatures: none;
+    tab-size: 2;
+    overflow: hidden;
+    color: #e4e7ef;
+}
+:is(#skLines, #ngLines) {
+    background: #161a21;
+    color: #748094 !important;
+    width: 48px;
+    text-align: right;
+    padding-inline: 2px 10px !important;
+    user-select: none;
+}
+:is(#skHighlight, #ngHighlight),
+:is(#skCode, #ngCode) {
+    left: 48px;
+    top: 0;
+    width: calc(100% - 48px);
+    scrollbar-width: thin;
+}
+:is(#skCode, #ngCode) {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    caret-color: #fff;
+    resize: none;
+    background: transparent;
+    overflow: auto;
+    outline: 0;
+    border-radius: 0;
+}
+:is(#skCode, #ngCode)::selection {
+    background: #558ced55;
+}
+:is(#skEditor, #ngEditor):focus-within {
+    box-shadow: inset 0 0 0 1px #71819a;
+}
+:is(#skHighlight, #ngHighlight) .comment {
+    color: #8393a3;
+}
+:is(#skHighlight, #ngHighlight) .number {
+    color: #ffbd78;
+}
+:is(#skHighlight, #ngHighlight) .type {
+    color: #cb9cff;
+}
+:is(#skHighlight, #ngHighlight) .call {
+    color: #71d8ff;
+}
+:is(#skHighlight, #ngHighlight) .string {
+    color: #9bdfa4;
+}
+#skGuide {
+    padding: 4px 20px 18px;
+    overflow: auto;
+    scrollbar-width: thin;
+}
+#skGuide h3 {
+    margin: 16px 0 8px;
+    color: var(--accent);
+}
+#skGuide p {
+    line-height: 1.85;
+    color: #bcc3cf;
+    margin: 8px 0;
+}
+#skGuide code,
+#skGuide pre {
+    color: #c0e7f7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+#skGuide pre {
+    background: #10141a;
+    padding: 12px;
+    border-radius: 6px;
+}
+#skMessage {
+    font-size: 12px;
+    color: #b5c0d0;
+    padding: 8px 14px;
+    border-top: 1px solid var(--edge);
+    max-height: 70px;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+#skMessage[data-state='error'] {
+    color: #ffad93;
+    background: #371e20;
+}
+#skMessage[data-state='ok']::before {
+    content: '';
+    display: inline-block;
+    background: #64d8a0;
+    border-radius: 50%;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+}
+#skStage {
+    display: grid;
+    place-items: center;
+    background: #090c13;
+    min-height: 0;
+    min-width: 0;
+    grid-template: 100% / 100%;
+    overflow: hidden;
+    padding: 12px;
+}
+#skStage.check {
+    background: repeating-conic-gradient(#343943 0 25%, #282d36 0 50%) 0/22px 22px;
+}
+#skStage.light {
+    background: #f2f3f4;
+}
+#skView {
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+.skTransport {
+    background: #191c22;
+    gap: 4px;
+    padding: 8px 14px;
+    border-block: 1px solid var(--edge);
+}
+#skPlay {
+    border-radius: 50%;
+    background: var(--accent);
+    color: #221400;
+    flex-shrink: 0;
+}
+#skSeek {
+    margin: 0 8px;
+    flex: 1;
+}
+#skFrame,
+#skTime {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+#skFrame {
+    min-width: 55px;
+    text-align: right;
+}
+#skTime {
+    margin-left: 6px;
+}
+#skBg .checker {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    background: repeating-conic-gradient(#979ca7 0 25%, #484f59 0 50%) 0/8px 8px;
+}
+#skMessage[data-state='error'] {
+    cursor: pointer;
+}
+.skParams {
+    max-height: min(245px, 32vh);
+    overflow: auto;
+    scrollbar-width: thin;
+    background: #1b1f26;
+}
+.skParams .skBar {
+    border: 0;
+    padding-bottom: 2px;
+}
+#skSeed {
+    height: 27px;
+    width: 102px;
+}
+#skFields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 22px;
+    padding: 10px 16px 15px;
+}
+#skFields label {
+    font-size: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    justify-content: space-between;
+    color: #c4cad3;
+}
+#skFields label span {
+    min-width: 0;
+    flex-shrink: 0;
+    max-width: 43%;
+}
+#skFields input[type='range'] {
+    flex: 1;
+    min-width: 30px;
+}
+#skFields input[type='color'] {
+    flex: 1;
+    height: 27px;
+    max-width: 102px;
+}
+#skFields input[type='number'] {
+    width: 52px;
+    height: 27px;
+    text-align: center;
+}
+.skBottom {
+    border-top: 1px solid #363c46;
+    flex-wrap: wrap;
+}
+#sketch .skDims {
+    gap: 14px;
+}
+#sketch .skDims input {
+    width: 58px;
+}
+#skApply {
+    height: 36px;
+    padding-inline: 17px;
+}
+@media (max-width: 1000px) {
+    #sketch .skDims {
+        gap: 6px;
+    }
+    .skBottom {
+        padding: 10px;
+        gap: 6px;
+    }
+    :is(#skEditor, #ngEditor) pre,
+    :is(#skCode, #ngCode) {
+        font-size: 13px;
+    }
+    #skFields {
+        gap: 9px 12px;
+    }
+    #skFields label:has(input[type='range']) {
+        grid-column: 1/-1;
+    }
+    #skFields label span {
+        max-width: 50%;
+    }
+}
+@media (max-width: 800px) {
+    #sketch[open] {
+        display: flex;
+        flex-direction: column;
+        height: 98dvh;
+        width: 98vw;
+        overflow: auto;
+        scrollbar-width: thin;
+    }
+    .skTop {
+        flex-wrap: wrap;
+        padding: 8px;
+        gap: 4px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+    #sketch .skTop h2 {
+        font-size: 13px;
+        margin: 0;
+        gap: 4px;
+    }
+    #sketch .skTop h2 svg {
+        width: 17px;
+    }
+    #sketch .skTop button {
+        padding: 0 5px;
+    }
+    #sketch .skTop button.withText svg {
+        display: none;
+    }
+    #skClose {
+        margin-left: 0;
+    }
+    .skOutput {
+        order: 1;
+        flex: none;
+        grid-template-rows: auto 31dvh auto auto;
+    }
+    .skBar {
+        padding: 5px 10px;
+    }
+    #sketch .skBar button[aria-pressed='true']::after {
+        bottom: -6px;
+    }
+    .skTransport {
+        padding: 5px 10px;
+    }
+    .skSource {
+        order: 2;
+        flex: 1 0 340px;
+        border-top: 1px solid var(--edge);
+    }
+    .skBottom {
+        order: 3;
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        justify-content: flex-end;
+    }
+    .skDims {
+        flex: 1;
+        justify-content: space-between;
+    }
+    #sketch .skDims label {
+        gap: 4px;
+        font-size: 11px;
+    }
+    #sketch .skDims input {
+        width: 48px;
+        font-size: 12px;
+        padding-inline: 4px;
+    }
+    #skFields {
+        padding: 7px 10px;
+    }
+    :is(#skLines, #ngLines) {
+        width: 32px;
+    }
+    :is(#skHighlight, #ngHighlight),
+    :is(#skCode, #ngCode) {
+        left: 32px;
+        width: calc(100% - 32px);
+        padding: 7px;
+    }
+}
+@media (max-width: 525px) {
+    #sketch .skTop #skReset {
+        order: 3;
+    }
+    #sketch .skTop .spacer {
+        display: none;
+    }
+    #sketch .skTop #skExamples {
+        width: auto;
+        flex: 1;
+    }
+    #sketch .skTop #skClose {
+        order: 4;
+    }
+    #sketch .skTop h2 {
+        display: none;
+    }
+    #sketch .skBottom .spacer {
+        display: none;
+    }
+    .skBottom {
+        padding: 6px;
+    }
+    #sketch .skDims {
+        flex-basis: 100%;
+    }
+    #sketch .skBottom button,
+    #sketch .skBottom select {
+        height: 31px;
+        font-size: 12px;
+    }
+    #skFields label {
+        gap: 4px;
+    }
+    .actions #showSketch {
+        padding-inline: 5px;
+        gap: 3px;
+    }
+    .actions #showSketch svg {
+        display: none;
+    }
+    .actions #showSketch {
+        padding-inline: 3px;
+    }
+    .skTop {
+        flex-wrap: nowrap;
+    }
+    #sketch .skTop #skExamples {
+        max-width: 50%;
+    }
+}
+@media (max-width: 375px) {
+    #sketch .skTop #skReset {
+        display: none;
+    }
+    #sketch .skDims {
+        gap: 2px;
+    }
+    #sketch .skDims input {
+        width: 43px;
+    }
+    .actions button.withText {
+        padding-inline: 4px;
+    }
+    header .actions button {
+        font-size: 11px;
+    }
+    header .actions button[data-i]:not(.withText) {
+        width: 26px;
+    }
+}
+
+#showEffects,
+#showNodes,
+#skNodes,
+#ngAdd,
+#ngSamples,
+.ngEdit {
+    color: var(--accent);
+    border: 1px solid #745132;
+    background: #382d23;
+}
+#nodes,
+#ngScript {
+    margin: auto;
+    width: min(1560px, 98vw);
+    height: min(1010px, 97dvh);
+    max-height: none;
+    max-width: none;
+    padding: 0;
+    overflow: hidden;
+    background: #171a21;
+    border-color: #404653;
+}
+#nodes[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(296px, 25vw, 390px);
+    grid-template-rows: auto minmax(0, 1fr) 36px auto;
+}
+#nodes > *,
+#ngScript > * {
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+}
+#nodes button,
+#ngScript button {
+    font-size: 12px;
+}
+.ngBar,
+.ngTools,
+.ngSub,
+.ngFoot,
+.ngDims,
+.ngFoot label,
+#ngLegend,
+.ngCell,
+.ngHead,
+.ngField,
+.ngTitle,
+.ngColors {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.ngBar,
+.ngFoot {
+    grid-column: 1/-1;
+    padding: 12px 16px;
+    gap: 10px;
+    background: #20242c;
+}
+.ngBar {
+    border-bottom: 1px solid var(--edge);
+}
+.ngBar h2 {
+    font-size: 16px;
+    margin-right: 12px;
+}
+.ngBar h2 svg {
+    color: var(--accent);
+}
+#ngExamples {
+    width: clamp(146px, 16vw, 230px);
+    font-weight: 600;
+}
+.ngBar button:is(#ngOpen, #ngSave),
+.ngTools button:not(#ngAdd):hover,
+.ngSub button:not(#ngPlay) {
+    background: #2b303b;
+    border-color: #3b424d;
+}
+.ngBar button:not(#ngClose):hover,
+.ngTools button:hover {
+    filter: brightness(1.2);
+}
+.ngTools {
+    gap: 4px;
+    border-bottom: 1px solid var(--edge);
+    padding: 9px 13px;
+}
+.ngTools button {
+    height: 29px;
+    padding-inline: 8px;
+}
+#ngFit {
+    font-size: 12px;
+    color: #c8cfdd;
+    padding-inline: 5px;
+}
+.ngDesk {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+}
+#ngBoard {
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    background-color: #101319;
+    background-image: radial-gradient(circle, #303644 1px, transparent 1.1px);
+    outline: 0;
+    user-select: none;
+}
+#ngBoard:active {
+    cursor: grabbing;
+}
+#ngScene,
+#ngBlocks,
+#ngLinks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    overflow: visible;
+    transform-origin: 0 0;
+}
+#ngLinks {
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+    overflow: visible;
+}
+#ngLinks path {
+    fill: none;
+    stroke-width: 2.7;
+    stroke-linecap: round;
+}
+#ngLegend {
+    background: #101319;
+    padding: 10px 15px 13px;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+#ngLegend span,
+.ngHint {
+    font-size: 11px;
+    color: #a9b5c8;
+}
+#ngLegend span::before,
+.ngHint::before {
+    display: inline-block;
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--dot);
+    border-radius: 50%;
+    margin-right: 5px;
+}
+#ngStatus {
+    grid-column: 1/-1;
+    padding: 8px 14px;
+    background: #1b1f26;
+    border-top: 1px solid var(--edge);
+    font-size: 12px;
+    color: #b8c5d8;
+
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+#ngStatus.error {
+    background: #3b2223;
+    color: #ffb8a2;
+}
+#ngStatus.ok:before {
+    content: '';
+    display: inline-block;
+    background: #6cdead;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+.ngBlock {
+    position: absolute;
+    width: 190px;
+    padding-bottom: 10px;
+    background: #232831;
+    border-radius: 10px;
+    box-shadow:
+        0 5px 19px #0006,
+        0 0 0 1px #404754;
+    cursor: default;
+}
+.ngBlock.active {
+    box-shadow:
+        0 0 0 2px var(--accent),
+        0 6px 22px #0006;
+    z-index: 1;
+}
+.ngHead {
+    border-radius: 10px 10px 0 0;
+    height: 35px;
+    font-weight: 650;
+    background: var(--head);
+    padding: 0 12px;
+    cursor: grab;
+    white-space: nowrap;
+    touch-action: none;
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+.ngHead small {
+    margin-left: auto;
+    font-size: 11px;
+    color: #ffffffb5;
+}
+.ngCell {
+    position: relative;
+    height: 30px;
+    padding: 0 15px;
+    color: #dee3ed;
+    gap: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.ngCell.output {
+    justify-content: flex-end;
+}
+.ngCell .ngName,
+.ngField .ngName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ngCell .ngName {
+    flex: 0 1 auto;
+}
+.ngCell.output + .ngCell.input {
+    margin-top: 5px;
+}
+#nodes .ngPort {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    z-index: 1;
+    left: -13px;
+    top: 2px;
+    touch-action: none;
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
+    cursor: crosshair;
+}
+#nodes .output .ngPort {
+    left: auto;
+    right: -13px;
+}
+.ngPort::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--dot);
+    border: 2px solid #191e26;
+    transition: box-shadow 0.12s;
+}
+#nodes .ngPort:hover::before,
+#nodes .ngPort.wait::before {
+    box-shadow: 0 0 0 2px white;
+}
+#ngBoard.linking .ngPort:not(.match, .wait) {
+    opacity: 0.38;
+}
+#nodes button.ngCut {
+    margin-left: auto;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    padding: 0 5px;
+    color: #abb8ca;
+    background: #313744;
+    font-size: 14px;
+}
+#nodes button.ngCut:hover {
+    background: #a14d36;
+    color: white;
+}
+#nodes .ngControl {
+    display: flex;
+    margin-left: auto;
+    flex: 1;
+    min-width: 0;
+    max-width: 88px;
+    gap: 2px;
+    justify-content: flex-end;
+}
+#nodes .ngControl :is(input, select) {
+    height: 24px;
+    font-size: 12px;
+    min-width: 0;
+    width: 100%;
+    padding: 1px 5px;
+    border-radius: 4px;
+    text-align: center;
+}
+#nodes .ngControl input[type='checkbox'] {
+    width: 16px;
+    margin: 0;
+}
+#nodes .ngControl input[type='color'] {
+    padding: 2px !important;
+}
+#nodes .ngEdit {
+    margin: 7px 12px 0;
+    width: calc(100% - 24px);
+    height: 29px;
+    font-size: 12px;
+}
+#ngMenu {
+    position: absolute;
+    z-index: 4;
+    left: 12px;
+    top: 49px;
+    width: min(450px, 95%);
+    max-height: calc(100% - 60px);
+    background: #232832;
+    border: 1px solid #414858;
+    padding: 10px;
+    border-radius: 9px;
+    overflow: auto;
+    box-shadow: 0 10px 30px #0009;
+    scrollbar-width: thin;
+}
+#ngSearch {
+    width: 100%;
+    margin-bottom: 9px;
+}
+#ngItems {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+}
+#ngItems button {
+    justify-content: flex-start;
+    text-align: left;
+    padding: 5px;
+    background: #191d25;
+    gap: 6px;
+    overflow: hidden;
+}
+#ngItems button:before {
+    content: '';
+    display: block;
+    border-radius: 2px;
+    height: 16px;
+    width: 4px;
+    background: var(--head);
+    flex-shrink: 0;
+}
+#ngItems button:hover {
+    background: #343b48;
+}
+.ngRight {
+    display: grid;
+    grid-template-rows: auto minmax(120px, 1.15fr) auto minmax(120px, 1fr);
+    border-left: 1px solid var(--edge);
+    background: #1c2028;
+    overflow: auto;
+}
+.ngSub {
+    min-height: 47px;
+    padding: 8px 13px;
+    border-bottom: 1px solid var(--edge);
+}
+.ngSub h3,
+.ngTitle,
+#ngScript h3 {
+    font-size: 13px;
+    color: #e8edf7;
+    margin: 0;
+    font-weight: 600;
+}
+.ngSub output {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.ngSub button {
+    height: 28px;
+    padding-inline: 7px;
+}
+#ngStage {
+    background: #090c12;
+    min-height: 0;
+    display: grid;
+    grid-template: 100% / 100%;
+    padding: 9px;
+    overflow: hidden;
+}
+#ngStage.check {
+    background: repeating-conic-gradient(#333945 0 25%, #262d38 0 50%) 0/22px 22px;
+}
+#ngStage.light {
+    background: #f2f2f2;
+}
+#ngView {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+#ngPlay {
+    background: var(--accent);
+    color: #1a0e06;
+    border-radius: 50%;
+    height: 32px;
+    flex-shrink: 0;
+}
+#ngFrame {
+    min-width: 60px;
+    text-align: right;
+}
+#ngInspector {
+    overflow: auto;
+    scrollbar-width: thin;
+    padding: 14px;
+}
+.ngTitle {
+    font-size: 14px;
+    margin: 0 0 12px;
+    border-left: 4px solid var(--head);
+    padding-left: 9px;
+}
+#ngInspector .ngEdit {
+    margin: 12px 0;
+    width: 100%;
+}
+.ngField {
+    font-size: 12px;
+    color: #d2d9e5;
+    gap: 10px;
+    min-height: 36px;
+}
+.ngField .ngName {
+    max-width: 42%;
+}
+.ngField .ngHint {
+    margin-left: auto;
+    white-space: nowrap;
+    max-width: 60%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+#ngInspector .ngField .ngControl {
+    max-width: 128px;
+}
+#ngInspector p {
+    font-size: 12px;
+    margin: 6px 0;
+}
+.ngFoot {
+    border-top: 1px solid var(--edge);
+}
+.ngDims {
+    gap: 14px;
+}
+.ngFoot label {
+    white-space: nowrap;
+    font-size: 12px;
+    gap: 5px;
+}
+#nodes .ngDims input {
+    width: 56px;
+}
+#nodes #ngSeed {
+    width: 83px;
+}
+#nodes #ngApply {
+    background: #303743;
+    border-color: #4c5567;
+}
+#nodes #ngApply:hover:enabled {
+    background: #414857;
+}
+#nodes #ngExport,
+#nodes #ngApply {
+    font-size: 13px;
+    height: 35px;
+    padding-inline: 12px;
+}
+#ngScript {
+    width: min(1050px, 96vw);
+    height: min(760px, 94dvh);
+}
+#ngScript[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 305px;
+    grid-template-rows: auto 1fr auto;
+}
+#ngScript .ngBar {
+    flex-wrap: wrap;
+}
+#ngScript article {
+    overflow: auto;
+    padding: 14px;
+    scrollbar-width: thin;
+}
+#ngScript article p {
+    font-size: 12px;
+    margin: 6px 0;
+}
+#ngSnippets button {
+    padding: 2px 6px;
+    color: #9ddff2;
+    font: 12px monospace;
+    width: 100%;
+    justify-content: flex-start;
+    height: 24px;
+}
+#ngScript footer {
+    grid-column: 1/-1;
+    padding: 11px 14px;
+    border-top: 1px solid var(--edge);
+}
+#ngScriptError {
+    margin-right: auto;
+    max-height: 65px;
+    overflow: auto;
+}
+#ngScript footer p {
+    font-size: 12px;
+}
+/* Library. Only the cards scroll, leaving the categories in place. */
+#ngSamplesDialog::backdrop {
+    background: #090b10ed;
+    backdrop-filter: blur(7px);
+}
+#ngSamplesDialog {
+    width: min(1160px, 96vw);
+    height: min(690px, 94dvh);
+    overflow: hidden;
+    background: #171a21;
+}
+#ngSamplesDialog[open] {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+}
+#ngSamplesDialog .galleryBar {
+    gap: 12px;
+    padding: 14px 20px 6px;
+    border: 0;
+    background: transparent;
+}
+#ngSamplesHeading {
+    font-size: 19px;
+}
+.pictureTabs {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #0d1016;
+}
+#ngSamplesDialog .pictureTabs button {
+    background: transparent;
+    color: #bdc8dc;
+}
+#ngSamplesDialog .pictureTabs button[aria-pressed='true'] {
+    color: var(--accent);
+    border-color: #86613b;
+    background: #392d23;
+}
+#ngSamplesDialog .pictureTabs button:hover {
+    color: white;
+}
+#ngSamplesDialog #pictureOriginal {
+    border: 1px solid #596276;
+    color: #e8edf8;
+}
+#ngSamplesDialog #pictureOriginal[aria-pressed='true'] {
+    color: #21170d;
+    border-color: transparent;
+}
+@media (max-width: 1080px) {
+    #galleryHint {
+        display: none;
+    }
+}
+@media (max-width: 870px) {
+    #ngSamplesHeading {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    #ngSamplesDialog .pictureTabs button {
+        padding-inline: 7px;
+    }
+}
+@media (max-width: 375px) {
+    #ngSamplesDialog .pictureTabs button {
+        padding-inline: 4px;
+        font-size: 11px;
+    }
+    #ngSamplesDialog .galleryBar #ngFreeze {
+        width: 61px;
+        padding-inline: 3px;
+        font-size: 11px;
+    }
+    #ngSamplesDialog .galleryBar {
+        gap: 3px;
+    }
+}
+#ngSamplesDialog #ngFreeze {
+    width: 82px;
+}
+#ngGroups {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    margin: 8px 18px 2px;
+    padding: 4px;
+    border-radius: 9px;
+    background: #0d1016;
+}
+#ngGroups button {
+    color: #bcc4d1;
+    background: transparent;
+    height: 34px;
+    font-size: 13px;
+    padding: 0;
+}
+#ngGroups button[aria-pressed='true'] {
+    color: #21170d;
+    background: var(--accent);
+    font-weight: 700;
+}
+#ngGroups button[aria-pressed='false']:hover {
+    color: white;
+    background: #303645;
+}
+#ngCards {
+    overflow: auto;
+    scrollbar-width: thin;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(154px, 1fr));
+    gap: 12px;
+    padding: 14px 18px 18px;
+}
+#ngCards button {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    font-size: 14px;
+    gap: 2px;
+    padding: 8px 0 12px;
+    border: 1px solid #343a47;
+    background: #1e232d;
+    border-radius: 9px;
+    overflow: hidden;
+    letter-spacing: normal;
+}
+#ngCards .ngIndex {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font: 12px monospace;
+    color: #92a0b6;
+}
+#ngCards canvas {
+    image-rendering: pixelated;
+    background: #0a0d13;
+    margin: -8px 0 6px;
+    padding: 12px;
+}
+#ngCards [aria-busy='true'] canvas:not(.ngPoster) {
+    opacity: 0.15;
+}
+#ngCards small {
+    font-size: 11px;
+    color: #b3bfd3;
+    max-width: 97%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+@media (max-width: 820px) {
+    #ngCards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-auto-rows: clamp(160px, 48vw, 220px);
+        gap: 8px;
+        padding: 10px;
+    }
+    #ngSamplesDialog {
+        height: 98dvh;
+        max-height: 98dvh;
+    }
+    #ngSamplesDialog .galleryBar {
+        padding: 10px;
+        gap: 6px;
+    }
+    #ngGroups {
+        margin: 0 10px;
+    }
+}
+@media (max-width: 540px) {
+    #ngGroups {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    #ngSamplesHeading {
+        font-size: 16px;
+    }
+    #ngCards canvas {
+        padding: 7px;
+    }
+    #ngCards .ngIndex {
+        font-size: 10px;
+        top: 6px;
+        left: 6px;
+    }
+    #ngCards small {
+        font-size: 10px;
+    }
+}
+
+/* The two workspaces share a header, transport and output controls. */
+.ngExtras {
+    display: contents;
+}
+.ngModes {
+    display: flex;
+    padding: 3px;
+    background: #101218;
+    border-radius: 7px;
+}
+.ngModes button {
+    width: 86px;
+    height: 30px;
+    color: var(--muted);
+}
+#nodes .ngModes button[aria-pressed='true'] {
+    color: var(--accent);
+    background: #392e25;
+    border-color: #755133;
+}
+.ngDivider {
+    height: 22px;
+    width: 1px;
+    background: #3a404d;
+}
+#ngLibrary,
+#ngQuick,
+#ngPrevious,
+#ngNext {
+    display: none;
+}
+#nodes.quick[open] {
+    grid-template-columns: clamp(175px, 16vw, 238px) minmax(0, 1fr) clamp(310px, 27vw, 385px);
+}
+#nodes.quick .ngDesk,
+#nodes.quick #ngInspector {
+    display: none;
+}
+#nodes.quick #ngLibrary,
+#nodes.quick #ngQuick {
+    display: grid;
+    grid-template-rows: 50px minmax(0, 1fr);
+    background: #1b1f27;
+}
+#nodes.quick .ngRight {
+    grid-template-rows: 50px minmax(0, 1fr) 58px;
+    grid-template-columns: minmax(0, 1fr);
+    border-right: 1px solid var(--edge);
+}
+.quick #ngPrevious,
+.quick #ngNext {
+    display: flex;
+    background: transparent;
+    border-color: transparent;
+}
+.quick #ngPrevious:hover,
+.quick #ngNext:hover {
+    background: #353c48;
+}
+.quick #ngNow {
+    text-align: center;
+    width: 11em;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.quick #ngTiming {
+    margin-left: 10px;
+}
+.quick #ngStage:not(.light, .check) {
+    background:
+        radial-gradient(#202630 0.85px, transparent 1px) 50% 50%/18px 18px,
+        #090c12;
+}
+.quick .ngPlayer {
+    border-bottom: 0;
+    border-top: 1px solid var(--edge);
+    padding-inline: 20px;
+    gap: 14px;
+}
+#ngFamily {
+    margin: 9px 12px;
+    font-weight: bold;
+}
+#ngChoices,
+#ngFields {
+    overflow: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+    padding: 8px 10px;
+}
+#ngChoices {
+    display: grid;
+    grid-auto-rows: minmax(39px, 1fr);
+    gap: 4px;
+}
+#nodes #ngChoices button {
+    min-width: 0;
+    max-height: 54px;
+    height: 100%;
+    font-size: 13px;
+    justify-content: flex-start;
+    gap: 9px;
+    padding-inline: 8px;
+}
+#ngChoices canvas {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    image-rendering: pixelated;
+}
+#ngChoices span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#ngChoices small {
+    font: 12px monospace;
+    color: #94a2b8;
+}
+#ngChoices [aria-current='true'] {
+    background: #382d23;
+    border-color: #745132;
+    color: var(--accent);
+    font-weight: 600;
+}
+#ngChoices [aria-current='true'] small {
+    color: inherit;
+}
+#ngFields {
+    padding: 0 16px 12px;
+}
+#ngFields details {
+    border-bottom: 1px solid var(--edge);
+    padding-block: 5px 9px;
+}
+#ngFields summary {
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 7px 0;
+}
+#ngFields summary::marker {
+    color: #99a5b7;
+}
+#ngFields summary small {
+    float: right;
+    color: #96a1b3;
+    font: 11px/20px monospace;
+}
+#ngFields .ngField {
+    min-height: 40px;
+}
+#ngFields .ngName {
+    width: 30%;
+    flex-shrink: 0;
+}
+#nodes #ngFields .ngControl {
+    max-width: none;
+    gap: 9px;
+    align-items: center;
+}
+#nodes #ngFields .ngControl :is(input, select) {
+    height: 29px;
+}
+#nodes #ngFields .ngControl input[type='range'] {
+    height: 18px;
+    padding: 0;
+}
+#nodes #ngFields input[type='range'] + input {
+    width: 62px;
+    flex-shrink: 0;
+}
+#nodes #ngFields input[type='color'] + input {
+    width: 84px;
+    flex-shrink: 0;
+    font: 12px monospace;
+}
+#ngFields .ngEdit {
+    width: 100%;
+    margin: 8px 0 3px;
+}
+
+@media (max-width: 1160px) {
+    #nodes .ngBar,
+    #nodes .ngFoot {
+        gap: 5px;
+        padding-inline: 9px;
+    }
+    #nodes .ngDims {
+        gap: 5px;
+    }
+    #nodes .ngFoot button {
+        padding-inline: 8px;
+    }
+    #ngTarget {
+        width: 144px;
+    }
+    #ngExamples {
+        width: 148px;
+    }
+    #nodes #ngChoices button {
+        gap: 6px;
+        padding-inline: 5px;
+        font-size: 12px;
+    }
+    #nodes.quick[open] {
+        grid-template-columns: 166px minmax(0, 1fr) 290px;
+    }
+    .quick #ngTiming {
+        display: none;
+    }
+}
+@media (max-width: 1030px) {
+    .ngTools {
+        gap: 1px;
+        padding: 6px;
+    }
+    .ngTools button.withText svg {
+        display: none;
+    }
+    .ngFoot {
+        flex-wrap: wrap;
+    }
+    .ngBar {
+        gap: 4px;
+    }
+    .ngBar h2 {
+        font-size: 14px;
+        margin-right: 3px;
+    }
+
+    #ngItems {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 1000px) {
+    #nodes .ngDims {
+        gap: 4px;
+    }
+    #nodes .ngDims label {
+        gap: 2px;
+    }
+    #nodes .ngDims input {
+        width: 48px;
+        padding-inline: 3px;
+    }
+    #nodes #ngSeed {
+        width: 72px;
+    }
+    #nodes .ngBar .withText svg,
+    #ngExport svg {
+        display: none;
+    }
+    .ngModes button {
+        width: 62px;
+    }
+    #ngExamples {
+        width: 130px;
+    }
+    #ngTarget {
+        width: 128px;
+    }
+    #nodes .ngFoot button {
+        padding-inline: 6px;
+    }
+}
+@media (max-width: 900px) {
+    #nodes .ngDims {
+        width: 100%;
+        justify-content: space-between;
+    }
+    #nodes .ngFoot {
+        padding-block: 6px;
+    }
+    #nodes .ngBar button {
+        padding-inline: 5px;
+    }
+    #ngTarget {
+        width: 170px;
+    }
+}
+@media (max-width: 810px) {
+    #nodes[open] {
+        height: 99dvh;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(242px, 1fr) clamp(160px, 26dvh, 250px) 40px auto;
+        overflow: auto;
+    }
+    .ngRight {
+        grid-template-columns: 40% 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        border-top: 1px solid var(--edge);
+    }
+    #ngStage {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .ngSub:not(.ngPlayer) {
+        display: none;
+    }
+    #ngInspector {
+        grid-column: 2;
+        grid-row: 1/3;
+        padding: 7px;
+    }
+    .ngPlayer {
+        grid-column: 1;
+        grid-row: 2;
+        min-height: 0;
+        padding: 4px;
+        gap: 4px;
+    }
+    .ngBar,
+    .ngFoot {
+        padding: 6px;
+        flex-wrap: wrap;
+    }
+    .ngBar h2 {
+        display: none;
+    }
+
+    #nodes .ngDims input {
+        font-size: 11px;
+        padding-inline: 2px;
+    }
+    #ngLegend {
+        gap: 7px;
+        padding: 3px 7px;
+    }
+    .ngTools {
+        flex-wrap: wrap;
+    }
+    #nodes .ngTools button {
+        padding-inline: 4px;
+    }
+    #nodes .ngTools button[data-i]:not(.withText) {
+        width: 24px;
+    }
+    .ngBar button.withText svg {
+        display: none;
+    }
+    #nodes .ngBar button {
+        padding-inline: 4px;
+    }
+    #ngStatus {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+    #ngScript[open] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) 23vh auto;
+    }
+    #ngScript article {
+        border-top: 1px solid var(--edge);
+    }
+
+    #ngItems {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #nodes.quick[open] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(212px, 1.4fr) minmax(165px, 1fr) 35px auto;
+    }
+    #nodes.quick #ngLibrary {
+        display: none;
+    }
+    #nodes.quick .ngRight {
+        grid-template-rows: 40px minmax(0, 1fr) 44px;
+        border: 0;
+    }
+    #nodes.quick .ngSub:not(.ngPlayer) {
+        display: flex;
+        padding: 4px 8px;
+        min-height: 0;
+    }
+    #nodes.quick #ngStage {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    #nodes.quick .ngPlayer {
+        grid-row: 3;
+        padding-inline: 10px;
+    }
+    #nodes.quick #ngFrame {
+        display: inline;
+    }
+    #nodes.quick #ngStatus {
+        padding-block: 8px;
+    }
+    #nodes.quick #ngQuick {
+        grid-template-rows: minmax(0, 1fr);
+        border-top: 1px solid var(--edge);
+    }
+    #nodes.quick #ngQuick .ngSub {
+        display: none;
+    }
+    #nodes.quick #ngFields .ngField {
+        font-size: 12px;
+        min-height: 38px;
+    }
+    #nodes .ngFoot .spacer {
+        display: none;
+    }
+    #nodes .ngFoot #ngTarget {
+        flex: 1;
+        min-width: 0;
+        width: 0;
+    }
+    #nodes .ngBar {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto 32px;
+        padding: 5px 7px;
+        gap: 4px;
+    }
+    #nodes .ngBar #ngExamples {
+        width: 100%;
+        font-size: 12px;
+    }
+    #nodes .ngBar #ngClose {
+        grid-area: 1/4;
+    }
+    #nodes .ngBar .spacer,
+    .ngDivider {
+        display: none;
+    }
+    #nodes .ngBar .ngExtras {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    #nodes .ngBar .ngExtras button {
+        height: 28px;
+        padding-inline: 5px;
+        font-size: 12px;
+    }
+    #nodes .ngBar .ngModes button {
+        width: 53px;
+        font-size: 12px;
+    }
+    #nodes .ngBar .ngModes {
+        padding: 2px;
+    }
+    #nodes .ngFoot #ngSeed {
+        width: 61px;
+    }
+    #nodes .ngDims {
+        gap: 2px;
+    }
+}
+@media (max-width: 590px) {
+    #nodes .ngDims label {
+        font-size: 10px;
+        gap: 2px;
+        flex-direction: column;
+    }
+    #nodes .ngDims input {
+        height: 25px;
+    }
+    #nodes .ngBar button {
+        font-size: 11px;
+    }
+    .ngTools .spacer {
+        display: none;
+    }
+    #ngFrame {
+        display: none;
+    }
+    .ngField {
+        font-size: 11px;
+    }
+    #ngLegend {
+        gap: 6px;
+    }
+    #ngLegend span {
+        font-size: 10px;
+    }
+    .ngTools {
+        justify-content: space-between;
+    }
+    .ngTitle {
+        margin-bottom: 4px;
+    }
+    #ngInspector .ngEdit {
+        margin: 5px 0;
+    }
+    #ngStage {
+        padding: 0;
+    }
+    header .actions button.withText {
+        padding: 0 3px;
+        font-size: 11px;
+    }
+    header .actions button.withText svg,
+    #sketch .skTop #skReset {
+        display: none;
+    }
+    header .actions button[data-i]:not(.withText) {
+        width: 25px;
+    }
+
+    #ngMenu {
+        top: 37px;
+    }
+    #sketch .skTop #skNodes {
+        padding-inline: 4px;
+    }
+    #nodes .ngFoot {
+        gap: 5px;
+        padding-inline: 6px;
+    }
+    #nodes #ngExport,
+    #nodes #ngApply {
+        font-size: 12px;
+        padding-inline: 7px;
+    }
+    #nodes .ngFoot #ngTarget {
+        font-size: 12px;
+        padding-inline: 3px;
+    }
+    #nodes .ngDims input {
+        width: clamp(37px, 12.5vw, 54px);
+    }
+    #nodes .ngDims #ngDice {
+        margin-top: 14px;
+    }
+
+    #showEffects {
+        font-size: 12px;
+        padding-inline: 6px;
+    }
+}
+@media (max-width: 360px) {
+    #nodes .ngTools button,
+    #nodes .ngBar button {
+        font-size: 10px;
+        padding-inline: 2px;
+    }
+    header .actions button[data-i]:not(.withText) {
+        width: 21px;
+    }
+    header .actions button.withText {
+        padding: 0 2px;
+    }
+    #nodes .ngBar .ngModes button {
+        width: 42px;
+        font-size: 11px;
+    }
+    #nodes .ngBar .ngExtras button {
+        font-size: 11px;
+    }
+    #nodes #ngExport,
+    #nodes #ngApply {
+        font-size: 11px;
+        padding-inline: 4px;
+    }
+}
+
+@media (min-width: 590px) and (max-height: 540px) {
+    #nodes.quick[open] {
+        grid-template-columns: minmax(0, 1fr) min(40vw, 310px);
+        grid-template-rows: auto minmax(156px, 1fr) 27px auto;
+        overflow: auto;
+    }
+    #nodes.quick #ngLibrary {
+        display: none;
+    }
+    #nodes.quick .ngRight {
+        grid-template-rows: 34px minmax(0, 1fr) 37px;
+    }
+    #nodes.quick .ngSub {
+        padding: 2px 6px;
+        min-height: 0;
+    }
+    #nodes.quick #ngStage {
+        padding: 0;
+    }
+    #nodes.quick #ngStatus {
+        padding: 4px 8px;
+    }
+    #nodes.quick .ngFoot,
+    #nodes.quick .ngBar {
+        padding-block: 4px;
+    }
+    #nodes.quick .ngFoot {
+        gap: 3px;
+    }
+    #nodes.quick .ngDims {
+        justify-content: flex-start;
+        gap: 9px;
+    }
+    #nodes.quick #ngDice {
+        margin: 0;
+    }
+    #nodes.quick .ngDims label {
+        flex-direction: row;
+    }
+}
+@media (max-height: 810px) {
+    #ngInspector {
+        padding: 10px;
+    }
+    #ngInspector .ngField {
+        min-height: 31px;
+    }
+    #ngInspector .ngTitle {
+        margin-bottom: 6px;
+    }
+    #ngInspector .ngEdit {
+        margin: 6px 0;
+    }
+}
+
+/* Keep the same header height and card positions across the four tabs. */
+#ngGroups.strikeGroups {
+    grid-template-columns: 2fr 2fr 1fr 1fr;
+}
+#ngGroups.paintedGroups {
+    grid-template-columns: 1.5fr 1.5fr 1fr 1fr 1fr;
+}
+#ngGroups.strikeGroups :is(#ngHalfSpeed, #ngPractice) {
+    border: 1px solid #596276;
+}
+#ngGroups.strikeGroups :is(#ngHalfSpeed, #ngPractice)[aria-pressed='true'] {
+    background: #95e7d9;
+    border-color: transparent;
+}
+#ngGroups.strikeGroups + #ngCards button {
+    touch-action: manipulation;
+}
+@media (max-width: 625px) {
+    #ngSamplesDialog .pictureTabs {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        grid-auto-flow: column;
+        grid-template-rows: repeat(2, 30px);
+        gap: 2px;
+        flex: 1;
+        min-width: 0;
+    }
+    #ngSamplesDialog .pictureTabs button {
+        height: 30px;
+        padding: 0;
+        font-size: 11px;
+        letter-spacing: 0;
+    }
+    #ngSamplesDialog .galleryBar .spacer {
+        display: none;
+    }
+}
+@media (max-width: 540px) {
+    #ngGroups.strikeGroups {
+        grid-template-columns: 1fr 1fr;
+    }
+    #ngGroups.paintedGroups {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    #ngGroups.paintedGroups button {
+        grid-column: span 2;
+        font-size: 12px;
+    }
+    #ngGroups.paintedGroups :is(#ngQuickSlash, #ngQuickHit) {
+        grid-column: span 3;
+    }
+    #ngSamplesDialog .galleryBar #ngFreeze {
+        padding-inline: 2px;
+        width: 62px;
+        font-size: 11px;
+    }
+}
+@media (max-width: 390px) {
+    #ngSamplesDialog .galleryBar {
+        padding-inline: 5px;
+        gap: 3px;
+    }
+    #ngSamplesDialog .pictureTabs button {
+        font-size: 10px;
+        padding-inline: 1px;
+    }
+}
