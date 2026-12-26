@@ -1,0 +1,8 @@
+PASS: 336 tasks, 6106 candidate leaves, 10620 minimum plans
+PASS: standalone s6_1_4_3
+PASS: standalone s8_2_3_4
+PASS: standalone s30_1_6_4
+PASS: standalone s6_1_2_3
+PASS: standalone s5_1_2_2
+PASS: standalone s1_1_2_2
+PASS: wrong split, wrong product, wrong induction statement rejected
