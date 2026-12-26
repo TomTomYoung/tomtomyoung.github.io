@@ -1,0 +1,165 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>足りない状態と補題を自動で増やす｜Lv.81〜85｜アルちゃんの数学教室</title><meta name="description" content="保留した問題から式の形を復元し、二か所の回数をそろえる定理を発見します。">
+<link rel="canonical" href="https://tomtomyoung.github.io/proof/expand/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="expand.js"></script>
+<style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+#lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
+#atoms button,.quick button{font-size:15px;font-weight:bold;line-height:1.35;padding:6px 8px}#atoms button{text-align:left;min-height:43px;display:flex;align-items:center;gap:8px}
+#atoms i{font:700 15px/1.5 ui-monospace,monospace;background:#e8f3f1;border-radius:5px;color:#145952;text-align:center;flex:none;width:26px}
+#lab button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#atoms button[aria-pressed=true] i{background:#fff;color:#065e57}
+#atoms button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#lab .quick [aria-pressed=true]{color:#084a44;background:#def2ea;border-color:#087869;box-shadow:inset 0 -3px #087869}
+.row27{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:15px}.tools{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;padding:8px 0;font-size:14px}.tools a{padding:4px 0}
+.choices label{font-weight:bold;font-size:15px}.choices select{display:block;width:100%;margin-top:5px;min-width:0;font-size:16px;font-weight:normal}
+#clear{font-size:14px;padding:3px 6px;background:none;color:var(--teal);border:none;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#verdict{min-height:150px;border-radius:10px;padding:14px 18px;background:#e6f5ed;color:#124b41;border-left:5px solid #0f826b}
+#verdict[data-kind=false]{background:#fff3d8;color:#733706;border-color:#b96614}#verdict[data-kind=void]{background:#efedf7;color:#493568;border-color:#66508f}
+#tag27{font-size:13px;font-weight:bold}#assertion{font-size:18px;line-height:1.5;font-weight:bold;margin:6px 0}#reason{font-size:15px;line-height:1.65}
+#lab details,#routes details{margin:6px 0;padding:12px 14px;font-size:14px}
+#routeCaption{background:#08463f;color:#fff;font-size:15px;padding:10px 13px;border-radius:8px;min-height:67px;line-height:1.55;display:flex;align-items:center}
+#steps27{height:325px;overflow:auto;margin:12px 0;scrollbar-width:thin;border:1px solid var(--line);border-radius:8px}
+#steps27>a,#steps27>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 10em;align-items:center;color:var(--ink);font-size:14px;line-height:1.45;border-bottom:1px solid var(--line);padding:7px 12px;text-decoration:none;min-height:46px}
+#steps27>a:hover{background:#ecf6f1}#steps27 strong{font-size:13px;text-align:right;text-decoration:underline;text-underline-offset:3px}.key27{font-family:ui-monospace,monospace}
+#steps27 a.fresh{background:#fef4de}#steps27 a.fresh:hover{background:#ffeabb}#steps27 small{color:#4a656c;font-size:13px;display:block}
+.toc b{flex-basis:49px}.steps{padding:14px 22px;border-left:1px solid #649086;line-height:2;font-size:15px}.steps b{display:block;color:var(--sand);font-size:17px}
+@media(max-width:990px){.steps{display:none}.hero{grid-template-columns:1fr}.tabs{gap:12px}}
+@media(max-width:690px){.tools{gap:0 12px}.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#atoms{gap:5px}#atoms button{font-size:13px;flex-direction:column;justify-content:center;gap:3px;min-height:54px;white-space:nowrap;padding:3px 0}#atoms button[aria-pressed=true]:after{display:none}#atoms i{font-size:13px}
+#lab h2,#routes h2{font-size:20px}.choices{gap:6px}.choices label{font-size:13px}.choices select{font-size:14px;padding:4px 2px}
+#verdict{min-height:186px;padding:12px 10px}#assertion{font-size:16px}#reason{font-size:14px}#tag27{font-size:12px}.row27{font-size:14px}
+#steps27>a,#steps27>div{font-size:13px;grid-template-columns:4em minmax(0,1fr) 5.6em;padding:7px}#steps27 strong,#steps27 small{font-size:12px}
+#routeCaption{font-size:14px;min-height:90px}}
+@media(max-width:370px){#atoms button{font-size:12px}.row27 b span{display:none}#verdict{min-height:214px}.tools{font-size:13px}.choices label{font-size:12px}.choices select{font-size:13px}.mini{font-size:13px}.row27{font-size:13px}#tag27{font-size:11px}}
+@media print{#steps27{height:auto;overflow:visible}.tools,#clear{display:none}}#verdict{min-height:162px}
+@media(min-width:901px) and (max-width:1130px){
+ #atoms button[aria-pressed=true]:after{display:none}
+ #atoms button{padding:4px 6px;font-size:14px;gap:5px}
+ #verdict{min-height:174px}
+}
+@media(max-width:690px){#verdict{min-height:198px}.quick button{min-height:43px}}
+@media(max-width:370px){#verdict{min-height:222px}}
+@media(max-width:420px){.choices select{font-size:13px}.mini{line-height:1.62}}
+.pane81{background:#eef6f3;padding:17px;border-radius:10px;margin:14px 0;line-height:1.75;overflow-wrap:anywhere;font-size:15px}
+.choices81,.pattern81{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.choices81 button,.field81 select,.field81 input,.save81{font-family:inherit;font-size:14px;font-weight:600;border:1px solid #8eaead;color:#114f46;background:white;border-radius:7px;padding:8px 13px;min-height:44px;max-width:100%;cursor:pointer}
+.choices81 button[aria-pressed=true],.choices81 button:hover,.save81{background:var(--deep);color:white}
+.pattern81{justify-content:center;gap:12px;font:700 19px/1.6 ui-monospace,monospace;margin-top:2px}
+.pattern81 mark{background:var(--sand);color:#513706;padding:3px 10px;border-radius:7px}
+.ranges81{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ranges81 label,.field81{font-size:14px;display:block;font-weight:bold;min-width:0}
+.ranges81 output{color:var(--teal);font-size:17px;font-variant-numeric:tabular-nums}
+.ranges81 input{width:100%;margin:0;display:block;accent-color:var(--teal);min-height:32px}
+.sync81{display:flex;align-items:center;gap:6px;font-weight:bold;min-height:38px;cursor:pointer}.sync81 input{width:18px;height:18px;accent-color:var(--teal)}
+#path81{background:#ffffffcc;border-radius:6px;padding:8px 11px;font-size:15px;font-weight:600;margin:8px 0}
+#answer81{background:#d5eee4;padding:10px 14px;border-radius:7px;min-height:92px}
+#answer81[data-kind=miss]{background:#ffedd4;color:#684100}
+#answer81 strong,#fact81 strong{font-size:18px;display:block}
+.field81 select,.field81 input{font-size:16px;font-weight:500;width:100%;display:block;margin-top:5px}.field81 input{cursor:text}
+.note81{font-size:14px;color:#465f64}
+main summary{font-weight:700;color:var(--teal);padding:7px 0;cursor:pointer}
+main pre.roll{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+#table81>div{display:grid;grid-template-columns:15% 18% 45% 22%;line-height:1.6;font-size:14px;border-top:1px solid #dbe9e6;padding:5px 0;overflow-wrap:anywhere}
+#table81>div:first-child{font-weight:bold}#table81 .added81{background:#ebf7f2}
+@media(max-width:600px){.pane81{padding:11px;font-size:14px}.choices81{gap:5px}.choices81 button{font-size:13px;padding:6px 8px}.pattern81{gap:7px;font-size:16px}.pattern81 mark{padding:3px 6px}.ranges81{grid-template-columns:1fr;gap:2px}.ranges81 label{display:grid;grid-template-columns:79px 40px 1fr;align-items:center;font-size:13px}.ranges81 output{font-size:15px}#path81{font-size:14px}#answer81{min-height:120px}#answer81 strong,#fact81 strong{font-size:16px}#table81>div{font-size:12px}.field81 select{font-size:14px}}
+.tabs small{display:none}.tabs{gap:14px}@media(max-width:990px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:145px}}@media(max-width:800px){.tabs{font-size:13px;gap:6px}#jump{max-width:102px;padding-inline:1px}}@media(max-width:630px){.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(48px,1.35fr);gap:0 3px;padding-block:2px;font-size:13px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{grid-area:1/6/3/7;width:100%;min-height:32px;font-size:12px}:root{scroll-padding-top:80px}}@media(max-width:370px){.tabs{font-size:12px}}</style></head>
+<body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　拡張編　Lv.81〜85</div><h1>証明に必要な情報を取り戻す</h1>
+<p>153 は 9 × 17。後ろに 1 回だけ「＋1」を増やすと、素数 157 になります。前と後の回数をそろえると何が起こるでしょうか。</p>
+<nav><a href="#lab" class="start">回数を変える ↓</a><a href="#lv81" class="demo">Lv.81 から読む</a></nav></div>
+<div class="steps"><b>係数を残す実験</b>追加した状態　22 個<br>新しい補題　2 本<br>新たに証明　56 問</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a href="/proof/rules/">規則編<small>　Lv.61〜70</small></a><a href="/proof/loops/">反復編<small>　Lv.71〜80</small></a><a aria-current="page" href="/proof/expand/">拡張編<small>　Lv.81〜85</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　153 と 157 の違い</option><option value="#cases">証明　追加の 56 問</option><option value="#lv81">Lv.81　消えた情報</option><option value="#lv82">Lv.82　係数を記録</option><option value="#lv83">Lv.83　補題を追加</option><option value="#lv84">Lv.84　回数をそろえる</option><option value="#lv85">Lv.85　未使用の長さで試す</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>153 と 157 の違い</a><a href="#cases"><b>証明</b>追加の 56 問</a><a href="#lv81"><b>Lv.81</b>消えた情報</a><a href="#lv82"><b>Lv.82</b>係数を記録</a><a href="#lv83"><b>Lv.83</b>補題を追加</a><a href="#lv84"><b>Lv.84</b>回数をそろえる</a><a href="#lv85"><b>Lv.85</b>未使用の長さで試す</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>「＋1」の回数で何が変わるか</span></h2>
+<p>最初に平方し、1 を何回か足します。もう一度平方して 1 を何回か足し、最後に 4 倍して 1 を足します。</p>
+<div id="quick81" class="choices81"><button value="2">2 回ずつ</button><button value="3">3 回ずつ</button><button value="m">後ろだけ 1 回増やす</button></div>
+<div class="pane81"><div class="pattern81"><b>Q</b><mark id="a81">S × 2</mark><b>Q</b><mark id="b81">S × 2</mark><b>D D S</b></div>
+<div class="ranges81"><label>最初の数 <output id="xv81"></output><input type="range" id="x81" min="2" max="20" value="2"></label>
+<label>前の ＋1 <output id="av81"></output><input type="range" id="left81" min="0" max="40" value="2"></label>
+<label>後の ＋1 <output id="bv81"></output><input type="range" id="right81" min="0" max="40" value="2"></label></div>
+<label class="sync81"><input type="checkbox" id="sync81" checked>前後を同じ回数にする</label>
+<div id="path81"></div><div id="answer81" aria-live="polite"></div></div>
+<p class="note81">体験用のスライダーは 0〜40 回。<a href="#lv84">一般証明</a>は、回数をそろえたすべての自然数に適用できます。</p>
+</section>
+<section id="cases"><h2><a href="#cases">証明</a><span>追加した 56 問の証明をたどる</span></h2>
+<p>Q は平方、S は ＋1、D は 2 倍。A は 2 以上の自然数、W はそのうち平方数です。W の場合は平方根から始めて先頭に Q を加えます。</p>
+<label class="field81">元の問題<select id="case81"></select></label>
+<div class="pane81" id="fact81"></div>
+<details id="trace81"><summary>どの段で状態を追加したか</summary><div id="table81"></div></details>
+<details><summary>この問題の Lean 証明と最後の補題</summary><pre class="roll" id="lean81" tabindex="0"></pre></details>
+<p class="note81"><a href="newproofs.csv">全 56 問の一覧</a>　<a href="Expansion.zip" download>検証用 ZIP</a></p>
+</section>
+<section id="lv81"><h2><a href="#lv81">Lv.81</a><span>どの段で必要な情報が消えたか</span></h2>
+<p>A は任意の 2 以上の自然数、W はそのうち平方数の入力。左から S は 1 を足す、D は 2 倍、Q は平方を表す。問うのは「許した入力のすべてについて、出力は合成数になるか」。</p>
+<p>W_SSQSSDDS で考える。平方数を x² と書けば、平方根 x から始めた QSSQSSDDS と同じになる。x ＝ 2 のときは、4 → 5 → 6 → 36 → 37 → 38 → 76 → 152 → 153。最後は 9 × 17 である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作後</th><th scope="col">前章で残す形</th><th scope="col">今回残す形</th></tr>
+</thead><tbody><tr><td>QSS</td><td>x² ＋ 2</td><td>x² ＋ 2</td></tr>
+<tr><td>QSSQ</td><td>y²</td><td>x⁴ ＋ 4x² ＋ 4</td></tr>
+<tr><td>QSSQSS</td><td>y² ＋ 2</td><td>x⁴ ＋ 4x² ＋ 6</td></tr>
+<tr><td>QSSQSSDD</td><td>値そのもの</td><td>4x⁴ ＋ 16x² ＋ 24</td></tr>
+<tr><td>QSSQSSDDS</td><td>値そのもの</td><td>4x⁴ ＋ 16x² ＋ 25</td></tr>
+</tbody></table></div>
+<p>以前は 2 回目の Q で y ＝ x² ＋ 2 と置き直し、平方数という情報を残した。y がどう作られたかは記録から消える。仮に y が任意なら 4y² ＋ 9 は y ＝ 4 で 73 になり、素数が出てしまう。実際に許された y は 6 以上である。元の変数 x に戻ると、出力が積に分かれる理由が見えてくる。</p>
+</section>
+<section id="lv82"><h2><a href="#lv82">Lv.82</a><span>三つの係数を状態にする</span></h2>
+<p>追加の記録は次の形に限った。これは探索する側が与えた書式である。係数、必要な状態、状態間の移り方はプログラムが探す。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>A</mi><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mi>B</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>≥</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>∈</mo><mi>ℕ</mi></mrow><annotation encoding="application/x-tex">t=Ax^4+Bx^2+C,\qquad x\ge 2,\quad A,B,C\in\mathbb{N}</annotation></semantics></math></p></div>
+<p>入力条件 A と式の係数 A は別のものとして読む。操作列の最後の二つの Q に注目し、一つ目の Q の直前の値を x と置く。それ以前の操作は、値が 2 以上という条件を保つ限り自由である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作</th><th scope="col">次の係数 (A, B, C)</th><th scope="col">条件</th></tr>
+</thead><tbody><tr><td>最初の Q</td><td>(0, 1, 0)</td><td>ここで記録を始める</td></tr>
+<tr><td>S</td><td>(A, B, C ＋ 1)</td><td>常に可</td></tr>
+<tr><td>D</td><td>(2A, 2B, 2C)</td><td>常に可</td></tr>
+<tr><td>Q</td><td>(B², 2BC, C²)</td><td>A ＝ 0</td></tr>
+</tbody></table></div>
+<p>A が 16、B が 4 で割り切れるとき、変数を 2x に替えて (A ÷ 16, B ÷ 4, C) にまとめる。たとえば (64, 64, 25) は (4, 16, 25) にまとまる。こうすると、入口で変数を 2 倍しただけの式に同じ補題を使える。</p>
+<p>旧来の二次式・四次式 30 個を出発点にした。成功した経路上に初めて現れた係数を追加し、登録済みの状態間に通る S、D、Q の辺を作り直す。最終的に 52 個の式と、式から式へ移る 71 本の辺を得た。使えない辺ではこの探索を止める。<a href="./register.csv">全状態と遷移</a></p>
+</section>
+<section id="lv83"><h2><a href="#lv83">Lv.83</a><span>どの状態を補題にするか</span></h2>
+<p>左右で符号が逆になる積を候補にする。積を展開して奇数次の項が消えることを利用する。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>r</mi><mi>x</mi><mo>+</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>r</mi><mi>x</mi><mo>+</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>p</mi><mi>q</mi><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(p x^2-rx+q)(p x^2+rx+q)=p^2x^4+(2pq-r^2)x^2+q^2</annotation></semantics></math></p></div>
+<p>したがって p² ＝ A、q² ＝ C、r² ＝ 2pq − B を満たす整数 p、q、r を調べればよい。p と q は正、r は 0 以上。さらに r ≦ 2p と 4p − 2r ＋ q ≧ 2 を要求する。x ＝ z ＋ 2 と置いたとき、小さい因数も次の通り 2 以上だと分かる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>p</mi><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>z</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>p</mi><mo>−</mo><mn>2</mn><mi>r</mi><mo>+</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p z^2+(4p-r)z+(4p-2r+q)\ge 2</annotation></semantics></math></p></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">登録名</th><th scope="col">(A, B, C)</th><th scope="col">(p, q, r)</th><th scope="col">積の二つの因数</th></tr>
+</thead><tbody><tr><td>z35</td><td>(4, 16, 25)</td><td>(2, 5, 2)</td><td>2x² ± 2x ＋ 5</td></tr>
+<tr><td>z47</td><td>(4, 24, 49)</td><td>(2, 7, 2)</td><td>2x² ± 2x ＋ 7</td></tr>
+</tbody></table></div>
+<p>たとえば z35 は x ＝ 2 のとき 9 × 17 になる。Lean では負の項を避け、z ＝ x − 2 で展開した二つの式を使う。</p>
+<pre class="roll" tabindex="0"><code>theorem product_z35 (t : B) (h : Valid .z35 t) : C t := by
+  obtain ⟨a,ha⟩ := h
+  obtain ⟨z,hz⟩ := coordinates a
+  let d := 9 + 6*z + 2*z*z
+  let k := 17 + 10*z + 2*z*z
+  apply fromProduct _ d k (by unfold d; omega) (by unfold k; omega)
+  rw [ha,hz]
+  dsimp [d,k]
+  grind only</code></pre>
+</section>
+<section id="lv84"><h2><a href="#lv84">Lv.84</a><span>別々の回数を一つの変数にできるか</span></h2>
+<p>二つの補題が最初に現れた列を比べる。QSSQSSDDS と QSSSQSSSDDS。違いは二か所の S の個数だけで、両方が 2 回から 3 回に増えている。因数の定数項も 5 から 7 に変わる。</p>
+<p>探索器は差のある二つの区間を検出し、回数 k と因数の定数項 q の関係を一次式 q ＝ 2k ＋ 1 と予想する。2 例だけでこの予想を採用できないため、次の恒等式を k が任意の自然数のまま証明する。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mspace width="0.222em"></mspace><msup><mi>S</mi><mi>k</mi></msup><mspace width="0.222em"></mspace><mi>Q</mi><mspace width="0.222em"></mspace><msup><mi>S</mi><mi>k</mi></msup><mspace width="0.222em"></mspace><mi>D</mi><mspace width="0.222em"></mspace><mi>D</mi><mspace width="0.222em"></mspace><mi>S</mi><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q\ S^k\ Q\ S^k\ D\ D\ S\quad(k=0,1,2,\ldots)</annotation></semantics></math></p></div>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">4((x^2+k)^2+k)+1=(2x^2-2x+2k+1)(2x^2+2x+2k+1)</annotation></semantics></math></p></div>
+<p>右辺は (2x² ＋ 2k ＋ 1)² から (2x)² を引いたもの。小さい因数は 2x(x − 1) ＋ 2k ＋ 1 で、x ≧ 2 なら少なくとも 5。k は 0 でもよく、同じ列の前に任意の有限操作列を付けられる。</p>
+<pre class="roll" tabindex="0"><code>theorem aligned0 (pre : List Action) (k : Nat) (t : B) :
+    C (run (pre ++ ([.sq] ++ copies [.inc] k ++ [.sq] ++ copies [.inc] k ++ [.twice,.twice,.inc])) t) := by
+  apply anyPrefix pre
+  intro a
+  obtain ⟨z,hz⟩ := coordinates a
+  let left := 5 + 6*z + 2*z*z + 2*k
+  let right := 13 + 10*z + 2*z*z + 2*k
+  apply fromProduct _ left right (by unfold left; omega) (by unfold right; omega)
+  simp only [joinRun,run,act,incValue,doubleValue,sqValue,incBlock,hz]
+  dsimp [left,right]
+  grind only</code></pre>
+<p><strong>後ろだけ 1 回増やすとどうなるか。</strong> 出力は 4 増える。x が 2、前半の回数が 2 なら、後半も 2 回で 153、後半を 3 回に変えると 157 になる。157 が素数であることと、この列の全称命題の否定も Lean で検証した。回数が違うすべての列に反例がある、という結論は出ない。<a href="./Contrast.lean">反例の証明</a></p>
+</section>
+<section id="lv85"><h2><a href="#lv85">Lv.85</a><span>登録を止め、次の長さで試す</span></h2>
+<p>Lv.80 の式の形と、2・3・5・7・11 で割った余りの検査を基準とした。各長さの冒頭で既存の追加規則を適用し、その後で同じ長さの保留例からまとめて状態を追加する。11 操作では追加せず、10 操作までに得た状態を使う。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作数</th><th scope="col">前章で保留</th><th scope="col">以前の追加分で成功</th><th scope="col">今回の追加で成功</th><th scope="col">なお保留</th></tr>
+</thead><tbody><tr><td>7</td><td>838</td><td>0</td><td>0</td><td>838</td></tr>
+<tr><td>8</td><td>2397</td><td>0</td><td>1</td><td>2396</td></tr>
+<tr><td>9</td><td>6921</td><td>2</td><td>2</td><td>6917</td></tr>
+<tr><td>10</td><td>20062</td><td>11</td><td>3</td><td>20048</td></tr>
+<tr><td>11</td><td>58347</td><td>37</td><td>0</td><td>58310</td></tr>
+</tbody></table></div>
+<p>新たに 56 問を証明した。11 操作の 37 問中、9 問は W の条件を先頭の Q に直すと以前の列と一致する。残る 28 問は、その変換後も新しい列だった。7 操作では追加の証明は 0 問。保留は反例があるという意味ではない。</p>
+<p><a href="./stages.csv">長さ別の数</a>　・　<a href="./newproofs.csv">56 問の全件表</a>　・　<a href="./Replay.lean">56 本の Lean 証明</a>　・　<a href="./Cells.lean">状態の証明</a>　・　<a href="./Aligned.lean">回数をそろえる定理</a></p>
+<p><a href="./Expansion.zip">検証一式</a> を展開し、Node.js 20 以上と Lean 4.24.0 のある環境で Expansion フォルダから実行する。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>JavaScript が元の 529,254 問を再分類し、保留 88,565 問を pending.csv に列挙する。Lean は登録した遷移の正しさ、因数分解、個別の 56 本、一般化した式と反例を検査する。登録手順や最適性まで形式化したという意味ではない。<a href="./audit.txt">実行記録</a></p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../loops/">← 反復編</a><a href="Expansion.zip" download>証明と生成器</a></nav></main></div></body></html>
