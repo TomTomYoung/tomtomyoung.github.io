@@ -1,0 +1,99 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+$ lean -s65536 -j2 -DwarningAsError=true -o Kernel.olean Kernel.lean
+
+Kernel.lean exit 0. Checked references: 0
+$ lean -s65536 -j2 -DwarningAsError=true -o Remainder.olean Remainder.lean
+
+Remainder.lean exit 0. Checked references: 0
+$ lean -s65536 -j2 -DwarningAsError=true -o Machine.olean Machine.lean
+'ProofNodes.Forest.initial' depends on axioms: [propext, Quot.sound]
+'ProofNodes.Forest.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Machine.lean exit 0. Checked references: 3
+$ lean -s65536 -j2 -DwarningAsError=true -o Sound.olean Sound.lean
+'ProofNodes.Forest.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.growth' depends on axioms: [propext, Quot.sound]
+'ProofNodes.Forest.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.soundW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.pump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.anyPrefix' depends on axioms: [propext, Quot.sound]
+Sound.lean exit 0. Checked references: 6
+$ lean -s65536 -j2 -DwarningAsError=true -o Mix.olean Mix.lean
+'ProofNodes.Forest.carryAll' depends on axioms: [propext, Quot.sound]
+'ProofNodes.Forest.land' depends on axioms: [propext, Quot.sound]
+'ProofNodes.Forest.keep' depends on axioms: [propext, Quot.sound]
+'ProofNodes.Forest.mix' depends on axioms: [propext, Quot.sound]
+'ProofNodes.Forest.menu' depends on axioms: [propext, Quot.sound]
+'ProofNodes.Forest.fixedMod' depends on axioms: [propext, Quot.sound]
+Mix.lean exit 0. Checked references: 6
+$ lean -s65536 -j2 -DwarningAsError=true -o Cells.olean Cells.lean
+'ProofNodes.Forest.Extension.product_z35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.product_z47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.advanceCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.provePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cells.lean exit 0. Checked references: 4
+$ lean -s65536 -j2 -DwarningAsError=true -o Replay.olean Replay.lean
+'ProofNodes.Forest.Extension.mine_W_SSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_SSQSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DSDQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DSQDSDDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_SSSQSSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_SSQSDSDSSS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_SSQDSSSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_SQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DSDQSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DSQDDSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DDSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_DQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QSSQSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QDSDQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_QDSDQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QDSQDSDDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_QDSQDSDDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_SSQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_SSQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_SSQDSSSDSSS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_SDQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_SQSSQSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_SQDSDQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_SQDSQDSDDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DSDSQSSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DSDQSDSDSSS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DSDQDSSSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_DSQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DSQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DSQDDSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DDSSQSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DDDSDQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DDDSQDSDDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_DDQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_DQSSQSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_DQSSQSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_DQDSDQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_DQDSQDSDDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QSSSQSSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_QSSSQSSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QSSQSDSDSSS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QSSQDSSSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QDSDQSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_QDSDQSDSSDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QDSQDDSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_QDSQDDSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QDDSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_QDDSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QDQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_QDQSSQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QQDSDQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_QQDSDQSSDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_A_QQDSQDSDDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Forest.Extension.mine_W_QQDSQDSDDDS' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replay.lean exit 0. Checked references: 56
+$ lean -s65536 -j2 -DwarningAsError=true -o Aligned.olean Aligned.lean
+'ProofNodes.Forest.Extension.aligned0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Aligned.lean exit 0. Checked references: 1
+$ lean -s65536 -j2 -DwarningAsError=true -o Contrast.olean Contrast.lean
+'ProofNodes.Forest.Extension.mismatch' depends on axioms: [propext, Quot.sound]
+Contrast.lean exit 0. Checked references: 1
+PASS: 529254 original classifications replayed. All 56 additional proofs, synchronized family and mismatched counterexample checked.
