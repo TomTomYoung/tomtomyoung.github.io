@@ -1,0 +1,257 @@
+size,conditions,mismatches
+3,odd same opposite,0
+4,odd same opposite evenSum,0
+4,odd same opposite small,12
+5,odd same opposite evenSum small,12
+4,odd same opposite multiple3,30
+5,odd same opposite evenSum multiple3,30
+5,odd same opposite multiple3 small,32
+6,odd same opposite evenSum multiple3 small,32
+4,odd same opposite evenLeft,34
+4,odd same opposite evenRight,34
+5,odd same opposite evenLeft evenRight,34
+5,odd same opposite evenSum evenLeft,34
+5,odd same opposite evenSum evenRight,34
+6,odd same opposite evenSum evenLeft evenRight,34
+5,odd same opposite evenLeft small,38
+5,odd same opposite evenRight small,38
+6,odd same opposite evenLeft evenRight small,38
+6,odd same opposite evenSum evenLeft small,38
+6,odd same opposite evenSum evenRight small,38
+7,odd same opposite evenSum evenLeft evenRight small,38
+4,same opposite multiple3 small,40
+5,same opposite evenSum multiple3 small,40
+3,same opposite multiple3,44
+4,same opposite evenSum multiple3,44
+5,odd same opposite evenLeft multiple3,48
+5,odd same opposite evenRight multiple3,48
+6,odd same opposite evenLeft evenRight multiple3,48
+6,odd same opposite evenLeft multiple3 small,48
+6,odd same opposite evenRight multiple3 small,48
+6,odd same opposite evenSum evenLeft multiple3,48
+6,odd same opposite evenSum evenRight multiple3,48
+7,odd same opposite evenLeft evenRight multiple3 small,48
+7,odd same opposite evenSum evenLeft evenRight multiple3,48
+7,odd same opposite evenSum evenLeft multiple3 small,48
+7,odd same opposite evenSum evenRight multiple3 small,48
+8,odd same opposite evenSum evenLeft evenRight multiple3 small,48
+5,same opposite evenLeft multiple3 small,52
+5,same opposite evenRight multiple3 small,52
+6,same opposite evenLeft evenRight multiple3 small,52
+6,same opposite evenSum evenLeft multiple3 small,52
+6,same opposite evenSum evenRight multiple3 small,52
+7,same opposite evenSum evenLeft evenRight multiple3 small,52
+4,same opposite evenLeft multiple3,54
+4,same opposite evenRight multiple3,54
+5,same opposite evenLeft evenRight multiple3,54
+5,same opposite evenSum evenLeft multiple3,54
+5,same opposite evenSum evenRight multiple3,54
+6,same opposite evenSum evenLeft evenRight multiple3,54
+2,odd same,66
+3,odd same evenLeft,66
+3,odd same evenRight,66
+3,odd same evenSum,66
+3,odd same multiple3,66
+3,odd same small,66
+4,odd same evenLeft evenRight,66
+4,odd same evenLeft multiple3,66
+4,odd same evenLeft small,66
+4,odd same evenRight multiple3,66
+4,odd same evenRight small,66
+4,odd same evenSum evenLeft,66
+4,odd same evenSum evenRight,66
+4,odd same evenSum multiple3,66
+4,odd same evenSum small,66
+4,odd same multiple3 small,66
+5,odd same evenLeft evenRight multiple3,66
+5,odd same evenLeft evenRight small,66
+5,odd same evenLeft multiple3 small,66
+5,odd same evenRight multiple3 small,66
+5,odd same evenSum evenLeft evenRight,66
+5,odd same evenSum evenLeft multiple3,66
+5,odd same evenSum evenLeft small,66
+5,odd same evenSum evenRight multiple3,66
+5,odd same evenSum evenRight small,66
+5,odd same evenSum multiple3 small,66
+6,odd same evenLeft evenRight multiple3 small,66
+6,odd same evenSum evenLeft evenRight multiple3,66
+6,odd same evenSum evenLeft evenRight small,66
+6,odd same evenSum evenLeft multiple3 small,66
+6,odd same evenSum evenRight multiple3 small,66
+7,odd same evenSum evenLeft evenRight multiple3 small,66
+4,same opposite evenLeft small,70
+4,same opposite evenRight small,70
+5,same opposite evenLeft evenRight small,70
+5,same opposite evenSum evenLeft small,70
+5,same opposite evenSum evenRight small,70
+6,same opposite evenSum evenLeft evenRight small,70
+3,same opposite evenLeft,74
+3,same opposite evenRight,74
+4,same evenLeft multiple3 small,74
+4,same evenRight multiple3 small,74
+4,same opposite evenLeft evenRight,74
+4,same opposite evenSum evenLeft,74
+4,same opposite evenSum evenRight,74
+5,same evenLeft evenRight multiple3 small,74
+5,same evenSum evenLeft multiple3 small,74
+5,same evenSum evenRight multiple3 small,74
+5,same opposite evenSum evenLeft evenRight,74
+6,same evenSum evenLeft evenRight multiple3 small,74
+3,same opposite small,76
+4,same opposite evenSum small,76
+3,same evenLeft multiple3,78
+3,same evenRight multiple3,78
+4,same evenLeft evenRight multiple3,78
+4,same evenSum evenLeft multiple3,78
+4,same evenSum evenRight multiple3,78
+5,same evenSum evenLeft evenRight multiple3,78
+3,same multiple3 small,82
+4,same evenSum multiple3 small,82
+2,same opposite,84
+3,same opposite evenSum,84
+2,same multiple3,94
+3,same evenSum multiple3,94
+3,same evenLeft small,130
+3,same evenRight small,130
+4,same evenLeft evenRight small,130
+4,same evenSum evenLeft small,130
+4,same evenSum evenRight small,130
+5,same evenSum evenLeft evenRight small,130
+2,same evenLeft,146
+2,same evenRight,146
+3,same evenLeft evenRight,146
+3,same evenSum evenLeft,146
+3,same evenSum evenRight,146
+4,same evenSum evenLeft evenRight,146
+2,same small,194
+3,same evenSum small,194
+1,same,234
+2,same evenSum,234
+5,odd opposite evenLeft evenRight multiple3,336
+5,odd opposite evenSum evenLeft multiple3,336
+5,odd opposite evenSum evenRight multiple3,336
+6,odd opposite evenLeft evenRight multiple3 small,336
+6,odd opposite evenSum evenLeft evenRight multiple3,336
+6,odd opposite evenSum evenLeft multiple3 small,336
+6,odd opposite evenSum evenRight multiple3 small,336
+7,odd opposite evenSum evenLeft evenRight multiple3 small,336
+5,opposite evenLeft evenRight multiple3 small,372
+5,opposite evenSum evenLeft multiple3 small,372
+5,opposite evenSum evenRight multiple3 small,372
+6,opposite evenSum evenLeft evenRight multiple3 small,372
+4,opposite evenLeft evenRight multiple3,378
+4,opposite evenSum evenLeft multiple3,378
+4,opposite evenSum evenRight multiple3,378
+5,opposite evenSum evenLeft evenRight multiple3,378
+4,odd opposite evenLeft evenRight,410
+4,odd opposite evenSum evenLeft,410
+4,odd opposite evenSum evenRight,410
+5,odd opposite evenLeft evenRight small,410
+5,odd opposite evenSum evenLeft evenRight,410
+5,odd opposite evenSum evenLeft small,410
+5,odd opposite evenSum evenRight small,410
+6,odd opposite evenSum evenLeft evenRight small,410
+5,odd opposite evenLeft multiple3 small,640
+5,odd opposite evenRight multiple3 small,640
+4,odd evenLeft evenRight multiple3,642
+4,odd evenSum evenLeft multiple3,642
+4,odd evenSum evenRight multiple3,642
+4,odd opposite evenLeft multiple3,642
+4,odd opposite evenRight multiple3,642
+4,odd opposite evenSum multiple3,642
+5,odd evenLeft evenRight multiple3 small,642
+5,odd evenSum evenLeft evenRight multiple3,642
+5,odd evenSum evenLeft multiple3 small,642
+5,odd evenSum evenRight multiple3 small,642
+6,odd evenSum evenLeft evenRight multiple3 small,642
+5,odd opposite evenSum multiple3 small,644
+4,opposite evenLeft multiple3 small,712
+4,opposite evenRight multiple3 small,712
+4,evenLeft evenRight multiple3 small,714
+4,evenSum evenLeft multiple3 small,714
+4,evenSum evenRight multiple3 small,714
+5,evenSum evenLeft evenRight multiple3 small,714
+4,opposite evenSum multiple3 small,724
+3,evenLeft evenRight multiple3,726
+3,evenSum evenLeft multiple3,726
+3,evenSum evenRight multiple3,726
+3,opposite evenLeft multiple3,726
+3,opposite evenRight multiple3,726
+4,evenSum evenLeft evenRight multiple3,726
+3,opposite evenSum multiple3,740
+4,odd opposite evenLeft small,798
+4,odd opposite evenRight small,798
+4,odd evenLeft evenRight small,810
+4,odd evenSum evenLeft small,810
+4,odd evenSum evenRight small,810
+5,odd evenSum evenLeft evenRight small,810
+4,odd opposite evenSum small,812
+3,odd opposite evenSum,816
+3,odd evenLeft evenRight,818
+3,odd evenSum evenLeft,818
+3,odd evenSum evenRight,818
+3,odd opposite evenLeft,818
+3,odd opposite evenRight,818
+4,odd evenSum evenLeft evenRight,818
+4,opposite evenLeft evenRight small,890
+4,opposite evenSum evenLeft small,890
+4,opposite evenSum evenRight small,890
+5,opposite evenSum evenLeft evenRight small,890
+3,opposite evenLeft evenRight,910
+3,opposite evenSum evenLeft,910
+3,opposite evenSum evenRight,910
+4,opposite evenSum evenLeft evenRight,910
+4,odd evenLeft multiple3 small,1250
+4,odd evenRight multiple3 small,1250
+4,odd opposite multiple3 small,1252
+3,odd evenLeft multiple3,1254
+3,odd evenRight multiple3,1254
+3,odd opposite multiple3,1254
+3,odd evenSum multiple3,1290
+4,odd evenSum multiple3 small,1290
+3,evenLeft multiple3 small,1394
+3,evenRight multiple3 small,1394
+3,opposite multiple3 small,1404
+2,evenLeft multiple3,1422
+2,evenRight multiple3,1422
+2,opposite multiple3,1436
+3,evenSum multiple3 small,1450
+2,evenSum multiple3,1486
+3,odd evenLeft small,1586
+3,odd evenRight small,1586
+3,odd opposite small,1588
+2,odd opposite,1632
+2,odd evenLeft,1634
+2,odd evenRight,1634
+3,odd evenSum small,1666
+2,odd evenSum,1698
+3,opposite evenLeft small,1758
+3,opposite evenRight small,1758
+3,evenLeft evenRight small,1770
+3,evenSum evenLeft small,1770
+3,evenSum evenRight small,1770
+4,evenSum evenLeft evenRight small,1770
+2,evenLeft evenRight,1818
+2,evenSum evenLeft,1818
+2,evenSum evenRight,1818
+2,opposite evenLeft,1818
+2,opposite evenRight,1818
+3,evenSum evenLeft evenRight,1818
+3,opposite evenSum small,1836
+2,opposite evenSum,1900
+3,odd multiple3 small,2506
+2,odd multiple3,2514
+2,multiple3 small,2810
+1,multiple3,2878
+2,odd small,3218
+1,odd,3330
+2,evenLeft small,3506
+2,evenRight small,3506
+2,opposite small,3572
+1,evenLeft,3634
+1,evenRight,3634
+2,evenSum small,3714
+1,opposite,3716
+1,evenSum,3866
+1,small,7186
+0,true,7498
