@@ -1,0 +1,4 @@
+Support: 7361 occurrences / 126 candidates / 71 selected
+Separating integer 3127: 2598960 products, 82 solutions; exact match of indices, factors and goals
+Independent recurrence (calls, splits, expanded): 1092/1092
+Lean: positive controls 2/2; rejected 8/8 (missing action, wrong scale, wrong lemma, expanded count, call count, goal, stored recipe, hidden second split)

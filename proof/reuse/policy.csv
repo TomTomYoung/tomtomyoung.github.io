@@ -1,0 +1,1093 @@
+id,policy,depth,expanded,states,legal,split,path
+S001,old,2,2,3,6,0,.basic (.block 2 2 1) .basic (.block 4 2 1)
+S001,seen,1,2,1,3,0,.reuse L001 1
+S001,new,1,2,1,3,0,.reuse L001 1
+S001,careful,1,2,1,3,0,.reuse L001 1
+S002,old,2,2,3,7,0,.basic (.block 2 2 1) .basic (.block 4 3 1)
+S002,seen,1,2,1,3,0,.reuse L002 1
+S002,new,1,2,1,3,0,.reuse L002 1
+S002,careful,1,2,1,3,0,.reuse L002 1
+S003,old,2,2,4,12,0,.basic (.block 2 2 1) .basic (.block 4 4 1)
+S003,seen,2,2,4,13,0,.basic (.block 2 2 1) .basic (.block 4 4 1)
+S003,new,2,2,4,14,0,.basic (.block 2 2 1) .basic (.block 4 4 1)
+S003,careful,2,2,3,4,0,.basic (.block 2 2 1) .basic (.block 4 4 1)
+S004,old,2,2,3,7,0,.basic (.block 2 2 1) .basic (.block 4 5 1)
+S004,seen,1,2,1,3,0,.reuse L004 1
+S004,new,1,2,1,3,0,.reuse L004 1
+S004,careful,1,2,1,3,0,.reuse L004 1
+S005,old,2,2,2,2,0,.basic (.alt 1 1) .basic (.block 2 2 3)
+S005,seen,1,2,1,2,0,.reuse L009 1
+S005,new,1,2,1,2,0,.reuse L009 1
+S005,careful,1,2,1,2,0,.reuse L009 1
+S006,old,2,2,3,8,0,.basic (.block 2 3 1) .basic (.block 6 2 1)
+S006,seen,1,2,1,3,0,.reuse L010 1
+S006,new,1,2,1,3,0,.reuse L010 1
+S006,careful,1,2,1,3,0,.reuse L010 1
+S007,old,2,2,3,4,0,.basic (.alt 1 1) .basic (.block 3 2 1)
+S007,seen,1,2,1,3,0,.reuse L016 1
+S007,new,1,2,1,3,0,.reuse L016 1
+S007,careful,1,2,1,3,0,.reuse L016 1
+S008,old,2,2,3,4,0,.basic (.alt 1 1) .basic (.alt 1 3)
+S008,seen,1,2,1,3,0,.reuse L017 1
+S008,new,1,2,1,3,0,.reuse L017 1
+S008,careful,1,2,1,3,0,.reuse L017 1
+S009,old,2,2,2,2,0,.basic (.alt 1 1) .basic (.block 2 3 3)
+S009,seen,1,2,1,2,0,.reuse L018 1
+S009,new,1,2,1,2,0,.reuse L018 1
+S009,careful,1,2,1,2,0,.reuse L018 1
+S010,old,2,2,3,6,0,.basic (.alt 1 1) .basic (.block 2 4 3)
+S010,seen,1,2,1,3,0,.reuse L019 1
+S010,new,1,2,1,3,0,.reuse L019 1
+S010,careful,1,2,1,2,0,.reuse L019 1
+S011,old,2,2,3,4,0,.basic (.alt 1 1) .basic (.alt 2 3)
+S011,seen,1,2,1,3,0,.reuse L020 1
+S011,new,1,2,1,3,0,.reuse L020 1
+S011,careful,1,2,1,3,0,.reuse L020 1
+S012,old,2,2,2,2,0,.basic (.alt 1 1) .basic (.block 2 5 3)
+S012,seen,1,2,1,2,0,.reuse L021 1
+S012,new,1,2,1,2,0,.reuse L021 1
+S012,careful,1,2,1,2,0,.reuse L021 1
+S013,old,2,2,3,7,0,.basic (.block 2 3 1) .basic (.block 6 3 1)
+S013,seen,1,2,1,3,0,.reuse L022 1
+S013,new,1,2,1,3,0,.reuse L022 1
+S013,careful,1,2,1,3,0,.reuse L022 1
+S014,old,2,2,4,15,0,.basic (.block 2 3 1) .basic (.block 6 4 1)
+S014,seen,1,2,1,4,0,.reuse L023 1
+S014,new,1,2,1,4,0,.reuse L023 1
+S014,careful,1,2,1,3,0,.reuse L023 1
+S015,old,2,2,3,8,0,.basic (.block 2 3 1) .basic (.block 6 5 1)
+S015,seen,1,2,1,3,0,.reuse L024 1
+S015,new,1,2,1,3,0,.reuse L024 1
+S015,careful,1,2,1,3,0,.reuse L024 1
+S016,old,2,2,3,4,0,.basic (.alt 2 1) .basic (.alt 1 5)
+S016,seen,1,2,1,3,0,.reuse L026 1
+S016,new,1,2,1,3,0,.reuse L026 1
+S016,careful,1,2,1,3,0,.reuse L026 1
+S017,old,2,2,3,4,0,.basic (.alt 2 1) .basic (.block 5 2 1)
+S017,seen,1,2,1,3,0,.reuse L034 1
+S017,new,1,2,1,3,0,.reuse L034 1
+S017,careful,1,2,1,3,0,.reuse L034 1
+S018,old,2,2,3,4,0,.basic (.alt 2 1) .basic (.alt 2 5)
+S018,seen,1,2,1,3,0,.reuse L035 1
+S018,new,1,2,1,3,0,.reuse L035 1
+S018,careful,1,2,1,3,0,.reuse L035 1
+S019,old,2,2,2,2,0,.basic (.alt 1 2) .basic (.block 2 2 3)
+S019,seen,1,2,1,2,0,.reuse L041 1
+S019,new,1,2,1,2,0,.reuse L041 1
+S019,careful,1,2,1,2,0,.reuse L041 1
+S020,old,2,2,2,2,0,.basic (.alt 2 2) .basic (.block 2 2 5)
+S020,seen,1,2,1,2,0,.reuse L042 1
+S020,new,1,2,1,2,0,.reuse L042 1
+S020,careful,1,2,1,2,0,.reuse L042 1
+S021,old,2,2,3,4,0,.basic (.alt 1 2) .basic (.block 3 2 2)
+S021,seen,1,2,1,3,0,.reuse L016 2
+S021,new,1,2,1,3,0,.reuse L016 2
+S021,careful,1,2,1,3,0,.reuse L016 2
+S022,old,2,2,3,4,0,.basic (.alt 1 2) .basic (.alt 1 6)
+S022,seen,1,2,1,3,0,.reuse L017 2
+S022,new,1,2,1,3,0,.reuse L017 2
+S022,careful,1,2,1,3,0,.reuse L017 2
+S023,old,2,2,3,4,0,.basic (.alt 1 2) .basic (.alt 2 6)
+S023,seen,1,2,1,3,0,.reuse L020 2
+S023,new,1,2,1,3,0,.reuse L020 2
+S023,careful,1,2,1,3,0,.reuse L020 2
+S024,old,2,2,3,4,0,.basic (.alt 2 2) .basic (.block 5 2 2)
+S024,seen,1,2,1,3,0,.reuse L034 2
+S024,new,1,2,1,3,0,.reuse L034 2
+S024,careful,1,2,1,3,0,.reuse L034 2
+S025,old,2,2,3,7,0,.basic (.block 2 2 3) .basic (.block 3 4 1)
+S025,seen,1,2,1,3,0,.reuse L045 1
+S025,new,1,2,1,3,0,.reuse L045 1
+S025,careful,1,2,1,3,0,.reuse L045 1
+S026,old,2,2,3,8,0,.basic (.block 3 2 1) .basic (.block 6 3 1)
+S026,seen,1,2,1,3,0,.reuse L046 1
+S026,new,1,2,1,3,0,.reuse L046 1
+S026,careful,1,2,1,3,0,.reuse L046 1
+S027,old,2,2,4,13,0,.basic (.block 3 2 1) .basic (.block 6 4 1)
+S027,seen,1,2,1,4,0,.reuse L047 1
+S027,new,1,2,1,4,0,.reuse L047 1
+S027,careful,1,2,1,3,0,.reuse L047 1
+S028,old,2,2,3,8,0,.basic (.block 3 2 1) .basic (.block 6 5 1)
+S028,seen,1,2,1,3,0,.reuse L048 1
+S028,new,1,2,1,3,0,.reuse L048 1
+S028,careful,1,2,1,3,0,.reuse L048 1
+S029,old,2,2,3,4,0,.basic (.alt 1 3) .basic (.block 3 2 3)
+S029,seen,1,2,1,3,0,.reuse L016 3
+S029,new,1,2,1,3,0,.reuse L016 3
+S029,careful,1,2,1,3,0,.reuse L016 3
+S030,old,2,2,2,2,0,.basic (.alt 2 3) .basic (.block 3 2 5)
+S030,seen,1,2,1,2,0,.reuse L052 1
+S030,new,1,2,1,2,0,.reuse L052 1
+S030,careful,1,2,1,2,0,.reuse L052 1
+S031,old,2,2,3,4,0,.basic (.alt 2 3) .basic (.block 5 2 3)
+S031,seen,1,2,1,3,0,.reuse L034 3
+S031,new,1,2,1,3,0,.reuse L034 3
+S031,careful,1,2,1,3,0,.reuse L034 3
+S032,old,2,2,2,2,0,.basic (.alt 1 4) .basic (.block 2 2 6)
+S032,seen,1,2,1,2,0,.reuse L041 2
+S032,new,1,2,1,2,0,.reuse L041 2
+S032,careful,1,2,1,2,0,.reuse L041 2
+S033,old,2,2,3,4,0,.basic (.alt 1 4) .basic (.block 3 2 4)
+S033,seen,1,2,1,3,0,.reuse L016 4
+S033,new,1,2,1,3,0,.reuse L016 4
+S033,careful,1,2,1,3,0,.reuse L016 4
+S034,old,2,2,3,6,0,.basic (.alt 1 4) .basic (.block 4 2 3)
+S034,seen,1,2,1,3,0,.reuse L055 1
+S034,new,1,2,1,3,0,.reuse L055 1
+S034,careful,1,2,1,2,0,.reuse L055 1
+S035,old,2,2,3,6,0,.basic (.alt 2 4) .basic (.block 4 2 5)
+S035,seen,1,2,1,3,0,.reuse L059 1
+S035,new,1,2,1,3,0,.reuse L059 1
+S035,careful,1,2,1,2,0,.reuse L059 1
+S036,old,2,2,3,4,0,.basic (.alt 2 4) .basic (.block 5 2 4)
+S036,seen,1,2,1,3,0,.reuse L034 4
+S036,new,1,2,1,3,0,.reuse L034 4
+S036,careful,1,2,1,3,0,.reuse L034 4
+S037,old,2,2,3,4,0,.basic (.alt 1 5) .basic (.block 3 2 5)
+S037,seen,1,2,1,3,0,.reuse L016 5
+S037,new,1,2,1,3,0,.reuse L016 5
+S037,careful,1,2,1,3,0,.reuse L016 5
+S038,old,2,2,2,2,0,.basic (.alt 1 5) .basic (.block 5 2 3)
+S038,seen,1,2,1,2,0,.reuse L062 1
+S038,new,1,2,1,2,0,.reuse L062 1
+S038,careful,1,2,1,2,0,.reuse L062 1
+S039,old,2,2,3,4,0,.basic (.alt 2 5) .basic (.block 5 2 5)
+S039,seen,1,2,1,3,0,.reuse L034 5
+S039,new,1,2,1,3,0,.reuse L034 5
+S039,careful,1,2,1,3,0,.reuse L034 5
+S040,old,2,2,2,2,0,.basic (.twin 1 1) .basic (.block 3 2 2)
+S040,seen,1,2,1,2,0,.reuse L069 1
+S040,new,1,2,1,2,0,.reuse L069 1
+S040,careful,1,2,1,2,0,.reuse L069 1
+S041,old,2,2,3,4,0,.basic (.alt 1 6) .basic (.block 3 2 6)
+S041,seen,1,2,1,3,0,.reuse L016 6
+S041,new,1,2,1,3,0,.reuse L016 6
+S041,careful,1,2,1,3,0,.reuse L016 6
+S042,old,2,2,3,4,0,.basic (.alt 2 6) .basic (.block 5 2 6)
+S042,seen,1,2,1,3,0,.reuse L034 6
+S042,new,1,2,1,3,0,.reuse L034 6
+S042,careful,1,2,1,3,0,.reuse L034 6
+S043,old,2,2,2,2,0,.basic (.twin 1 1) .basic (.twin 1 2)
+S043,seen,1,2,1,2,0,.reuse L089 1
+S043,new,1,2,1,2,0,.reuse L089 1
+S043,careful,1,2,1,2,0,.reuse L089 1
+S044,old,2,2,2,2,0,.basic (.twin 1 1) .basic (.block 3 3 2)
+S044,seen,1,2,1,2,0,.reuse L090 1
+S044,new,1,2,1,2,0,.reuse L090 1
+S044,careful,1,2,1,2,0,.reuse L090 1
+S045,old,2,2,3,6,0,.basic (.twin 1 1) .basic (.block 3 4 2)
+S045,seen,1,2,1,3,0,.reuse L091 1
+S045,new,1,2,1,3,0,.reuse L091 1
+S045,careful,1,2,1,2,0,.reuse L091 1
+S046,old,2,2,2,2,0,.basic (.twin 1 1) .basic (.block 3 5 2)
+S046,seen,1,2,1,2,0,.reuse L092 1
+S046,new,1,2,1,2,0,.reuse L092 1
+S046,careful,1,2,1,2,0,.reuse L092 1
+S047,old,4,4,6,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3)
+S047,seen,1,4,1,2,1,.reuse L093 1
+S047,new,1,4,1,2,1,.reuse L093 1
+S047,careful,1,4,2,2,1,.reuse L093 1
+S048,old,2,2,2,2,0,.basic (.twin 1 2) .basic (.twin 1 4)
+S048,seen,1,2,1,2,0,.reuse L089 2
+S048,new,1,2,1,2,0,.reuse L089 2
+S048,careful,1,2,1,2,0,.reuse L089 2
+S049,old,2,2,3,8,0,.basic (.twin 1 2) .basic (.block 4 3 1)
+S049,seen,1,2,1,3,0,.reuse L102 1
+S049,new,1,2,1,3,0,.reuse L102 1
+S049,careful,1,2,1,2,0,.reuse L102 1
+S050,old,2,2,2,2,0,.basic (.twin 1 3) .basic (.block 3 3 2)
+S050,seen,1,2,1,2,0,.reuse L103 1
+S050,new,1,2,1,2,0,.reuse L103 1
+S050,careful,1,2,1,2,0,.reuse L103 1
+S051,old,2,2,2,2,0,.basic (.twin 2 3) .basic (.block 3 5 2)
+S051,seen,1,2,1,2,0,.reuse L104 1
+S051,new,1,2,1,2,0,.reuse L104 1
+S051,careful,1,2,1,2,0,.reuse L104 1
+S052,old,4,4,6,7,1,.basic (.split 2 2 2) .basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6)
+S052,seen,1,4,1,2,1,.reuse L093 2
+S052,new,1,4,1,2,1,.reuse L093 2
+S052,careful,1,4,2,2,1,.reuse L093 2
+S053,old,2,2,2,2,0,.basic (.twin 1 3) .basic (.twin 1 6)
+S053,seen,1,2,1,2,0,.reuse L089 3
+S053,new,1,2,1,2,0,.reuse L089 3
+S053,careful,1,2,1,2,0,.reuse L089 3
+S054,old,4,4,6,7,1,.basic (.split 2 2 3) .basic (.alt 1 3) .basic (.alt 1 6) .basic (.block 2 2 9)
+S054,seen,1,4,1,2,1,.reuse L093 3
+S054,new,1,4,1,2,1,.reuse L093 3
+S054,careful,1,4,2,2,1,.reuse L093 3
+S055,old,2,2,3,8,0,.basic (.twin 1 4) .basic (.block 4 3 2)
+S055,seen,1,2,1,3,0,.reuse L102 2
+S055,new,1,2,1,3,0,.reuse L102 2
+S055,careful,1,2,1,2,0,.reuse L102 2
+S056,old,2,2,2,2,0,.basic (.twin 1 6) .basic (.block 3 3 4)
+S056,seen,1,2,1,2,0,.reuse L103 2
+S056,new,1,2,1,2,0,.reuse L103 2
+S056,careful,1,2,1,2,0,.reuse L103 2
+S057,old,2,2,2,2,0,.basic (.twin 2 6) .basic (.block 3 5 4)
+S057,seen,1,2,1,2,0,.reuse L104 2
+S057,new,1,2,1,2,0,.reuse L104 2
+S057,careful,1,2,1,2,0,.reuse L104 2
+S058,old,2,2,2,2,0,.basic (.twin 1 5) .basic (.block 5 3 2)
+S058,seen,1,2,1,2,0,.reuse L109 1
+S058,new,1,2,1,2,0,.reuse L109 1
+S058,careful,1,2,1,2,0,.reuse L109 1
+S059,old,2,2,3,8,0,.basic (.twin 1 6) .basic (.block 4 3 3)
+S059,seen,1,2,1,3,0,.reuse L102 3
+S059,new,1,2,1,3,0,.reuse L102 3
+S059,careful,1,2,1,2,0,.reuse L102 3
+S060,old,4,4,6,7,1,.basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 2 2) .basic (.block 2 2 5)
+S060,seen,1,4,1,2,1,.reuse L116 1
+S060,new,1,4,1,2,1,.reuse L116 1
+S060,careful,1,4,2,2,1,.reuse L116 1
+S061,old,2,2,3,8,0,.basic (.twin 2 2) .basic (.block 4 5 1)
+S061,seen,1,2,1,3,0,.reuse L117 1
+S061,new,1,2,1,3,0,.reuse L117 1
+S061,careful,1,2,1,2,0,.reuse L117 1
+S062,old,4,4,6,7,1,.basic (.split 2 2 2) .basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 10)
+S062,seen,1,4,1,2,1,.reuse L116 2
+S062,new,1,4,1,2,1,.reuse L116 2
+S062,careful,1,4,2,2,1,.reuse L116 2
+S063,old,2,2,3,8,0,.basic (.twin 2 4) .basic (.block 4 5 2)
+S063,seen,1,2,1,3,0,.reuse L117 2
+S063,new,1,2,1,3,0,.reuse L117 2
+S063,careful,1,2,1,2,0,.reuse L117 2
+S064,old,4,4,6,7,1,.basic (.split 2 2 3) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15)
+S064,seen,1,4,1,2,1,.reuse L116 3
+S064,new,1,4,1,2,1,.reuse L116 3
+S064,careful,1,4,2,2,1,.reuse L116 3
+S065,old,2,2,3,8,0,.basic (.twin 2 6) .basic (.block 4 5 3)
+S065,seen,1,2,1,3,0,.reuse L117 3
+S065,new,1,2,1,3,0,.reuse L117 3
+S065,careful,1,2,1,2,0,.reuse L117 3
+S066,old,2,2,2,2,0,.basic (.twin 2 1) .basic (.twin 2 2)
+S066,seen,1,2,1,2,0,.reuse L118 1
+S066,new,1,2,1,2,0,.reuse L118 1
+S066,careful,1,2,1,2,0,.reuse L118 1
+S067,old,2,2,2,2,0,.basic (.twin 2 2) .basic (.twin 2 4)
+S067,seen,1,2,1,2,0,.reuse L118 2
+S067,new,1,2,1,2,0,.reuse L118 2
+S067,careful,1,2,1,2,0,.reuse L118 2
+S068,old,2,2,2,2,0,.basic (.twin 2 5) .basic (.block 5 5 2)
+S068,seen,1,2,1,2,0,.reuse L122 1
+S068,new,1,2,1,2,0,.reuse L122 1
+S068,careful,1,2,1,2,0,.reuse L122 1
+S069,old,2,2,2,2,0,.basic (.twin 2 3) .basic (.twin 2 6)
+S069,seen,1,2,1,2,0,.reuse L118 3
+S069,new,1,2,1,2,0,.reuse L118 3
+S069,careful,1,2,1,2,0,.reuse L118 3
+S070,old,3,3,6,10,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3)
+S070,seen,2,3,4,9,0,.basic (.alt 1 1) .reuse L041 1
+S070,new,2,3,4,9,0,.basic (.alt 1 1) .reuse L041 1
+S070,careful,2,3,4,7,0,.basic (.alt 1 1) .reuse L041 1
+S071,old,3,3,10,27,0,.basic (.block 2 2 1) .basic (.twin 1 2) .basic (.block 4 3 1)
+S071,seen,2,3,6,21,0,.basic (.block 2 2 1) .reuse L102 1
+S071,new,2,3,6,21,0,.basic (.block 2 2 1) .reuse L102 1
+S071,careful,2,3,6,16,0,.basic (.block 2 2 1) .reuse L102 1
+S072,old,3,3,6,10,0,.basic (.alt 2 1) .basic (.alt 2 2) .basic (.block 2 2 5)
+S072,seen,2,3,4,9,0,.basic (.alt 2 1) .reuse L042 1
+S072,new,2,3,4,9,0,.basic (.alt 2 1) .reuse L042 1
+S072,careful,2,3,4,7,0,.basic (.alt 2 1) .reuse L042 1
+S073,old,3,3,10,27,0,.basic (.block 2 2 1) .basic (.twin 2 2) .basic (.block 4 5 1)
+S073,seen,2,3,6,21,0,.basic (.block 2 2 1) .reuse L117 1
+S073,new,2,3,6,21,0,.basic (.block 2 2 1) .reuse L117 1
+S073,careful,2,3,6,16,0,.basic (.block 2 2 1) .reuse L117 1
+S074,old,3,3,6,14,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.block 3 4 1)
+S074,seen,2,3,6,19,0,.basic (.alt 1 1) .reuse L045 1
+S074,new,2,3,6,19,0,.basic (.alt 1 1) .reuse L045 1
+S074,careful,2,3,6,14,0,.basic (.alt 1 1) .reuse L045 1
+S075,old,3,3,6,14,0,.basic (.alt 1 1) .basic (.block 3 2 1) .basic (.block 6 3 1)
+S075,seen,2,3,6,19,0,.basic (.alt 1 1) .reuse L046 1
+S075,new,2,3,6,19,0,.basic (.alt 1 1) .reuse L046 1
+S075,careful,2,3,6,14,0,.basic (.alt 1 1) .reuse L046 1
+S076,old,3,3,10,32,0,.basic (.alt 1 1) .basic (.block 3 2 1) .basic (.block 6 4 1)
+S076,seen,2,3,7,32,0,.basic (.alt 1 1) .reuse L047 1
+S076,new,2,3,7,32,0,.basic (.alt 1 1) .reuse L047 1
+S076,careful,2,3,6,14,0,.basic (.alt 1 1) .reuse L047 1
+S077,old,3,3,6,15,0,.basic (.alt 1 1) .basic (.block 3 2 1) .basic (.block 6 5 1)
+S077,seen,2,3,6,20,0,.basic (.alt 1 1) .reuse L048 1
+S077,new,2,3,6,20,0,.basic (.alt 1 1) .reuse L048 1
+S077,careful,2,3,6,14,0,.basic (.alt 1 1) .reuse L048 1
+S078,old,3,3,6,9,0,.basic (.alt 1 1) .basic (.alt 1 3) .basic (.block 3 2 3)
+S078,seen,2,3,5,12,0,.basic (.alt 1 1) .reuse L016 3
+S078,new,2,3,5,12,0,.basic (.alt 1 1) .reuse L016 3
+S078,careful,2,3,5,12,0,.basic (.alt 1 1) .reuse L016 3
+S079,old,3,3,4,5,0,.basic (.alt 1 1) .basic (.alt 2 3) .basic (.block 3 2 5)
+S079,seen,2,3,4,8,0,.basic (.alt 1 1) .reuse L052 1
+S079,new,2,3,4,8,0,.basic (.alt 1 1) .reuse L052 1
+S079,careful,2,3,4,8,0,.basic (.alt 1 1) .reuse L052 1
+S080,old,3,3,6,9,0,.basic (.alt 1 1) .basic (.alt 2 3) .basic (.block 5 2 3)
+S080,seen,2,3,5,12,0,.basic (.alt 1 1) .reuse L034 3
+S080,new,2,3,5,12,0,.basic (.alt 1 1) .reuse L034 3
+S080,careful,2,3,5,12,0,.basic (.alt 1 1) .reuse L034 3
+S081,old,3,3,7,18,0,.basic (.block 2 3 1) .basic (.twin 1 3) .basic (.block 6 3 1)
+S081,seen,2,3,4,12,0,.basic (.block 2 3 1) .reuse L105 1
+S081,new,2,3,4,12,0,.basic (.block 2 3 1) .reuse L105 1
+S081,careful,2,3,4,9,0,.basic (.block 2 3 1) .reuse L105 1
+S082,old,3,3,7,19,0,.basic (.block 2 3 1) .basic (.twin 2 3) .basic (.block 6 5 1)
+S082,seen,2,3,4,13,0,.basic (.block 2 3 1) .reuse L123 1
+S082,new,2,3,4,13,0,.basic (.block 2 3 1) .reuse L123 1
+S082,careful,2,3,4,9,0,.basic (.block 2 3 1) .reuse L123 1
+S083,old,3,3,11,36,0,.basic (.block 2 4 1) .basic (.twin 1 4) .basic (.block 8 3 1)
+S083,seen,2,3,5,24,0,.basic (.block 2 4 1) .reuse L106 1
+S083,new,2,3,5,24,0,.basic (.block 2 4 1) .reuse L106 1
+S083,careful,2,3,4,8,0,.basic (.block 2 4 1) .reuse L106 1
+S084,old,3,3,6,9,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.block 3 2 5)
+S084,seen,2,3,5,11,0,.basic (.alt 2 1) .reuse L016 5
+S084,new,2,3,5,11,0,.basic (.alt 2 1) .reuse L016 5
+S084,careful,2,3,5,11,0,.basic (.alt 2 1) .reuse L016 5
+S085,old,3,3,7,19,0,.basic (.block 2 5 1) .basic (.twin 1 5) .basic (.block 10 3 1)
+S085,seen,2,3,4,12,0,.basic (.block 2 5 1) .reuse L110 1
+S085,new,2,3,4,12,0,.basic (.block 2 5 1) .reuse L110 1
+S085,careful,2,3,4,8,0,.basic (.block 2 5 1) .reuse L110 1
+S086,old,3,3,4,5,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.block 5 2 3)
+S086,seen,2,3,4,8,0,.basic (.alt 2 1) .reuse L062 1
+S086,new,2,3,4,8,0,.basic (.alt 2 1) .reuse L062 1
+S086,careful,2,3,4,8,0,.basic (.alt 2 1) .reuse L062 1
+S087,old,3,3,11,36,0,.basic (.block 2 4 1) .basic (.twin 2 4) .basic (.block 8 5 1)
+S087,seen,2,3,5,24,0,.basic (.block 2 4 1) .reuse L124 1
+S087,new,2,3,5,24,0,.basic (.block 2 4 1) .reuse L124 1
+S087,careful,2,3,4,8,0,.basic (.block 2 4 1) .reuse L124 1
+S088,old,3,3,6,9,0,.basic (.alt 2 1) .basic (.alt 2 5) .basic (.block 5 2 5)
+S088,seen,2,3,5,10,0,.basic (.alt 2 1) .reuse L034 5
+S088,new,2,3,5,10,0,.basic (.alt 2 1) .reuse L034 5
+S088,careful,2,3,5,10,0,.basic (.alt 2 1) .reuse L034 5
+S089,old,3,3,7,18,0,.basic (.block 2 5 1) .basic (.twin 2 5) .basic (.block 10 5 1)
+S089,seen,2,3,4,11,0,.basic (.block 2 5 1) .reuse L125 1
+S089,new,2,3,4,11,0,.basic (.block 2 5 1) .reuse L125 1
+S089,careful,2,3,4,8,0,.basic (.block 2 5 1) .reuse L125 1
+S090,old,3,3,7,18,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.block 3 4 1)
+S090,seen,2,3,4,12,0,.basic (.alt 1 2) .reuse L045 1
+S090,new,2,3,4,12,0,.basic (.alt 1 2) .reuse L045 1
+S090,careful,2,3,4,9,0,.basic (.alt 1 2) .reuse L045 1
+S091,old,3,3,6,10,0,.basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6)
+S091,seen,2,3,4,9,0,.basic (.alt 1 2) .reuse L041 2
+S091,new,2,3,4,9,0,.basic (.alt 1 2) .reuse L041 2
+S091,careful,2,3,4,7,0,.basic (.alt 1 2) .reuse L041 2
+S092,old,3,3,10,27,0,.basic (.block 2 2 2) .basic (.twin 1 4) .basic (.block 4 3 2)
+S092,seen,2,3,6,21,0,.basic (.block 2 2 2) .reuse L102 2
+S092,new,2,3,6,21,0,.basic (.block 2 2 2) .reuse L102 2
+S092,careful,2,3,6,16,0,.basic (.block 2 2 2) .reuse L102 2
+S093,old,3,3,6,10,0,.basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 10)
+S093,seen,2,3,4,9,0,.basic (.alt 2 2) .reuse L042 2
+S093,new,2,3,4,9,0,.basic (.alt 2 2) .reuse L042 2
+S093,careful,2,3,4,7,0,.basic (.alt 2 2) .reuse L042 2
+S094,old,3,3,10,27,0,.basic (.block 2 2 2) .basic (.twin 2 4) .basic (.block 4 5 2)
+S094,seen,2,3,6,21,0,.basic (.block 2 2 2) .reuse L117 2
+S094,new,2,3,6,21,0,.basic (.block 2 2 2) .reuse L117 2
+S094,careful,2,3,6,16,0,.basic (.block 2 2 2) .reuse L117 2
+S095,old,3,3,7,18,0,.basic (.alt 2 2) .basic (.block 2 2 5) .basic (.block 5 4 1)
+S095,seen,2,3,4,11,0,.basic (.block 5 2 1) .reuse L044 1
+S095,new,2,3,4,11,0,.basic (.block 5 2 1) .reuse L044 1
+S095,careful,2,3,4,8,0,.basic (.block 5 2 1) .reuse L044 1
+S096,old,3,3,5,7,0,.basic (.alt 1 2) .basic (.twin 1 1) .basic (.block 3 2 2)
+S096,seen,2,3,4,9,0,.basic (.alt 1 2) .reuse L069 1
+S096,new,2,3,4,9,0,.basic (.alt 1 2) .reuse L069 1
+S096,careful,2,3,4,9,0,.basic (.alt 1 2) .reuse L069 1
+S097,old,3,3,6,9,0,.basic (.alt 1 2) .basic (.alt 1 6) .basic (.block 3 2 6)
+S097,seen,2,3,5,12,0,.basic (.alt 1 2) .reuse L016 6
+S097,new,2,3,5,12,0,.basic (.alt 1 2) .reuse L016 6
+S097,careful,2,3,5,12,0,.basic (.alt 1 2) .reuse L016 6
+S098,old,3,3,6,9,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.block 5 2 6)
+S098,seen,2,3,5,12,0,.basic (.alt 1 2) .reuse L034 6
+S098,new,2,3,5,12,0,.basic (.alt 1 2) .reuse L034 6
+S098,careful,2,3,5,12,0,.basic (.alt 1 2) .reuse L034 6
+S099,old,3,3,7,18,0,.basic (.block 2 3 2) .basic (.twin 1 6) .basic (.block 6 3 2)
+S099,seen,2,3,4,12,0,.basic (.block 2 3 2) .reuse L105 2
+S099,new,2,3,4,12,0,.basic (.block 2 3 2) .reuse L105 2
+S099,careful,2,3,4,9,0,.basic (.block 2 3 2) .reuse L105 2
+S100,old,3,3,7,19,0,.basic (.block 2 3 2) .basic (.twin 2 6) .basic (.block 6 5 2)
+S100,seen,2,3,4,13,0,.basic (.block 2 3 2) .reuse L123 2
+S100,new,2,3,4,13,0,.basic (.block 2 3 2) .reuse L123 2
+S100,careful,2,3,4,9,0,.basic (.block 2 3 2) .reuse L123 2
+S101,old,3,3,5,7,0,.basic (.alt 2 2) .basic (.twin 2 1) .basic (.block 5 2 2)
+S101,seen,2,3,4,9,0,.basic (.alt 2 2) .reuse L077 1
+S101,new,2,3,4,9,0,.basic (.alt 2 2) .reuse L077 1
+S101,careful,2,3,4,9,0,.basic (.alt 2 2) .reuse L077 1
+S102,old,3,3,6,12,0,.basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3)
+S102,seen,2,3,4,11,0,.basic (.block 2 2 3) .reuse L055 1
+S102,new,2,3,4,11,0,.basic (.block 2 2 3) .reuse L055 1
+S102,careful,2,3,4,9,0,.basic (.block 2 2 3) .reuse L055 1
+S103,old,3,3,6,10,0,.basic (.alt 1 3) .basic (.alt 1 6) .basic (.block 2 2 9)
+S103,seen,2,3,4,9,0,.basic (.alt 1 3) .reuse L041 3
+S103,new,2,3,4,9,0,.basic (.alt 1 3) .reuse L041 3
+S103,careful,2,3,4,7,0,.basic (.alt 1 3) .reuse L041 3
+S104,old,3,3,10,27,0,.basic (.block 2 2 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+S104,seen,2,3,6,21,0,.basic (.block 2 2 3) .reuse L102 3
+S104,new,2,3,6,21,0,.basic (.block 2 2 3) .reuse L102 3
+S104,careful,2,3,6,16,0,.basic (.block 2 2 3) .reuse L102 3
+S105,old,3,3,6,10,0,.basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15)
+S105,seen,2,3,4,9,0,.basic (.alt 2 3) .reuse L042 3
+S105,new,2,3,4,9,0,.basic (.alt 2 3) .reuse L042 3
+S105,careful,2,3,4,7,0,.basic (.alt 2 3) .reuse L042 3
+S106,old,3,3,10,27,0,.basic (.block 2 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+S106,seen,2,3,6,21,0,.basic (.block 2 2 3) .reuse L117 3
+S106,new,2,3,6,21,0,.basic (.block 2 2 3) .reuse L117 3
+S106,careful,2,3,6,16,0,.basic (.block 2 2 3) .reuse L117 3
+S107,old,3,3,10,27,0,.basic (.block 3 2 1) .basic (.twin 1 3) .basic (.block 6 3 1)
+S107,seen,2,3,6,21,0,.basic (.block 3 2 1) .reuse L105 1
+S107,new,2,3,6,21,0,.basic (.block 3 2 1) .reuse L105 1
+S107,careful,2,3,6,16,0,.basic (.block 3 2 1) .reuse L105 1
+S108,old,3,3,11,31,0,.basic (.block 3 2 1) .basic (.twin 2 3) .basic (.block 6 5 1)
+S108,seen,2,3,6,22,0,.basic (.block 3 2 1) .reuse L123 1
+S108,new,2,3,6,22,0,.basic (.block 3 2 1) .reuse L123 1
+S108,careful,2,3,6,16,0,.basic (.block 3 2 1) .reuse L123 1
+S109,old,5,5,9,12,1,.basic (.split 2 2 2) .basic (.alt 1 2) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3)
+S109,seen,2,5,3,7,1,.reuse L093 2 .basic (.block 2 4 3)
+S109,new,2,5,3,7,1,.reuse L093 2 .basic (.block 2 4 3)
+S109,careful,2,5,4,7,1,.reuse L093 2 .basic (.block 2 4 3)
+S110,old,3,3,7,19,0,.basic (.alt 2 3) .basic (.block 3 2 5) .basic (.block 5 6 1)
+S110,seen,2,3,4,13,0,.basic (.alt 2 3) .reuse L081 1
+S110,new,2,3,4,13,0,.basic (.alt 2 3) .reuse L081 1
+S110,careful,2,3,4,9,0,.basic (.alt 2 3) .reuse L081 1
+S111,old,3,3,7,18,0,.basic (.alt 1 4) .basic (.block 2 2 6) .basic (.block 3 4 2)
+S111,seen,2,3,4,12,0,.basic (.alt 1 4) .reuse L045 2
+S111,new,2,3,4,12,0,.basic (.alt 1 4) .reuse L045 2
+S111,careful,2,3,4,9,0,.basic (.alt 1 4) .reuse L045 2
+S112,old,3,3,11,35,0,.basic (.alt 1 4) .basic (.block 4 2 3) .basic (.block 3 8 1)
+S112,seen,2,3,5,21,0,.basic (.block 3 4 1) .reuse L056 1
+S112,new,2,3,5,21,0,.basic (.block 3 4 1) .reuse L056 1
+S112,careful,2,3,4,8,0,.basic (.block 3 4 1) .reuse L056 1
+S113,old,3,3,5,7,0,.basic (.alt 1 4) .basic (.twin 1 2) .basic (.block 3 2 4)
+S113,seen,2,3,4,9,0,.basic (.alt 1 4) .reuse L069 2
+S113,new,2,3,4,9,0,.basic (.alt 1 4) .reuse L069 2
+S113,careful,2,3,4,9,0,.basic (.alt 1 4) .reuse L069 2
+S114,old,3,3,16,54,0,.basic (.alt 1 4) .basic (.block 3 2 4) .basic (.block 4 6 1)
+S114,seen,2,3,7,34,0,.basic (.block 4 2 1) .reuse L106 1
+S114,new,2,3,7,34,0,.basic (.block 4 2 1) .reuse L106 1
+S114,careful,2,3,6,14,0,.basic (.block 4 2 1) .reuse L106 1
+S115,old,3,3,16,54,0,.basic (.block 4 2 1) .basic (.twin 2 4) .basic (.block 8 5 1)
+S115,seen,2,3,7,34,0,.basic (.block 4 2 1) .reuse L124 1
+S115,new,2,3,7,34,0,.basic (.block 4 2 1) .reuse L124 1
+S115,careful,2,3,6,14,0,.basic (.block 4 2 1) .reuse L124 1
+S116,old,3,3,11,35,0,.basic (.alt 2 4) .basic (.block 4 2 5) .basic (.block 5 8 1)
+S116,seen,2,3,5,20,0,.basic (.block 5 4 1) .reuse L060 1
+S116,new,2,3,5,20,0,.basic (.block 5 4 1) .reuse L060 1
+S116,careful,2,3,4,8,0,.basic (.block 5 4 1) .reuse L060 1
+S117,old,3,3,5,7,0,.basic (.alt 2 4) .basic (.twin 2 2) .basic (.block 5 2 4)
+S117,seen,2,3,4,9,0,.basic (.alt 2 4) .reuse L077 2
+S117,new,2,3,4,9,0,.basic (.alt 2 4) .reuse L077 2
+S117,careful,2,3,4,9,0,.basic (.alt 2 4) .reuse L077 2
+S118,old,3,3,4,5,0,.basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15)
+S118,seen,2,3,3,6,0,.basic (.alt 1 5) .reuse L042 3
+S118,new,2,3,3,6,0,.basic (.alt 1 5) .reuse L042 3
+S118,careful,2,3,3,6,0,.basic (.alt 1 5) .reuse L042 3
+S119,old,3,3,7,19,0,.basic (.alt 1 5) .basic (.block 5 2 3) .basic (.block 3 10 1)
+S119,seen,2,3,4,13,0,.basic (.alt 1 5) .reuse L080 1
+S119,new,2,3,4,13,0,.basic (.alt 1 5) .reuse L080 1
+S119,careful,2,3,4,9,0,.basic (.alt 1 5) .reuse L080 1
+S120,old,3,3,11,31,0,.basic (.alt 1 5) .basic (.block 3 2 5) .basic (.block 5 6 1)
+S120,seen,2,3,6,21,0,.basic (.alt 1 5) .reuse L081 1
+S120,new,2,3,6,21,0,.basic (.alt 1 5) .reuse L081 1
+S120,careful,2,3,6,15,0,.basic (.alt 1 5) .reuse L081 1
+S121,old,5,5,9,12,1,.basic (.split 2 2 2) .basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 5) .basic (.block 4 2 5)
+S121,seen,2,5,3,7,1,.reuse L116 2 .basic (.block 2 4 5)
+S121,new,2,5,3,7,1,.reuse L116 2 .basic (.block 2 4 5)
+S121,careful,2,5,4,7,1,.reuse L116 2 .basic (.block 2 4 5)
+S122,old,3,3,10,27,0,.basic (.block 5 2 1) .basic (.twin 2 5) .basic (.block 10 5 1)
+S122,seen,2,3,6,18,0,.basic (.block 5 2 1) .reuse L125 1
+S122,new,2,3,6,18,0,.basic (.block 5 2 1) .reuse L125 1
+S122,careful,2,3,6,13,0,.basic (.block 5 2 1) .reuse L125 1
+S123,old,3,3,10,27,0,.basic (.block 3 2 2) .basic (.twin 1 6) .basic (.block 6 3 2)
+S123,seen,2,3,6,21,0,.basic (.block 3 2 2) .reuse L105 2
+S123,new,2,3,6,21,0,.basic (.block 3 2 2) .reuse L105 2
+S123,careful,2,3,6,16,0,.basic (.block 3 2 2) .reuse L105 2
+S124,old,3,3,11,31,0,.basic (.block 3 2 2) .basic (.twin 2 6) .basic (.block 6 5 2)
+S124,seen,2,3,6,22,0,.basic (.block 3 2 2) .reuse L123 2
+S124,new,2,3,6,22,0,.basic (.block 3 2 2) .reuse L123 2
+S124,careful,2,3,6,16,0,.basic (.block 3 2 2) .reuse L123 2
+S125,old,3,3,5,7,0,.basic (.alt 1 6) .basic (.twin 1 3) .basic (.block 3 2 6)
+S125,seen,2,3,4,9,0,.basic (.alt 1 6) .reuse L069 3
+S125,new,2,3,4,9,0,.basic (.alt 1 6) .reuse L069 3
+S125,careful,2,3,4,9,0,.basic (.alt 1 6) .reuse L069 3
+S126,old,3,3,4,5,0,.basic (.alt 2 6) .basic (.twin 1 5) .basic (.block 3 2 10)
+S126,seen,2,3,3,6,0,.basic (.alt 2 6) .reuse L069 5
+S126,new,2,3,3,6,0,.basic (.alt 2 6) .reuse L069 5
+S126,careful,2,3,3,6,0,.basic (.alt 2 6) .reuse L069 5
+S127,old,3,3,5,7,0,.basic (.alt 2 6) .basic (.twin 2 3) .basic (.block 5 2 6)
+S127,seen,2,3,4,9,0,.basic (.alt 2 6) .reuse L077 3
+S127,new,2,3,4,9,0,.basic (.alt 2 6) .reuse L077 3
+S127,careful,2,3,4,9,0,.basic (.alt 2 6) .reuse L077 3
+S128,old,3,3,3,3,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 4)
+S128,seen,2,3,3,5,0,.basic (.twin 1 1) .reuse L089 2
+S128,new,2,3,3,5,0,.basic (.twin 1 1) .reuse L089 2
+S128,careful,2,3,3,5,0,.basic (.twin 1 1) .reuse L089 2
+S129,old,3,3,8,19,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 4 3 1)
+S129,seen,2,3,5,16,0,.basic (.twin 1 1) .reuse L102 1
+S129,new,2,3,5,16,0,.basic (.twin 1 1) .reuse L102 1
+S129,careful,2,3,3,5,0,.basic (.twin 1 1) .reuse L102 1
+S130,old,3,3,8,16,0,.basic (.twin 1 1) .basic (.twin 1 3) .basic (.block 3 3 2)
+S130,seen,2,3,5,13,0,.basic (.twin 1 1) .reuse L103 1
+S130,new,2,3,5,13,0,.basic (.twin 1 1) .reuse L103 1
+S130,careful,2,3,5,12,0,.basic (.twin 1 1) .reuse L103 1
+S131,old,3,3,9,20,0,.basic (.twin 1 1) .basic (.twin 2 3) .basic (.block 3 5 2)
+S131,seen,2,3,5,14,0,.basic (.twin 1 1) .reuse L104 1
+S131,new,2,3,5,14,0,.basic (.twin 1 1) .reuse L104 1
+S131,careful,2,3,5,12,0,.basic (.twin 1 1) .reuse L104 1
+S132,old,3,3,6,15,0,.basic (.block 3 5 1) .basic (.neg 2 1 1) .basic (.twin 7 1)
+S132,seen,2,3,3,8,0,.basic (.block 3 5 1) .reuse L111 1
+S132,new,2,3,3,8,0,.basic (.block 3 5 1) .reuse L111 1
+S132,careful,2,3,3,6,0,.basic (.block 3 5 1) .reuse L111 1
+S133,old,3,3,13,44,0,.basic (.block 3 4 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+S133,seen,2,3,5,26,0,.basic (.block 3 4 1) .reuse L113 1
+S133,new,2,3,5,26,0,.basic (.block 3 4 1) .reuse L113 1
+S133,careful,2,3,4,8,0,.basic (.block 3 4 1) .reuse L113 1
+S134,old,3,3,13,44,0,.basic (.block 3 4 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+S134,seen,2,3,5,26,0,.basic (.block 3 4 1) .reuse L126 1
+S134,new,2,3,5,26,0,.basic (.block 3 4 1) .reuse L126 1
+S134,careful,2,3,4,8,0,.basic (.block 3 4 1) .reuse L126 1
+S135,old,3,3,6,15,0,.basic (.neg 1 2 1) .basic (.block 5 3 1) .basic (.twin 7 1)
+S135,seen,2,3,3,8,0,.basic (.neg 1 2 1) .reuse L112 1
+S135,new,2,3,3,8,0,.basic (.neg 1 2 1) .reuse L112 1
+S135,careful,2,3,3,6,0,.basic (.neg 1 2 1) .reuse L112 1
+S136,old,3,3,8,19,0,.basic (.twin 1 2) .basic (.twin 1 4) .basic (.block 4 3 2)
+S136,seen,2,3,5,16,0,.basic (.twin 1 2) .reuse L102 2
+S136,new,2,3,5,16,0,.basic (.twin 1 2) .reuse L102 2
+S136,careful,2,3,3,5,0,.basic (.twin 1 2) .reuse L102 2
+S137,old,3,3,8,16,0,.basic (.twin 1 2) .basic (.twin 1 6) .basic (.block 3 3 4)
+S137,seen,2,3,5,13,0,.basic (.twin 1 2) .reuse L103 2
+S137,new,2,3,5,13,0,.basic (.twin 1 2) .reuse L103 2
+S137,careful,2,3,5,12,0,.basic (.twin 1 2) .reuse L103 2
+S138,old,3,3,9,20,0,.basic (.twin 1 2) .basic (.twin 2 6) .basic (.block 3 5 4)
+S138,seen,2,3,5,14,0,.basic (.twin 1 2) .reuse L104 2
+S138,new,2,3,5,14,0,.basic (.twin 1 2) .reuse L104 2
+S138,careful,2,3,5,12,0,.basic (.twin 1 2) .reuse L104 2
+S139,old,3,3,3,3,0,.basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 3 3 4)
+S139,seen,2,3,3,5,0,.basic (.twin 1 3) .reuse L103 2
+S139,new,2,3,3,5,0,.basic (.twin 1 3) .reuse L103 2
+S139,careful,2,3,3,5,0,.basic (.twin 1 3) .reuse L103 2
+S140,old,3,3,8,19,0,.basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+S140,seen,2,3,5,16,0,.basic (.twin 1 3) .reuse L102 3
+S140,new,2,3,5,16,0,.basic (.twin 1 3) .reuse L102 3
+S140,careful,2,3,3,5,0,.basic (.twin 1 3) .reuse L102 3
+S141,old,3,3,11,35,0,.basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+S141,seen,2,3,5,21,0,.basic (.block 4 3 1) .reuse L113 1
+S141,new,2,3,5,21,0,.basic (.block 4 3 1) .reuse L113 1
+S141,careful,2,3,4,8,0,.basic (.block 4 3 1) .reuse L113 1
+S142,old,3,3,11,36,0,.basic (.block 4 3 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+S142,seen,2,3,5,22,0,.basic (.block 4 3 1) .reuse L126 1
+S142,new,2,3,5,22,0,.basic (.block 4 3 1) .reuse L126 1
+S142,careful,2,3,4,8,0,.basic (.block 4 3 1) .reuse L126 1
+S143,old,3,3,3,3,0,.basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 3 5 4)
+S143,seen,2,3,3,5,0,.basic (.twin 2 3) .reuse L104 2
+S143,new,2,3,3,5,0,.basic (.twin 2 3) .reuse L104 2
+S143,careful,2,3,3,5,0,.basic (.twin 2 3) .reuse L104 2
+S144,old,3,3,9,20,0,.basic (.twin 1 5) .basic (.twin 2 1) .basic (.block 5 3 2)
+S144,seen,2,3,5,13,0,.basic (.neg 2 1 1) .reuse L112 1
+S144,new,2,3,5,13,0,.basic (.neg 2 1 1) .reuse L112 1
+S144,careful,2,3,5,11,0,.basic (.neg 2 1 1) .reuse L112 1
+S145,old,5,5,9,12,1,.basic (.split 2 2 3) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5)
+S145,seen,2,5,3,7,1,.reuse L116 3 .basic (.block 3 4 5)
+S145,new,2,5,3,7,1,.reuse L116 3 .basic (.block 3 4 5)
+S145,careful,2,5,4,7,1,.reuse L116 3 .basic (.block 3 4 5)
+S146,old,3,3,8,19,0,.basic (.twin 2 1) .basic (.twin 2 2) .basic (.block 4 5 1)
+S146,seen,2,3,5,16,0,.basic (.twin 2 1) .reuse L117 1
+S146,new,2,3,5,16,0,.basic (.twin 2 1) .reuse L117 1
+S146,careful,2,3,3,5,0,.basic (.twin 2 1) .reuse L117 1
+S147,old,3,3,8,19,0,.basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 4 5 2)
+S147,seen,2,3,5,16,0,.basic (.twin 2 2) .reuse L117 2
+S147,new,2,3,5,16,0,.basic (.twin 2 2) .reuse L117 2
+S147,careful,2,3,3,5,0,.basic (.twin 2 2) .reuse L117 2
+S148,old,3,3,8,19,0,.basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+S148,seen,2,3,5,16,0,.basic (.twin 2 3) .reuse L117 3
+S148,new,2,3,5,16,0,.basic (.twin 2 3) .reuse L117 3
+S148,careful,2,3,3,5,0,.basic (.twin 2 3) .reuse L117 3
+S149,old,3,3,3,3,0,.basic (.twin 2 1) .basic (.twin 2 2) .basic (.twin 2 4)
+S149,seen,2,3,3,5,0,.basic (.twin 2 1) .reuse L118 2
+S149,new,2,3,3,5,0,.basic (.twin 2 1) .reuse L118 2
+S149,careful,2,3,3,5,0,.basic (.twin 2 1) .reuse L118 2
+S150,old,3,3,8,16,0,.basic (.twin 2 1) .basic (.twin 2 5) .basic (.block 5 5 2)
+S150,seen,2,3,5,10,0,.basic (.twin 2 1) .reuse L122 1
+S150,new,2,3,5,10,0,.basic (.twin 2 1) .reuse L122 1
+S150,careful,2,3,5,9,0,.basic (.twin 2 1) .reuse L122 1
+H001,old,4,4,27,94,0,.basic (.block 2 2 1) .basic (.alt 1 4) .basic (.block 3 2 4) .basic (.block 4 6 1)
+H001,seen,2,4,9,47,0,.reuse L001 1 .reuse L106 1
+H001,new,2,4,9,47,0,.reuse L001 1 .reuse L106 1
+H001,careful,2,4,9,35,0,.reuse L001 1 .reuse L106 1
+H002,old,4,4,27,94,0,.basic (.block 2 2 1) .basic (.block 4 2 1) .basic (.twin 2 4) .basic (.block 8 5 1)
+H002,seen,2,4,9,47,0,.reuse L001 1 .reuse L124 1
+H002,new,2,4,9,47,0,.reuse L001 1 .reuse L124 1
+H002,careful,2,4,9,35,0,.reuse L001 1 .reuse L124 1
+H003,old,4,4,19,48,0,.basic (.block 2 2 1) .basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 4 3 1)
+H003,seen,2,4,7,30,0,.reuse L016 1 .reuse L043 1
+H003,new,2,4,7,30,0,.reuse L016 1 .reuse L043 1
+H003,careful,2,4,7,26,0,.reuse L016 1 .reuse L043 1
+H004,old,4,4,21,70,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+H004,seen,2,4,6,28,0,.reuse L002 1 .reuse L113 1
+H004,new,2,4,6,28,0,.reuse L002 1 .reuse L113 1
+H004,careful,2,4,6,20,0,.reuse L002 1 .reuse L113 1
+H005,old,4,4,22,77,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+H005,seen,2,4,6,29,0,.reuse L002 1 .reuse L126 1
+H005,new,2,4,6,29,0,.reuse L002 1 .reuse L126 1
+H005,careful,2,4,6,20,0,.reuse L002 1 .reuse L126 1
+H006,old,4,4,19,48,0,.basic (.block 2 2 1) .basic (.twin 2 1) .basic (.twin 2 2) .basic (.block 4 5 1)
+H006,seen,2,4,7,30,0,.reuse L034 1 .reuse L044 1
+H006,new,2,4,7,30,0,.reuse L034 1 .reuse L044 1
+H006,careful,2,4,7,26,0,.reuse L034 1 .reuse L044 1
+H007,old,4,4,10,20,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3)
+H007,seen,2,4,5,16,0,.reuse L009 1 .reuse L055 1
+H007,new,2,4,5,16,0,.reuse L009 1 .reuse L055 1
+H007,careful,2,4,5,14,0,.reuse L009 1 .reuse L055 1
+H008,old,4,4,23,79,0,.basic (.block 2 3 1) .basic (.alt 1 4) .basic (.block 2 2 6) .basic (.block 6 4 1)
+H008,seen,2,4,6,30,0,.reuse L010 1 .reuse L056 1
+H008,new,2,4,6,30,0,.reuse L010 1 .reuse L056 1
+H008,careful,2,4,6,21,0,.reuse L010 1 .reuse L056 1
+H009,old,4,4,10,18,0,.basic (.alt 1 1) .basic (.alt 1 3) .basic (.alt 1 6) .basic (.block 2 2 9)
+H009,seen,2,4,6,17,0,.reuse L017 1 .reuse L041 3
+H009,new,2,4,6,17,0,.reuse L017 1 .reuse L041 3
+H009,careful,2,4,6,15,0,.reuse L017 1 .reuse L041 3
+H010,old,4,4,16,41,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+H010,seen,2,4,7,27,0,.reuse L009 1 .reuse L102 3
+H010,new,2,4,7,27,0,.reuse L009 1 .reuse L102 3
+H010,careful,2,4,7,22,0,.reuse L009 1 .reuse L102 3
+H011,old,4,4,10,18,0,.basic (.alt 1 1) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15)
+H011,seen,2,4,6,17,0,.reuse L020 1 .reuse L042 3
+H011,new,2,4,6,17,0,.reuse L020 1 .reuse L042 3
+H011,careful,2,4,6,15,0,.reuse L020 1 .reuse L042 3
+H012,old,4,4,16,41,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+H012,seen,2,4,7,27,0,.reuse L009 1 .reuse L117 3
+H012,new,2,4,7,27,0,.reuse L009 1 .reuse L117 3
+H012,careful,2,4,7,22,0,.reuse L009 1 .reuse L117 3
+H013,old,4,4,32,117,0,.basic (.block 2 3 1) .basic (.alt 1 6) .basic (.block 3 2 6) .basic (.block 6 6 1)
+H013,seen,2,4,9,49,0,.reuse L010 1 .reuse L113 1
+H013,new,2,4,9,49,0,.reuse L010 1 .reuse L113 1
+H013,careful,2,4,9,34,0,.reuse L010 1 .reuse L113 1
+H014,old,4,4,36,135,0,.basic (.block 2 3 1) .basic (.alt 2 6) .basic (.block 5 2 6) .basic (.block 6 10 1)
+H014,seen,2,4,9,52,0,.reuse L010 1 .reuse L126 1
+H014,new,2,4,9,52,0,.reuse L010 1 .reuse L126 1
+H014,careful,2,4,9,34,0,.reuse L010 1 .reuse L126 1
+H015,old,4,4,8,13,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15)
+H015,seen,2,4,5,13,0,.reuse L026 1 .reuse L042 3
+H015,new,2,4,5,13,0,.reuse L026 1 .reuse L042 3
+H015,careful,2,4,5,13,0,.reuse L026 1 .reuse L042 3
+H016,old,4,4,22,59,0,.basic (.alt 1 1) .basic (.block 3 2 1) .basic (.twin 1 3) .basic (.block 6 3 1)
+H016,seen,2,4,8,36,0,.reuse L016 1 .reuse L105 1
+H016,new,2,4,8,36,0,.reuse L016 1 .reuse L105 1
+H016,careful,2,4,8,33,0,.reuse L016 1 .reuse L105 1
+H017,old,4,4,25,71,0,.basic (.alt 1 1) .basic (.block 3 2 1) .basic (.twin 2 3) .basic (.block 6 5 1)
+H017,seen,2,4,8,37,0,.reuse L016 1 .reuse L123 1
+H017,new,2,4,8,37,0,.reuse L016 1 .reuse L123 1
+H017,careful,2,4,8,33,0,.reuse L016 1 .reuse L123 1
+H018,old,4,4,19,53,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.block 5 2 3) .basic (.block 3 10 1)
+H018,seen,2,4,5,20,0,.reuse L026 1 .reuse L080 1
+H018,new,2,4,5,20,0,.reuse L026 1 .reuse L080 1
+H018,careful,2,4,5,18,0,.reuse L026 1 .reuse L080 1
+H019,old,6,6,20,34,1,.basic (.alt 1 1) .basic (.split 2 2 2) .basic (.alt 1 2) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3)
+H019,seen,2,6,5,16,1,.reuse L093 2 .reuse L019 1
+H019,new,2,6,5,16,1,.reuse L093 2 .reuse L019 1
+H019,careful,2,6,8,18,1,.reuse L093 2 .reuse L019 1
+H020,old,4,4,19,53,0,.basic (.alt 1 1) .basic (.alt 2 3) .basic (.block 3 2 5) .basic (.block 5 6 1)
+H020,seen,2,4,5,20,0,.reuse L020 1 .reuse L081 1
+H020,new,2,4,5,20,0,.reuse L020 1 .reuse L081 1
+H020,careful,2,4,5,18,0,.reuse L020 1 .reuse L081 1
+H021,old,4,4,27,77,0,.basic (.block 2 4 1) .basic (.twin 1 2) .basic (.twin 1 4) .basic (.block 8 3 1)
+H021,seen,2,6,7,33,1,.reuse L093 2 .reuse L023 1
+H021,new,2,6,7,33,1,.reuse L093 2 .reuse L023 1
+H021,careful,3,4,8,15,0,.basic (.block 2 4 1) .basic (.twin 1 2) .reuse L106 1
+H022,old,4,4,25,71,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.block 3 2 5) .basic (.block 5 6 1)
+H022,seen,2,4,8,35,0,.reuse L026 1 .reuse L081 1
+H022,new,2,4,8,35,0,.reuse L026 1 .reuse L081 1
+H022,careful,2,4,8,31,0,.reuse L026 1 .reuse L081 1
+H023,old,6,6,20,34,1,.basic (.alt 2 1) .basic (.split 2 2 2) .basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 5) .basic (.block 4 2 5)
+H023,seen,3,6,12,32,1,.basic (.alt 2 1) .reuse L116 2 .basic (.block 2 4 5)
+H023,new,3,6,12,32,1,.basic (.alt 2 1) .reuse L116 2 .basic (.block 2 4 5)
+H023,careful,3,6,15,34,1,.basic (.alt 2 1) .reuse L116 2 .basic (.block 2 4 5)
+H024,old,4,4,27,77,0,.basic (.block 2 4 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 8 5 1)
+H024,seen,3,4,22,90,0,.basic (.block 2 4 1) .basic (.twin 2 2) .reuse L124 1
+H024,new,3,4,22,90,0,.basic (.block 2 4 1) .basic (.twin 2 2) .reuse L124 1
+H024,careful,3,4,8,15,0,.basic (.block 2 4 1) .basic (.twin 2 2) .reuse L124 1
+H025,old,4,4,22,59,0,.basic (.alt 2 1) .basic (.block 5 2 1) .basic (.twin 2 5) .basic (.block 10 5 1)
+H025,seen,2,4,8,30,0,.reuse L034 1 .reuse L125 1
+H025,new,2,4,8,30,0,.reuse L034 1 .reuse L125 1
+H025,careful,2,4,8,27,0,.reuse L034 1 .reuse L125 1
+H026,old,4,4,12,21,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3)
+H026,seen,2,4,5,15,0,.reuse L041 1 .reuse L055 1
+H026,new,2,4,5,15,0,.reuse L041 1 .reuse L055 1
+H026,careful,2,4,5,12,0,.reuse L041 1 .reuse L055 1
+H027,old,4,4,10,18,0,.basic (.alt 1 2) .basic (.alt 1 3) .basic (.alt 1 6) .basic (.block 2 2 9)
+H027,seen,2,4,6,17,0,.reuse L017 2 .reuse L009 3
+H027,new,2,4,6,17,0,.reuse L017 2 .reuse L009 3
+H027,careful,2,4,6,15,0,.reuse L017 2 .reuse L009 3
+H028,old,4,4,21,55,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+H028,seen,2,4,7,28,0,.reuse L041 1 .reuse L102 3
+H028,new,2,4,7,28,0,.reuse L041 1 .reuse L102 3
+H028,careful,2,4,7,25,0,.reuse L041 1 .reuse L102 3
+H029,old,4,4,10,18,0,.basic (.alt 1 2) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15)
+H029,seen,2,4,6,17,0,.reuse L020 2 .reuse L012 3
+H029,new,2,4,6,17,0,.reuse L020 2 .reuse L012 3
+H029,careful,2,4,6,15,0,.reuse L020 2 .reuse L012 3
+H030,old,4,4,21,55,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+H030,seen,2,4,7,28,0,.reuse L041 1 .reuse L117 3
+H030,new,2,4,7,28,0,.reuse L041 1 .reuse L117 3
+H030,careful,2,4,7,25,0,.reuse L041 1 .reuse L117 3
+H031,old,4,4,12,21,0,.basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 5) .basic (.block 4 2 5)
+H031,seen,2,4,5,15,0,.reuse L042 1 .reuse L059 1
+H031,new,2,4,5,15,0,.reuse L042 1 .reuse L059 1
+H031,careful,2,4,5,12,0,.reuse L042 1 .reuse L059 1
+H032,old,4,4,19,48,0,.basic (.block 2 2 2) .basic (.twin 1 2) .basic (.twin 1 4) .basic (.block 4 3 2)
+H032,seen,2,4,7,30,0,.reuse L016 2 .reuse L043 2
+H032,new,2,4,7,30,0,.reuse L016 2 .reuse L043 2
+H032,careful,2,4,7,26,0,.reuse L016 2 .reuse L043 2
+H033,old,4,4,19,48,0,.basic (.block 2 2 2) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 4 5 2)
+H033,seen,2,4,7,30,0,.reuse L034 2 .reuse L044 2
+H033,new,2,4,7,30,0,.reuse L034 2 .reuse L044 2
+H033,careful,2,4,7,26,0,.reuse L034 2 .reuse L044 2
+H034,old,4,4,8,13,0,.basic (.alt 1 2) .basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15)
+H034,seen,2,4,5,13,0,.reuse L020 2 .reuse L009 5
+H034,new,2,4,5,13,0,.reuse L020 2 .reuse L009 5
+H034,careful,2,4,5,13,0,.reuse L020 2 .reuse L009 5
+H035,old,4,4,22,59,0,.basic (.alt 1 2) .basic (.block 3 2 2) .basic (.twin 1 6) .basic (.block 6 3 2)
+H035,seen,2,4,8,36,0,.reuse L016 2 .reuse L105 2
+H035,new,2,4,8,36,0,.reuse L016 2 .reuse L105 2
+H035,careful,2,4,8,33,0,.reuse L016 2 .reuse L105 2
+H036,old,4,4,25,71,0,.basic (.alt 1 2) .basic (.block 3 2 2) .basic (.twin 2 6) .basic (.block 6 5 2)
+H036,seen,2,4,8,37,0,.reuse L016 2 .reuse L123 2
+H036,new,2,4,8,37,0,.reuse L016 2 .reuse L123 2
+H036,careful,2,4,8,33,0,.reuse L016 2 .reuse L123 2
+H037,old,4,4,10,17,0,.basic (.alt 1 2) .basic (.alt 1 6) .basic (.twin 1 3) .basic (.block 3 2 6)
+H037,seen,2,4,6,18,0,.reuse L017 2 .reuse L069 3
+H037,new,2,4,6,18,0,.reuse L017 2 .reuse L069 3
+H037,careful,2,4,6,18,0,.reuse L017 2 .reuse L069 3
+H038,old,4,4,8,13,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 1 5) .basic (.block 3 2 10)
+H038,seen,2,4,5,13,0,.reuse L020 2 .reuse L069 5
+H038,new,2,4,5,13,0,.reuse L020 2 .reuse L069 5
+H038,careful,2,4,5,13,0,.reuse L020 2 .reuse L069 5
+H039,old,4,4,10,17,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 2 3) .basic (.block 5 2 6)
+H039,seen,2,4,6,18,0,.reuse L020 2 .reuse L077 3
+H039,new,2,4,6,18,0,.reuse L020 2 .reuse L077 3
+H039,careful,2,4,6,18,0,.reuse L020 2 .reuse L077 3
+H040,old,4,4,13,30,0,.basic (.block 2 3 2) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 6 3 2)
+H040,seen,2,4,4,13,0,.reuse L089 3 .reuse L022 2
+H040,new,2,4,4,13,0,.reuse L089 3 .reuse L022 2
+H040,careful,2,4,4,11,0,.reuse L089 3 .reuse L022 2
+H041,old,4,4,13,31,0,.basic (.block 2 3 2) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 6 5 2)
+H041,seen,2,4,4,13,0,.reuse L118 3 .reuse L024 2
+H041,new,2,4,4,13,0,.reuse L118 3 .reuse L024 2
+H041,careful,2,4,4,11,0,.reuse L118 3 .reuse L024 2
+H042,old,4,4,19,62,0,.basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3) .basic (.block 3 8 1)
+H042,seen,2,4,6,29,0,.reuse L045 1 .reuse L056 1
+H042,new,2,4,6,29,0,.reuse L045 1 .reuse L056 1
+H042,careful,2,4,6,21,0,.reuse L045 1 .reuse L056 1
+H043,old,4,4,32,117,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+H043,seen,2,4,9,49,0,.reuse L045 1 .reuse L113 1
+H043,new,2,4,9,49,0,.reuse L045 1 .reuse L113 1
+H043,careful,2,4,9,34,0,.reuse L045 1 .reuse L113 1
+H044,old,4,4,34,125,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+H044,seen,2,4,9,51,0,.reuse L045 1 .reuse L126 1
+H044,new,2,4,9,51,0,.reuse L045 1 .reuse L126 1
+H044,careful,2,4,9,34,0,.reuse L045 1 .reuse L126 1
+H045,old,4,4,19,48,0,.basic (.block 2 2 3) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+H045,seen,2,4,7,30,0,.reuse L016 3 .reuse L043 3
+H045,new,2,4,7,30,0,.reuse L016 3 .reuse L043 3
+H045,careful,2,4,7,26,0,.reuse L016 3 .reuse L043 3
+H046,old,4,4,13,25,0,.basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5)
+H046,seen,3,4,12,34,0,.basic (.alt 2 3) .basic (.alt 2 6) .reuse L045 5
+H046,new,3,4,12,34,0,.basic (.alt 2 3) .basic (.alt 2 6) .reuse L045 5
+H046,careful,3,4,8,16,0,.basic (.alt 2 3) .basic (.alt 2 6) .reuse L045 5
+H047,old,4,4,19,48,0,.basic (.block 2 2 3) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+H047,seen,2,4,7,30,0,.reuse L034 3 .reuse L044 3
+H047,new,2,4,7,30,0,.reuse L034 3 .reuse L044 3
+H047,careful,2,4,7,26,0,.reuse L034 3 .reuse L044 3
+H048,old,6,6,26,47,1,.basic (.block 3 2 1) .basic (.split 2 2 2) .basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6) .basic (.block 6 4 1)
+H048,seen,2,6,4,15,1,.reuse L093 2 .reuse L047 1
+H048,new,2,6,4,15,1,.reuse L093 2 .reuse L047 1
+H048,careful,2,6,6,16,1,.reuse L093 2 .reuse L047 1
+H049,old,4,4,11,26,0,.basic (.alt 1 4) .basic (.block 2 2 6) .basic (.twin 1 1) .basic (.block 3 4 2)
+H049,seen,2,4,5,17,0,.reuse L041 2 .reuse L091 1
+H049,new,2,4,5,17,0,.reuse L041 2 .reuse L091 1
+H049,careful,2,4,5,14,0,.reuse L041 2 .reuse L091 1
+H050,old,4,4,7,10,0,.basic (.alt 1 4) .basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 3 2 4)
+H050,seen,2,4,4,11,0,.reuse L089 1 .reuse L016 4
+H050,new,2,4,4,11,0,.reuse L089 1 .reuse L016 4
+H050,careful,2,4,4,11,0,.reuse L089 1 .reuse L016 4
+H051,old,6,6,20,34,1,.basic (.alt 1 4) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .basic (.block 4 2 3)
+H051,seen,2,6,5,16,1,.reuse L093 1 .reuse L055 1
+H051,new,2,6,5,16,1,.reuse L093 1 .reuse L055 1
+H051,careful,2,6,8,18,1,.reuse L093 1 .reuse L055 1
+H052,old,4,4,30,91,0,.basic (.alt 1 4) .basic (.twin 1 2) .basic (.block 3 2 4) .basic (.block 4 6 1)
+H052,seen,2,4,7,38,0,.reuse L102 1 .reuse L056 1
+H052,new,2,4,7,38,0,.reuse L102 1 .reuse L056 1
+H052,careful,2,4,6,19,0,.reuse L102 1 .reuse L056 1
+H053,old,6,6,20,34,1,.basic (.alt 2 4) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 2 2) .basic (.block 2 2 5) .basic (.block 4 2 5)
+H053,seen,2,6,5,16,1,.reuse L116 1 .reuse L059 1
+H053,new,2,6,5,16,1,.reuse L116 1 .reuse L059 1
+H053,careful,2,6,8,18,1,.reuse L116 1 .reuse L059 1
+H054,old,4,4,30,91,0,.basic (.block 4 2 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 8 5 1)
+H054,seen,2,4,7,38,0,.reuse L117 1 .reuse L060 1
+H054,new,2,4,7,38,0,.reuse L117 1 .reuse L060 1
+H054,careful,2,4,6,19,0,.reuse L117 1 .reuse L060 1
+H055,old,4,4,7,10,0,.basic (.alt 2 4) .basic (.twin 2 1) .basic (.twin 2 2) .basic (.block 5 2 4)
+H055,seen,2,4,4,11,0,.reuse L118 1 .reuse L034 4
+H055,new,2,4,4,11,0,.reuse L118 1 .reuse L034 4
+H055,careful,2,4,4,11,0,.reuse L118 1 .reuse L034 4
+H056,old,4,4,12,28,0,.basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5)
+H056,seen,3,4,12,37,0,.basic (.alt 1 5) .basic (.alt 2 6) .reuse L045 5
+H056,new,3,4,12,38,0,.basic (.alt 1 5) .basic (.alt 2 6) .reuse L045 5
+H056,careful,3,4,10,25,0,.basic (.alt 1 5) .basic (.alt 2 6) .reuse L045 5
+H057,old,4,4,9,21,0,.basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 5 4 3)
+H057,seen,2,4,4,13,0,.reuse L062 1 .reuse L044 3
+H057,new,2,4,4,13,0,.reuse L062 1 .reuse L044 3
+H057,careful,2,4,4,11,0,.reuse L062 1 .reuse L044 3
+H058,old,6,6,26,47,1,.basic (.block 5 2 1) .basic (.split 2 2 2) .basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 10) .basic (.block 10 4 1)
+H058,seen,3,6,12,36,1,.basic (.block 5 2 1) .reuse L116 2 .basic (.block 10 4 1)
+H058,new,3,6,12,36,1,.basic (.block 5 2 1) .reuse L116 2 .basic (.block 10 4 1)
+H058,careful,3,6,14,37,1,.basic (.block 5 2 1) .reuse L116 2 .basic (.block 10 4 1)
+H059,old,4,4,16,41,0,.basic (.alt 1 6) .basic (.block 3 2 6) .basic (.twin 1 1) .basic (.block 3 6 2)
+H059,seen,2,4,7,27,0,.reuse L069 1 .reuse L105 2
+H059,new,2,4,7,27,0,.reuse L069 1 .reuse L105 2
+H059,careful,2,4,7,22,0,.reuse L069 1 .reuse L105 2
+H060,old,4,4,17,45,0,.basic (.alt 2 6) .basic (.block 5 2 6) .basic (.twin 1 1) .basic (.block 3 10 2)
+H060,seen,2,4,7,28,0,.reuse L069 1 .reuse L123 2
+H060,new,2,4,7,28,0,.reuse L069 1 .reuse L123 2
+H060,careful,2,4,7,22,0,.reuse L069 1 .reuse L123 2
+H061,old,4,4,17,41,0,.basic (.block 3 2 2) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 6 3 2)
+H061,seen,2,4,6,23,0,.reuse L103 1 .reuse L051 2
+H061,new,2,4,6,23,0,.reuse L103 1 .reuse L051 2
+H061,careful,2,4,6,20,0,.reuse L103 1 .reuse L051 2
+H062,old,4,4,18,45,0,.basic (.block 3 2 2) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 6 5 2)
+H062,seen,2,4,6,24,0,.reuse L104 1 .reuse L053 2
+H062,new,2,4,6,24,0,.reuse L104 1 .reuse L053 2
+H062,careful,2,4,6,20,0,.reuse L104 1 .reuse L053 2
+H063,old,4,4,9,22,0,.basic (.alt 2 6) .basic (.twin 1 5) .basic (.block 3 2 10) .basic (.block 5 6 2)
+H063,seen,2,4,4,13,0,.reuse L109 1 .reuse L053 2
+H063,new,2,4,4,13,0,.reuse L109 1 .reuse L053 2
+H063,careful,2,4,4,11,0,.reuse L109 1 .reuse L053 2
+H064,old,4,4,14,32,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 4) .basic (.block 4 3 2)
+H064,seen,2,4,5,18,0,.reuse L089 1 .reuse L102 2
+H064,new,2,4,5,18,0,.reuse L089 1 .reuse L102 2
+H064,careful,2,4,3,6,0,.reuse L089 1 .reuse L102 2
+H065,old,4,4,11,21,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 6) .basic (.block 3 3 4)
+H065,seen,2,4,6,18,0,.reuse L089 1 .reuse L103 2
+H065,new,2,4,6,18,0,.reuse L089 1 .reuse L103 2
+H065,careful,2,4,6,17,0,.reuse L089 1 .reuse L103 2
+H066,old,4,4,12,25,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 2 6) .basic (.block 3 5 4)
+H066,seen,2,4,6,19,0,.reuse L089 1 .reuse L104 2
+H066,new,2,4,6,19,0,.reuse L089 1 .reuse L104 2
+H066,careful,2,4,6,17,0,.reuse L089 1 .reuse L104 2
+H067,old,4,4,30,89,0,.basic (.block 3 4 1) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 12 3 1)
+H067,seen,3,4,23,100,0,.basic (.block 3 4 1) .basic (.twin 1 3) .reuse L113 1
+H067,new,3,4,23,100,0,.basic (.block 3 4 1) .basic (.twin 1 3) .reuse L113 1
+H067,careful,3,4,8,15,0,.basic (.block 3 4 1) .basic (.twin 1 3) .reuse L113 1
+H068,old,4,4,31,91,0,.basic (.block 3 4 1) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 12 5 1)
+H068,seen,3,4,24,102,0,.basic (.block 3 4 1) .basic (.twin 2 3) .reuse L126 1
+H068,new,3,4,24,102,0,.basic (.block 3 4 1) .basic (.twin 2 3) .reuse L126 1
+H068,careful,3,4,8,15,0,.basic (.block 3 4 1) .basic (.twin 2 3) .reuse L126 1
+H069,old,6,6,25,50,1,.basic (.neg 1 1 1) .basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 4 1) .basic (.alt 4 2) .basic (.block 2 2 9)
+H069,seen,4,6,24,63,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L017 2 .reuse L009 3
+H069,new,4,6,24,63,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L017 2 .reuse L009 3
+H069,careful,4,6,28,67,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L017 2 .reuse L009 3
+H070,old,6,6,26,49,1,.basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 4 2) .basic (.block 2 3 3) .basic (.block 6 2 3)
+H070,seen,2,6,5,16,1,.reuse L093 1 .reuse L102 3
+H070,new,2,6,5,16,1,.reuse L093 1 .reuse L102 3
+H070,careful,2,6,8,18,1,.reuse L093 1 .reuse L102 3
+H071,old,6,6,25,50,1,.basic (.neg 1 2 1) .basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 7 2) .basic (.block 2 2 15)
+H071,seen,4,6,24,63,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L020 2 .reuse L012 3
+H071,new,4,6,24,63,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L020 2 .reuse L012 3
+H071,careful,4,6,28,67,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L020 2 .reuse L012 3
+H072,old,6,6,26,49,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .basic (.block 2 5 3) .basic (.block 10 2 3)
+H072,seen,2,6,5,16,1,.reuse L093 1 .reuse L117 3
+H072,new,2,6,5,16,1,.reuse L093 1 .reuse L117 3
+H072,careful,2,6,8,18,1,.reuse L093 1 .reuse L117 3
+H073,old,4,4,11,21,0,.basic (.twin 1 2) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 3 3 4)
+H073,seen,2,4,6,18,0,.reuse L103 1 .reuse L094 2
+H073,new,2,4,6,18,0,.reuse L103 1 .reuse L094 2
+H073,careful,2,4,6,17,0,.reuse L103 1 .reuse L094 2
+H074,old,4,4,33,102,0,.basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+H074,seen,2,4,7,37,0,.reuse L102 1 .reuse L113 1
+H074,new,2,4,7,37,0,.reuse L102 1 .reuse L113 1
+H074,careful,2,4,6,17,0,.reuse L102 1 .reuse L113 1
+H075,old,4,4,35,108,0,.basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+H075,seen,2,4,7,38,0,.reuse L102 1 .reuse L126 1
+H075,new,2,4,7,38,0,.reuse L102 1 .reuse L126 1
+H075,careful,2,4,6,17,0,.reuse L102 1 .reuse L126 1
+H076,old,4,4,12,25,0,.basic (.twin 1 2) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 3 5 4)
+H076,seen,2,4,6,19,0,.reuse L104 1 .reuse L095 2
+H076,new,2,4,6,19,0,.reuse L104 1 .reuse L095 2
+H076,careful,2,4,6,17,0,.reuse L104 1 .reuse L095 2
+H077,old,4,4,8,18,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .basic (.block 5 3 2) .basic (.twin 7 2)
+H077,seen,2,4,4,11,0,.reuse L109 1 .reuse L095 2
+H077,new,2,4,4,11,0,.reuse L109 1 .reuse L095 2
+H077,careful,2,4,4,9,0,.reuse L109 1 .reuse L095 2
+H078,old,6,6,24,49,1,.basic (.neg 1 2 2) .basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 7 2) .basic (.block 2 2 15)
+H078,seen,4,6,23,59,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L009 5
+H078,new,4,6,23,59,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L009 5
+H078,careful,4,6,27,63,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L009 5
+H079,old,4,4,21,58,0,.basic (.twin 1 3) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+H079,seen,3,4,15,63,0,.basic (.twin 1 3) .basic (.block 4 3 1) .reuse L113 1
+H079,new,3,4,15,63,0,.basic (.twin 1 3) .basic (.block 4 3 1) .reuse L113 1
+H079,careful,3,4,7,14,0,.basic (.twin 1 3) .basic (.block 4 3 1) .reuse L113 1
+H080,old,4,4,21,59,0,.basic (.block 4 3 1) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 12 5 1)
+H080,seen,3,4,15,64,0,.basic (.block 4 3 1) .basic (.twin 2 3) .reuse L126 1
+H080,new,3,4,15,64,0,.basic (.block 4 3 1) .basic (.twin 2 3) .reuse L126 1
+H080,careful,3,4,7,14,0,.basic (.block 4 3 1) .basic (.twin 2 3) .reuse L126 1
+H081,old,6,6,26,47,1,.basic (.block 5 3 1) .basic (.split 2 2 3) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 15 4 1)
+H081,seen,3,6,12,36,1,.basic (.block 5 3 1) .reuse L116 3 .basic (.block 15 4 1)
+H081,new,3,6,12,36,1,.basic (.block 5 3 1) .reuse L116 3 .basic (.block 15 4 1)
+H081,careful,3,6,14,37,1,.basic (.block 5 3 1) .reuse L116 3 .basic (.block 15 4 1)
+H082,old,4,4,14,32,0,.basic (.twin 2 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 4 5 2)
+H082,seen,2,4,5,17,0,.reuse L118 1 .reuse L117 2
+H082,new,2,4,5,17,0,.reuse L118 1 .reuse L117 2
+H082,careful,2,4,3,6,0,.reuse L118 1 .reuse L117 2
+X001,seen,4,4,27,94,0,.basic (.block 2 2 7) .basic (.alt 1 28) .basic (.block 3 2 28) .basic (.block 4 6 7)
+X001,new,2,4,9,47,0,.reuse L001 7 .reuse L106 7
+X002,seen,4,4,27,94,0,.basic (.block 2 2 7) .basic (.block 4 2 7) .basic (.twin 2 28) .basic (.block 8 5 7)
+X002,new,2,4,9,47,0,.reuse L001 7 .reuse L124 7
+X003,seen,4,4,19,48,0,.basic (.block 2 2 7) .basic (.twin 1 7) .basic (.twin 1 14) .basic (.block 4 3 7)
+X003,new,2,4,7,30,0,.reuse L016 7 .reuse L043 7
+X004,seen,4,4,21,70,0,.basic (.block 2 2 7) .basic (.block 4 3 7) .basic (.twin 1 42) .basic (.block 12 3 7)
+X004,new,2,4,6,28,0,.reuse L002 7 .reuse L113 7
+X005,seen,4,4,22,77,0,.basic (.block 2 2 7) .basic (.block 4 3 7) .basic (.twin 2 42) .basic (.block 12 5 7)
+X005,new,2,4,6,29,0,.reuse L002 7 .reuse L126 7
+X006,seen,4,4,19,48,0,.basic (.block 2 2 7) .basic (.twin 2 7) .basic (.twin 2 14) .basic (.block 4 5 7)
+X006,new,2,4,7,30,0,.reuse L034 7 .reuse L044 7
+X007,seen,4,4,10,20,0,.basic (.alt 1 7) .basic (.block 2 2 21) .basic (.alt 1 28) .basic (.block 4 2 21)
+X007,new,2,4,5,16,0,.reuse L009 7 .reuse L055 7
+X008,seen,4,4,23,79,0,.basic (.block 2 3 7) .basic (.alt 1 28) .basic (.block 2 2 42) .basic (.block 6 4 7)
+X008,new,2,4,6,30,0,.reuse L010 7 .reuse L056 7
+X009,seen,4,4,10,18,0,.basic (.alt 1 7) .basic (.alt 1 21) .basic (.alt 1 42) .basic (.block 2 2 63)
+X009,new,2,4,6,17,0,.reuse L017 7 .reuse L041 21
+X010,seen,4,4,16,41,0,.basic (.alt 1 7) .basic (.block 2 2 21) .basic (.twin 1 42) .basic (.block 4 3 21)
+X010,new,2,4,7,27,0,.reuse L009 7 .reuse L102 21
+X011,seen,4,4,10,18,0,.basic (.alt 1 7) .basic (.alt 2 21) .basic (.alt 2 42) .basic (.block 2 2 105)
+X011,new,2,4,6,17,0,.reuse L020 7 .reuse L042 21
+X012,seen,4,4,16,41,0,.basic (.alt 1 7) .basic (.block 2 2 21) .basic (.twin 2 42) .basic (.block 4 5 21)
+X012,new,2,4,7,27,0,.reuse L009 7 .reuse L117 21
+X013,seen,4,4,32,117,0,.basic (.block 2 3 7) .basic (.alt 1 42) .basic (.block 3 2 42) .basic (.block 6 6 7)
+X013,new,2,4,9,49,0,.reuse L010 7 .reuse L113 7
+X014,seen,4,4,36,135,0,.basic (.block 2 3 7) .basic (.alt 2 42) .basic (.block 5 2 42) .basic (.block 6 10 7)
+X014,new,2,4,9,52,0,.reuse L010 7 .reuse L126 7
+X015,seen,4,4,8,13,0,.basic (.alt 2 7) .basic (.alt 1 35) .basic (.alt 2 42) .basic (.block 2 2 105)
+X015,new,2,4,5,13,0,.reuse L026 7 .reuse L042 21
+X016,seen,4,4,22,59,0,.basic (.alt 1 7) .basic (.block 3 2 7) .basic (.twin 1 21) .basic (.block 6 3 7)
+X016,new,2,4,8,36,0,.reuse L016 7 .reuse L105 7
+X017,seen,4,4,25,71,0,.basic (.alt 1 7) .basic (.block 3 2 7) .basic (.twin 2 21) .basic (.block 6 5 7)
+X017,new,2,4,8,37,0,.reuse L016 7 .reuse L123 7
+X018,seen,4,4,19,53,0,.basic (.alt 2 7) .basic (.alt 1 35) .basic (.block 5 2 21) .basic (.block 3 10 7)
+X018,new,2,4,5,20,0,.reuse L026 7 .reuse L080 7
+X019,seen,6,6,20,34,1,.basic (.alt 1 7) .basic (.split 2 2 14) .basic (.alt 1 14) .basic (.block 2 2 21) .basic (.alt 1 28) .basic (.block 4 2 21)
+X019,new,2,6,5,16,1,.reuse L093 14 .reuse L019 7
+X020,seen,4,4,19,53,0,.basic (.alt 1 7) .basic (.alt 2 21) .basic (.block 3 2 35) .basic (.block 5 6 7)
+X020,new,2,4,5,20,0,.reuse L020 7 .reuse L081 7
+X021,seen,4,4,27,77,0,.basic (.block 2 4 7) .basic (.twin 1 14) .basic (.twin 1 28) .basic (.block 8 3 7)
+X021,new,2,6,7,33,1,.reuse L093 14 .reuse L023 7
+X022,seen,4,4,25,71,0,.basic (.alt 2 7) .basic (.alt 1 35) .basic (.block 3 2 35) .basic (.block 5 6 7)
+X022,new,2,4,8,35,0,.reuse L026 7 .reuse L081 7
+X023,seen,6,6,20,34,1,.basic (.alt 2 7) .basic (.split 2 2 14) .basic (.alt 2 14) .basic (.alt 2 28) .basic (.block 2 2 35) .basic (.block 4 2 35)
+X023,new,3,6,12,32,1,.basic (.alt 2 7) .reuse L116 14 .basic (.block 2 4 35)
+X024,seen,4,4,27,77,0,.basic (.block 2 4 7) .basic (.twin 2 14) .basic (.twin 2 28) .basic (.block 8 5 7)
+X024,new,3,4,22,90,0,.basic (.block 2 4 7) .basic (.twin 2 14) .reuse L124 7
+X025,seen,4,4,22,59,0,.basic (.alt 2 7) .basic (.block 5 2 7) .basic (.twin 2 35) .basic (.block 10 5 7)
+X025,new,2,4,8,30,0,.reuse L034 7 .reuse L125 7
+X026,seen,4,4,12,21,0,.basic (.alt 1 14) .basic (.block 2 2 21) .basic (.alt 1 28) .basic (.block 4 2 21)
+X026,new,2,4,5,15,0,.reuse L041 7 .reuse L055 7
+X027,seen,4,4,10,18,0,.basic (.alt 1 14) .basic (.alt 1 21) .basic (.alt 1 42) .basic (.block 2 2 63)
+X027,new,2,4,6,17,0,.reuse L017 14 .reuse L009 21
+X028,seen,4,4,21,55,0,.basic (.alt 1 14) .basic (.block 2 2 21) .basic (.twin 1 42) .basic (.block 4 3 21)
+X028,new,2,4,7,28,0,.reuse L041 7 .reuse L102 21
+X029,seen,4,4,10,18,0,.basic (.alt 1 14) .basic (.alt 2 21) .basic (.alt 2 42) .basic (.block 2 2 105)
+X029,new,2,4,6,17,0,.reuse L020 14 .reuse L012 21
+X030,seen,4,4,21,55,0,.basic (.alt 1 14) .basic (.block 2 2 21) .basic (.twin 2 42) .basic (.block 4 5 21)
+X030,new,2,4,7,28,0,.reuse L041 7 .reuse L117 21
+X031,seen,4,4,12,21,0,.basic (.alt 2 14) .basic (.alt 2 28) .basic (.block 2 2 35) .basic (.block 4 2 35)
+X031,new,2,4,5,15,0,.reuse L042 7 .reuse L059 7
+X032,seen,4,4,19,48,0,.basic (.block 2 2 14) .basic (.twin 1 14) .basic (.twin 1 28) .basic (.block 4 3 14)
+X032,new,2,4,7,30,0,.reuse L016 14 .reuse L043 14
+X033,seen,4,4,19,48,0,.basic (.block 2 2 14) .basic (.twin 2 14) .basic (.twin 2 28) .basic (.block 4 5 14)
+X033,new,2,4,7,30,0,.reuse L034 14 .reuse L044 14
+X034,seen,4,4,8,13,0,.basic (.alt 1 14) .basic (.alt 1 35) .basic (.alt 2 42) .basic (.block 2 2 105)
+X034,new,2,4,5,13,0,.reuse L020 14 .reuse L009 35
+X035,seen,4,4,22,59,0,.basic (.alt 1 14) .basic (.block 3 2 14) .basic (.twin 1 42) .basic (.block 6 3 14)
+X035,new,2,4,8,36,0,.reuse L016 14 .reuse L105 14
+X036,seen,4,4,25,71,0,.basic (.alt 1 14) .basic (.block 3 2 14) .basic (.twin 2 42) .basic (.block 6 5 14)
+X036,new,2,4,8,37,0,.reuse L016 14 .reuse L123 14
+X037,seen,4,4,10,17,0,.basic (.alt 1 14) .basic (.alt 1 42) .basic (.twin 1 21) .basic (.block 3 2 42)
+X037,new,2,4,6,18,0,.reuse L017 14 .reuse L069 21
+X038,seen,4,4,8,13,0,.basic (.alt 1 14) .basic (.alt 2 42) .basic (.twin 1 35) .basic (.block 3 2 70)
+X038,new,2,4,5,13,0,.reuse L020 14 .reuse L069 35
+X039,seen,4,4,10,17,0,.basic (.alt 1 14) .basic (.alt 2 42) .basic (.twin 2 21) .basic (.block 5 2 42)
+X039,new,2,4,6,18,0,.reuse L020 14 .reuse L077 21
+X040,seen,4,4,13,30,0,.basic (.block 2 3 14) .basic (.twin 1 21) .basic (.twin 1 42) .basic (.block 6 3 14)
+X040,new,2,4,4,13,0,.reuse L089 21 .reuse L022 14
+X041,seen,4,4,13,31,0,.basic (.block 2 3 14) .basic (.twin 2 21) .basic (.twin 2 42) .basic (.block 6 5 14)
+X041,new,2,4,4,13,0,.reuse L118 21 .reuse L024 14
+X042,seen,4,4,19,62,0,.basic (.block 2 2 21) .basic (.alt 1 28) .basic (.block 4 2 21) .basic (.block 3 8 7)
+X042,new,2,4,6,29,0,.reuse L045 7 .reuse L056 7
+X043,seen,4,4,32,117,0,.basic (.block 2 2 21) .basic (.block 3 4 7) .basic (.twin 1 42) .basic (.block 12 3 7)
+X043,new,2,4,9,49,0,.reuse L045 7 .reuse L113 7
+X044,seen,4,4,34,125,0,.basic (.block 2 2 21) .basic (.block 3 4 7) .basic (.twin 2 42) .basic (.block 12 5 7)
+X044,new,2,4,9,51,0,.reuse L045 7 .reuse L126 7
+X045,seen,4,4,19,48,0,.basic (.block 2 2 21) .basic (.twin 1 21) .basic (.twin 1 42) .basic (.block 4 3 21)
+X045,new,2,4,7,30,0,.reuse L016 21 .reuse L043 21
+X046,seen,4,4,13,25,0,.basic (.alt 2 21) .basic (.alt 2 42) .basic (.block 2 2 105) .basic (.block 3 4 35)
+X046,new,3,4,12,34,0,.basic (.alt 2 21) .basic (.alt 2 42) .reuse L045 35
+X047,seen,4,4,19,48,0,.basic (.block 2 2 21) .basic (.twin 2 21) .basic (.twin 2 42) .basic (.block 4 5 21)
+X047,new,2,4,7,30,0,.reuse L034 21 .reuse L044 21
+X048,seen,6,6,26,47,1,.basic (.block 3 2 7) .basic (.split 2 2 14) .basic (.alt 1 14) .basic (.alt 1 28) .basic (.block 2 2 42) .basic (.block 6 4 7)
+X048,new,2,6,4,15,1,.reuse L093 14 .reuse L047 7
+X049,seen,4,4,11,26,0,.basic (.alt 1 28) .basic (.block 2 2 42) .basic (.twin 1 7) .basic (.block 3 4 14)
+X049,new,2,4,5,17,0,.reuse L041 14 .reuse L091 7
+X050,seen,4,4,7,10,0,.basic (.alt 1 28) .basic (.twin 1 7) .basic (.twin 1 14) .basic (.block 3 2 28)
+X050,new,2,4,4,11,0,.reuse L089 7 .reuse L016 28
+X051,seen,6,6,20,34,1,.basic (.alt 1 28) .basic (.split 2 2 7) .basic (.alt 1 7) .basic (.alt 1 14) .basic (.block 2 2 21) .basic (.block 4 2 21)
+X051,new,2,6,5,16,1,.reuse L093 7 .reuse L055 7
+X052,seen,4,4,30,91,0,.basic (.alt 1 28) .basic (.twin 1 14) .basic (.block 3 2 28) .basic (.block 4 6 7)
+X052,new,2,4,7,38,0,.reuse L102 7 .reuse L056 7
+X053,seen,6,6,20,34,1,.basic (.alt 2 28) .basic (.split 2 2 7) .basic (.alt 2 7) .basic (.alt 2 14) .basic (.block 2 2 35) .basic (.block 4 2 35)
+X053,new,2,6,5,16,1,.reuse L116 7 .reuse L059 7
+X054,seen,4,4,30,91,0,.basic (.block 4 2 7) .basic (.twin 2 14) .basic (.twin 2 28) .basic (.block 8 5 7)
+X054,new,2,4,7,38,0,.reuse L117 7 .reuse L060 7
+X055,seen,4,4,7,10,0,.basic (.alt 2 28) .basic (.twin 2 7) .basic (.twin 2 14) .basic (.block 5 2 28)
+X055,new,2,4,4,11,0,.reuse L118 7 .reuse L034 28
+X056,seen,4,4,12,28,0,.basic (.alt 1 35) .basic (.alt 2 42) .basic (.block 2 2 105) .basic (.block 3 4 35)
+X056,new,3,4,12,38,0,.basic (.alt 1 35) .basic (.alt 2 42) .reuse L045 35
+X057,seen,4,4,9,21,0,.basic (.alt 1 35) .basic (.alt 2 42) .basic (.block 2 2 105) .basic (.block 5 4 21)
+X057,new,2,4,4,13,0,.reuse L062 7 .reuse L044 21
+X058,seen,6,6,26,47,1,.basic (.block 5 2 7) .basic (.split 2 2 14) .basic (.alt 2 14) .basic (.alt 2 28) .basic (.block 2 2 70) .basic (.block 10 4 7)
+X058,new,3,6,12,36,1,.basic (.block 5 2 7) .reuse L116 14 .basic (.block 10 4 7)
+X059,seen,4,4,16,41,0,.basic (.alt 1 42) .basic (.block 3 2 42) .basic (.twin 1 7) .basic (.block 3 6 14)
+X059,new,2,4,7,27,0,.reuse L069 7 .reuse L105 14
+X060,seen,4,4,17,45,0,.basic (.alt 2 42) .basic (.block 5 2 42) .basic (.twin 1 7) .basic (.block 3 10 14)
+X060,new,2,4,7,28,0,.reuse L069 7 .reuse L123 14
+X061,seen,4,4,17,41,0,.basic (.block 3 2 14) .basic (.twin 1 21) .basic (.twin 1 42) .basic (.block 6 3 14)
+X061,new,2,4,6,23,0,.reuse L103 7 .reuse L051 14
+X062,seen,4,4,18,45,0,.basic (.block 3 2 14) .basic (.twin 2 21) .basic (.twin 2 42) .basic (.block 6 5 14)
+X062,new,2,4,6,24,0,.reuse L104 7 .reuse L053 14
+X063,seen,4,4,9,22,0,.basic (.alt 2 42) .basic (.twin 1 35) .basic (.block 3 2 70) .basic (.block 5 6 14)
+X063,new,2,4,4,13,0,.reuse L109 7 .reuse L053 14
+X064,seen,4,4,14,32,0,.basic (.twin 1 7) .basic (.twin 1 14) .basic (.twin 1 28) .basic (.block 4 3 14)
+X064,new,2,4,5,18,0,.reuse L089 7 .reuse L102 14
+X065,seen,4,4,11,21,0,.basic (.twin 1 7) .basic (.twin 1 14) .basic (.twin 1 42) .basic (.block 3 3 28)
+X065,new,2,4,6,18,0,.reuse L089 7 .reuse L103 14
+X066,seen,4,4,12,25,0,.basic (.twin 1 7) .basic (.twin 1 14) .basic (.twin 2 42) .basic (.block 3 5 28)
+X066,new,2,4,6,19,0,.reuse L089 7 .reuse L104 14
+X067,seen,4,4,30,89,0,.basic (.block 3 4 7) .basic (.twin 1 21) .basic (.twin 1 42) .basic (.block 12 3 7)
+X067,new,3,4,23,100,0,.basic (.block 3 4 7) .basic (.twin 1 21) .reuse L113 7
+X068,seen,4,4,31,91,0,.basic (.block 3 4 7) .basic (.twin 2 21) .basic (.twin 2 42) .basic (.block 12 5 7)
+X068,new,3,4,24,102,0,.basic (.block 3 4 7) .basic (.twin 2 21) .reuse L126 7
+X069,seen,6,6,25,50,1,.basic (.neg 1 1 7) .basic (.neg 1 1 14) .basic (.split 2 2 7) .basic (.alt 4 7) .basic (.alt 4 14) .basic (.block 2 2 63)
+X069,new,4,6,24,63,1,.basic (.split 2 2 7) .basic (.alt 1 7) .reuse L017 14 .reuse L009 21
+X070,seen,6,6,26,49,1,.basic (.neg 1 1 14) .basic (.split 2 2 7) .basic (.alt 1 7) .basic (.alt 4 14) .basic (.block 2 3 21) .basic (.block 6 2 21)
+X070,new,2,6,5,16,1,.reuse L093 7 .reuse L102 21
+X071,seen,6,6,25,50,1,.basic (.neg 1 2 7) .basic (.neg 1 2 14) .basic (.split 2 2 7) .basic (.alt 7 7) .basic (.alt 7 14) .basic (.block 2 2 105)
+X071,new,4,6,24,63,1,.basic (.split 2 2 7) .basic (.alt 1 7) .reuse L020 14 .reuse L012 21
+X072,seen,6,6,26,49,1,.basic (.neg 1 2 14) .basic (.split 2 2 7) .basic (.alt 1 7) .basic (.alt 7 14) .basic (.block 2 5 21) .basic (.block 10 2 21)
+X072,new,2,6,5,16,1,.reuse L093 7 .reuse L117 21
+X073,seen,4,4,11,21,0,.basic (.twin 1 14) .basic (.twin 1 21) .basic (.twin 1 42) .basic (.block 3 3 28)
+X073,new,2,4,6,18,0,.reuse L103 7 .reuse L094 14
+X074,seen,4,4,33,102,0,.basic (.twin 1 14) .basic (.block 4 3 7) .basic (.twin 1 42) .basic (.block 12 3 7)
+X074,new,2,4,7,37,0,.reuse L102 7 .reuse L113 7
+X075,seen,4,4,35,108,0,.basic (.twin 1 14) .basic (.block 4 3 7) .basic (.twin 2 42) .basic (.block 12 5 7)
+X075,new,2,4,7,38,0,.reuse L102 7 .reuse L126 7
+X076,seen,4,4,12,25,0,.basic (.twin 1 14) .basic (.twin 2 21) .basic (.twin 2 42) .basic (.block 3 5 28)
+X076,new,2,4,6,19,0,.reuse L104 7 .reuse L095 14
+X077,seen,4,4,8,18,0,.basic (.neg 1 2 14) .basic (.twin 1 35) .basic (.block 5 3 14) .basic (.twin 7 14)
+X077,new,2,4,4,11,0,.reuse L109 7 .reuse L095 14
+X078,seen,6,6,24,49,1,.basic (.neg 1 2 14) .basic (.neg 2 1 7) .basic (.split 2 2 7) .basic (.alt 7 7) .basic (.alt 7 14) .basic (.block 2 2 105)
+X078,new,4,6,23,59,1,.basic (.split 2 2 7) .basic (.alt 2 7) .reuse L020 14 .reuse L009 35
+X079,seen,4,4,21,58,0,.basic (.twin 1 21) .basic (.block 4 3 7) .basic (.twin 1 42) .basic (.block 12 3 7)
+X079,new,3,4,15,63,0,.basic (.twin 1 21) .basic (.block 4 3 7) .reuse L113 7
+X080,seen,4,4,21,59,0,.basic (.block 4 3 7) .basic (.twin 2 21) .basic (.twin 2 42) .basic (.block 12 5 7)
+X080,new,3,4,15,64,0,.basic (.block 4 3 7) .basic (.twin 2 21) .reuse L126 7
+X081,seen,6,6,26,47,1,.basic (.block 5 3 7) .basic (.split 2 2 21) .basic (.alt 2 21) .basic (.alt 2 42) .basic (.block 2 2 105) .basic (.block 15 4 7)
+X081,new,3,6,12,36,1,.basic (.block 5 3 7) .reuse L116 21 .basic (.block 15 4 7)
+X082,seen,4,4,14,32,0,.basic (.twin 2 7) .basic (.twin 2 14) .basic (.twin 2 28) .basic (.block 4 5 14)
+X082,new,2,4,5,17,0,.reuse L118 7 .reuse L117 14
