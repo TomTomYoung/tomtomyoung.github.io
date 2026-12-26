@@ -1,0 +1,4 @@
+PASS: all 26344 classifications, all negative examples, additional inputs 4..6 and lengths 12..31
+PASS: 33 pending tasks and four combinations of changes
+PASS: 6 standalone files
+PASS: weakened guard, wrong exponent and corrupted product rejected
