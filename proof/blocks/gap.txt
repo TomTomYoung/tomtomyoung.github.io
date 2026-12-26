@@ -1,0 +1,10 @@
+Trial.lean:9:90: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G x (i * j)
+in the target expression
+  G x (i + i * j) = G x i * (1 + x ^ i * G (x ^ i) j)
+
+case succ
+x : Int
+i j : Nat
+ih : G x (i * j) = G x i * G (x ^ i) j
+⊢ G x (i + i * j) = G x i * (1 + x ^ i * G (x ^ i) j)

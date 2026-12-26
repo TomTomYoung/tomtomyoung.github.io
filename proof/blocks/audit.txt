@@ -1,0 +1,242 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Poly.lean exit 0
+Pattern.lean exit 0
+Discovered.lean exit 0
+Steps.lean exit 0
+Necessity.lean exit 0
+AllShapes.lean exit 0
+Guard.lean exit 0
+Catalog.lean exit 0
+Census.lean exit 0
+Audit.lean exit 0
+'Series.val_plus' depends on axioms: [propext, Quot.sound]
+'Series.val_scale' depends on axioms: [propext]
+'Series.val_mul' depends on axioms: [propext, Quot.sound]
+'Series.val_many' depends on axioms: [propext, Quot.sound]
+'Series.pad' depends on axioms: [propext]
+'Series.readG' depends on axioms: [propext, Quot.sound]
+'Series.bound' depends on axioms: [propext, Quot.sound]
+'Series.lower' depends on axioms: [propext, Quot.sound]
+'Series.certify' depends on axioms: [propext, Quot.sound]
+'Series.pow_times' depends on axioms: [propext, Quot.sound]
+'Series.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.oddPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.altEven' depends on axioms: [propext, Quot.sound]
+'Series.altOdd' depends on axioms: [propext, Quot.sound]
+'Series.atOne' depends on axioms: [propext, Quot.sound]
+'Series.oddProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.swapAt' depends on axioms: [propext]
+'Series.highStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.lowStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.sizeSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.twoTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.pow_comp' depends on axioms: [propext]
+'Series.evenPow' depends on axioms: [propext, Quot.sound]
+'Series.upper' depends on axioms: [propext, Quot.sound]
+'Series.apart' depends on axioms: [propext, Quot.sound]
+'Series.uniqueLead' depends on axioms: [propext, Quot.sound]
+'Series.stepLead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.posLead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.negLead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.bigPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.twoBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.sumPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.sumStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.powInject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.noEarlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.quadraticLead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.atNeg' depends on axioms: [propext, Quot.sound]
+'Series.mixedForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.recognize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.mixedBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.twoPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.guardCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.needSecond' does not depend on any axioms
+'Series.needFirst' does not depend on any axioms
+'Series.yes_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.yes_98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.coincidence_1' does not depend on any axioms
+'Series.coincidence_2' does not depend on any axioms
+'Series.coincidence_3' does not depend on any axioms
+'Series.coincidence_4' does not depend on any axioms
+'Series.coincidence_5' does not depend on any axioms
+'Series.coincidence_6' does not depend on any axioms
+'Series.coincidence_7' does not depend on any axioms
+'Series.coincidence_8' does not depend on any axioms
+'Series.coincidence_9' does not depend on any axioms
+'Series.coincidence_10' does not depend on any axioms
+'Series.coincidence_11' does not depend on any axioms
+'Series.coincidence_12' does not depend on any axioms
+'Series.coincidence_13' does not depend on any axioms
+'Series.coincidence_14' does not depend on any axioms
+'Series.coincidence_15' does not depend on any axioms
+'Series.coincidence_16' does not depend on any axioms
+'Series.coincidence_17' does not depend on any axioms
+'Series.coincidence_18' does not depend on any axioms
+'Series.coincidence_19' does not depend on any axioms
+'Series.coincidence_20' does not depend on any axioms
+'Series.coincidence_21' does not depend on any axioms
+'Series.coincidence_22' does not depend on any axioms
+'Series.coincidence_23' does not depend on any axioms
+'Series.coincidence_24' does not depend on any axioms
+'Series.coincidence_25' does not depend on any axioms
+'Series.coincidence_26' does not depend on any axioms
+'Series.coincidence_27' does not depend on any axioms
+'Series.coincidence_28' does not depend on any axioms
+'Series.coincidence_29' does not depend on any axioms
+'Series.coincidence_30' does not depend on any axioms
+'Series.coincidence_31' does not depend on any axioms
+'Series.coincidence_32' does not depend on any axioms
+'Series.coincidence_33' does not depend on any axioms
+'Series.coincidence_34' does not depend on any axioms
+'Series.coincidence_35' does not depend on any axioms
+'Series.coincidence_36' does not depend on any axioms
+'Series.coincidence_37' does not depend on any axioms
+'Series.coincidence_38' does not depend on any axioms
+'Series.coincidence_39' does not depend on any axioms
+'Series.coincidence_40' does not depend on any axioms
+'Series.coincidence_41' does not depend on any axioms
+'Series.coincidence_42' does not depend on any axioms
+'Series.coincidence_43' does not depend on any axioms
+'Series.coincidence_44' does not depend on any axioms
+'Series.coincidence_45' does not depend on any axioms
+'Series.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.longOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.longAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.wrongStep' does not depend on any axioms
+'Series.forcedLength' depends on axioms: [propext, Quot.sound]
+'Series.check_part0' does not depend on any axioms
+'Series.check_part1' does not depend on any axioms
+'Series.check_part2' does not depend on any axioms
+'Series.check_part3' does not depend on any axioms
+'Series.check_part4' does not depend on any axioms
+'Series.check_part5' does not depend on any axioms
+'Series.check_part6' does not depend on any axioms
+'Series.check_part7' does not depend on any axioms
+'Series.check_part8' does not depend on any axioms
+'Series.check_part9' does not depend on any axioms
+'Series.check_part10' does not depend on any axioms
+'Series.check_part11' does not depend on any axioms
+'Series.check_part12' does not depend on any axioms
+'Series.check_part13' does not depend on any axioms
+'Series.check_part14' does not depend on any axioms
+'Series.check_part15' does not depend on any axioms
+'Series.check_part16' does not depend on any axioms
+'Series.check_part17' does not depend on any axioms
+'Series.check_part18' does not depend on any axioms
+'Series.check_part19' does not depend on any axioms
+'Series.check_part20' does not depend on any axioms
+'Series.check_part21' does not depend on any axioms
+'Series.check_part22' does not depend on any axioms
+'Series.check_part23' does not depend on any axioms
+'Series.fullScan' does not depend on any axioms
+'Series.census' does not depend on any axioms
+'Series.noDuplicates' does not depend on any axioms
+PASS: 230 audited declarations.
