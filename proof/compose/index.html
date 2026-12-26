@@ -1,0 +1,243 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 操作の補題と最小の規則表｜Lv.35〜42｜アルちゃんの数学教室</title><meta name="description" content="証明に必要な規則は何本か。129 規則から 44 本を選び、2 操作の補題 165,888 候補を検査。式を比べて、二乗や最小約数の性質を確かめます。">
+<link rel="canonical" href="https://tomtomyoung.github.io/proof/compose/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="compose.js"></script>
+<style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+#lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
+#atoms button,.quick button{font-size:15px;font-weight:bold;line-height:1.35;padding:6px 8px}#atoms button{text-align:left;min-height:43px;display:flex;align-items:center;gap:8px}
+#atoms i{font:700 15px/1.5 ui-monospace,monospace;background:#e8f3f1;border-radius:5px;color:#145952;text-align:center;flex:none;width:26px}
+#lab button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#atoms button[aria-pressed=true] i{background:#fff;color:#065e57}
+#atoms button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#lab .quick [aria-pressed=true]{color:#084a44;background:#def2ea;border-color:#087869;box-shadow:inset 0 -3px #087869}
+.row27{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:15px}.tools{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;padding:8px 0;font-size:14px}.tools a{padding:4px 0}
+.choices label{font-weight:bold;font-size:15px}.choices select{display:block;width:100%;margin-top:5px;min-width:0;font-size:16px;font-weight:normal}
+#clear{font-size:14px;padding:3px 6px;background:none;color:var(--teal);border:none;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#verdict{min-height:150px;border-radius:10px;padding:14px 18px;background:#e6f5ed;color:#124b41;border-left:5px solid #0f826b}
+#verdict[data-kind=false]{background:#fff3d8;color:#733706;border-color:#b96614}#verdict[data-kind=void]{background:#efedf7;color:#493568;border-color:#66508f}
+#tag27{font-size:13px;font-weight:bold}#assertion{font-size:18px;line-height:1.5;font-weight:bold;margin:6px 0}#reason{font-size:15px;line-height:1.65}
+#lab details,#routes details{margin:6px 0;padding:12px 14px;font-size:14px}
+#routeCaption{background:#08463f;color:#fff;font-size:15px;padding:10px 13px;border-radius:8px;min-height:67px;line-height:1.55;display:flex;align-items:center}
+#steps27{height:325px;overflow:auto;margin:12px 0;scrollbar-width:thin;border:1px solid var(--line);border-radius:8px}
+#steps27>a,#steps27>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 10em;align-items:center;color:var(--ink);font-size:14px;line-height:1.45;border-bottom:1px solid var(--line);padding:7px 12px;text-decoration:none;min-height:46px}
+#steps27>a:hover{background:#ecf6f1}#steps27 strong{font-size:13px;text-align:right;text-decoration:underline;text-underline-offset:3px}.key27{font-family:ui-monospace,monospace}
+#steps27 a.fresh{background:#fef4de}#steps27 a.fresh:hover{background:#ffeabb}#steps27 small{color:#4a656c;font-size:13px;display:block}
+.toc b{flex-basis:49px}.steps{padding:14px 22px;border-left:1px solid #649086;line-height:2;font-size:15px}.steps b{display:block;color:var(--sand);font-size:17px}
+@media(max-width:990px){.steps{display:none}.hero{grid-template-columns:1fr}.tabs{gap:12px}}
+@media(max-width:690px){.tools{gap:0 12px}.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#atoms{gap:5px}#atoms button{font-size:13px;flex-direction:column;justify-content:center;gap:3px;min-height:54px;white-space:nowrap;padding:3px 0}#atoms button[aria-pressed=true]:after{display:none}#atoms i{font-size:13px}
+#lab h2,#routes h2{font-size:20px}.choices{gap:6px}.choices label{font-size:13px}.choices select{font-size:14px;padding:4px 2px}
+#verdict{min-height:186px;padding:12px 10px}#assertion{font-size:16px}#reason{font-size:14px}#tag27{font-size:12px}.row27{font-size:14px}
+#steps27>a,#steps27>div{font-size:13px;grid-template-columns:4em minmax(0,1fr) 5.6em;padding:7px}#steps27 strong,#steps27 small{font-size:12px}
+#routeCaption{font-size:14px;min-height:90px}}
+@media(max-width:370px){#atoms button{font-size:12px}.row27 b span{display:none}#verdict{min-height:214px}.tools{font-size:13px}.choices label{font-size:12px}.choices select{font-size:13px}.mini{font-size:13px}.row27{font-size:13px}#tag27{font-size:11px}}
+@media print{#steps27{height:auto;overflow:visible}.tools,#clear{display:none}}#verdict{min-height:162px}
+@media(min-width:901px) and (max-width:1130px){
+ #atoms button[aria-pressed=true]:after{display:none}
+ #atoms button{padding:4px 6px;font-size:14px;gap:5px}
+ #verdict{min-height:174px}
+}
+@media(max-width:690px){#verdict{min-height:198px}.quick button{min-height:43px}}
+@media(max-width:370px){#verdict{min-height:222px}}
+@media(max-width:420px){.choices select{font-size:13px}.mini{line-height:1.62}}
+.triples{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lab .mini{margin-block:10px}.onewide{grid-template-columns:1fr}
+:is(#lab,#reduce,#compare) h2{font-size:22px;margin-bottom:10px;padding-bottom:12px}
+.quick button[aria-pressed=true],#toggles button[aria-pressed=true]{background:#def2ea;color:#084a44;border-color:#087869;box-shadow:inset 0 -3px #087869}
+#verdict[data-kind=bad],#compareResult[data-kind=bad]{background:#fff3d8;color:#733706;border-color:#b96614}
+#verdict[data-kind=open]{background:#ebeff5;color:#294259;border-color:#4c648c}
+#tag{font-size:13px}#lab #verdict{min-height:168px}
+#compareResult,#basis{color:#124b41;background:#e6f5ed;border-left:5px solid #0f826b;padding:12px 16px;border-radius:8px;min-height:96px;line-height:1.6;font-size:15px}
+#compareResult b,#basis b{display:block;font-size:16px;margin-bottom:5px}
+#numbers{border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+#numbers table{width:100%;text-align:center;table-layout:fixed;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#numbers :is(td,th){min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 2px}
+#numbers td.hit{background:#fff1cc;color:#7d4103;font-weight:bold}
+#toggles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#toggles div{display:grid;gap:6px;font-size:14px;text-align:center}
+#toggles button{font-weight:bold;font-size:15px;padding:4px 2px}
+#trace>div,#replacement>div{padding:10px 6px;font-size:14px;line-height:1.65;border-bottom:1px solid var(--line)}
+#replacement{margin-top:10px;height:184px;overflow:auto}
+#eqBlock{margin:10px 0;font-size:14px;padding:12px}
+#valueText{white-space:pre-wrap;overflow-wrap:anywhere}
+#leanCode,#eqCode{font-size:14px}
+@media(max-width:1030px){.tabs small{display:none}}
+@media(max-width:690px){.triples{gap:5px}.triples select{font-size:13px;padding-inline:2px}#lab #verdict{min-height:208px}#tag{font-size:12px}#toggle{gap:5px}#numbers table{font-size:13px}#toggles{gap:6px}#toggles button{font-size:13px}#toggles b{font-size:13px}#compareResult,#basis{min-height:126px;font-size:14px}#numbers :is(td,th){height:42px}#lab #reason{font-size:14px}}
+@media(max-width:380px){.triples select{font-size:12px}.triples label{font-size:12px}#lab #verdict{min-height:225px}#toggles button{font-size:12px}#compareResult,#basis{min-height:149px}#tag{font-size:11px}.quick button{font-size:13px}}
+@media print{#replacement{height:auto;overflow:visible}}@media(max-width:1130px){.tabs small{display:none}}@media(max-width:560px){.tabs{gap:8px}.tabs .use{padding:0 8px}.tabs a:not(.use){flex:none}#jump{max-width:134px;padding-inline:2px}}@media(max-width:450px){.tabs .use{display:none}.tabs{font-size:13px;gap:8px}#jump{max-width:116px}}@media(max-width:369px){.tabs{font-size:12px;gap:5px}#jump{max-width:94px}}</style></head>
+<body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　合成編　Lv.35〜42</div><h1>2 操作で見えてくる補題</h1>
+<p>9 → 18 → 36。途中で平方数ではなくなるのに、なぜ最後は必ず平方数になるのでしょう。式をつないで、証明に必要な情報を追います。</p>
+<nav><a href="#lab" class="start">2 操作を試す ↓</a><a href="#lv35" class="demo">Lv.35 から読む</a></nav></div>
+<div class="steps"><b>129 規則を 44 本で再現</b>最小の選び方　8 通り<br>式の比較　全 903 組<br>補題の候補　全 165,888 件</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a aria-current="page" href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　2 操作を試す</option><option value="#compare">比較　43 式の違い</option><option value="#reduce">整理　規則の入れ替え</option><option value="#lv35">Lv.35　2 操作の候補</option><option value="#lv36">Lv.36　同じ値の式</option><option value="#lv37">Lv.37　規則の置換</option><option value="#lv38">Lv.38　最小の 44 本</option><option value="#lv39">Lv.39　補題の合成</option><option value="#lv40">Lv.40　失われた情報</option><option value="#lv41">Lv.41　反例と未判定</option><option value="#lv42">Lv.42　検証と再現</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>2 操作を試す</a><a href="#compare"><b>比較</b>43 式の違い</a><a href="#reduce"><b>整理</b>規則の入れ替え</a><a href="#lv35"><b>Lv.35</b>2 操作の候補</a><a href="#lv36"><b>Lv.36</b>同じ値の式</a><a href="#lv37"><b>Lv.37</b>規則の置換</a><a href="#lv38"><b>Lv.38</b>最小の 44 本</a><a href="#lv39"><b>Lv.39</b>補題の合成</a><a href="#lv40"><b>Lv.40</b>失われた情報</a><a href="#lv41"><b>Lv.41</b>反例と未判定</a><a href="#lv42"><b>Lv.42</b>検証と再現</a></nav></aside><main><section id="lab">
+<h2>2 操作で何が証明できるか</h2>
+<p class="mini">n と t は 2 以上の自然数です。「約数なし」は 2 から n までの範囲です。例を選ぶか、条件を切り替えてください。</p>
+<div id="quick" class="quick" aria-label="補題を選ぶ"><button value="DDW_W">2 回の倍加</button><button value="DDW_E">反例を見る</button><button value="QSO_E">偶数の二乗＋1</button><button value="FSC_W">未判定の例</button></div>
+<div class="row27"><b>入力 t の条件<span>（すべてを満たす）</span></b><button id="clear">条件を外す</button></div>
+<div id="atoms" role="group" aria-label="前提を選ぶ"></div>
+<div class="choices triples"><label>1 回目<select id="first"></select></label><label>2 回目<select id="second"></select></label><label>結論<select id="goal"></select></label></div>
+<div id="verdict" role="status"><div class="row27"><b id="status35">検証記録</b><span id="tag"></span></div><div id="assertion"></div><div id="reason"></div></div>
+<details id="detail"><summary id="detailHead">証明ノードと Lean を読む</summary><div id="trace"></div><pre class="roll" tabindex="0" id="leanCode"></pre><a id="sourceFile">Lean ファイルを開く</a></details>
+<nav class="row27 tools"><a href="Composition.zip" download>再現用一式</a><a href="Composition.zip" id="allCsv" download="pairs.csv">全 165,888 件の CSV</a><a href="run.txt">実行ログ</a></nav>
+<p class="mini">ブラウザでは検証済みの定理を選び、前提の包含関係を調べます。Lean の実行は公開前に行いました。</p>
+</section>
+<section id="compare">
+<h2>二つの式はいつも等しいか</h2>
+<p class="mini">同じ値が続いたら、入力をもう一つ増やしてみます。列ごとに t を 2、3、4、5 と変え、差が出る最初の列を示します。</p>
+<div id="presets" class="quick"><button value="PF_PL">5 で分かれる</button><button value="F_L">階乗と公倍数</button><button value="P_QP">二乗と約数</button><button value="DP_FP">常に 2</button></div>
+<div class="choices"><label>式 A<select id="lhs"></select></label><label>式 B<select id="rhs"></select></label></div>
+<div id="numbers" class="roll" tabindex="0"><table><thead><tr><th>入力 t</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="values"></tbody></table></div>
+<div id="compareResult" role="status"></div>
+<details id="eqBlock"><summary>数値と Lean の根拠</summary><pre id="valueText" class="roll" tabindex="0"></pre><pre id="eqCode" class="roll" tabindex="0"></pre></details>
+<nav class="row27 tools"><a download href="comparisons.csv">全 903 組の CSV</a><a href="Compare.lean">比較の Lean</a><a href="#lv36">判定の考え方 ↓</a></nav>
+</section>
+<section id="reduce">
+<h2>129 規則を 44 本に絞る</h2>
+<p class="mini">固定の 41 本に加えて、F・L・P の各列から 1 本ずつ残します。番号はこの章の規則表に対応します。</p>
+<div id="toggles"></div>
+<div class="choices onewide"><label>確かめたい規則<select id="checkLaw"></select></label></div>
+<div id="basis" role="status"></div>
+<div id="replacement" tabindex="0"></div>
+<nav class="row27 tools"><a href="rules.csv" download>全 8 組の採否表</a><a href="Restore.lean">復元の Lean</a><a href="LowerBound.lean">下限の Lean</a><a href="#lv38">44 本が必要な理由 ↓</a></nav>
+</section><section id="lv35"><h2><a href="#lv35">Lv.35</a><span>操作を二つつなぐ</span></h2>
+<p>n と t は 2 以上の自然数。n は比較や約数の検査に使う上限、t は操作する数で、初めから t ≥ n とは限らない。次の 6 操作を左から順に読む。DS なら 2t + 1、SD なら 2(t + 1) になる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">操作</th><th scope="col">t = 4</th></tr>
+</thead><tbody><tr><td>S</td><td>1 を足す</td><td>5</td></tr>
+<tr><td>D</td><td>2 倍する</td><td>8</td></tr>
+<tr><td>Q</td><td>二乗する</td><td>16</td></tr>
+<tr><td>F</td><td>階乗を取る</td><td>24</td></tr>
+<tr><td>L</td><td>1 から t までの最小公倍数を取る</td><td>12</td></tr>
+<tr><td>P</td><td>2 以上の最小の約数を取る</td><td>2</td></tr>
+</tbody></table></div>
+<p>操作を 2 回行う順序は、同じ操作を繰り返す場合を含めて 36 通り。入力に求める条件と出力で証明したい性質は、同じ 9 種類から選ぶ。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">数 x に関する条件</th></tr>
+</thead><tbody><tr><td>G</td><td>n ≤ x</td></tr>
+<tr><td>H</td><td>n &lt; x</td></tr>
+<tr><td>M</td><td>2 から n までの各整数が x を割り切る</td></tr>
+<tr><td>X</td><td>2 から n までに x の約数がない</td></tr>
+<tr><td>R</td><td>素数</td></tr>
+<tr><td>E</td><td>偶数</td></tr>
+<tr><td>O</td><td>奇数</td></tr>
+<tr><td>W</td><td>自然数の平方</td></tr>
+<tr><td>C</td><td>合成数</td></tr>
+</tbody></table></div>
+<p>入力の条件は複数選択でき、すべてを同時に要求する。条件なしも許す。出力については一つの性質を問う。A を前提集合、f と g を操作、q を結論として、候補を次の形に固定する。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>,</mo><mi>t</mi><mo>≥</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>⋀</mo><mrow><mi>p</mi><mo>∈</mo><mi>A</mi></mrow></munder><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\forall n,t\ge2,\quad\left(\bigwedge_{p\in A}p(n,t)\right)\Longrightarrow q(n,g(f(t)))</annotation></semantics></math></p></div>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>9</mn></msup><mo>×</mo><msup><mn>6</mn><mn>2</mn></msup><mo>×</mo><mn>9</mn><mo>=</mo><mn>165</mn><mo>,</mo><mn>888</mn></mrow><annotation encoding="application/x-tex">2^9\times 6^2\times 9=165{,}888</annotation></semantics></math></p></div>
+<p>I は値を変えない恒等操作とする。操作列を数えるときは長さ 0 の空の列として扱う。ここでいう 2 操作には I を入れない。</p>
+</section>
+<section id="lv36"><h2><a href="#lv36">Lv.36</a><span>同じ値と同じ性質を区別する</span></h2>
+<p>例えば 2t と t² はどちらも t より大きい。ただし t = 3 では 6 と 9 になる。共通の性質が一つあることから、式の値まで一致するとは結論できない。</p>
+<p>そこで、操作なし 1 本、1 操作 6 本、2 操作 36 本の計 43 本について、異なる 2 本を選ぶ全 903 組を調べた。違いを示すには、値が食い違う入力が一つあればよい。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">比較</th><th scope="col">t = 2</th><th scope="col">t = 3</th><th scope="col">t = 4</th><th scope="col">t = 5</th></tr>
+</thead><tbody><tr><td>F と L</td><td>2 と 2</td><td>6 と 6</td><td>24 と 12</td><td>120 と 60</td></tr>
+<tr><td>PF と PL</td><td>2 と 2</td><td>6 と 6</td><td>2 と 2</td><td>120 と 60</td></tr>
+</tbody></table></div>
+<p>PF と PL は入力 4 でも区別できない。先頭の P が 4 を 2 に変えてしまうためだ。5 なら P(5) = 5 となり、5! と 1 から 5 の最小公倍数が違うことが表に出る。</p>
+<p>2、3、4、5 を順に試すと 897 組に値の違いが現れた。それぞれについて Lean で全称等式の否定を証明した。残りの 6 組は、次の二つの等式群で全入力についての一致を証明できた。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(t)=P(t^2)=P(P(t))</annotation></semantics></math></p></div>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>lcm</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">P(2t)=P(t!)=P(\operatorname{lcm}(1,\ldots,t))=2</annotation></semantics></math></p></div>
+<p>最初の等式群では、2 以上の最小の約数は素数で、二乗しても変わらないことを使う。後の等式群では 2t、t!、最小公倍数がすべて偶数であることを使う。3 本から 2 本を選ぶ方法が各 3 通り、合わせて 6 通りある。</p>
+<p>各組から最短の式を一つ残すと、P、QP、PP は P に、DP、FP、LP は DP にまとめられる。同じ長さなら操作の掲載順を使った。43 本は <strong>39 種類の関数</strong>を表す。2 操作より長い式には、この件数は適用しない。</p>
+</section>
+<section id="lv37"><h2><a href="#lv37">Lv.37</a><span>同じ推論を再現できる規則を探す</span></h2>
+<p>前章から受け取った 129 規則は、現在の式について性質を補う規則と、次の式に性質を渡す規則からなる。ここでは元の規則表の行に、掲載順で 1〜129 の通し番号を付けた。Lv.21 の規則番号とは異なる。</p>
+<p>規則を 1 本外して、その規則の前提だけを置く。残りの規則から元の結論までたどれるなら、その規則を直接登録しなくても同じ推論ができる。例として 86 番を外す。これは t が n を超えれば t! は合成数という規則である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">順番</th><th scope="col">使う根拠</th><th scope="col">得られる事実</th></tr>
+</thead><tbody><tr><td>1</td><td>入力 H</td><td>t &gt; n</td></tr>
+<tr><td>2</td><td>72 番</td><td>t! &gt; n</td></tr>
+<tr><td>3</td><td>85 番</td><td>t! は偶数</td></tr>
+<tr><td>4</td><td>13 番</td><td>t! は 2 より大きい偶数。よって合成数</td></tr>
+</tbody></table></div>
+<p>逆向きも調べる。86 番から t! が合成数だと分かる。t ≥ n なので t! は 2〜n の公倍数でもある。合成数である公倍数は n を超えるから、72 番の結論が戻る。</p>
+<p>最後の一歩を確認する。公倍数 y には n が約数として含まれるので、y ≥ n。もし y = n で y が合成数なら y ≥ 4 であり、y − 1 も y を割らなければならない。ところが y − 1 は y と y − 1 の差の 1 を割り切れない。したがって y &gt; n。</p>
+<p>この 2 規則は、ほかの必要な規則を残す限りで互いに代用できる。両方とも代用できるからといって、同時に消してよいとは限らない。</p>
+</section>
+<section id="lv38"><h2><a href="#lv38">Lv.38</a><span>最小の規則数を確定する</span></h2>
+<p>「最小」を、元の 129 規則から一部を選び、もとの 129 規則すべてを前向きの推論で再現できる最少の本数と定義する。新しい推論規則の発明、結論から前提への逆向きの推論、矛盾から任意の事実を作る操作は、この数え方に含めない。</p>
+<p>入力から得た事実を記録し、すべての前提が記録済みの規則だけを適用する。新しい事実が増えなくなるまで繰り返す。各式の記録欄は 9 個なので、いつか停止する。根拠が循環するだけの 2 規則は、最初の事実を自分で作れない。</p>
+<p><strong>下限。</strong> 129 規則を 1 本ずつ外すと、41 本は残りの 128 本を全部使っても再現できない。さらに次の各組は、両方を外すと残りの 127 本を全部使っても穴が残る。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作</th><th scope="col">選択肢 A</th><th scope="col">選択肢 B</th><th scope="col">両方を外したときに残る出力の性質</th></tr>
+</thead><tbody><tr><td>F</td><td>72　H → H</td><td>86　H → C</td><td>G、M、E</td></tr>
+<tr><td>L</td><td>95　H → H</td><td>109　H → C</td><td>G、M、E</td></tr>
+<tr><td>P</td><td>118　X → H</td><td>122　X → X</td><td>G、R、O</td></tr>
+</tbody></table></div>
+<p>例えば最初の行では、入力について H と G、出力について G、M、E を書き込んだ状態で、残りのどの規則も未記入の事実を追加できない。H は出力に含まれない。これは推論規則の不足を示す記録であり、階乗が実際に n 以下になる数値例ではない。</p>
+<p>41 本と 3 組は互いに重ならない。最低でも 41 + 3 = 44 本が要る。Lean では、44 個の不足の記録がそれぞれ残りの規則で閉じていることと、44 組が重ならないことを検査した。</p>
+<p><strong>上限。</strong> 41 本を残し、表の 3 組から 1 本ずつ選ぶ。2³ = 8 通りのどれでも 129 本を復元できた。44 本で実現でき、43 本では不足する。よって最小は 44 本で、最小の選び方はちょうど 8 通りである。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">組</th><th scope="col">階乗 F</th><th scope="col">最小公倍数 L</th><th scope="col">最小約数 P</th><th scope="col">再現した規則数</th></tr>
+</thead><tbody><tr><td>1</td><td>72</td><td>95</td><td>118</td><td>129</td></tr>
+<tr><td>2</td><td>72</td><td>95</td><td>122</td><td>129</td></tr>
+<tr><td>3</td><td>72</td><td>109</td><td>118</td><td>129</td></tr>
+<tr><td>4</td><td>72</td><td>109</td><td>122</td><td>129</td></tr>
+<tr><td>5</td><td>86</td><td>95</td><td>118</td><td>129</td></tr>
+<tr><td>6</td><td>86</td><td>95</td><td>122</td><td>129</td></tr>
+<tr><td>7</td><td>86</td><td>109</td><td>118</td><td>129</td></tr>
+<tr><td>8</td><td>86</td><td>109</td><td>122</td><td>129</td></tr>
+</tbody></table></div>
+<p>最初の組では 85 本を省ける。省いた各規則について、必要な規則を仮定として明示した Lean の証明を生成した。さらに、2 択の各方向を示す 6 本の証明を作った。組を入れ替えても、これらの証明を置き換えればよい。</p>
+<p>検算として、512 通りの入力条件、43 式、8 組で延べ 176,128 回、得られる 9 性質を比較した。不一致は 0 回。入力に矛盾がある場合も、ここでは機械的に規則を適用した結果を比較する。個々の規則を置換できるため、有限の操作列がさらに長くなっても、同じ規則体系なら各推論を順番に置き換えられる。</p>
+</section>
+<section id="lv39"><h2><a href="#lv39">Lv.39</a><span>44 規則から 2 操作の補題を生成する</span></h2>
+<p>例えば E から始めて QS を適用する。t は偶数なので t² も偶数。そこに 1 を足すと奇数になる。これで「t が偶数なら t² + 1 は奇数」という 2 操作の補題が得られた。</p>
+<pre class="roll" tabindex="0"><code>theorem pair_QSO_E (n t : B) (hE0 : E t) : O (S (Q t)) := by
+  have hE1 : E (Q t) := law_QE_E n t hE0
+  have hO2 : O (S (Q t)) := law_SO_E n (Q t) hE1
+  exact hO2</code></pre>
+<p>同じ操作列と結論に対し、前提の集合がより小さい証明があれば、その証明を使える。全部で 546 本の最小前提の証明を生成して Lean で検査した。余分な条件が付いた場合も合わせると、成立を示せた組は 18,885 件になる。</p>
+</section>
+<section id="lv40"><h2><a href="#lv40">Lv.40</a><span>途中で消える情報を取り戻す</span></h2>
+<p>冒頭の例に戻ろう。9 と 3 をそれぞれ 2 倍し、もう一度 2 倍する。比較の上限は n = 20 にそろえる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">出発点</th><th scope="col">1 回目</th><th scope="col">1 回目に成り立つ性質の全部</th><th scope="col">2 回目</th><th scope="col">平方数か</th></tr>
+</thead><tbody><tr><td>9</td><td>18</td><td>E、C</td><td>36</td><td>はい</td></tr>
+<tr><td>3</td><td>6</td><td>E、C</td><td>12</td><td>いいえ</td></tr>
+</tbody></table></div>
+<p>18 と 6 は、この 9 性質ではまったく同じ記録になる。途中の記録だけを読む規則では、この後に平方数へ到達するかを区別できない。そこで 2 回前の入力まで参照できるようにする。t が平方数なら、ある自然数 a に対して t = a² と書ける。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">D(D(t))=2(2a^2)=4a^2=(2a)^2</annotation></semantics></math></p></div>
+<pre class="roll" tabindex="0"><code>theorem add_DDW_W (_n t : B) (hW0 : W t) : W (D (D t)) := by
+  obtain ⟨a, ha⟩ := hW0
+  refine ⟨2*a, ?_⟩
+  change 2 * (2 * t.val) = (2*a)*(2*a)
+  rw [ha]
+  simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]</code></pre>
+<p>この規則だけで、入力に W を含む実現可能な 56 通りについて、新たに DD の結果が平方数だと証明できた。今回使った補助手段は次の 4 種類である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">方法</th><th scope="col">証明で使う情報</th><th scope="col">例</th></tr>
+</thead><tbody><tr><td>値を固定する</td><td>偶数の素数は 2。さらに G なら n も 2</td><td>素数かつ偶数の t では 2t + 1 = 5</td></tr>
+<tr><td>下限を保持する</td><td>t + 1 は 2 より大きい</td><td>(t + 1)! は 2 より大きい偶数</td></tr>
+<tr><td>平方根を保持する</td><td>元の t = a² に戻る</td><td>4t = (2a)²</td></tr>
+<tr><td>同じ式に戻す</td><td>P(t²) = P(t)</td><td>t が素数なら P(t²) = t</td></tr>
+</tbody></table></div>
+<p>この 4 種類の考え方はあらかじめ用意した。値が固定された場合は、36 操作列と結論を機械的に走査した。追加候補 13 本を Lean で証明し、ほかから再現できる 3 本を省いて 10 本を採用した。44 本を固定した状態での整理である。追加後の 54 本について全体の最少性までは主張しない。</p>
+<p>増えた 116 件についても包含関係でまとめ、21 本の証明で全件を覆った。次表は追加の 10 本で増えた結果を操作列別にまとめたもの。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作列</th><th scope="col">以前</th><th scope="col">追加後</th><th scope="col">増加</th></tr>
+</thead><tbody><tr><td>SS</td><td>408</td><td>419</td><td>11</td></tr>
+<tr><td>SD</td><td>506</td><td>511</td><td>5</td></tr>
+<tr><td>SF</td><td>620</td><td>625</td><td>5</td></tr>
+<tr><td>SL</td><td>620</td><td>625</td><td>5</td></tr>
+<tr><td>DS</td><td>409</td><td>415</td><td>6</td></tr>
+<tr><td>DD</td><td>543</td><td>599</td><td>56</td></tr>
+<tr><td>DP</td><td>268</td><td>278</td><td>10</td></tr>
+<tr><td>QS</td><td>453</td><td>459</td><td>6</td></tr>
+<tr><td>QP</td><td>382</td><td>394</td><td>12</td></tr>
+</tbody></table></div>
+</section>
+<section id="lv41"><h2><a href="#lv41">Lv.41</a><span>証明できない場合の扱いを分ける</span></h2>
+<p>証明が出ないときは反例を探す。「偶数なら 2 倍を 2 回行うと平方数」は t = 2 で破れる。答えの 8 は 2² と 3² の間にある。この反例は「最初が平方数なら」という主張には使えない。2 は平方数ではないからだ。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">判定</th><th scope="col">件数</th><th scope="col">根拠</th></tr>
+</thead><tbody><tr><td>既存規則の組み合わせ</td><td>18,885</td><td>最小前提の証明 546 本</td></tr>
+<tr><td>2 操作の補題で追加</td><td>116</td><td>最小前提の証明 21 本</td></tr>
+<tr><td>反例あり</td><td>24,325</td><td>反例による否定 989 本</td></tr>
+<tr><td>入力の前提が矛盾</td><td>122,472</td><td>前章の最小矛盾 8 件を使う</td></tr>
+<tr><td>今回未判定</td><td>90</td><td>全称証明も反例も得ていない</td></tr>
+<tr><td>合計</td><td>165,888</td><td>同じ操作列・前提集合・結論を一度だけ数える</td></tr>
+</tbody></table></div>
+<p>入力の 512 通りのうち、実現できるのは 134 通り。残る 378 通りはどの 36 操作列、9 結論でも使えないので、378 × 36 × 9 = 122,472 件を別にした。</p>
+<p>反例を探す際は t = 2〜65 を中心に、P から始まる列には 81 と 3,600 も加えた。n は 2〜64 を中心に、出力より 1 大きい上限も使った。巨大な階乗をそのまま展開しなくて済む場合は、整数の性質を使って否定した。探索範囲を広げても、具体例が出なければ全称命題の証明にはならない。</p>
+<p><strong>未判定の 90 件はすべて FS の出力が合成数かを問うもの。</strong> 例えば「t が平方数なら t! + 1 は必ず合成数か」が残る。入力 4 で 25、入力 9 で 362,881 = 19 × 19,099 になる事実だけでは、すべての平方数について結論できない。これは今回の手順での未判定で、数学界での未解決性を主張するものではない。<a href="./?case=FSC_W#lab">未判定の例を開く</a></p>
+</section>
+<section id="lv42"><h2><a href="#lv42">Lv.42</a><span>全件を検算して再現する</span></h2>
+<p>補題を採用する条件は、前提が実現でき、Lean で証明が通り、どの入力からどの結論を得るのかが一致すること。証明は前提を増やした場合に、反例は前提を減らした場合に使える。この向きが逆になると結果を誤る。</p>
+<p>Lean 4.24.0 で各証明と反例、式の等式と不等性、規則の復元、最小数の下限に使った記録を検査した。JavaScript が全件を列挙し、各候補と検査済みの証明を対応付ける。JavaScript の実装全体の正しさや日本語と数式の対応は別途確認する部分である。</p>
+<p><a href="./Composition.zip">再現用一式</a> を展開し、Node.js 20 以上と Lean 4.24.0 を使って、Composition フォルダで次を実行する。外部ライブラリは不要。実行すると出力ファイルを再生成する。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>最後に PASS を確認する。未判定 90 件には証明済みの印を付けない。検査で使った公理は propext、Quot.sound、Classical.choice の範囲内である。</p>
+<p><a href="./Restore.lean">規則の復元</a>　・　<a href="./LowerBound.lean">下限の照合</a>　・　<a href="./Compare.lean">全 903 比較</a>　・　<a href="./Pairs.lean">2 操作の証明</a>　・　<a href="./Extra.lean">追加の証明</a>　・　<a href="./Negative.lean">反例</a>　・　<a href="./run.txt">検証ログ</a></p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../discover/">← 補題編</a><a href="Composition.zip" download>再現用一式</a></nav></main></div></body></html>
