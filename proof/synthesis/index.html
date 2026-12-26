@@ -1,0 +1,131 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>証明の中間ノードを探す｜Lv.51〜54｜アルちゃんの数学教室</title><meta name="description" content="二因子の積を自動で発見し、Lean で証明。証明の途中で置く変数と候補の選び方を実験できます。">
+<link rel="canonical" href="https://tomtomyoung.github.io/proof/synthesis/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="synthesis.js"></script>
+<style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+#lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
+#atoms button,.quick button{font-size:15px;font-weight:bold;line-height:1.35;padding:6px 8px}#atoms button{text-align:left;min-height:43px;display:flex;align-items:center;gap:8px}
+#atoms i{font:700 15px/1.5 ui-monospace,monospace;background:#e8f3f1;border-radius:5px;color:#145952;text-align:center;flex:none;width:26px}
+#lab button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#atoms button[aria-pressed=true] i{background:#fff;color:#065e57}
+#atoms button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#lab .quick [aria-pressed=true]{color:#084a44;background:#def2ea;border-color:#087869;box-shadow:inset 0 -3px #087869}
+.row27{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:15px}.tools{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;padding:8px 0;font-size:14px}.tools a{padding:4px 0}
+.choices label{font-weight:bold;font-size:15px}.choices select{display:block;width:100%;margin-top:5px;min-width:0;font-size:16px;font-weight:normal}
+#clear{font-size:14px;padding:3px 6px;background:none;color:var(--teal);border:none;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#verdict{min-height:150px;border-radius:10px;padding:14px 18px;background:#e6f5ed;color:#124b41;border-left:5px solid #0f826b}
+#verdict[data-kind=false]{background:#fff3d8;color:#733706;border-color:#b96614}#verdict[data-kind=void]{background:#efedf7;color:#493568;border-color:#66508f}
+#tag27{font-size:13px;font-weight:bold}#assertion{font-size:18px;line-height:1.5;font-weight:bold;margin:6px 0}#reason{font-size:15px;line-height:1.65}
+#lab details,#routes details{margin:6px 0;padding:12px 14px;font-size:14px}
+#routeCaption{background:#08463f;color:#fff;font-size:15px;padding:10px 13px;border-radius:8px;min-height:67px;line-height:1.55;display:flex;align-items:center}
+#steps27{height:325px;overflow:auto;margin:12px 0;scrollbar-width:thin;border:1px solid var(--line);border-radius:8px}
+#steps27>a,#steps27>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 10em;align-items:center;color:var(--ink);font-size:14px;line-height:1.45;border-bottom:1px solid var(--line);padding:7px 12px;text-decoration:none;min-height:46px}
+#steps27>a:hover{background:#ecf6f1}#steps27 strong{font-size:13px;text-align:right;text-decoration:underline;text-underline-offset:3px}.key27{font-family:ui-monospace,monospace}
+#steps27 a.fresh{background:#fef4de}#steps27 a.fresh:hover{background:#ffeabb}#steps27 small{color:#4a656c;font-size:13px;display:block}
+.toc b{flex-basis:49px}.steps{padding:14px 22px;border-left:1px solid #649086;line-height:2;font-size:15px}.steps b{display:block;color:var(--sand);font-size:17px}
+@media(max-width:990px){.steps{display:none}.hero{grid-template-columns:1fr}.tabs{gap:12px}}
+@media(max-width:690px){.tools{gap:0 12px}.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#atoms{gap:5px}#atoms button{font-size:13px;flex-direction:column;justify-content:center;gap:3px;min-height:54px;white-space:nowrap;padding:3px 0}#atoms button[aria-pressed=true]:after{display:none}#atoms i{font-size:13px}
+#lab h2,#routes h2{font-size:20px}.choices{gap:6px}.choices label{font-size:13px}.choices select{font-size:14px;padding:4px 2px}
+#verdict{min-height:186px;padding:12px 10px}#assertion{font-size:16px}#reason{font-size:14px}#tag27{font-size:12px}.row27{font-size:14px}
+#steps27>a,#steps27>div{font-size:13px;grid-template-columns:4em minmax(0,1fr) 5.6em;padding:7px}#steps27 strong,#steps27 small{font-size:12px}
+#routeCaption{font-size:14px;min-height:90px}}
+@media(max-width:370px){#atoms button{font-size:12px}.row27 b span{display:none}#verdict{min-height:214px}.tools{font-size:13px}.choices label{font-size:12px}.choices select{font-size:13px}.mini{font-size:13px}.row27{font-size:13px}#tag27{font-size:11px}}
+@media print{#steps27{height:auto;overflow:visible}.tools,#clear{display:none}}#verdict{min-height:162px}
+@media(min-width:901px) and (max-width:1130px){
+ #atoms button[aria-pressed=true]:after{display:none}
+ #atoms button{padding:4px 6px;font-size:14px;gap:5px}
+ #verdict{min-height:174px}
+}
+@media(max-width:690px){#verdict{min-height:198px}.quick button{min-height:43px}}
+@media(max-width:370px){#verdict{min-height:222px}}
+@media(max-width:420px){.choices select{font-size:13px}.mini{line-height:1.62}}
+.inputs51{grid-template-columns:1.3fr repeat(3,1fr);gap:9px}
+#result51{padding:14px 18px;min-height:175px;border-left:5px solid var(--teal);border-radius:9px;color:#115248;background:#e6f5ee;font-size:15px;line-height:1.7}
+#result51[data-mode=refuted]{background:#fff3d8;color:#733706;border-color:#b96614}
+#form51{font-size:20px;font-weight:bold;line-height:1.6;margin:6px 0}
+.bar51{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:15px;font-weight:bold}
+.bar51 select,.bar51 button{font-weight:normal;min-height:40px;padding:4px 9px}
+#again51{color:white;background:var(--teal)}
+#lean51{max-height:340px;font-size:14px}
+.cuts51{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.cuts51 div{background:#eff5f4;padding:9px 0;border-radius:6px;text-align:center;line-height:1.6;font-variant-numeric:tabular-nums}
+.cuts51 div:last-child{color:#085849;background:#d6f2e6}
+.cuts51 b{display:block;font-size:15px}
+#state51{min-height:48px}
+@media(max-width:1050px){.cuts51{grid-template-columns:repeat(3,minmax(0,1fr))}#form51{font-size:18px}}
+@media(max-width:690px){.inputs51{grid-template-columns:repeat(2,minmax(0,1fr))}#result51{min-height:200px;padding:12px;font-size:14px}.bar51{font-size:14px;gap:6px}.bar51 select,.bar51 button{padding:3px 5px}.cuts51 b{font-size:14px}#form51{font-size:17px}}
+@media(max-width:400px){#result51{min-height:222px}.bar51{font-size:13px;gap:5px}.bar51 button{font-size:12px}.bar51 select{max-width:60%}#form51{font-size:16px}#state51{min-height:68px}}
+@media(min-width:0px){.tabs small{display:none}.tabs{gap:16px}}@media(max-width:810px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:145px}}@media(max-width:585px){.tabs{font-size:13px;gap:6px}#jump{max-width:100px;padding-inline:1px}}@media(max-width:465px){.tabs{font-size:12px;gap:5px}#jump{max-width:68px}}@media(max-width:389px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;padding-block:2px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{width:100%;min-height:32px;font-size:12px}}</style></head>
+<body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　発見編　Lv.51〜54</div><h1>証明の途中に置く式を探す</h1>
+<p>9 → 18 → 324 → 325。最後の 325 を 13 × 25 に分ける式は、どうすれば見つかるでしょうか。候補を作り、係数を一つずつ照合します。</p>
+<nav><a href="#lab" class="start">式を探す ↓</a><a href="#lv51" class="demo">Lv.51 から読む</a></nav></div>
+<div class="steps"><b>9,398,280 組から 1 組へ</b>3 操作の例題　54 問<br>積を使う証明　39 問<br>素数の反例　　15 問</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a aria-current="page" href="/proof/synthesis/">発見編<small>　Lv.51〜54</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　中間の式を探す</option><option value="#lv51">Lv.51　何を探すか</option><option value="#lv52">Lv.52　候補を絞る</option><option value="#lv53">Lv.53　Lean への変換</option><option value="#lv54">Lv.54　区切りの発見</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>中間の式を探す</a><a href="#lv51"><b>Lv.51</b>何を探すか</a><a href="#lv52"><b>Lv.52</b>候補を絞る</a><a href="#lv53"><b>Lv.53</b>Lean への変換</a><a href="#lv54"><b>Lv.54</b>区切りの発見</a></nav></aside><main><section id="lab">
+<h2>合成数だと分かる二つの式を探す</h2>
+<p class="mini">S は ＋1、D は 2 倍、Q は二乗。左から順に実行します。結果が必ず合成数になるか、式の組と反例を探します。</p>
+<div class="quick" id="pick51"><button value="W_DQS">平方根から</button><button value="A_DQS">条件を外す</button><button value="W_QQQ">途中で区切る</button><button value="A_DDQ">別の積も見る</button></div>
+<div class="choices inputs51"><label>入力 t<select id="domain"><option value="W">平方数</option><option value="A">条件なし</option></select></label><label>1 回目<select id="s1"></select></label><label>2 回目<select id="s2"></select></label><label>3 回目<select id="s3"></select></label></div>
+<div id="result51" aria-live="polite"><b id="head51"></b><div id="form51"></div><div id="text51"></div></div>
+<div class="bar51"><label for="which51">上限 16 での積</label><select id="which51"></select></div>
+<details id="detail51"><summary>選んだ根拠を Lean で読む</summary><p class="mini" id="note51"></p><pre id="lean51" class="roll" tabindex="0"></pre></details>
+<div class="bar51"><label for="cap51">再探索の上限</label><select id="cap51"></select><button id="again51">16 に戻す</button></div>
+<p class="mini" id="state51"></p>
+<div class="cuts51" id="cuts51"></div>
+<nav class="row27 tools"><a href="#lv52">候補の数え方 ↓</a><a href="goals.csv" download>全 54 問</a><a href="Synthesis.zip" download>証明と生成器</a></nav>
+</section>
+<section id="lv51"><h2><a href="#lv51">Lv.51</a><span>どんな式が見つかれば証明になるか</span></h2>
+<p>t は 2 以上の自然数。S は 1 を足す、D は 2 倍、Q は二乗。左から順に読み、DQS は 2 倍して二乗した後に 1 を足す。目的は、結果が必ず合成数になるか調べることだ。</p>
+<p>入力が平方数なら t = a² で a ≥ 2。そこで a = x + 2 と置く。x は 0 以上をすべて動ける。この置き換えで、途中の計算に引き算を使わずに済む。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>65</mn><mo>+</mo><mn>128</mn><mi>x</mi><mo>+</mo><mn>96</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>32</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>4</mn><msup><mi>x</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">4(x+2)^4+1=65+128x+96x^2+32x^3+4x^4</annotation></semantics></math></p></div>
+<p>この式を二つの式 U と V の積にでき、どちらも常に 2 以上なら、U は結果を割り切り、しかも結果より小さい。この三つの事実が合成数の証明に必要な中間ノードになる。</p>
+</section>
+<section id="lv52"><h2><a href="#lv52">Lv.52</a><span>9,398,280 組から候補を絞る</span></h2>
+<p>U と V をそれぞれ c₀ + c₁x + c₂x² とする。c₀ は 2〜16、c₁ と c₂ は 0〜16 の整数。一次式や定数も含め、どの式も x ≥ 0 で 2 以上になる。候補の上限 16 は今回の実験で設定した値である。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>15</mn><mo>⋅</mo><msup><mn>17</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn><mo>,</mo><mn>335</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mn>9</mn><mo>,</mo><mn>398</mn><mo>,</mo><mn>280</mn></mrow><annotation encoding="application/x-tex">N=15\cdot17^2=4{,}335,\qquad N(N+1)/2=9{,}398{,}280</annotation></semantics></math></p></div>
+<p>左右の入れ替えを同じ 1 組とし、同じ式を 2 回使うことは許す。積を作り、定数項から順に目標の係数と比較する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">一致を求めた範囲</th><th scope="col">最後に比較した係数</th><th scope="col">残った組</th></tr>
+</thead><tbody><tr><td>比較前</td><td>—</td><td>9,398,280</td></tr>
+<tr><td>定数項</td><td>65</td><td>83,521</td></tr>
+<tr><td>一次まで</td><td>128</td><td>289</td></tr>
+<tr><td>二次まで</td><td>96</td><td>1</td></tr>
+<tr><td>三次まで</td><td>32</td><td>1</td></tr>
+<tr><td>四次まで</td><td>4</td><td>1</td></tr>
+</tbody></table></div>
+<p>たとえば定数項の積は 65。両方が 2〜16 に入るのは 5 と 13 だけなので、残りの 4 個の係数を選ぶ 17⁴ 組が残る。二次までで 1 組になっても検査は続ける。三次と四次も一致して初めて、全入力で成立する積と認められる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mn>5</mn><mo>+</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>V</mi><mo>=</mo><mn>13</mn><mo>+</mo><mn>10</mn><mi>x</mi><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">U=5+6x+2x^2,\qquad V=13+10x+2x^2</annotation></semantics></math></p></div>
+<p>x = 1 なら t = 9 で U = 13、V = 25。x = a − 2 に戻すと、前章の 2a² − 2a + 1 と 2a² + 2a + 1 が現れる。この範囲で他の組がないことも、定数項の小さい方を左に置いて <a href="./Unique.lean">Lean で別に証明した</a>。範囲を変えたときの一意性までは主張しない。</p>
+</section>
+<section id="lv53"><h2><a href="#lv53">Lv.53</a><span>発見した式を Lean の行にする</span></h2>
+<p>生成器は係数を d と k の式に変換する。次の定理で hx が入力の表現、二つの omega が下限の証明、最後の grind only が積と出力の恒等式の検査を担う。</p>
+<pre class="roll" tabindex="0"><code>theorem node_W_DQS_0 (t : B) (ht : W t) : C (S (Q (D t))) := by
+  obtain ⟨x,hx⟩ := squareCoordinates t ht
+  let d := 5 + 6*x + 2*x*x
+  let k := 13 + 10*x + 2*x*x
+  apply fromProduct _ d k (by unfold d; omega) (by unfold k; omega)
+  change (((2*t.val)*(2*t.val))+1) = d*k
+  rw [hx]
+  dsimp [d,k]
+  grind only</code></pre>
+<p>入力条件を外せば、この因数分解をすべての t に使う根拠が消える。実際に 2 → 4 → 16 → 17 となる。17 は素数だから、条件なしの命題は偽である。</p>
+<pre class="roll" tabindex="0"><code>theorem goal_A_DQS : ¬ (∀ t : B, C (S (Q (D t)))) := by
+  intro h
+  have hp : Prime (S (Q (D (⟨2, by decide⟩ : B)))).val := primeCert 17 3 (by decide) (by decide) (by decide)
+  exact notComposite _ hp (h (⟨2, by decide⟩ : B))</code></pre>
+</section>
+<section id="lv54"><h2><a href="#lv54">Lv.54</a><span>式が大きすぎるときは途中で区切る</span></h2>
+<p>QQQ は三度の二乗。平方数を入力すると (x + 2)¹⁶ になる。二次以下の式二つを掛けても四次までなので、このままでは候補がない。</p>
+<p>そこで、1 操作目と 2 操作目の後を順番に区切りの候補にする。途中の値は必ず 2 以上なので、新たな変数 u として受け取れる。最初の Q の直後を u にすれば、残りの QQ の結果は u⁴。これは u² × u² と書ける。この区切り位置もプログラムが選んだ。</p>
+<pre class="roll" tabindex="0"><code>theorem goal_W_QQQ (t : B) (_ht : W t) : C (Q (Q (Q t))) :=
+  node_A_QQ_0 (Q t)</code></pre>
+<p>S、D、Q の 3 操作を重複可で 3 回選ぶ 27 列について、入力条件を「2 以上の任意の数」と「2 以上の平方数」の 2 通りにした全 54 問を検査した。結論はいずれも合成数であること。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">判定の根拠</th><th scope="col">問数</th></tr>
+</thead><tbody><tr><td>入力から直接、積を発見</td><td>31</td></tr>
+<tr><td>途中で区切って積を発見</td><td>8</td></tr>
+<tr><td>素数になる反例を発見</td><td>15</td></tr>
+<tr><td>未判定</td><td>0</td></tr>
+</tbody></table></div>
+<p>この 54 問は前章の大きな一覧にも含まれていた。今回確かめたのは、因数や区切りを前もって教えずに証明を組み立てられるかという点である。目標を二因子の積に分ける方針と式の種類は人が指定した。候補がないことだけで命題の否定を結論してはいない。</p>
+<p><a href="./goals.csv">全 54 問</a>　・　<a href="./products.csv">補助問題を含む全 80 組の積</a>　・　<a href="./discover.mjs">探索プログラム</a>　・　<a href="./Discovery.lean">生成された証明</a>　・　<a href="./run.txt">検証ログ</a></p>
+<p><a href="./Synthesis.zip">再現用 ZIP</a> を展開し、Lean 4.24.0 と Node.js 20 以上を使用して Synthesis フォルダで次を実行する。生成ファイルを上書きするので、編集を残す際はコピーで実行する。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>最後に PASS を確認する。式の列挙と集計は JavaScript、生成した積の証明・反例・例題の係数の一意性は Lean で検査する。探索プログラム全体の正しさは形式化していない。</p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../history/">← 履歴編</a><a href="Synthesis.zip" download>証明と生成器</a></nav></main></div></body></html>
