@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>証明の中間ノードを探す｜Lv.51〜54｜アルちゃんの数学教室</title><meta name="description" content="二因子の積を自動で発見し、Lean で証明。証明の途中で置く変数と候補の選び方を実験できます。">
+<title>証明の中間ノードを探す｜Lv.51〜60｜アルちゃんの数学教室</title><meta name="description" content="二因子の積を自動で発見し、Lean で証明。証明の途中で置く変数と候補の選び方を実験できます。">
 <link rel="canonical" href="https://tomtomyoung.github.io/proof/synthesis/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="synthesis.js"></script>
 <style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
 #lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
@@ -54,13 +54,57 @@
 @media(max-width:1050px){.cuts51{grid-template-columns:repeat(3,minmax(0,1fr))}#form51{font-size:18px}}
 @media(max-width:690px){.inputs51{grid-template-columns:repeat(2,minmax(0,1fr))}#result51{min-height:200px;padding:12px;font-size:14px}.bar51{font-size:14px;gap:6px}.bar51 select,.bar51 button{padding:3px 5px}.cuts51 b{font-size:14px}#form51{font-size:17px}}
 @media(max-width:400px){#result51{min-height:222px}.bar51{font-size:13px;gap:5px}.bar51 button{font-size:12px}.bar51 select{max-width:60%}#form51{font-size:16px}#state51{min-height:68px}}
-@media(min-width:0px){.tabs small{display:none}.tabs{gap:16px}}@media(max-width:810px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:145px}}@media(max-width:585px){.tabs{font-size:13px;gap:6px}#jump{max-width:100px;padding-inline:1px}}@media(max-width:465px){.tabs{font-size:12px;gap:5px}#jump{max-width:68px}}@media(max-width:389px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;padding-block:2px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{width:100%;min-height:32px;font-size:12px}}</style></head>
+@media(min-width:0px){.tabs small{display:none}.tabs{gap:16px}}@media(max-width:810px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:145px}}@media(max-width:585px){.tabs{font-size:13px;gap:6px}#jump{max-width:100px;padding-inline:1px}}@media(max-width:465px){.tabs{font-size:12px;gap:5px}#jump{max-width:68px}}@media(max-width:389px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;padding-block:2px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{width:100%;min-height:32px;font-size:12px}}</style><style>#bridge h2,#scope h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}
+#examples55 button[aria-pressed=true],#presets55 button[aria-pressed=true]{color:#084a44;background:#def2ea;border-color:#087869;box-shadow:inset 0 -3px #087869}
+#card55,#state55,#report55{font-size:15px;line-height:1.72;background:#e5f4ed;padding:13px 16px;color:#124b41;border-left:5px solid #0f826b;border-radius:9px;margin:10px 0}
+#card55{background:#f0f5f7;color:#1e3e4b;border-left-color:#426670}
+#card55 b,#report55 b,#state55 b{display:block;margin:0 0 6px;font-size:17px}
+#state55{min-height:137px}
+#state55[data-ok=false],#report55[data-kind=bad]{background:#fff3d8;color:#733706;border-color:#b96614}
+#state55 small{display:block;margin-top:6px;font-size:14px}
+#report55{min-height:165px}
+#report55[data-kind=open]{background:#ebeff5;color:#294259;border-color:#4c648c}
+#report55 div{font-weight:bold;margin-bottom:4px}
+.row55{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:14px;margin-top:8px}
+.row55 b{font-size:15px}
+#restore55{border:0;padding:4px 6px;color:#07685e;text-decoration:underline;text-underline-offset:4px;min-height:35px;margin-left:auto}
+#options55{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:6px 0 12px}
+#options55 button{font-size:18px;min-height:46px;font-weight:bold;padding:5px}
+#options55 button[aria-pressed=true]{background:#07685e;color:white;border-color:#07685e}
+#options55 button[aria-pressed=true]::after{content:' ✓';font-size:14px}
+#ops55{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#ops55 label{font-size:14px}
+#ops55 select{display:block;width:100%;min-width:0;padding-inline:4px;font-size:14px}
+#code55{font-size:14px;max-height:380px}
+#proof55{margin:8px 0;font-size:15px;padding:10px 12px}
+#proof55 :is(a,pre)[hidden],#to55[hidden]{display:none}
+#bridge .choices select,#scope .choices select{font-size:15px;padding-inline:5px}
+#result51{min-height:183px}
+@media(max-width:1100px){#ops55{grid-template-columns:repeat(3,minmax(0,1fr))}#report55{min-height:187px}}
+@media(max-width:690px){#bridge .choices select,#scope .choices select{font-size:14px}#card55,#state55,#report55{padding:11px;font-size:14px}#state55{min-height:170px}#card55 b,#state55 b,#report55 b{font-size:15px}#options55{gap:5px}#options55 button{padding-inline:0}.row55{gap:4px 8px}#restore55{font-size:13px;padding-inline:1px}#result51{min-height:218px}#report55{min-height:210px}}
+@media(max-width:490px){#bridge .choices{grid-template-columns:1fr;gap:4px}#bridge .choices select{margin:0}#bridge .choices{margin-top:4px}#card55{min-height:111px}#state55{min-height:190px}.row55 b{font-size:13px}#restore55{font-size:12px}#state55 small{font-size:13px}#options55 button{font-size:16px}#options55 button[aria-pressed=true]::after{font-size:12px}#result51{min-height:230px}#report55{min-height:237px}#ops55{min-height:147px}}
+#card55{min-height:118px}
+@media(max-width:490px){
+#bridge h2{font-size:19px;padding-bottom:7px;margin-bottom:8px}
+#bridge p.mini{margin:7px 0;line-height:1.55}
+#bridge .quick{margin:7px 0;gap:5px}
+#examples55 button{min-height:37px;padding:4px 3px}
+#bridge .choices{gap:4px;margin:6px 0}
+#bridge .choices label{display:grid;grid-template-columns:5.3em minmax(0,1fr);align-items:center;line-height:1.4;font-size:13px;gap:6px}
+#bridge .choices select{font-size:13px;min-height:40px}
+#card55{min-height:97px;font-size:13px;padding:9px;line-height:1.6}
+#word55{font-size:14px;white-space:nowrap}
+#bridge .row55{margin-top:5px}
+#options55{margin:3px 0}
+#state55{min-height:159px;padding:9px;line-height:1.6}
+}
+</style><script defer src="residues.js"></script></head>
 <body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
-<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　発見編　Lv.51〜54</div><h1>証明の途中に置く式を探す</h1>
-<p>9 → 18 → 324 → 325。最後の 325 を 13 × 25 に分ける式は、どうすれば見つかるでしょうか。候補を作り、係数を一つずつ照合します。</p>
-<nav><a href="#lab" class="start">式を探す ↓</a><a href="#lv51" class="demo">Lv.51 から読む</a></nav></div>
-<div class="steps"><b>9,398,280 組から 1 組へ</b>3 操作の例題　54 問<br>積を使う証明　39 問<br>素数の反例　　15 問</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a aria-current="page" href="/proof/synthesis/">発見編<small>　Lv.51〜54</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　中間の式を探す</option><option value="#lv51">Lv.51　何を探すか</option><option value="#lv52">Lv.52　候補を絞る</option><option value="#lv53">Lv.53　Lean への変換</option><option value="#lv54">Lv.54　区切りの発見</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
-<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>中間の式を探す</a><a href="#lv51"><b>Lv.51</b>何を探すか</a><a href="#lv52"><b>Lv.52</b>候補を絞る</a><a href="#lv53"><b>Lv.53</b>Lean への変換</a><a href="#lv54"><b>Lv.54</b>区切りの発見</a></nav></aside><main><section id="lab">
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　発見編　Lv.51〜60</div><h1>証明の途中に置く式を探す</h1>
+<p>二つの因子を作る式を探し、見つけた式から次の補題を作ります。余りを一つ忘れると、証明のどこが崩れるかも試せます。</p>
+<nav><a href="#lab" class="start">式を探す ↓</a><a href="#bridge" class="demo">余りを試す</a><a href="#lv51" class="demo">Lv.51 から読む</a></nav></div>
+<div class="steps"><b>4〜6 操作の全 2,106 問</b>証明成立　1,651 問<br>反例あり　311 問<br>未判定　144 問<br><a href="#scope" class="demo">問題を選ぶ ↓</a></div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a aria-current="page" href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　中間の式を探す</option><option value="#lv51">Lv.51　何を探すか</option><option value="#lv52">Lv.52　候補を絞る</option><option value="#lv53">Lv.53　Lean への変換</option><option value="#lv54">Lv.54　区切りの発見</option><option value="#bridge">実験　余りを切り替える</option><option value="#scope">検索　4〜6 操作の検証</option><option value="#lv55">Lv.55　補題を再利用</option><option value="#lv56">Lv.56　余りの遷移</option><option value="#lv57">Lv.57　必要十分な条件</option><option value="#lv58">Lv.58　記録を選ぶ</option><option value="#lv59">Lv.59　全 2,106 問</option><option value="#lv60">Lv.60　以前の表と照合</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>中間の式を探す</a><a href="#lv51"><b>Lv.51</b>何を探すか</a><a href="#lv52"><b>Lv.52</b>候補を絞る</a><a href="#lv53"><b>Lv.53</b>Lean への変換</a><a href="#lv54"><b>Lv.54</b>区切りの発見</a><a href="#bridge"><b>実験</b>余りを切り替える</a><a href="#scope"><b>検索</b>4〜6 操作の検証</a><a href="#lv55"><b>Lv.55</b>補題を再利用</a><a href="#lv56"><b>Lv.56</b>余りの遷移</a><a href="#lv57"><b>Lv.57</b>必要十分な条件</a><a href="#lv58"><b>Lv.58</b>記録を選ぶ</a><a href="#lv59"><b>Lv.59</b>全 2,106 問</a><a href="#lv60"><b>Lv.60</b>以前の表と照合</a></nav></aside><main><section id="lab">
 <h2>合成数だと分かる二つの式を探す</h2>
 <p class="mini">S は ＋1、D は 2 倍、Q は二乗。左から順に実行します。結果が必ず合成数になるか、式の組と反例を探します。</p>
 <div class="quick" id="pick51"><button value="W_DQS">平方根から</button><button value="A_DQS">条件を外す</button><button value="W_QQQ">途中で区切る</button><button value="A_DDQ">別の積も見る</button></div>
@@ -128,4 +172,128 @@
 <p><a href="./goals.csv">全 54 問</a>　・　<a href="./products.csv">補助問題を含む全 80 組の積</a>　・　<a href="./discover.mjs">探索プログラム</a>　・　<a href="./Discovery.lean">生成された証明</a>　・　<a href="./run.txt">検証ログ</a></p>
 <p><a href="./Synthesis.zip">再現用 ZIP</a> を展開し、Lean 4.24.0 と Node.js 20 以上を使用して Synthesis フォルダで次を実行する。生成ファイルを上書きするので、編集を残す際はコピーで実行する。</p>
 <pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
-<p>最後に PASS を確認する。式の列挙と集計は JavaScript、生成した積の証明・反例・例題の係数の一意性は Lean で検査する。探索プログラム全体の正しさは形式化していない。</p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../history/">← 履歴編</a><a href="Synthesis.zip" download>証明と生成器</a></nav></main></div></body></html>
+<p>最後に PASS を確認する。式の列挙と集計は JavaScript、生成した積の証明・反例・例題の係数の一意性は Lean で検査する。探索プログラム全体の正しさは形式化していない。</p></section><section id="bridge">
+<h2>どの余りが必要？</h2>
+<p class="mini">後半へ渡す余りを押して、証明がつながるか試します。S は ＋1、D は 2 倍、Q は二乗です。</p>
+<div id="examples55" class="quick"><button value="A_QSQSS">余りは一つ</button><button value="W_SQQSS">二通りの記録</button><button value="A_QQSSQS">5 で割る</button><button value="A_DSQS">偶数と奇数</button></div>
+<div class="choices"><label>問題を選ぶ<select id="task55"></select></label><label>区切り位置<select id="at55"></select></label></div>
+<div id="card55"><b id="word55"></b><div id="set55"></div><div id="pass55"></div></div>
+<div class="row55"><b>渡す余りを選択</b><button id="restore55">最小の記録に戻す</button></div>
+<div id="options55" role="group" aria-label="記録する余り"></div>
+<div id="state55" role="status"></div>
+<div class="row55"><a href="#scope" id="show55">元の証明を見る ↓</a><a href="#lv57">判定の原理</a><a href="cutsets.csv" download>全 3,728 候補</a></div>
+</section>
+<section id="scope">
+<h2>4〜6 操作の全 2,106 問</h2>
+<p class="mini">2 以上の自然数 t を出発点に、選んだ操作を左から順に実行します。出力はいつでも合成数になるでしょうか。</p>
+<div id="presets55" class="quick"><button value="W_DDDQS">平方数を経由</button><button value="A_QSQSS">余りを使う</button><button value="A_QSQSSS">反例を見る</button><button value="W_SQQS">未判定の例</button></div>
+<div class="choices"><label>操作数<select id="len55"><option value="4">4 操作</option><option value="5">5 操作</option><option value="6">6 操作</option></select></label><label>入力 t の条件<select id="in55"><option value="A">追加なし</option><option value="W">平方数</option></select></label></div>
+<div id="ops55"></div>
+<div id="report55" role="status"></div>
+<details id="proof55"><summary>判定の根拠と Lean を読む</summary><p class="mini" id="about55"></p><pre id="code55" class="roll" tabindex="0"></pre><a id="source55"></a></details>
+<div class="row55"><a id="to55" href="#bridge">途中の余りを調べる ↑</a><a href="scope.csv" download>全件 CSV</a><a href="pending.csv" download>未判定 144 件</a><a href="Residues.zip" download>検証一式</a></div>
+</section>
+<section id="lv55"><h2><a href="#lv55">Lv.55</a><span>発見した積から次の補題を作る</span></h2>
+<p>前章で探した二つの因子が同じ式なら、積が平方数だと分かる。そこで、1〜3 操作で見つかった 80 組の係数を左右で比較した。同じ因子を二度使える入力条件と操作列の組は 22 個あった。</p>
+<p>例えば、平方数 t = (x + 2)² を 2 回倍にした結果は (2x + 4) × (2x + 4)。この積は「合成数である」という元の問いへの答えに加えて、「平方根が 2x + 4 の平方数である」という次の入力条件も与える。</p>
+<pre class="roll" tabindex="0"><code>theorem sq_W_DD (t : B) (ht : W t) : W (D (D t)) := by
+  obtain ⟨x,hx⟩ := squareCoordinates t ht
+  refine ⟨4 + 2*x,?_⟩
+  change (2*(2*t.val)) = _
+  rw [hx]
+  grind only</code></pre>
+<p>次に DDDQS の末尾 DQS を見る。前章で発見した積を使うには、DQS の入口に平方数が必要だ。先頭の DD でその条件を作れるので二つの補題がつながる。</p>
+<pre class="roll" tabindex="0"><code>theorem test_W_DDDQS (t : B) (ht : W t) : C (S (Q (D (D (D t))))) := by
+  have h0 := sq_W_DD t ht
+  exact node_W_DQS_0 (D (D t)) h0</code></pre>
+<p>t = 4 なら、4 → 8 → 16 の後に 16 → 32 → 1024 → 1025。途中の 16 の平方根 4 から、最後の 1025 が 25 × 41 と分かる。</p>
+<p><a href="./square-nodes.csv">平方数の補題 22 件</a>　・　<a href="./Squares.lean">生成された補題</a></p>
+</section>
+<section id="lv56"><h2><a href="#lv56">Lv.56</a><span>積が見つからないときに余りを探す</span></h2>
+<p>例題は QSQSS。出力は (t² + 1)² + 2 になる。係数を比較して二つの因子を作れなくても、すべての出力に共通する小さな約数があれば証明できる。</p>
+<p>除数の候補を 2〜12 とする。各候補 m について、出発点であり得る余りをすべて並べる。条件 A なら 0 から m − 1 まで。条件 W なら、それらを二乗して m で割った余りを重複なしで並べる。各操作の後でも同じように、新しい余りだけを残す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">位置</th><th scope="col">現在の式</th><th scope="col">3 で割った余り</th><th scope="col">入力 2 の例</th></tr>
+</thead><tbody><tr><td>入力</td><td>t</td><td>0, 1, 2</td><td>2</td></tr>
+<tr><td>Q</td><td>t²</td><td>0, 1</td><td>4</td></tr>
+<tr><td>QS</td><td>t² + 1</td><td>1, 2</td><td>5</td></tr>
+<tr><td>QSQ</td><td>(t² + 1)²</td><td>1</td><td>25</td></tr>
+<tr><td>QSQS</td><td>(t² + 1)² + 1</td><td>2</td><td>26</td></tr>
+<tr><td>QSQSS</td><td>(t² + 1)² + 2</td><td>0</td><td>27</td></tr>
+</tbody></table></div>
+<p>2 で試すと、入力 2 で出力 27 は奇数。すべての出力に共通する約数にはならない。3 で試すと、三つ目の操作で 1² と 2² がどちらも余り 1 になり、以降の余りが一つに決まる。最後が 0 なので必ず 3 で割り切れる。</p>
+<p>ここで大きさの確認も必要だ。3 自身も 3 で割り切れるが素数である。関数 S、D、Q はいずれも入力が大きくなると出力も大きくなる。t = 2 で既に 27 なので、すべての出力で 3 が真の約数になる。</p>
+<pre class="roll" tabindex="0"><code>theorem test_A_QSQSS (t : B) : C (S (S (Q (S (Q t))))) := by
+  have h0 := firstOK 3 (by decide) t
+  have h1 := move .sq [0,1] h0 (by decide)
+  have h2 := move .inc [1,2] h1 (by decide)
+  have h3 := move .sq [1] h2 (by decide)
+  have h4 := move .inc [2] h3 (by decide)
+  have h5 := move .inc [0] h4 (by decide)
+  exact finish [.sq,.inc,.sq,.inc,.inc] t 3 (by decide) (by decide) h5</code></pre>
+<p>各 move の角括弧内が自動で挿入した中間ノードの内容だ。例えば h3 は、h2 で残った 1 と 2 を二乗するとどちらも余り 1 になることを使う。最後に finish が割り切れることと下限を合わせて合成数だと結論する。</p>
+</section>
+<section id="lv57"><h2><a href="#lv57">Lv.57</a><span>どこまで情報を捨ててよいか</span></h2>
+<p>操作列を途中で切り、前半から後半へ渡す情報を「余りが集合 K に入る」という形に限定する。前半と後半を別々に調べて、次の二つの集合を作る。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">求め方</th></tr>
+</thead><tbody><tr><td>F</td><td>前半を実行して、実際に到達できる余りを集める</td></tr>
+<tr><td>B</td><td>各余りから後半を実行し、最後に 0 になるものを集める</td></tr>
+</tbody></table></div>
+<p>記録 K で証明をつなげるための必要十分条件は次のとおり。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>⊆</mo><mi>K</mi><mo>⊆</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">F\subseteq K\subseteq B</annotation></semantics></math></p></div>
+<p>F の要素を落とせば、実際に来る入力を説明できない。B の外を入れると、記録だけを受け取った後半は余り 0 を保証できない。反対にこの二つの包含関係があれば、前半が渡す値をすべて受け取り、そのすべてに対し後半が結論を導ける。</p>
+<p>QSQSS を QSQ の後で切ると、3 で割った余りは F = {1}。後半は 1 を 2 回足すので、0 から始めると 2、1 からなら 0、2 からなら 1 に着く。従って B = {1}。候補は 8 通りあり、使える記録はただ一つだ。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記録 K</th><th scope="col">判定</th></tr>
+</thead><tbody><tr><td>∅</td><td>余り 1 を落とす</td></tr>
+<tr><td>{0}</td><td>1 を落とし、0 が余分</td></tr>
+<tr><td>{1}</td><td>成立</td></tr>
+<tr><td>{2}</td><td>1 を落とし、2 が余分</td></tr>
+<tr><td>{0, 1}</td><td>0 が余分</td></tr>
+<tr><td>{0, 2}</td><td>1 を落とし、0 と 2 が余分</td></tr>
+<tr><td>{1, 2}</td><td>2 が余分</td></tr>
+<tr><td>{0, 1, 2}</td><td>0 と 2 が余分</td></tr>
+</tbody></table></div>
+<p>「余り 1」という情報を捨てると、この形式では後半の証明を続けられない。元の命題そのものは真のままだ。余りだけを受け渡すという制約を外せば、別の証明が存在する可能性がある。</p>
+<p><a href="./Cuts.lean">一般の包含条件とこの位置の一意性を証明した Lean</a></p>
+</section>
+<section id="lv58"><h2><a href="#lv58">Lv.58</a><span>必要な記録が一つとは限らない</span></h2>
+<p>平方数を入力する SQQSS を、最初の SQ の後で切ってみよう。3 で割った余りについて、平方数の入力は 0 または 1。1 を足して二乗すれば 1 に決まる。つまり F = {1}。残りの QSS で 0 に到着する出発点は 1 と 2 の両方なので、B = {1, 2} となる。</p>
+<p>K = {1} でも K = {1, 2} でも証明が通る。「余りが 1」と「3 の倍数ではない」の両方が使える。後者は情報量を減らしても十分な例だ。F の全要素は必須、B の外はすべて禁止。その間の各要素を入れるかどうかは独立に選べる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mi>K</mi><mo>:</mo><mi>F</mi><mo>⊆</mo><mi>K</mi><mo>⊆</mo><mi>B</mi><mo stretchy="false" form="postfix">}</mo><mo>=</mo><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>B</mi><mo stretchy="false" form="postfix">|</mo><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo stretchy="false" form="postfix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\#\{K:F\subseteq K\subseteq B\}=2^{\lvert B\rvert-\lvert F\rvert}</annotation></semantics></math></p></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">余りの証明を採用した 140 問の途中位置</th><th scope="col">件数</th></tr>
+</thead><tbody><tr><td>途中位置の合計</td><td>660</td></tr>
+<tr><td>余り集合の候補を全列挙</td><td>3,728</td></tr>
+<tr><td>条件に合う集合</td><td>730</td></tr>
+<tr><td>使える集合が 1 個だけの位置</td><td>590</td></tr>
+<tr><td>使える集合が 2 個ある位置</td><td>70</td></tr>
+<tr><td>全余りを許すと後半が成立しない位置</td><td>540</td></tr>
+</tbody></table></div>
+<p>最後の 540 は別の観点から数えた位置数。残る 120 か所ではその位置で余りをすべて忘れても、後半だけで結論を出せる。各問でプログラムが採用した一つの除数についてだけ集計している。</p>
+<p><a href="./cutsets.csv">全 3,728 候補の表</a>　・　<a href="./#bridge">集合の要素を入れ替える</a></p>
+</section>
+<section id="lv59"><h2><a href="#lv59">Lv.59</a><span>4〜6 操作の全 2,106 問</span></h2>
+<p>各長さで S、D、Q のすべての列を作り、各列につき条件なしと平方数の 2 問を設けた。出力が合成数になるかという問いだけを扱う。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>3</mn><mn>4</mn></msup><mo>+</mo><msup><mn>3</mn><mn>5</mn></msup><mo>+</mo><msup><mn>3</mn><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo>,</mo><mn>106</mn></mrow><annotation encoding="application/x-tex">2(3^4+3^5+3^6)=2{,}106</annotation></semantics></math></p></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作数</th><th scope="col">積を適用</th><th scope="col">平方数を経由</th><th scope="col">余りを利用</th><th scope="col">反例</th><th scope="col">未判定</th></tr>
+</thead><tbody><tr><td>4</td><td>114</td><td>2</td><td>6</td><td>33</td><td>7</td></tr>
+<tr><td>5</td><td>342</td><td>7</td><td>28</td><td>81</td><td>28</td></tr>
+<tr><td>6</td><td>1026</td><td>20</td><td>106</td><td>197</td><td>109</td></tr>
+<tr><td>合計</td><td>1482</td><td>29</td><td>140</td><td>311</td><td>144</td></tr>
+</tbody></table></div>
+<p>成立は 1,651 問。まず既に見つけた積を使えるか探し、平方数の補題が必要ならそれをつなぐ。続いて余りを調べる。両方使える問題は先に成功した方法に数えた。余りの証明では、出力の下限より小さく、全入力を余り 0 に運ぶ除数のうち最小のものを採用した。内訳は 2 が 100 問、3 が 37 問、5 が 3 問。</p>
+<p>反例は r = 2〜20 から条件に応じて t = r または t = r² と置き、出力が 60,000 以下で素数になる例を探した。未判定 144 問は、この探索と上の証明方法がどちらも成功しなかったもの。数学的な未解決性を示すものではない。</p>
+<p><a href="./scope.csv">全 2,106 問の CSV</a>　・　<a href="./pending.csv">未判定 144 問</a></p>
+</section>
+<section id="lv60"><h2><a href="#lv60">Lv.60</a><span>前章の 248 列でも同じ証明を作れるか</span></h2>
+<p>Lv.49 では D と Q を並べて最後に S を置く 4〜8 操作の全 248 列を調べた。今回は当時の表を探索に使わず、係数から発見した積と平方数の補題をつなぎ直した。最後にだけ以前の表を読み、操作列と必要な入力条件を照合した。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">再検査の結果</th><th scope="col">列数</th></tr>
+</thead><tbody><tr><td>条件なしで合成数と証明</td><td>39</td></tr>
+<tr><td>入力が平方数なら合成数と証明</td><td>2</td></tr>
+<tr><td>条件なしの命題に素数の反例</td><td>45</td></tr>
+<tr><td>今回も決着しなかった列</td><td>162</td></tr>
+</tbody></table></div>
+<p>証明できた 41 列とその入力条件は以前の表とすべて一致した。以前は同じ因数分解が適用できなかった 207 列のうち、45 列には今回、条件なしでの反例を付けた。例えば DDDDDDS は入力 3 から 193 を作る。193 は素数なので、すべての入力で合成数になるとはいえない。平方数を仮定した別の命題の反例にはならない。</p>
+<p>この 248 列には Lv.59 と重なるものがある。問題数は合算しない。ここで得たものは、係数の一致、補題の連結、余りの受け渡しという三つの方法で自動発見できる中間条件である。</p>
+<p><a href="./previous.csv">再検査した 248 列</a>　・　<a href="./Residues.zip">生成器と Lean 一式</a>　・　<a href="./residue-run.txt">検証ログ</a></p>
+<p>ZIP の Residues フォルダで Lean 4.24.0 と Node.js 20 以上を使い、次を実行する。生成ファイルを上書きするため、編集を残したい場合はコピーを使う。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>最後に PASS を確認する。Lean は証明と反例、集合を受け渡す一般条件、例題で必要な余りの一意性を検査する。全候補の列挙、各問題への適用と集計の照合には JavaScript を使う。画面上では検証済みの証明を表示し、余りの集合を変更した際にはその場で包含関係を計算する。</p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="Synthesis.zip" download>3 操作の検証一式</a><a href="Residues.zip" download>4〜6 操作の検証一式</a></nav></main></div></body></html>
