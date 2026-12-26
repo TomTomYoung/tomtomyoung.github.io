@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>何回でも繰り返せる証明を探す｜Lv.71〜75｜アルちゃんの数学教室</title><meta name="description" content="操作列の長さを変数にし、どこを繰り返しても証明が保たれるかを状態の変化から見つけます。">
+<title>何回でも繰り返せる証明を探す｜Lv.71〜80｜アルちゃんの数学教室</title><meta name="description" content="操作列の長さを変数にし、どこを繰り返しても証明が保たれるかを状態の変化から見つけます。">
 <link rel="canonical" href="https://tomtomyoung.github.io/proof/loops/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="loops.js"></script>
 <style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
 #lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
@@ -54,13 +54,26 @@
 main summary{cursor:pointer;color:var(--teal);padding:8px 0;font-weight:700}main pre.roll{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}main p.hint71{font-size:14px;color:#445c60}
 @media(max-width:640px){.box71{padding:10px;font-size:14px}.seq71,.buttons71{gap:5px}.seq71 b{font-size:15px;padding:3px 6px}.buttons71 button{padding:6px 10px;font-size:14px}.stream71 b{font-size:16px}.stream71 div{font-size:12px}.stream71{gap:4px}#report71{min-height:140px;padding:9px 12px;font-size:14px}#report71 strong{font-size:16px}}
 @media(max-width:389px){.buttons71 button{font-size:13px;padding:5px 6px}.stream71 b{font-size:14px}.seq71 b{font-size:14px;padding:3px 4px}}
-.tabs small{display:none}.tabs{gap:14px}@media(max-width:990px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:145px}}@media(max-width:720px){.tabs{font-size:13px;gap:6px}#jump{max-width:102px;padding-inline:1px}}@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(55px,1.4fr);gap:0 3px;padding-block:2px;font-size:13px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{grid-area:auto;width:100%;min-height:32px;font-size:12px}:root{scroll-padding-top:80px}}@media(max-width:370px){.tabs{font-size:12px}}</style></head>
+.tabs small{display:none}.tabs{gap:14px}@media(max-width:990px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:145px}}@media(max-width:720px){.tabs{font-size:13px;gap:6px}#jump{max-width:102px;padding-inline:1px}}@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(55px,1.4fr);gap:0 3px;padding-block:2px;font-size:13px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{grid-area:auto;width:100%;min-height:32px;font-size:12px}:root{scroll-padding-top:80px}}@media(max-width:370px){.tabs{font-size:12px}}</style><style>.form76{display:grid;grid-template-columns:150px 1fr;gap:10px}.form76 label{min-width:0}#word76{font:600 17px ui-monospace,monospace;cursor:text;letter-spacing:.03em}
+#work .buttons71,#mix .buttons71,#count .buttons71{justify-content:flex-start;margin:10px 0;gap:6px}
+#work .buttons71 button,#mix .buttons71 button,#count .buttons71 button{padding:6px 12px;font-size:14px}
+#reply76{display:grid;gap:6px;font-size:15px;grid-template-columns:minmax(0,1fr)}#reply76 strong,#counts76 strong{font-size:19px}
+#reply76[data-ok=no]{background:#fff1d9;color:#69450c}.pills76{display:flex;gap:5px;flex-wrap:wrap}
+.pills76 span{padding:4px 8px;border-radius:6px;background:#fffc;font-size:13px;border:1px solid #bdcfcd}.pills76 .pass76,.primary76{background:var(--deep);color:white}
+#trace76{max-height:340px;padding:8px 0}#trace76>div{display:grid;grid-template-columns:18% 23% 59%;font-size:14px;line-height:1.5;border-bottom:1px solid #dae8e6}
+#trace76>div:first-child{font-weight:bold;background:#e1f1ec}#trace76 span{padding:6px 3px;overflow-wrap:anywhere}
+#save76{background:var(--teal);color:white}#save76:disabled,.buttons71 button:disabled{cursor:default;background:#e5ecec;color:#526665}
+#flow76{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font:700 16px/1.7 ui-monospace,monospace}#flow76 mark{padding:4px 10px;border-radius:7px;background:#ffe1a2;color:#4f360e;overflow-wrap:anywhere;min-width:0}
+#len76{display:block;width:100%;min-height:36px;accent-color:var(--teal)}#lenlabel76{font-weight:bold}
+.bar76{height:14px;margin:10px 0;border-radius:8px;background:#cbdedb;overflow:hidden}.bar76>div{height:100%;background:var(--teal)}
+@media(max-width:620px){.form76{grid-template-columns:1fr}.form76 .lbl71{font-size:14px}#work .buttons71 button,#mix .buttons71 button,#count .buttons71 button{padding:6px 8px;font-size:13px}#work .buttons71,#mix .buttons71,#count .buttons71{gap:5px}#reply76{font-size:14px}#reply76 strong,#counts76 strong{font-size:16px}#trace76>div{font-size:13px}#flow76{font-size:14px}#group76{font-size:14px}#word76{font-size:16px}}
+</style><script defer src="mix.js"></script></head>
 <body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
-<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　反復編　Lv.71〜75</div><h1>何回繰り返しても、成り立つか</h1>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　反復編　Lv.71〜80</div><h1>何回繰り返しても、成り立つか</h1>
 <p>2 倍を 1 回挟むと反例が出る。2 回ずつなら何度挟んでも成立する。この違いを、5 で割った余りから追います。</p>
-<nav><a href="#lab" class="start">回数を変える ↓</a><a href="#lv71" class="demo">Lv.71 から読む</a></nav></div>
-<div class="steps"><b>反復回数に上限なし</b>記録する状態　67 種<br>検証した遷移　201 本<br>反復の定理　67 本</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a href="/proof/rules/">規則編<small>　Lv.61〜70</small></a><a aria-current="page" href="/proof/loops/">反復編<small>　Lv.71〜75</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　2 倍の回数を変える</option><option value="#families">一覧　反復の定理 67 本</option><option value="#lv71">Lv.71　余りの入れ替え</option><option value="#lv72">Lv.72　式の形を追う</option><option value="#lv73">Lv.73　情報の取捨選択</option><option value="#lv74">Lv.74　帰納法で検証</option><option value="#lv75">Lv.75　反復を探す</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
-<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>2 倍の回数を変える</a><a href="#families"><b>一覧</b>反復の定理 67 本</a><a href="#lv71"><b>Lv.71</b>余りの入れ替え</a><a href="#lv72"><b>Lv.72</b>式の形を追う</a><a href="#lv73"><b>Lv.73</b>情報の取捨選択</a><a href="#lv74"><b>Lv.74</b>帰納法で検証</a><a href="#lv75"><b>Lv.75</b>反復を探す</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>2 倍を何回挟めるか</span></h2>
+<nav><a href="#lab" class="start">回数を変える ↓</a><a href="#work" class="demo">自分の列を調べる</a><a href="#mix" class="demo">操作を混ぜる</a><a href="#lv71" class="demo">Lv.71 から読む</a></nav></div>
+<div class="steps"><b>反復回数に上限なし</b>記録する状態　67 種<br>反復の定理　67 本<br>任意順に選べる操作　27 組</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a href="/proof/rules/">規則編<small>　Lv.61〜70</small></a><a aria-current="page" href="/proof/loops/">反復編<small>　Lv.71〜80</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　2 倍の回数を変える</option><option value="#families">一覧　反復の定理 67 本</option><option value="#lv71">Lv.71　余りの入れ替え</option><option value="#lv72">Lv.72　式の形を追う</option><option value="#lv73">Lv.73　情報の取捨選択</option><option value="#lv74">Lv.74　帰納法で検証</option><option value="#lv75">Lv.75　反復を探す</option><option value="#work">生成　自分の列を調べる</option><option value="#mix">実験　異なる操作を混ぜる</option><option value="#count">集計　長さを変える</option><option value="#lv76">Lv.76　追加の除数</option><option value="#lv77">Lv.77　余りの移り変わり</option><option value="#lv78">Lv.78　任意順の証明</option><option value="#lv79">Lv.79　16,335 通りの採否</option><option value="#lv80">Lv.80　任意長の集計</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>2 倍の回数を変える</a><a href="#families"><b>一覧</b>反復の定理 67 本</a><a href="#lv71"><b>Lv.71</b>余りの入れ替え</a><a href="#lv72"><b>Lv.72</b>式の形を追う</a><a href="#lv73"><b>Lv.73</b>情報の取捨選択</a><a href="#lv74"><b>Lv.74</b>帰納法で検証</a><a href="#lv75"><b>Lv.75</b>反復を探す</a><a href="#work"><b>生成</b>自分の列を調べる</a><a href="#mix"><b>実験</b>異なる操作を混ぜる</a><a href="#count"><b>集計</b>長さを変える</a><a href="#lv76"><b>Lv.76</b>追加の除数</a><a href="#lv77"><b>Lv.77</b>余りの移り変わり</a><a href="#lv78"><b>Lv.78</b>任意順の証明</a><a href="#lv79"><b>Lv.79</b>16,335 通りの採否</a><a href="#lv80"><b>Lv.80</b>任意長の集計</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>2 倍を何回挟めるか</span></h2>
 <p>2 以上の数を 2 回平方して 2 を足し、何回か 2 倍します。最後に平方して 1 を足すと、必ず合成数になるでしょうか。</p>
 <div class="box71"><div class="seq71"><b>QQSS</b><span>→</span><b id="times71">DD × 1</b><span>→</span><b>QS</b></div>
 <div id="controls71" class="buttons71"><button value="0">0 回</button><button value="1">1 回</button><button value="2">2 回</button><button value="3">3 回</button><button value="1000000">100 万回</button></div>
@@ -270,4 +283,185 @@ theorem anyPrefix (u w : List Action) (h : ∀ a : B, C (run w a)) (t : B) :
 <p><a href="./Families.lean">証明全 67 本</a>　・　<a href="./Loops.zip">検証用 ZIP</a>　・　<a href="./run.txt">実行記録</a></p>
 <p>ZIP を展開し、Lean 4.24.0 と Node.js 20 以上がある環境で Loops フォルダから実行する。</p>
 <pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
-<p>Lean で証明したのは、採用した規則の正しさ、任意長への適用、反復の定理と 1,297 の反例。候補の列挙、最少の組の選択、前章との照合は JavaScript が行った。未判定の列に対し、偽という結論は出していない。</p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../rules/">← 規則編</a><a href="Loops.zip" download>証明と生成器</a></nav></main></div></body></html>
+<p>Lean で証明したのは、採用した規則の正しさ、任意長への適用、反復の定理と 1,297 の反例。候補の列挙、最少の組の選択、前章との照合は JavaScript が行った。未判定の列に対し、偽という結論は出していない。</p></section><section id="work"><h2><a href="#work">生成</a><span>自分の操作列で証明を作る</span></h2>
+<p>2 以上の自然数に、左から S（＋1）、D（2 倍）、Q（平方）を適用します。最後が必ず合成数になるかを調べます。</p>
+<div class="buttons71" id="presets76"><button value="QSQSSQSSQSDS">7 で割る例</button><button value="QSQSQSDQDSQSS">11 で割る例</button><button value="QDQS">因数分解</button><button value="SSSSSSS">判定保留</button></div>
+<div class="form76"><label class="lbl71">入力条件<select id="kind76"><option value="A">A　すべて</option><option value="W">W　平方数</option></select></label>
+<label class="lbl71">操作列を入力<input id="word76" spellcheck="false" autocomplete="off" placeholder="例　QDQS" value="QSQSSQSSQSDS"></label></div>
+<div class="buttons71" id="edit76"><button value="S">＋1</button><button value="D">2 倍</button><button value="Q">平方</button><button value="del">1 つ戻す</button><button value="reset">クリア</button></div>
+<div id="reply76" class="box71" aria-live="polite"></div>
+<details id="walk76"><summary>余りの変化を 1 段ずつ見る</summary><div id="trace76" class="roll" tabindex="0"></div></details>
+<div class="export76"><details id="proof76"><summary>生成した Lean 証明</summary><pre id="src76" class="roll" tabindex="0"></pre></details><button id="save76" class="btn71">MyResult.lean を保存</button></div>
+<p class="hint71">ブラウザでは規則の照合とコード生成を行います。新しい列の検証には <a href="Mixing.zip" download>検証一式</a> と Lean が必要です。<a href="#lv80">手順を読む ↓</a></p>
+</section>
+<section id="mix"><h2><a href="#mix">実験</a><span>操作の順番を自由に変える</span></h2>
+<p>同じ組から何個でも選べます。選んだ順に中央へ挿入すると、どれも同じ余りの集合に戻ります。</p>
+<div class="buttons71" id="quick76"><button value="mixed_7_1_1">D と Q を混ぜる</button><button value="mixed_11_1_1">DD と Q を混ぜる</button></div>
+<label class="lbl71">27 組から選ぶ<select id="group76"></select></label>
+<div class="box71" id="assembly76"><div id="flow76"></div><div id="why76" aria-live="polite"></div></div>
+<div class="buttons71" id="build76"></div>
+<div class="buttons71" id="ops76"><button value="pop">1 つ戻す</button><button value="clear">空にする</button><button value="to" class="primary76">この列を調べる ↑</button></div>
+<details><summary>この組の候補と Lean の一般証明</summary><div id="choices76" class="buttons71"></div><pre class="roll" id="general76" tabindex="0"></pre></details>
+<p class="hint71"><a href="menus.csv">27 組の候補</a>　<a href="attempts.csv">全 16,335 件の採否</a>　<a href="Menus.lean">証明の全ソース</a></p>
+</section>
+<section id="count"><h2><a href="#count">集計</a><span>長さを変えて証明できる数を見る</span></h2>
+<p>Lv.75 の 4 系統（式の形、2・3・5 の余り）に限った比較です。7 と 11 はこの集計に含めません。</p>
+<div class="buttons71" id="lengths76"><button>6</button><button>7</button><button>12</button><button>20</button><button>50</button><button>100</button></div>
+<label for="len76" id="lenlabel76">操作数</label><input type="range" min="0" max="100" value="20" id="len76">
+<div class="box71" id="counts76" aria-live="polite"></div>
+<p class="hint71">判定保留には、実際に反例のある列と、追加の規則が必要な列の両方が含まれ得ます。<a href="counts.csv">0〜100 操作の全件数</a></p>
+</section>
+<section id="lv76"><h2><a href="#lv76">Lv.76</a><span>短い問題を解けても、規則は足りているか</span></h2>
+<p>入力は 2 以上の自然数。A は全入力、W は平方数だけを許す。S は ＋1、D は 2 倍、Q は平方。操作は左から読む。問うのは「許されたどの入力についても最後は合成数か」。</p>
+<p>前章の 4 系統は、式の形と 2・3・5 で割った余りを記録する。4〜6 操作については既知の正例を全部拾える。それでも、長い列を同じ方法で全部扱えるとは限らない。</p>
+<p>そこで 7 と 11 をそれぞれ単独で 4 系統に追加した。判定が増える最初の長さまで、短い順に操作列をすべて調べた。次の表に載せたのは、その長さで初めて証明できた列の全件である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">追加した除数</th><th scope="col">A の操作数</th><th scope="col">A の操作列</th><th scope="col">W に直した列</th></tr>
+</thead><tbody><tr><td>7</td><td>12</td><td>QSQSSQSSQSDS</td><td>SQSSQSSQSDS</td></tr>
+<tr><td>7</td><td>12</td><td>QSQSSQQSQSSS</td><td>SQSSQQSQSSS</td></tr>
+<tr><td>7</td><td>12</td><td>QSQSQDSQSDDS</td><td>SQSQDSQSDDS</td></tr>
+<tr><td>11</td><td>13</td><td>QSQSQSDQDSQSS</td><td>SQSQSDQDSQSS</td></tr>
+</tbody></table></div>
+<p>A では 7 の追加により長さ 12 の 531,441 列中 3 列、11 の追加により長さ 13 の 1,594,323 列中 1 列を新たに証明できた。W は平方根から Q を実行して A に直せる。表の全列が Q で始まるので、W では最初の長さがそれぞれ 11 と 12 になる。</p>
+<p>ここでいう最初は、前章の 4 系統に指定の余り検査を追加した場合に限る。短い列に別の数学的証明が存在しないという主張はしていない。<a href="./minimal.csv">長さごとの全探索結果</a></p>
+</section>
+<section id="lv77"><h2><a href="#lv77">Lv.77</a><span>答えの数を作らず、余りだけを進める</span></h2>
+<p>1 本目を 7 で割った余りと、4 本目を 11 で割った余りを追う。最初はすべての余りが可能である。各段で同じ操作を候補全部に適用し、重複を取り除く。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">段・操作</th><th scope="col">7 で割った余り</th><th scope="col">段・操作</th><th scope="col">11 で割った余り</th></tr>
+</thead><tbody><tr><td>入力</td><td>0, 1, 2, 3, 4, 5, 6</td><td>入力</td><td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10</td></tr>
+<tr><td>1　Q</td><td>0, 1, 2, 4</td><td>1　Q</td><td>0, 1, 3, 4, 5, 9</td></tr>
+<tr><td>2　S</td><td>1, 2, 3, 5</td><td>2　S</td><td>1, 2, 4, 5, 6, 10</td></tr>
+<tr><td>3　Q</td><td>1, 2, 4</td><td>3　Q</td><td>1, 3, 4, 5</td></tr>
+<tr><td>4　S</td><td>2, 3, 5</td><td>4　S</td><td>2, 4, 5, 6</td></tr>
+<tr><td>5　S</td><td>3, 4, 6</td><td>5　Q</td><td>3, 4, 5</td></tr>
+<tr><td>6　Q</td><td>1, 2</td><td>6　S</td><td>4, 5, 6</td></tr>
+<tr><td>7　S</td><td>2, 3</td><td>7　D</td><td>1, 8, 10</td></tr>
+<tr><td>8　S</td><td>3, 4</td><td>8　Q</td><td>1, 9</td></tr>
+<tr><td>9　Q</td><td>2</td><td>9　D</td><td>2, 7</td></tr>
+<tr><td>10　S</td><td>3</td><td>10　S</td><td>3, 8</td></tr>
+<tr><td>11　D</td><td>6</td><td>11　Q</td><td>9</td></tr>
+<tr><td>12　S</td><td>0</td><td>12　S</td><td>10</td></tr>
+<tr><td>—</td><td>—</td><td>13　S</td><td>0</td></tr>
+</tbody></table></div>
+<p>7 の列では、8 段目の 3 と 4 は符号を替えると一致する。どちらを平方しても余り 2。続く S、D、S で 3、6、0 と進む。同じように 11 の列では、3 と 8 の平方がどちらも余り 9 になる。最後の 0 だけでなく、候補が一つに絞られた行に注目すると理由を追いやすい。</p>
+<p>どの操作も値を 1 以上増やすため、長さ 12 の列では出力が 14 以上、13 では 15 以上になる。したがって 7 と 11 はそれぞれの出力より小さい約数である。</p>
+</section>
+<section id="lv78"><h2><a href="#lv78">Lv.78</a><span>同じ操作を繰り返す制約を外す</span></h2>
+<p>7 の例の先頭 Q の直後には、余りが 0、1、2、4 のどれかになっている。この集合を R と呼ぶ。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">元の余り</th><th scope="col">D の後</th><th scope="col">Q の後</th></tr>
+</thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>2</td><td>1</td></tr>
+<tr><td>2</td><td>4</td><td>4</td></tr>
+<tr><td>4</td><td>1</td><td>2</td></tr>
+</tbody></table></div>
+<p>どちらの列にも R の外の数がない。次にどちらを選んでも R の中に留まる。したがって D、Q、D、D、Q と混ぜても、何も挟まなくてもよい。どんな有限の並べ方でも、後ろの SQSSQSSQSDS が最後に余り 0 を保証する。</p>
+<pre class="roll" tabindex="0"><code>任意の前置列 → Q → D と Q の任意の有限列 → SQSSQSSQSDS</code></pre>
+<p>11 の例では同じことが Q と DD について成立する。最初の平方の後の集合は 0、1、3、4、5、9。D だけだと 1 が 2 に移り、集合の外に出てしまう。DD なら 4 倍なので平方数の余りの中に戻る。途中で外へ出ても、ひとまとまりの終わりに戻れば十分である。</p>
+<p>Lean では、ある操作列を通した結果が許された集合に収まることを fits と書いた。keep は、すべてのまとまりがこの条件を満たすとき、まとめて連結しても集合から外れないことを示す。</p>
+<pre class="roll" tabindex="0"><code>theorem keep {m : Nat} {rs : List Nat} (chunks : List (List Action))
+    (good : ∀ part ∈ chunks, fits m rs part rs = true)
+    (t : B) (h : OK m rs t) : OK m rs (run chunks.flatten t) := by
+  induction chunks generalizing t with
+  | nil =&gt; exact h
+  | cons v rest ih =&gt;
+    rw [List.flatten_cons,joinRun]
+    exact ih (fun p hp =&gt; good p (List.mem_cons_of_mem _ hp)) _
+      (land (good v (List.mem_cons_self ..)) h)
+
+theorem mix (m : Nat) (rs : List Nat) (u w : List Action)
+    (hm : 2 ≤ m) (bound : m &lt; 2 + u.length + w.length)
+    (into : fits m (List.range m) u rs = true)
+    (exit : fits m rs w [0] = true)
+    (chunks : List (List Action)) (good : ∀ part ∈ chunks, fits m rs part rs = true)
+    (t : B) : C (run (u ++ chunks.flatten ++ w) t) := by
+  apply finish _ _ m hm
+  · have := growth (u ++ chunks.flatten ++ w) ⟨2,by decide⟩
+    simp only [List.length_append] at this
+    omega
+  · rw [joinRun,joinRun]
+    exact land exit (keep chunks good _ (land into (firstOK m (by omega) t)))
+
+theorem menu (m : Nat) (rs : List Nat) (u w : List Action)
+    (choices : List (List Action)) (hm : 2 ≤ m) (bound : m &lt; 2 + u.length + w.length)
+    (into : fits m (List.range m) u rs = true)
+    (exit : fits m rs w [0] = true)
+    (tested : choices.all (fun v =&gt; fits m rs v rs) = true)
+    (pre : List Action) (chunks : List (List Action)) (allowed : ∀ v ∈ chunks, v ∈ choices)
+    (t : B) : C (run (pre ++ (u ++ chunks.flatten ++ w)) t) :=
+  anyPrefix pre _ (mix m rs u w hm bound into exit chunks
+    (fun v hv =&gt; List.all_eq_true.mp tested v (allowed v hv))) t
+
+theorem fixedMod (m : Nat) (w : List Action) (hm : 2 ≤ m)
+    (bound : m &lt; 2 + w.length) (ok : fits m (List.range m) w [0] = true)
+    (t : B) : C (run w t) := by
+  apply finish _ _ m hm
+  · exact Nat.lt_of_lt_of_le bound (growth w ⟨2,by decide⟩)
+  · exact land ok (firstOK m (by omega) t)
+
+#print axioms carryAll
+#print axioms land</code></pre>
+<p><a href="./Mix.lean">一般定理の Lean ソース</a>　・　<a href="./Menus.lean">27 組の証明</a></p>
+</section>
+<section id="lv79"><h2><a href="#lv79">Lv.79</a><span>混ぜてよいまとまりを全列挙する</span></h2>
+<p>出発点は Lv.76 の 4 列に限定する。両端を除く区切りは 11 ＋ 11 ＋ 11 ＋ 12 ＝ 45 か所。長さ 1〜5 の挿入候補は 3 ＋ 9 ＋ 27 ＋ 81 ＋ 243 ＝ 363 種類。合わせて 16,335 通りである。次の順で、一つの組を一度だけ数えた。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">区分</th><th scope="col">件数</th><th scope="col">理由</th></tr>
+</thead><tbody><tr><td>対象外</td><td>4,356</td><td>挿入点の余りが全集合または 1 個</td></tr>
+<tr><td>集合が変わる</td><td>11,222</td><td>1 回挿入した後に同じ集合へ戻らない</td></tr>
+<tr><td>従来の方法でも証明可能な回数がある</td><td>341</td><td>同じ候補だけを繰り返すと、4 系統のいずれかが成功する回数がある</td></tr>
+<tr><td>採用</td><td>416</td><td>上記のどれにも該当しない</td></tr>
+</tbody></table></div>
+<p>3 番目の判定では反復回数に上限を置かない。挿入点での 4 系統の状態と長さの記録、追加した余りの状態を残す。次に同じ記録が現れると、それ以後の繰り返しも同じ順になる。そこまでの各状態から末尾を実行し、従来の証明が成功する回数があるか確認した。</p>
+<p>採用したものを元の列と区切りごとにまとめると 27 組。各行の中では、候補をいくつ使ってもどんな順で混ぜても合成数になる。行をまたいで選ぶことは認めていない。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">除数</th><th scope="col">前半</th><th scope="col">後半</th><th scope="col">選択肢の数</th></tr>
+</thead><tbody><tr><td>7</td><td>Q</td><td>SQSSQSSQSDS</td><td>39</td></tr>
+<tr><td>7</td><td>QSQ</td><td>SSQSSQSDS</td><td>17</td></tr>
+<tr><td>7</td><td>QSQSSQ</td><td>SSQSDS</td><td>14</td></tr>
+<tr><td>7</td><td>QS</td><td>QSSQSSQSDS</td><td>6</td></tr>
+<tr><td>7</td><td>QSQSS</td><td>QSSQSDS</td><td>1</td></tr>
+<tr><td>7</td><td>QSQSSQSS</td><td>QSDS</td><td>4</td></tr>
+<tr><td>7</td><td>QSQSSQS</td><td>SQSDS</td><td>2</td></tr>
+<tr><td>7</td><td>Q</td><td>SQSSQQSQSSS</td><td>62</td></tr>
+<tr><td>7</td><td>QSQ</td><td>SSQQSQSSS</td><td>7</td></tr>
+<tr><td>7</td><td>QSQSSQ</td><td>QSQSSS</td><td>4</td></tr>
+<tr><td>7</td><td>QSQSSQQ</td><td>SQSSS</td><td>4</td></tr>
+<tr><td>7</td><td>QSQS</td><td>SQQSQSSS</td><td>6</td></tr>
+<tr><td>7</td><td>QSQSS</td><td>QQSQSSS</td><td>3</td></tr>
+<tr><td>7</td><td>QSQSSQQS</td><td>QSSS</td><td>3</td></tr>
+<tr><td>7</td><td>Q</td><td>SQSQDSQSDDS</td><td>64</td></tr>
+<tr><td>7</td><td>QSQ</td><td>SQDSQSDDS</td><td>42</td></tr>
+<tr><td>7</td><td>QSQSQ</td><td>DSQSDDS</td><td>38</td></tr>
+<tr><td>7</td><td>QS</td><td>QSQDSQSDDS</td><td>6</td></tr>
+<tr><td>7</td><td>QSQS</td><td>QDSQSDDS</td><td>3</td></tr>
+<tr><td>7</td><td>QSQSQDS</td><td>QSDDS</td><td>2</td></tr>
+<tr><td>7</td><td>QSQSQD</td><td>SQSDDS</td><td>11</td></tr>
+<tr><td>11</td><td>Q</td><td>SQSQSDQDSQSS</td><td>41</td></tr>
+<tr><td>11</td><td>QSQ</td><td>SQSDQDSQSS</td><td>14</td></tr>
+<tr><td>11</td><td>QS</td><td>QSQSDQDSQSS</td><td>2</td></tr>
+<tr><td>11</td><td>QSQSQ</td><td>SDQDSQSS</td><td>8</td></tr>
+<tr><td>11</td><td>QSQSQSDQ</td><td>DSQSS</td><td>9</td></tr>
+<tr><td>11</td><td>QSQSQSDQD</td><td>SQSS</td><td>4</td></tr>
+</tbody></table></div>
+<p>416 は挿入位置との組を数えたものである。同じ D が別の位置でも使えるときは、別々に数えている。混ぜた列について Lean が保証するのは合成数になること。すべての混合列が従来の方法で証明不能だとは言っていない。</p>
+<p><a href="./attempts.csv">採否を記録した全 16,335 通り</a>　・　<a href="./insertions.csv">採用した 416 件</a>　・　<a href="./menus.csv">組ごとの全候補</a></p>
+</section>
+<section id="lv80"><h2><a href="#lv80">Lv.80</a><span>任意の長さで、証明できる列を数える</span></h2>
+<p>列を一本ずつ書けば長さ n で 3ⁿ 通りある。一方、同じ状態に着く列の本数だけを記録すれば、次の操作に必要な情報は失われない。ここでは比較のため、Lv.75 の 4 系統に戻って集計する。</p>
+<p>4 系統の状態に、長さを 4 で打ち切った数を添える。長さが 4 以上なら出力の下限が 6 以上になり、2・3・5 のどの除数についても十分だからである。到達する組は全部で 1,143 種類。そのうち証明に成功する組は 690 種類である。</p>
+<p>状態 q に着く列の本数を c とする。出発点に 1 を置き、それぞれの行き先に現在の本数を加える。別の操作が同じ状態に着く場合にも、それぞれ 1 回ずつ数える。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>p</mi></munder><munder><mo>∑</mo><mrow><mi>a</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>S</mi><mo>,</mo><mi>D</mi><mo>,</mo><mi>Q</mi><mo stretchy="false" form="postfix">}</mo><mo>:</mo><mspace width="0.167em"></mspace><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>q</mi></mrow></munder><msub><mi>c</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c_{n+1}(q)=\sum_{p}\sum_{a\in\{S,D,Q\}:\,\delta(p,a)=q}c_n(p)</annotation></semantics></math></p></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">長さ</th><th scope="col">証明できた A</th><th scope="col">証明できた W</th><th scope="col">両方の合計</th></tr>
+</thead><tbody><tr><td>4</td><td>60</td><td>63</td><td>123</td></tr>
+<tr><td>5</td><td>187</td><td>193</td><td>380</td></tr>
+<tr><td>6</td><td>575</td><td>586</td><td>1,161</td></tr>
+<tr><td>7</td><td>1,750</td><td>1,786</td><td>3,536</td></tr>
+<tr><td>8</td><td>5,313</td><td>5,412</td><td>10,725</td></tr>
+<tr><td>9</td><td>16,088</td><td>16,357</td><td>32,445</td></tr>
+<tr><td>10</td><td>48,629</td><td>49,407</td><td>98,036</td></tr>
+<tr><td>20</td><td>3,000,782,929</td><td>3,023,897,207</td><td>6,024,680,136</td></tr>
+</tbody></table></div>
+<p>たとえば 20 操作では、A と W を合わせた 6,973,568,802 問のうち 6,024,680,136 問を 4 系統だけで証明できる。残った 948,888,666 問はこの判定器が保留する問題で、反例の数ではない。長さ 0〜9 では全列を実際に生成した件数とも一致した。</p>
+<p><a href="./counts.csv">0〜100 操作の集計</a>　・　<a href="./joint.csv">到達する全 1,143 状態</a>　・　<a href="./#work">自分の操作列で試す</a></p>
+<p><strong>再現するには</strong>　<a href="./Mixing.zip">検証一式</a> を展開し、Lean 4.24.0 と Node.js 20 以上のある環境で Mixing フォルダから実行する。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>候補の探索と件数集計は JavaScript で実行した。Lean は任意の有限列に対する規則、各組の候補を任意の順で混ぜる定理と、画面と同じ生成器から出した 74 件の例を検査した。ブラウザで新しく作った証明は、Lean を実行するまでは検証待ちである。</p>
+<pre class="roll" tabindex="0"><code>node check.mjs</code></pre>
+<p>上のコマンドは、先に検証一式を実行してから、画面で保存した MyResult.lean を同じフォルダに置いて使う。myResult の依存する公理も表示する。<a href="./audit.txt">実行記録</a></p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="#work">列を調べる</a><a href="Mixing.zip" download>検証用 ZIP</a></nav></main></div></body></html>
