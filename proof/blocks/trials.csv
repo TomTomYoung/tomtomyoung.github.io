@@ -1,0 +1,7 @@
+stage,choice,accepted,diagnostic
+tile,no auxiliary lemma,0,G x (i + i * j)
+splice,i i j / induction j,0,Tactic `rewrite` failed: Did not find an occurrence of the pattern
+splice,i i j / induction i,1,
+tile,use splice,1,
+alternate,delta 1,0,Tactic `rewrite` failed: Did not find an occurrence of the pattern
+alternate,delta -1,1,

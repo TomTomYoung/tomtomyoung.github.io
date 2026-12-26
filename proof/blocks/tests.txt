@@ -1,0 +1,13 @@
+PASS 340 candidates in three grammars, 6 replayed Lean attempts, 1 compatible split
+PASS 756,000 independent evaluations, 98 identities, 45 false positives at 2, 9622 at 1
+PASS 98 matches at ten check inputs including negative values and zero
+PASS Lean accepted (6, 1, 2, 1, 3, 2, 1, 1)
+PASS Lean accepted (2, 5, 2, 1, 5, 1, 1, -1)
+PASS Lean accepted (2, 3, 2, 1, 2, 1, 1, 1)
+PASS Lean accepted (6, 1, 2, 1, 3, 3, 1, 1)
+PASS Lean rejected wrong block step
+PASS Lean rejected changed sign
+PASS Lean rejected even alternating length
+PASS Lean rejected wrong witness
+PASS Lean rejected accidental equality at 2
+PASS Lean rejected incorrect shift exponent
