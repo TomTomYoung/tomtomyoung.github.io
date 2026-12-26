@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>整数の証明生成器｜アルちゃんの数学教室</title><link rel="canonical" href="https://tomtomyoung.github.io/proof/builder.html"><meta name="description" content="整数の種類と偶奇を指定し、使える操作を切り替えて証明を生成。証明文と根拠をコピー・保存できます。">
+<style>
+:root{color-scheme:light;--ink:#162e32;--green:#08675e;--line:#cddcd9;--paper:white;--muted:#516568;--base:#f1f5f3;--tint:#e7f5ed}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--base);font:15px/1.6 system-ui,"Yu Gothic UI",sans-serif}main{width:min(1130px,94%);margin:0 auto;padding:28px 0 42px}h1,h2,p{margin:0}h1{font-size:clamp(22px,3.1vw,31px);letter-spacing:.015em}h2{font-size:17px}a{color:var(--green);font-weight:600}header,.top, .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin:0 0 20px}header p,footer{font-size:13px;color:var(--muted)}.col{align-items:start;display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px}section,aside{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}aside{background:#173d3c;color:#f1fffb;border:none}label{display:block}select,button{font:inherit;min-height:43px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}select{font-family:"Noto Sans CJK JP","Yu Gothic UI",sans-serif;height:44px;line-height:normal;width:100%;padding:0 9px;font-size:16px;margin:6px 0 0}button{padding:6px 15px;font-size:14px;font-weight:600}button:hover{filter:brightness(.95)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ed984c;outline-offset:3px}button:disabled{opacity:.45;cursor:default}#save{background:var(--green);color:white;border-color:var(--green)}aside>div{margin-top:15px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ops{display:grid;grid-template-columns:1fr 1fr;gap:5px}.ops label{display:flex;align-items:center;gap:7px;min-height:41px;cursor:pointer;font-size:14px}.ops input{margin:0;width:18px;height:18px;accent-color:#63d8b4}.meta{color:#b4e2d1;font-size:13px}#count{font-weight:600;margin-bottom:3px}.small{color:var(--muted);font-size:13px}.output{display:flex;flex-direction:column;min-height:530px}#title{font-weight:600;font-size:18px}#answer{font:600 clamp(20px,3vw,28px)/1.5 Georgia,serif;color:var(--green);margin:13px 0 4px;overflow-wrap:anywhere}#proof{font:17px/1.88 "Yu Mincho","Noto Serif CJK JP",serif;white-space:pre-line;overflow-wrap:anywhere;margin:8px 0 20px;flex:1}#proof::selection{background:#ffde9e}.foot>div{display:flex;gap:8px}#status{font-size:13px;min-height:22px}.trace{margin-top:18px}.steps{display:grid;grid-template-columns:2.7em minmax(140px,1fr) 2fr 6em;align-items:center;border-bottom:1px solid var(--line);gap:8px;padding:9px 0;overflow-wrap:anywhere}.steps:last-child{border:none}.steps span:nth-child(2){font-weight:600;color:var(--green)}.steps span:last-child{font-variant-numeric:tabular-nums}#badge{font-size:13px;background:var(--tint);padding:4px 11px;border-radius:6px;color:var(--green)}#legend{margin-top:8px}footer{padding:12px 3px}#statement{margin-top:4px}#route:disabled{color:#555;background:#ddd}
+@media(max-width:810px){main{padding:16px 0}.col{grid-template-columns:1fr}section,aside{padding:16px}.ops{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:2em minmax(86px,1fr) 1.5fr 3.5em;gap:4px;font-size:13px}.output{min-height:410px}#proof{font-size:16px}.ops label{min-height:44px}aside>div{margin-top:10px}.foot{flex-direction:column-reverse;align-items:flex-start}}
+@media(max-width:475px){.ops{grid-template-columns:1fr 1fr}.steps{grid-template-columns:2em 1fr 3.4em}.steps span:nth-child(3){grid-row:2;grid-column:2/4;color:var(--muted)}.steps span:last-child{grid-column:3;grid-row:1}.steps.head span:nth-child(3){display:none}.trace .top{align-items:flex-start}}
+@media print{body{background:white}aside,button,#status,header a{display:none}.col{display:block}section{border:0}.output{min-height:0}.steps{break-inside:avoid}main{width:100%;padding:0}}
+header nav{display:flex;flex-wrap:wrap;column-gap:18px;font-size:14px}header a,footer a{line-height:2.2;text-underline-offset:4px}
+#ops+ .meta{min-height:40px}.ops label{min-width:0}#statement{min-height:23px}#legend{min-height:42px}
+#badge{flex:none}.output .top{align-content:start}.output{min-height:555px}
+#proof{flex:1 1 auto}.ops label:hover{color:#c2f8df}.ops input{flex:none}
+@media(max-width:810px){.output{min-height:485px}.foot{gap:4px}.ops label{font-size:13px}}
+@media(max-width:475px){.output{min-height:510px}.output .top{gap:4px}.output h2#title{font-size:16px}#badge{font-size:12px;padding:4px 6px}header nav{column-gap:14px}#legend{min-height:48px}}
+@media print{.output,#legend{min-height:0}nav,footer{display:none}}
+@media screen{.output{height:555px;min-height:0}#proof{overflow:auto;scrollbar-width:thin;scrollbar-color:#84ada5 #e1eeea;padding-right:4px}#legend{min-height:43px}}
+@media screen and (max-width:1100px){.output{height:590px}}
+@media screen and (max-width:810px){.output{height:546px}}
+@media screen and (max-width:475px){.output{height:615px}.output .top{min-height:44px}#legend{min-height:63px}}
+@media screen and (max-width:360px){.output{height:650px}}
+</style>
+<main>
+<header><div><h1>整数の証明を組み立てる</h1><p>アルちゃんの数学教室　／　証明生成器</p></div><nav><a href="/proof/">基礎編</a><a href="/proof/model/#lv14">素数の証明</a><a id="chapter" href="/proof/model/#lab">推論図</a><a href="/proof/model/#settings">全件表</a></nav></header>
+<div class="col">
+<aside>
+<h2>n を超える数の条件</h2>
+<div class="pair">
+<label>種類<select id="kind"><option value="R">素数</option><option value="C">合成数</option><option value="W">平方数</option><option value="">指定なし</option></select></label>
+<label>偶奇<select id="sign"><option value="">指定なし</option><option value="E">偶数</option><option value="O">奇数</option></select></label>
+</div>
+<div>許可する操作</div>
+<div class="ops" id="ops" style="margin-top:4px"></div>
+<p class="meta">n から出発して、選んだ操作を最大 3 回使います。順番と繰り返しは自由です。</p>
+<div><label id="count" for="route"></label><select id="route" aria-label="証明できた式"></select></div>
+<div class="meta">素数の例では、階乗と最小公倍数を切り替えると、公倍数の作り方が変わります。</div>
+</aside>
+<section class="output"><div class="top"><h2 id="title"></h2><span id="badge"></span></div><p class="small" id="statement"></p>
+<div id="answer"></div><p id="legend" class="small"></p><div id="proof" tabindex="0" aria-live="polite"></div>
+<div class="foot"><span id="status" aria-live="polite"></span><div><button id="copy">証明をコピー</button><button id="save">文章を保存</button></div></div></section>
+</div>
+<section class="trace"><div class="top"><h2>推論の根拠</h2><p class="small">同じ式に必要な条件がすべてそろうかを検査します。</p></div>
+<div id="steps"></div></section>
+<footer>「未導出」は、選択した操作と 28 規則の範囲で証明が見つからなかったことを表します。任意の定理の真偽を判定する機能はありません。<br><a href="/proof/model/#source">仕組みとソース</a>　<a href="/proof/builder.html" download="Proof-Builder.html">生成器を保存</a>　<a href="/">ホーム</a></footer>
+</main>
+<script>
+function makeProver() {
+  const ops = 'SDQFLP'
+  const kinds = ['', 'R', 'C', 'W']
+  const parity = ['', 'E', 'O']
+  // 行は [末尾演算, 必要な性質, 出力する性質]。= は同じ式。@ は n。
+  const rules = [
+    ['@','','G'],
+    ['S','G','H'], ['D','G','H'], ['Q','G','H'],
+    ['F','G','G'], ['L','G','G'], ['F','H','H'], ['L','H','H'],
+    ['=','H','G'],
+    ['F','G','M'], ['L','G','M'], ['D','M','M'], ['Q','M','M'],
+    ['S','M','X'], ['P','X','H'], ['P','','R'],
+    ['D','','E'], ['=','M','E'], ['S','E','O'], ['S','O','E'],
+    ['Q','E','E'], ['Q','O','O'], ['=','X','O'], ['=','RH','O'],
+    ['Q','','W'], ['=','W','C'], ['=','EH','C'], ['D','','C']
+  ]
+  function inputs(word, id, out) {
+    const rule = rules[id-1]
+    if (!rule || rule[2] !== out) return null
+    const [op, pre] = rule
+    if (op !== '=' && op !== (word.slice(-1) || '@')) return null
+    const arg = op === '=' ? word : word.slice(0,-1)
+    return [...pre].map(p => p + arg)
+  }
+  const memo = new Map()
+  function prove(key) {
+    if (memo.has(key)) return memo.get(key)
+    const word = key.slice(1)
+    for (let id=1; id<=rules.length; id++) {
+      const req = inputs(word, id, key[0])
+      if (req && req.every(prove)) {
+        const node = {key, id, req}
+        memo.set(key, node)
+        return node
+      }
+    }
+    memo.set(key, null)
+    return null
+  }
+  function terms(allowed=ops) {
+    let row = [''], all = ['']
+    const alphabet = [...ops].filter(ch => allowed.includes(ch))
+    for (let i=1; i<=3; i++) {
+      row = row.flatMap(w => alphabet.map(c => w+c))
+      all.push(...row)
+    }
+    return all
+  }
+  function check(proof, kind, sign, allowed=ops) {
+    if (!kinds.includes(kind) || !parity.includes(sign)) return false
+    const legal = w => typeof w==='string' && w.length<=3 &&
+      [...w].every(c=>ops.includes(c) && allowed.includes(c))
+    if (!legal(proof.word)) return false
+    const seen = new Set()
+    for (const {key,id,req} of proof.steps) {
+      if (!Number.isInteger(id) || seen.has(key) || !legal(key.slice(1))) return false
+      const need = inputs(key.slice(1),id,key[0])
+      if (!need || need.length!==req.length ||
+          !need.every((v,i)=>v===req[i] && seen.has(v))) return false
+      seen.add(key)
+    }
+    return [...('H'+kind+sign)].every(p=>seen.has(p+proof.word))
+  }
+  function solve(kind='R',sign='',allowed=ops) {
+    if (!kinds.includes(kind) || !parity.includes(sign)) throw Error('目標が範囲外')
+    const proofs = [], pool = terms(allowed)
+    for (const word of pool) {
+      const goals = [...('H'+kind+sign)].map(p=>p+word)
+      if (!goals.every(prove)) continue
+      const used = new Set(), steps = []
+      function visit(key) {
+        if (used.has(key)) return
+        const node=prove(key)
+        node.req.forEach(visit)
+        steps.push({key:node.key,id:node.id,req:node.req.slice()})
+        used.add(key)
+      }
+      goals.forEach(visit)
+      const record={word,steps}
+      if (!check(record,kind,sign,allowed)) throw Error('再検査に失敗')
+      proofs.push(record)
+    }
+    const status = proofs.length ? 'proved' :
+      kind==='R' && sign==='E' ? 'impossible' : 'unresolved'
+    return {status,examined:pool.length,proofs}
+  }
+  return {solve, check, terms, rules, kinds, parity, ops}
+}
+function explain(engine, proof, kind, sign, allowed=engine.ops) {
+  if (!engine.check(proof,kind,sign,allowed)) throw Error('根拠を再確認')
+  function term(w) {
+    let t='n'
+    for (const op of w) {
+      const b=t==='n'?t:'('+t+')'
+      t={S:t+'+1', D:'2'+b, Q:b+'²',F:b+'!',L:'L('+t+')',P:'P('+t+')'}[op]
+    }
+    return t
+  }
+  const target={R:'素数',C:'合成数',W:'平方数','':'整数'}[kind]
+  const qualifier={E:'偶数',O:'奇数','':''}[sign]
+  const said=['n を 2 以上の任意の整数とする。']
+  for(const {key,id} of proof.steps){
+    const w=key.slice(1),v=term(w),t=term(w.slice(0,-1))
+    const line={
+      1:'', 2:t+' に 1 を足した '+v+' は n より大きい。',
+      3:t+' は n 以上で正なので、2 倍した '+v+' は n を超える。',
+      4:t+' は n 以上で 2 以上だから、'+v+' は n より大きい。',
+      5:v+' は '+t+' の正の倍数だから n 以上である。',
+      6:v+' は '+t+' の正の倍数だから n 以上である。',
+      7:v+' は '+t+' 以上なので n を超える。',
+      8:v+' は '+t+' 以上なので n を超える。',
+      9:'',
+      10:v+' の積には 2 から n までのすべての整数が含まれ、各整数で割り切れる。',
+      11:v+' は最小公倍数の定義から 2 から n までの各整数で割り切れる。',
+      12:'公倍数を 2 倍した '+v+' も同じ範囲の公倍数になる。',
+      13:'公倍数を二乗した '+v+' も同じ範囲の公倍数になる。',
+      14:v+' は 2 から n までのどの整数で割っても 1 余る。',
+      15:'よって '+t+' の 2 以上の最小の約数 '+v+' は n より大きい。',
+      16:v+' が合成数なら、さらに小さい 2 以上の約数があるので、最小性に反する。したがって素数である。',
+      17:v+' は 2 の倍数である。',
+      18:v+' は特に 2 で割り切れるので偶数である。',
+      19:'偶数に 1 を足した '+v+' は奇数である。',
+      20:'奇数に 1 を足した '+v+' は偶数である。',
+      21:'偶数の平方 '+v+' は偶数である。',
+      22:'奇数の平方 '+v+' は奇数である。',
+      23:v+' は 2 で割り切れず奇数である。',
+      24:v+' は 2 を超える素数なので奇数である。',
+      25:v+' は '+t+' を二乗した平方数である。',
+      26:v+' は 2 以上の整数の平方だから合成数である。',
+      27:v+' は 2 より大きい偶数なので合成数である。',
+      28:v+' は 2 と '+t+' の積で、両因子が 2 以上なので合成数である。'
+    }[id]
+    if(line)said.push(line)
+  }
+  const result=qualifier ? (kind ? qualifier+'であり、'+target+'でもある' : qualifier+'である') : target+'である'
+  said.push('以上より、'+term(proof.word)+' は n を超え、'+result+'。')
+  return said.join('')
+}
+const ruleNames=["n ≥ n","1 を足すと増える","正の数の 2 倍は元より大きい","t ≥ 2 なら t² > t","階乗は t の正の倍数","最小公倍数も t の正の倍数","F(t) ≥ t > n","L(t) ≥ t > n","大きければ以上でもある","2 から n のすべてが積に入る","必要な範囲を含む公倍数","2 倍しても公倍数","t 倍しても公倍数","公倍数に 1 を足すと余りは 1","範囲内に約数がないため最小のものも範囲外","合成数なら約数の最小性に矛盾","2 倍の定義","2 が対象に含まれる","2k + 1 は奇数","2k + 2 は 2(k + 1)","(2k)² = 2(2k²)","(2k + 1)² = 2(2k² + 2k) + 1","2 で割り切れない","2 を超える素数は奇数","平方数の定義","t ≥ 2 で平方なら絶対値 2 以上の整数の積","2 を超える偶数には真の約数 2 がある","2 と t がともに 2 以上"]
+const $=id=>document.getElementById(id)
+const run=makeProver(),dict={F:'階乗',L:'最小公倍数',S:'1 を足す',D:'2 倍',Q:'二乗',P:'最小約数'}
+const properties={G:'n 以上',H:'n より大きい',M:'2 から n までの公倍数',X:'2 から n までに約数なし',E:'偶数',O:'奇数',W:'平方数',C:'合成数',R:'素数'}
+function formula(w){
+ let t='n'
+ for(const op of w){
+  let a=t==='n'?t:'('+t+')'
+  t={S:t+'+1',D:'2'+a,Q:a+'²',P:'P('+t+')',F:a+'!',L:'L('+t+')'}[op]
+ }
+ return t
+}
+for(const [code,name] of Object.entries(dict)){
+ const b=document.createElement('input'),l=document.createElement('label')
+ b.type='checkbox';b.value=code;b.checked=true;l.append(b,code+' '+name)
+ $('ops').append(l)
+}
+let out,allowed,exportText=''
+function row(values,heading=false){
+ const d=document.createElement('div');d.className='steps'+(heading?' head small':'')
+ for(const val of values){const s=document.createElement('span');s.textContent=val;d.append(s)}
+ $('steps').append(d)
+}
+function render(){
+ $('proof').scrollTop=0
+ const k=$('kind').value,s=$('sign').value,record=out.proofs[$('route').selectedIndex]
+ const a={R:'素数',C:'合成数',W:'平方数','':'整数'}[k],b={E:'偶数',O:'奇数','':''}[s]
+ const wanted=b?(k?b+'の'+a:b):a
+ $('title').textContent='n を超える'+wanted
+ $('steps').replaceChildren()
+ $('copy').disabled=$('save').disabled=!record
+ $('status').textContent='';exportText=''
+ $('legend').textContent=''
+ $('statement').textContent='任意の整数 n ≥ 2 に対し、この条件を満たす整数を一つ示す。'
+ if(!record){
+  const impossible=out.status==='impossible'
+  $('badge').textContent=impossible?'矛盾あり':'未導出'
+  $('answer').textContent=impossible?'偶数の素数は 2 だけ':'この範囲では未導出'
+  $('proof').textContent=impossible?'2 より大きい偶数は、2 と 2 以上の整数の積に分けられるので合成数です。したがって偶数の素数は 2 に限られます。n は 2 以上なので 2 は n を超えません。':'許可した操作で作れる '+out.examined+' 式を調べました。登録した規則では、すべての条件を同じ式について証明できませんでした。'
+  if(impossible){$('steps').textContent='矛盾の根拠は n ≥ 2 と、偶数の素数が 2 だけであることです。';return}
+  const missing=[...run.ops].filter(c=>!allowed.includes(c))
+  for(let size=1;size<=missing.length;size++){
+   const opt=[]
+   for(let i=1;i<2**missing.length;i++){
+    const add=missing.filter((_,j)=>i>>j&1)
+    if(add.length!==size)continue
+    const p=run.solve(k,s,allowed+add.join('')).proofs[0]
+    if(p)opt.push(add.map(c=>dict[c]).join('、')+'を許可すると '+formula(p.word)+' が使えます。')
+   }
+   if(opt.length){$('steps').textContent='追加する操作が最も少ない組をすべて表示します。';opt.forEach(line=>{let p=document.createElement('p');p.textContent=line;$('steps').append(p)});break}
+  }
+  return
+ }
+ $('badge').textContent=record.word+'　検査済み'
+ $('answer').textContent='x = '+formula(record.word)
+ const defs=[]
+ if(record.word.includes('L'))defs.push('L(t) は 1 から t までの最小公倍数。')
+ if(record.word.includes('P'))defs.push('P(t) は t の正の約数のうち 2 以上で最小のもの。')
+ if(record.word.includes('F'))defs.push('t! は 1 から t までの整数の積。')
+ $('legend').textContent=defs.join('')
+ let proof=explain(run,record,k,s,allowed)
+ if(k==='R')proof+='\n\n素数が有限個なら最大の素数 m がある。n に m を選ぶと、それより大きい素数が得られ、最大性に反する。ゆえに素数は無限に存在する。'
+ $('proof').textContent=proof
+ row(['行','得た性質','規則と操作','参照行'],true)
+ const rows=record.steps.map(({id,key,req},i)=>{
+   const fact=formula(key.slice(1))+' は '+properties[key[0]]
+   const reason=ruleNames[id-1]
+   const refs=req.map(x=>record.steps.findIndex(r=>r.key===x)+1).join('、')||'—'
+   const vals=[i+1,fact,'規則 '+String(id).padStart(2,'0')+'　'+reason,refs]
+   row(vals);return vals.join('　')
+ })
+ exportText=[$('title').textContent,$('statement').textContent,$('answer').textContent,defs.join(''),proof,'推論の根拠',...rows].filter(Boolean).join('\n\n')
+}
+function refresh(){
+ const k=$('kind').value,s=$('sign').value
+ allowed=[...document.querySelectorAll('#ops input:checked')].map(e=>e.value).join('')
+ out=run.solve(k,s,allowed)
+ $('count').textContent='証明できた式 '+out.proofs.length+' 件 ／ 全 '+out.examined+' 件'
+ const sel=$('route');sel.replaceChildren()
+ out.proofs.forEach(v=>sel.add(new Option(v.word+'　'+formula(v.word),v.word)))
+ sel.disabled=out.proofs.length===0
+ if(sel.disabled)sel.add(new Option(out.status==='impossible'?'条件が矛盾':'この範囲では未導出',''))
+ render()
+}
+$('kind').onchange=$('sign').onchange=$('ops').onchange=refresh
+$('route').onchange=render
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(exportText);$('status').textContent='コピーしました'}
+ catch{
+  let el=document.createElement('textarea');el.value=exportText;el.style.position='fixed';el.style.left='-9999px'
+  document.body.append(el);el.select()
+  const ok=document.execCommand('copy');el.remove()
+  $('status').textContent=ok?'コピーしました':'「文章を保存」をお使いください'
+ }
+}
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob(['\ufeff',exportText],{type:'text/plain;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='Proof-'+$('route').value+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+const params=new URLSearchParams(location.search)
+if(run.kinds.includes(params.get('k')))$('kind').value=params.get('k')
+if(run.parity.includes(params.get('s')))$('sign').value=params.get('s')
+if(params.has('ops')&&/^[SDQFLP]{0,6}$/.test(params.get('ops'))){
+ for(const e of document.querySelectorAll('#ops input'))e.checked=params.get('ops').includes(e.value)
+}
+refresh()
+if(out.proofs.some(p=>p.word===params.get('w'))){
+ $('route').value=params.get('w')
+ render()
+}
+function sync(){
+ const p=new URLSearchParams({k:$('kind').value,s:$('sign').value,ops:allowed,w:$('route').value})
+ $('chapter').href='/proof/model/?'+p+'#lab'
+ if(location.protocol!=='file:')history.replaceState(null,'','?'+p)
+}
+document.addEventListener('change',sync)
+if(location.search)sync()
+
+</script>
+</html>
