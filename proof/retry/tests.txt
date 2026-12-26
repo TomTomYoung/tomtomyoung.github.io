@@ -1,0 +1,21 @@
+g7_3_2 ['quick', 'split', 'grouped', 'exchange', 'exclude'] escape
+'AutoSum.lower' depends on axioms: [propext]
+'AutoSum.asFactors' depends on axioms: [propext, Quot.sound]
+'AutoSum.evaluateBound' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g7_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Result_g7_3_2.lean
+g35_1_2 ['quick', 'split', 'grouped', 'exchange', 'exclude', 'double'] double
+'AutoSum.lower' depends on axioms: [propext]
+'AutoSum.asFactors' depends on axioms: [propext, Quot.sound]
+'AutoSum.evaluateBound' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g35_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Result_g35_1_2.lean
+g1_3_6 ['quick', 'split', 'grouped'] group
+'AutoSum.lower' depends on axioms: [propext]
+'AutoSum.asFactors' depends on axioms: [propext, Quot.sound]
+'AutoSum.evaluateBound' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Result_g1_3_6.lean
+g1_6_25 ['quick', 'split', 'grouped', 'exchange', 'exclude', 'double', 'deep'] open
+No conclusion in this search. No new file written.
+PASS: 3 broken proofs rejected, 3 extra conditions proved, 1 left open.

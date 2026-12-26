@@ -1,0 +1,125 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Base.lean exit 0
+Strategies.lean exit 0
+Evidence.lean exit 0
+Big.lean exit 0
+Direct.lean exit 0
+Results.lean exit 0
+Audit.lean exit 0
+'AutoSum.route_g1_1_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_1_3' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_2_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_2_3' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g1_3_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_3_3' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_3_4' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_3_5' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_4_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_4_3' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g1_4_5' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g1_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_1_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g2_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_2_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g2_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_3_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g2_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_4_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g2_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g2_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g3_1_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g3_1_3' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g3_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g3_2_3' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g3_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g3_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g3_3_3' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g3_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g3_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g3_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g3_4_3' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g3_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g3_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g3_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_1_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g4_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_2_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g4_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_3_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g4_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_4_2' depends on axioms: [propext, Quot.sound]
+'AutoSum.route_g4_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g4_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g5_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.route_g6_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.exact_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.exact_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.exact_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.exact_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.exact_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.example_2' does not depend on any axioms
+'AutoSum.example_3' does not depend on any axioms
+'AutoSum.example_4' does not depend on any axioms
+'AutoSum.example_5' does not depend on any axioms
+'AutoSum.example_6' does not depend on any axioms
+'AutoSum.example_7' does not depend on any axioms
+'AutoSum.example_8' does not depend on any axioms
+'AutoSum.example_9' does not depend on any axioms
+'AutoSum.example_10' does not depend on any axioms
+'AutoSum.example_11' does not depend on any axioms
+'AutoSum.example_12' does not depend on any axioms
+'AutoSum.example_13' does not depend on any axioms
+'AutoSum.example_14' does not depend on any axioms
+'AutoSum.example_15' does not depend on any axioms
+'AutoSum.example_16' does not depend on any axioms
+'AutoSum.example_17' does not depend on any axioms
+'AutoSum.example_18' does not depend on any axioms
+'AutoSum.example_19' does not depend on any axioms
+'AutoSum.example_20' does not depend on any axioms
+'AutoSum.example_21' does not depend on any axioms
+'AutoSum.bigCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.geo_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.groupTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.liftEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoSum.twoWays' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 84 routes = 37 direct + 17 recovered + 30 refuted; 5 classifications; 116 audited declarations.
