@@ -1,0 +1,276 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最小の反例 240 と全 336 件の決着｜Lv.181〜200｜アルちゃんの数学教室</title><meta name="description" content="底が 2 から 239 なら成り立つのに、240 で失敗する理由を追います。等比数列の和を巡る全 336 件を Lean で検証。">
+<link rel="canonical" href="https://tomtomyoung.github.io/proof/reverse/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="reverse.js"></script>
+<style>.tabs small{display:none}.tabs{gap:8px;font-size:14px}@media(max-width:1220px){.tabs .use{display:none}.tabs{gap:6px}}@media(max-width:1010px){.tabs{gap:4px;font-size:13px}#jump{max-width:100px}}@media(max-width:900px){.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px 2px;padding-block:3px;font-size:13px}.tabs a{min-height:33px;justify-content:center}#jump,.tabs #jump{display:block;grid-area:3/5/4/7;max-width:100%;width:100%;min-height:31px;font-size:13px;padding:1px 4px}:root{scroll-padding-top:115px}}@media(max-width:370px){.tabs{font-size:12px}}[hidden]{display:none!important}.steps{background:#ffffff12;border-radius:10px;padding:18px;line-height:2}.steps b{display:block;color:var(--sand)}
+.panel{padding:18px;border-radius:12px;background:#edf5f3;margin:16px 0;line-height:1.65;font-variant-numeric:tabular-nums}
+.quick,.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quick button,.sel label{font-weight:bold;font-size:14px}.quick button[aria-pressed=true],.links .get{background:var(--deep);color:#fff;border-color:var(--deep)}
+.links,.adjust,.pages,.pairhead{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap;font-size:14px}
+.links{margin-top:14px}.get{display:inline-block;padding:10px 15px;border-radius:7px;text-decoration:none;font-weight:700}
+.adjust{margin:14px 0;justify-content:center}.adjust b{font-size:17px}.adjust button{font-size:22px;width:46px;line-height:1}.adjust input[type=number]{background:#fff;border:1px solid #86b3ac;text-align:center;font-size:19px;font-weight:bold;border-radius:6px;width:93px;height:44px}.adjust input[type=range]{min-width:145px;flex:1;min-height:30px;margin:0}
+button:disabled{opacity:.55;cursor:default}
+#out{background:#fff;border-radius:9px;padding:12px 16px 17px;text-align:center}
+#out h3{border:none;padding:10px;font-size:18px;margin:0 0 14px;color:#05574a;background:#d8f1e8;border-radius:6px}#out.fail h3{background:#ffe9c8;color:#733c05}
+#out .sum{font-size:clamp(20px,2.3vw,26px);font-weight:bold;color:var(--deep);line-height:1.4;margin:5px auto 15px}
+#out p{font-size:15px;text-align:left;margin:14px 0 0}
+.prod{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:center}
+.prod span{padding:9px 13px;background:#e1f4ee;font-size:17px;font-weight:bold;color:#13524b;border-radius:7px;max-width:100%}
+.prod span small{font-weight:500;display:block;font-size:13px}.fail .prod span{background:#fff1db;color:#623c07}
+.note{font-size:14px;color:var(--gray)}
+#stat,#tally{padding:11px 15px;background:var(--deep);color:white;border-radius:7px;margin:12px 0;font-weight:700}
+#ticks{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px}#ticks span{background:#16675c;color:white;border-radius:4px;text-align:center;font-size:13px;line-height:28px}#ticks .off{background:#f8e2c0;color:#6d350c}
+.pairhead,.picks,.edge{justify-content:space-between;gap:6px}.pairhead{padding:14px 6px 6px;color:var(--gray)}
+.picks,.edge{display:flex;align-items:center;padding:6px 9px;line-height:1.5;margin:4px 0;background:white;border-radius:6px;font-size:14px}
+.picks label{flex:1;display:flex;cursor:pointer;min-height:43px;align-items:center;gap:9px}
+.picks label b{min-width:6em}.picks input{width:19px;height:19px;accent-color:var(--teal);flex:none;margin:0}
+.picks button{padding:5px 11px;white-space:nowrap}.picks button[aria-pressed=true]{background:var(--deep);color:white}
+#inspect{border:1px solid #9fbbba;background:white;margin-top:14px;padding:14px;border-radius:9px;font-size:15px}
+#inspect strong{display:block}#inspect p{margin:.65em 0}#inspect .big{font:14px/1.6 ui-monospace,monospace;word-break:break-all;border-top:1px solid var(--line);padding:8px 0}
+.edge.off{background:#ffebce;color:#673408}.edge b{text-align:right}
+.sel{margin-top:14px}.sel select{display:block;width:100%;margin-top:4px;min-width:0;padding-inline:6px;background:white;font-size:16px}
+.pages span{margin-right:auto;font-weight:bold}
+#results details{margin:7px 0;padding:0 14px;background:white;border:1px solid var(--line);border-left:4px solid #116e60;border-radius:6px;font-size:14px}
+#results details.refuted{border-left-color:#c46a13}
+#results summary{padding:11px 0}#results summary b{float:right}#results .refuted summary b{color:#994205}
+#results pre{white-space:pre;overflow:auto;margin:12px 0;max-height:340px;padding:12px;font-size:13px}
+#results p{margin:8px 0}#results a{display:inline-block;margin-bottom:8px}
+@media(max-width:690px){.panel{padding:10px;margin:13px -7px}.quick,.sel{gap:5px}.quick button,.sel label{font-size:13px}.quick button{padding-inline:4px}.steps{margin-top:15px;font-size:14px}.adjust{gap:6px 10px}#out{padding:10px}#out h3{font-size:16px}#out p{font-size:14px}.prod{flex-direction:column;gap:2px}.prod span{padding:6px 12px;font-size:15px;width:100%}.prod span small{display:inline-block;margin-right:8px}.picks{padding:5px 6px}.picks button{padding-inline:7px}.picks label{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;font-size:13px}.picks input{grid-row:span 2}.picks label span{font-size:12px}.pairhead,.edge,#stat,#tally{font-size:13px}.edge{flex-wrap:wrap}.edge span{width:100%}#stat,#tally{padding:9px}#ticks span{font-size:11px}.pages{gap:6px}#results details{padding:0 8px}#results summary{font-size:13px}#results pre{font-size:12px}.links{gap:7px 12px}}
+</style></head>
+<body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　逆算編　Lv.181〜200</div><h1>240 で初めて崩れる式</h1>
+<p>1 ＋ x⁶ ＋ x¹² はいつでも三つの因数に分けられる？　2 から 239 まで続いた規則が、次の一歩で破れます。この反例が、四つの課題に共通する答えでした。</p>
+<nav><a href="#lab" class="start">239 と 240 を比べる ↓</a><a href="#all" class="demo">全 336 件を見る</a><a href="#lv181" class="demo">Lv.181 から読む</a></nav></div>
+<div class="steps"><b>全 336 件を Lean で検証</b>成立　154 件　／　反例　182 件<br>前章の保留　13 件 → 0 件<br>最小の反例を含む証明を公開</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a href="/proof/rules/">規則編<small>　Lv.61〜70</small></a><a href="/proof/loops/">反復編<small>　Lv.71〜80</small></a><a href="/proof/expand/">拡張編<small>　Lv.81〜90</small></a><a href="/proof/forms/">係数編<small>　Lv.91〜100</small></a><a href="/proof/auto/">自動編<small>　Lv.101〜120</small></a><a href="/proof/retry/">戦略編<small>　Lv.121〜140</small></a><a href="/proof/design/">構成編<small>　Lv.141〜160</small></a><a href="/proof/lemma/">探索編<small>　Lv.161〜180</small></a><a aria-current="page" href="/proof/reverse/">逆算編<small>　Lv.181〜200</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　239 と 240</option><option value="#cover">共有　反例を選ぶ</option><option value="#all">総覧　336 件の判定</option><option value="#lv181">Lv.181　目標の定義</option><option value="#lv182">Lv.182　共通の式</option><option value="#lv183">Lv.183　4 項以上の証明</option><option value="#lv184">Lv.184　必要な命題</option><option value="#lv185">Lv.185　手順と条件</option><option value="#lv186">Lv.186　調べる周期</option><option value="#lv187">Lv.187　残った項数</option><option value="#lv188">Lv.188　無限に残る例</option><option value="#lv189">Lv.189　全 13 件の対応</option><option value="#lv190">Lv.190　反例の探し方</option><option value="#lv191">Lv.191　底 240 の反例</option><option value="#lv192">Lv.192　最小性の証明</option><option value="#lv193">Lv.193　素数性の検査</option><option value="#lv194">Lv.194　因数の上限</option><option value="#lv195">Lv.195　九つの式</option><option value="#lv196">Lv.196　証明ファイル</option><option value="#lv197">Lv.197　反例の再利用</option><option value="#lv198">Lv.198　最小の組み合わせ</option><option value="#lv199">Lv.199　全件の分類定理</option><option value="#lv200">Lv.200　検査を再現する</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>239 と 240</a><a href="#cover"><b>共有</b>反例を選ぶ</a><a href="#all"><b>総覧</b>336 件の判定</a><a href="#lv181"><b>Lv.181</b>目標の定義</a><a href="#lv182"><b>Lv.182</b>共通の式</a><a href="#lv183"><b>Lv.183</b>4 項以上の証明</a><a href="#lv184"><b>Lv.184</b>必要な命題</a><a href="#lv185"><b>Lv.185</b>手順と条件</a><a href="#lv186"><b>Lv.186</b>調べる周期</a><a href="#lv187"><b>Lv.187</b>残った項数</a><a href="#lv188"><b>Lv.188</b>無限に残る例</a><a href="#lv189"><b>Lv.189</b>全 13 件の対応</a><a href="#lv190"><b>Lv.190</b>反例の探し方</a><a href="#lv191"><b>Lv.191</b>底 240 の反例</a><a href="#lv192"><b>Lv.192</b>最小性の証明</a><a href="#lv193"><b>Lv.193</b>素数性の検査</a><a href="#lv194"><b>Lv.194</b>因数の上限</a><a href="#lv195"><b>Lv.195</b>九つの式</a><a href="#lv196"><b>Lv.196</b>証明ファイル</a><a href="#lv197"><b>Lv.197</b>反例の再利用</a><a href="#lv198"><b>Lv.198</b>最小の組み合わせ</a><a href="#lv199"><b>Lv.199</b>全件の分類定理</a><a href="#lv200"><b>Lv.200</b>検査を再現する</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>239 と 240 の境目</span></h2>
+<p>1 ＋ x⁶ ＋ x¹² は、いつでも 2 以上の自然数三つの積に分けられるでしょうか。底 x を一つずつ変え、最初に分けられなくなる場所を確かめます。</p>
+<div class="panel">
+<div class="quick"><button data-x="2">底 2</button><button data-x="239">底 239</button><button data-x="240">反例 240</button></div>
+<div class="adjust"><b>底 x</b><button id="minus" aria-label="底を一つ減らす">−</button><input id="x" aria-label="底 x を指定" type="number" min="2" max="240" value="240"><button id="plus" aria-label="底を一つ増やす">＋</button><input id="range" type="range" min="2" max="240" value="240" aria-label="底 x"></div>
+<div id="out" aria-live="polite"></div>
+<div class="links"><a class="get" href="Case240.lean" download>最小性の Lean 証明を保存</a><a href="#lv192">証明を読む</a><a href="earlier.csv">238 組の一覧</a></div>
+</div>
+<p class="note">上の全 239 例を Lean 4.24.0 で検証済みです。画面では整数の積と和を再計算します。</p></section>
+<section id="cover"><h2><a href="#cover">共有</a><span>反例を選んで 13 件を覆う</span></h2>
+<p>同じ反例を複数の課題に使えます。選択を外すと、どの課題に反例が足りなくなるか分かります。底 240 の行から試してください。</p>
+<div class="panel"><div class="quick"><button id="few">最小の 8 個</button><button id="every">9 個すべて</button><button id="zero">すべて外す</button></div>
+<div id="stat" role="status"></div><div id="ticks"></div>
+<div class="pairhead"><b>底 x と反例の条件</b><span>個別の計算</span></div><div id="choices"></div>
+<div id="inspect"></div>
+<details open><summary>13 件の課題と使える底</summary><div id="map"></div></details>
+</div><div class="links"><a href="subsets.csv">全 512 通り</a><a href="Minimum.lean">最小性の証明</a><a href="#lv198">なぜ 8 個か</a></div></section>
+<section id="all"><h2><a href="#all">総覧</a><span>全 336 件の判定と証明</span></h2>
+<p>公比は x の d 乗。項数 n は r から m ずつ増えます。どの x ≥ 2 と対象項数でも、和を 2 以上の自然数 h 個の積にできるかを判定しました。</p>
+<div class="panel">
+<div class="quick"><button id="reset">全 336 件</button><button id="last">今回の 13 件</button><button id="main">240 の 4 件</button></div>
+<div class="sel"><label>指数 d<select id="power"></select></label><label>因数 h<select id="count"></select></label><label>判定<select id="status"><option value="">すべて</option><option value="proved">成立</option><option value="refuted">反例</option></select></label></div>
+<div id="tally" role="status"></div>
+<div class="pages"><span id="shown"></span><button id="prev">前へ</button><button id="next">次へ</button></div>
+<div id="results"></div></div>
+<div class="links"><a class="get" href="Reverse.zip" download>全証明と生成器を保存</a><a href="all.csv">全 336 件の表</a><a href="audit.txt">検証記録</a></div>
+<p class="note">各行に対応する Lean の証明を開けます。個別の抜粋が参照する定義と補題は ZIP に同梱しています。</p></section>
+<section id="lv181"><h2><a href="#lv181">Lv.181</a><span>何を証明しようとしていたか</span></h2>
+<p>初項 1、公比 y の等比数列の最初の n 項の和を G<sub>n</sub>(y) と書く。底 x は 2 以上の自然数。因数はすべて 2 以上の自然数とし、同じ数を何度使ってもよい。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>y</mi><mo>+</mo><mi>⋯</mi><mo>+</mo><msup><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">G_n(y)=1+y+\cdots+y^{n-1}</annotation></semantics></math></p></div>
+<p>四つの整数 (d,m,r,h) を選ぶ。一問の内容は、すべての x とすべての 0 以上の整数 k で、項数 n ＝ r ＋ mk のとき和を h 個の因数に分けられる、という主張である。これを P と書く。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>m</mi><mo>,</mo><mi>r</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇔</mo><mo>∀</mo><mi>x</mi><mo>≥</mo><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>∀</mo><mi>k</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>∃</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>h</mi></msub><mo>≥</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>G</mi><mrow><mi>r</mi><mo>+</mo><mi>m</mi><mi>k</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∏</mo><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><mi>h</mi></munderover><msub><mi>a</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">P(d,m,r,h)\iff\forall x\ge2,\ \forall k\ge0,\ \exists a_1,\ldots,a_h\ge 2,\quad G_{r+mk}(x^d)=\prod_{s=1}^h a_s</annotation></semantics></math></p></div>
+<p>因数の組は x と k に応じて選べる。否定するには、どんな因数の組を選んでも等式が成り立たない x と k を一組示せばよい。</p>
+</section>
+<section id="lv182"><h2><a href="#lv182">Lv.182</a><span>四つの課題に共通する一行</span></h2>
+<p>d ＝ 6、r ＝ 3、h ＝ 3 を固定する。m を変えると調べる項数は次のようになる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">m</th><th scope="col">調べる項数 n</th></tr>
+</thead><tbody><tr><td>1</td><td>3、4、5、6、7、8、…</td></tr>
+<tr><td>2</td><td>3、5、7、9、11、…</td></tr>
+<tr><td>3</td><td>3、6、9、12、15、…</td></tr>
+<tr><td>4</td><td>3、7、11、15、19、…</td></tr>
+</tbody></table></div>
+<p>四つとも、最初の 3 項ではまったく同じ式を調べている。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>6</mn></msup><mo>+</mo><msup><mi>x</mi><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">G_3(x^6)=1+x^6+x^{12}</annotation></semantics></math></p></div>
+<p>4 項以上の部分がすでに証明できるなら、この 3 項の命題と四つの元の命題はそれぞれ同値になる。まずそのことを、反例の存在を仮定せずに確かめる。</p>
+</section>
+<section id="lv183"><h2><a href="#lv183">Lv.183</a><span>3 項以外を先に片付ける</span></h2>
+<p>n ≥ 4 を三つの場合に分ける。n が偶数なら 2 項ずつまとめる。最初の二項は次のように二つに分けられる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>G</mi><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>12</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_n(x^6)=(1+x^2)(1-x^2+x^4)G_{n/2}(x^{12})</annotation></semantics></math></p></div>
+<p>三つとも 2 以上である。n が奇数で 3 の倍数なら n ≥ 9。3 項ずつまとめると、初めの組が次の積になる。残る和は少なくとも 3 項ある。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>6</mn></msup><mo>+</mo><msup><mi>x</mi><mn>12</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>6</mn></msup><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>6</mn></msup><mo>−</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1+x^6+x^{12}=(x^6+x^3+1)(x^6-x^3+1)</annotation></semantics></math></p></div>
+<p>n が 2 でも 3 でも割れないなら、前章の指数を下げる操作を二度使える。次の二つの商はどちらも 2 以上の整数になる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mfrac><mrow><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">G_n(x^6)=G_n(x)\frac{G_n(x^3)}{G_n(x)}\frac{G_n(x^6)}{G_n(x^3)}</annotation></semantics></math></p></div>
+<p>これで 4 項以上は尽きた。3 項で同じ組み分けをすると最後の和は 1 項、つまり 1 になり、三つ目の因数としては数えられない。</p>
+</section>
+<section id="lv184"><h2><a href="#lv184">Lv.184</a><span>必要な命題を逆算する</span></h2>
+<p>項数 n を固定し、すべての x ≥ 2 で G<sub>n</sub>(x<sup>d</sup>) が h 個の因数を持つことを C(d,n,h) と書く。元の主張から C(6,3,3) を得るには k ＝ 0 とすればよい。逆向きは k ＝ 0 で C を使い、k ≥ 1 で Lv.183 の証明を使う。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mi>m</mi><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇔</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(6,m,3,3)\iff C(6,3,3)\qquad (m=1,2,3,4)</annotation></semantics></math></p></div>
+<p>この同値性を Lean では reduce_s6_1_3_3 などの名前で検証した。四つの課題のどれから始めても、次に調べるべき式は同じになる。</p>
+</section>
+<section id="lv185"><h2><a href="#lv185">Lv.185</a><span>使える項数をノードに記録する</span></h2>
+<p>手順 G は項をいくつかずつの組にまとめる。手順 P は指数を小さくして元の和との商を取り出す。ここでの P は手順記号で、四つの引数を取る目標 P(d,m,r,h) とは区別する。手順の 1 は和を一つの因数として残すという意味である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">手順</th><th scope="col">必要な条件</th><th scope="col">意味</th></tr>
+</thead><tbody><tr><td>G2(P3(1),1)</td><td>D2、L4</td><td>2 項ずつ組み、左の和から商を一つ取り出す</td></tr>
+<tr><td>G3(P2(1),1)</td><td>D3、L6</td><td>3 項ずつ組み、左の和から商を一つ取り出す</td></tr>
+<tr><td>P2(P3(1))</td><td>L2、U2、U3</td><td>指数を 6 から 3、さらに 1 に下げる</td></tr>
+</tbody></table></div>
+<p>Dq は q で割り切れる、Uq は q で割り切れない、Lq は q 以上を表す。一つの手順に書かれた条件はすべて必要。複数の手順があるときは、どれか一つが使えればよい。</p>
+</section>
+<section id="lv186"><h2><a href="#lv186">Lv.186</a><span>無限の項数をどこまで調べるか</span></h2>
+<p>手順 j が項数 n で使えることを S<sub>j</sub>(n) と書く。たとえば n ≥ 4 は一度成立すると戻らない。n が 2 や 3 で割れるかは、6 を足しても変化しない。そこで下限条件の最大値を B、すべての整除判定の数と刻み m の最小公倍数を T とする。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>B</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇔</mo><msub><mi>S</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n\ge B\quad\Longrightarrow\quad \bigl(S_j(n)\iff S_j(n+T)\bigr)</annotation></semantics></math></p></div>
+<p>r ≤ n &lt; B ＋ T の範囲で n ＝ r ＋ mk をすべて調べる。B 未満は個別、B 以上は一周期分。元の項数に対する縮尺と操作の倍率の積を 10 以下、倍率を 2、3、5 とした文法からは、延べ 544 本の候補が出た。</p>
+<p>13 件で B はすべて 20、T は 180 または 360。どちらも十分な周期であり、最小の周期を求めたわけではない。<a href="./gaps.csv">各課題の周期と残った項数</a></p>
+</section>
+<section id="lv187"><h2><a href="#lv187">Lv.187</a><span>どの手順でも扱えない部分を取り出す</span></h2>
+<p>候補ごとに処理できる項数の集合を作る。処理できる集合が同じ候補をまとめ、全候補で扱える項数を少数の手順で覆う。元の課題のうち、この和集合から外れたものだけを残す。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>r</mi><mo>+</mo><mi>m</mi><mi>k</mi><mo>:</mo><mi>k</mi><mo>≥</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>\</mo><munder><mo>⋃</mo><mi>j</mi></munder><msub><mi>S</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">R=\{r+mk:k\ge0\}\setminus\bigcup_j S_j</annotation></semantics></math></p></div>
+<p>S<sub>j</sub> が手順 j の適用できる項数である。R のすべてについて C が成り立てば元の課題が証明でき、元の課題が成り立てば R のすべてについて C が成り立つ。13 件に使った手順は延べ 28 本。この両方向を一問ずつ Lean で証明した。</p>
+<p><a href="./routes.csv">28 本の手順</a>　・　<a href="./Reverse.lean">13 件の同値性を示す Lean コード</a></p>
+</section>
+<section id="lv188"><h2><a href="#lv188">Lv.188</a><span>残った部分が無限になる二例</span></h2>
+<p>(5,3,4,3) では、4 から 3 ずつ増える項数のうち偶数が処理できた。残りは 7、13、19、25、… と続く。最初の 7 項だけを証明しても、この課題の証明は終わらない。</p>
+<p>(4,4,5,4) では、3 の倍数で 6 以上、または 5 の倍数で 10 以上の項数が処理できた。残りは 5、13、17、29、37、… である。</p>
+<p>どちらも、残った項数のうち一つで反例が見つかれば、全称命題は否定できる。今回は最初の項数を取り出して試す。</p>
+</section>
+<section id="lv189"><h2><a href="#lv189">Lv.189</a><span>全 13 件を対応付ける</span></h2>
+<p>表の「残り」は今回の手順で処理できなかった項数。「反例に使う n」は元の命題を否定するために使う一例である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">(d,m,r,h)</th><th scope="col">残り</th><th scope="col">反例に使う n</th><th scope="col">底 x</th></tr>
+</thead><tbody><tr><td>5,3,4,3</td><td>7、13、19、25、…</td><td>7</td><td>14</td></tr>
+<tr><td>6,1,3,3</td><td>3</td><td>3</td><td>240</td></tr>
+<tr><td>6,2,3,3</td><td>3</td><td>3</td><td>240</td></tr>
+<tr><td>6,3,3,3</td><td>3</td><td>3</td><td>240</td></tr>
+<tr><td>6,4,3,3</td><td>3</td><td>3</td><td>240</td></tr>
+<tr><td>4,4,5,4</td><td>5、13、17、29、…</td><td>5</td><td>1,475</td></tr>
+<tr><td>8,1,6,4</td><td>8</td><td>8</td><td>4,632</td></tr>
+<tr><td>12,2,3,4</td><td>3</td><td>3</td><td>3,933</td></tr>
+<tr><td>18,1,2,3</td><td>3</td><td>3</td><td>63</td></tr>
+<tr><td>18,2,3,3</td><td>3</td><td>3</td><td>63</td></tr>
+<tr><td>24,1,2,3</td><td>2</td><td>2</td><td>132</td></tr>
+<tr><td>36,1,2,4</td><td>2、3</td><td>3</td><td>88,551</td></tr>
+<tr><td>36,2,3,4</td><td>3</td><td>3</td><td>88,551</td></tr>
+</tbody></table></div>
+<p>(36,1,2,4) では 2 項と 3 項の両方が残った。3 項を選ぶと、(36,2,3,4) と同じ反例が使える。<a href="./edges.csv">14 本の対応関係</a></p>
+</section>
+<section id="lv190"><h2><a href="#lv190">Lv.190</a><span>証明を探すか、反例を探すか</span></h2>
+<p>3 項の式に戻る。y ＝ x³ とおくと、和は二つの整数の積に分けられる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>4</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1+y^2+y^4=(y^2+y+1)(y^2-y+1)</annotation></semantics></math></p></div>
+<p>この二つはともに 2 以上である。どちらか一方でもさらに分けられれば三因数になる。両方が素数なら三因数にはならない。そこで、二つの式が同時に素数になる具体例を探し、その一例を厳密に検証する。</p>
+</section>
+<section id="lv191"><h2><a href="#lv191">Lv.191</a><span>底 240 で初めて壊れる</span></h2>
+<p>最初の一問は、1 ＋ x⁶ ＋ x¹² が必ず三つの因数を持つかどうか。x ＝ 2 では 4,161 ＝ 73 × 3 × 19 である。x ＝ 239 でも三つに分けられる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mn>239</mn><mn>6</mn></msup><mo>+</mo><msup><mn>239</mn><mn>12</mn></msup><mo>=</mo><mn>186374906034481</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>62124959576881</mn></mrow><annotation encoding="application/x-tex">1+239^6+239^{12}=186374906034481\cdot3\cdot62124959576881</annotation></semantics></math></p></div>
+<p>x を一つ増やして 240 とする。y ＝ 240³ ＝ 13,824,000 とおき、前章の二因数の式に代入する。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mi>y</mi><mo>+</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>191102989824001</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mi>y</mi><mo>+</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>191102962176001</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}y^2+y+1&amp;=191102989824001,\\ y^2-y+1&amp;=191102962176001.\end{aligned}</annotation></semantics></math></p></div>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mn>240</mn><mn>6</mn></msup><mo>+</mo><msup><mn>240</mn><mn>12</mn></msup><mo>=</mo><mn>36520347436056767102976000001</mn></mrow><annotation encoding="application/x-tex">1+240^6+240^{12}=36520347436056767102976000001</annotation></semantics></math></p></div>
+<p>この二つの因数はどちらも素数である。したがって三つの因数に分けられない。桁数でこの判断はできないので、次に素数性と因数の個数を別々に検証する。</p>
+</section>
+<section id="lv192"><h2><a href="#lv192">Lv.192</a><span>240 より小さい例をどう確かめたか</span></h2>
+<p>最小だと言うには、2 から 239 まで一つも失敗しないことが必要である。各 x に対して三つ組 (b,c,d) を一組ずつ用意し、次の条件を検査した。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>≥</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>6</mn></msup><mo>+</mo><msup><mi>x</mi><mn>12</mn></msup><mo>=</mo><mi>b</mi><mi>c</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">b,c,d\ge2,\qquad 1+x^6+x^{12}=bcd</annotation></semantics></math></p></div>
+<p>列の先頭は 2。次の行へ進むたびに x を 1 増やす。Lean が列の長さが 238 であることを確認し、開始値から列の長さまでの全整数を扱えることを帰納法で示した。</p>
+<pre class="roll" tabindex="0"><code>theorem first240 :
+    (∀ x : Nat, 2 ≤ x → x &lt; 240 → Pieces 3 (geo (x^6) 3)) ∧
+    ¬ Pieces 3 (geo (240^6) 3) := by
+  refine ⟨?_,g6_3_3⟩
+  intro x lo hi
+  have len : earlier.length = 238 := by decide +kernel
+  exact coverTriples earlier 2 x (by decide +kernel) lo (by omega)</code></pre>
+<p><a href="./earlier.csv">全 238 行の三つ組</a>　・　<a href="./Case240.lean">最小性を含む単独の Lean 証明</a></p>
+</section>
+<section id="lv193"><h2><a href="#lv193">Lv.193</a><span>素数性を数値で検証する</span></h2>
+<p>N が素数であることを調べる。正の整数 F と検査値 a を選び、F² &gt; N と次の二条件を満たすことを確かめる。q は F のすべての素因数を動く。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>F</mi></msup><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mrow><mi>F</mi><mi>/</mi><mi>q</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a^F\equiv 1\pmod N,\qquad\gcd(a^{F/q}-1,N)=1</annotation></semantics></math></p></div>
+<p>N の 2 以上の約数 u を任意に取る。a を繰り返し掛けて u で割った余りが初めて 1 に戻る正の回数を e とする。一つ目の条件から e は存在し、F を割る。</p>
+<p>もし e が F より小さければ、F/e を割る素数 q があり、e は F/q を割る。すると u は a の F/q 乗から 1 を引いた数を割ってしまい、二つ目の条件と矛盾する。よって e ＝ F。最初の e 個の余りは異なるので、u ≥ F が従う。</p>
+<p>N が 2 以上の二数の積なら、それぞれが F 以上だから N ≥ F² となり矛盾。これで N は素数である。Lean では F の既知の素因数と互いに素であることを積全体へ戻す形で同じ結論を得ている。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">N</th><th scope="col">F</th><th scope="col">検査値 a</th></tr>
+</thead><tbody><tr><td>191102989824001</td><td>262656000</td><td>37818077663666</td></tr>
+<tr><td>191102962176001</td><td>13824000</td><td>57380595794126</td></tr>
+</tbody></table></div>
+<p><a href="./numbers.csv">今回使った 23 件の数値記録</a> には、各 F を作る素数と指数も載せた。候補の探索に使った外部計算の判定を、そのまま証明の前提にはしていない。</p>
+</section>
+<section id="lv194"><h2><a href="#lv194">Lv.194</a><span>因数の数に上限を付ける</span></h2>
+<p>整数 V が素数 p₁ から pₛ までの積で、同時に 2 以上の整数 a₁ から aₕ までの積でもあるとする。素数 p₁ は a のうち少なくとも一つを割る。その一つを p₁ で割り、1 になったときだけリストから消す。</p>
+<p>一つの素数を取り除くごとにリストは高々一つ短くなる。素数をすべて取り除いた後の積は 1 なので、リストは空でなければならない。よって h ≤ s。今回の二素数の積を三因数にはできない理由がこれである。</p>
+</section>
+<section id="lv195"><h2><a href="#lv195">Lv.195</a><span>調べた九つの式を列挙する</span></h2>
+<p>各式の y は次の表で指定する。G<sub>n</sub>(z) は 1 ＋ z ＋ … ＋ z<sup>n−1</sup>。負の z は因数を短く表すために使う。最終的に検査する因数はすべて正の整数である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">(d,n,h)</th><th scope="col">置き換え</th><th scope="col">素数として検証した因数</th></tr>
+</thead><tbody><tr><td>6,3,3</td><td>y＝x³</td><td>G₃(y)、G₃(−y)</td></tr>
+<tr><td>18,3,3</td><td>y＝x⁹</td><td>G₃(y)、G₃(−y)</td></tr>
+<tr><td>12,3,4</td><td>y＝x³</td><td>G₃(y)、G₃(−y)、G₃(−y²)</td></tr>
+<tr><td>36,3,4</td><td>y＝x⁹</td><td>G₃(y)、G₃(−y)、G₃(−y²)</td></tr>
+<tr><td>8,8,4</td><td>y＝x⁸</td><td>1＋y、1＋y²、1＋y⁴</td></tr>
+<tr><td>24,2,3</td><td>y＝x⁸</td><td>1＋y、G₃(−y)</td></tr>
+<tr><td>36,2,4</td><td>y＝x⁴</td><td>1＋y、G₃(−y)、G₃(−y³)</td></tr>
+<tr><td>5,7,3</td><td>置換なし</td><td>G₇(x)、G₇(x⁵)/G₇(x)</td></tr>
+<tr><td>4,5,4</td><td>置換なし</td><td>G₅(x)、G₅(−x)、G₅(−x²)</td></tr>
+</tbody></table></div>
+<p>例として (12,3,4) の行は、次の恒等式を使う。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>y</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>y</mi><mn>4</mn></msup><mo>+</mo><msup><mi>y</mi><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">(1+y+y^2)(1-y+y^2)(1-y^2+y^4)=1+y^4+y^8</annotation></semantics></math></p></div>
+<p>それぞれの因数が同時に素数の候補になる底を 2 から 100,000 まで順に調べ、候補を得たところで止めた。式の選択は人が行い、候補の抽出と証明の生成をプログラムが担当した。</p>
+</section>
+<section id="lv196"><h2><a href="#lv196">Lv.196</a><span>九つの反例と検査記録</span></h2>
+<p>底ごとのリンクから単独で検査できる Lean ファイルを開ける。因数の欄は、素数として確認した各数の十進の桁数である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">(d,n,h)</th><th scope="col">底 x と証明</th><th scope="col">和の桁数</th><th scope="col">因数の桁数</th></tr>
+</thead><tbody><tr><td>6,3,3</td><td><a href="./Case240.lean">240</a></td><td>29</td><td>15、15</td></tr>
+<tr><td>18,3,3</td><td><a href="./Case63.lean">63</a></td><td>65</td><td>33、33</td></tr>
+<tr><td>12,3,4</td><td><a href="./Case3933.lean">3,933</a></td><td>87</td><td>22、22、44</td></tr>
+<tr><td>36,3,4</td><td><a href="./Case88551.lean">88,551</a></td><td>357</td><td>90、90、179</td></tr>
+<tr><td>8,8,4</td><td><a href="./Case4632.lean">4,632</a></td><td>206</td><td>30、59、118</td></tr>
+<tr><td>24,2,3</td><td><a href="./Case132.lean">132</a></td><td>51</td><td>17、34</td></tr>
+<tr><td>36,2,4</td><td><a href="./Case1952.lean">1,952</a></td><td>119</td><td>14、27、79</td></tr>
+<tr><td>5,7,3</td><td><a href="./Case14.lean">14</a></td><td>35</td><td>7、28</td></tr>
+<tr><td>4,5,4</td><td><a href="./Case1475.lean">1,475</a></td><td>51</td><td>13、13、26</td></tr>
+</tbody></table></div>
+<p><a href="./examples.csv">9 件の和と積を省略せずに見る</a>。3 因数を要求する課題には素数二つ、4 因数を要求する課題には素数三つの積を用いた。最小性まで検証したのは底 240 の例である。</p>
+</section>
+<section id="lv197"><h2><a href="#lv197">Lv.197</a><span>一つの反例を複数の課題に戻す</span></h2>
+<p>(d,n,h) の反例を元の P(d,m,r,h) に戻す条件は、n ≥ r で n − r が m で割り切れること。このとき k ＝ (n − r)/m が使える。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>n</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mo>∧</mo><mspace width="1.0em"></mspace><mi>n</mi><mo>=</mo><mi>r</mi><mo>+</mo><mi>m</mi><mi>k</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mo>¬</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>m</mi><mo>,</mo><mi>r</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\neg C(d,n,h)\quad\land\quad n=r+mk\quad\Longrightarrow\quad\neg P(d,m,r,h)</annotation></semantics></math></p></div>
+<p>底 240 の例は m ＝ 1、2、3、4 の四つで k ＝ 0 になる。底 63 の 18 乗の例では、一方は n ＝ 2 ＋ k に k ＝ 1 を、もう一方は n ＝ 3 ＋ 2k に k ＝ 0 を代入する。底 88,551 の 36 乗の例も同じ二通りで使える。</p>
+<pre class="roll" tabindex="0"><code>theorem s18_1_2_3_via_g18_3_3 : ¬ Goal 18 1 2 3 := by
+  intro H
+  exact g18_3_3 (H 63 1 (by decide))
+
+theorem s18_2_3_3_via_g18_3_3 : ¬ Goal 18 2 3 3 := by
+  intro H
+  exact g18_3_3 (H 63 0 (by decide))</code></pre>
+<p><a href="./Close.lean">元の 13 命題を否定するコード</a></p>
+</section>
+<section id="lv198"><h2><a href="#lv198">Lv.198</a><span>最低何個の反例が要るか</span></h2>
+<p>9 個のそれぞれを採用するか外すか、全 512 通りを試した。個数別に、最も多くの課題を否定できた場合を並べる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">反例の数</th><th scope="col">選び方</th><th scope="col">最大の対象件数</th><th scope="col">13 件すべてを覆う選び方</th></tr>
+</thead><tbody><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>9</td><td>4</td><td>0</td></tr>
+<tr><td>2</td><td>36</td><td>6</td><td>0</td></tr>
+<tr><td>3</td><td>84</td><td>8</td><td>0</td></tr>
+<tr><td>4</td><td>126</td><td>9</td><td>0</td></tr>
+<tr><td>5</td><td>126</td><td>10</td><td>0</td></tr>
+<tr><td>6</td><td>84</td><td>11</td><td>0</td></tr>
+<tr><td>7</td><td>36</td><td>12</td><td>0</td></tr>
+<tr><td>8</td><td>9</td><td>13</td><td>1</td></tr>
+<tr><td>9</td><td>1</td><td>13</td><td>1</td></tr>
+</tbody></table></div>
+<p>最小は 8 個。13 件をすべて覆う 8 個の選び方は一つだけで、36 乗・2 項の底 1,952 を外す。36 乗・3 項の底 88,551 がその課題も覆うためである。</p>
+<p>逆に、残る 8 個にはそれぞれ、その反例しか使えない課題が一つ以上ある。Lean ではこの事実から下限を示した。ここで数えたのは、今回の 9 個と 14 本の対応による最小個数である。</p>
+<p><a href="./subsets.csv">512 通りの全記録</a>　・　<a href="./Minimum.lean">8 個が最小である証明</a></p>
+</section>
+<section id="lv199"><h2><a href="#lv199">Lv.199</a><span>336 件の判定を一つの定理にする</span></h2>
+<p>基本の 84 条件は d ＝ 1〜6、m ＝ 1〜4、r ＝ 2〜m＋2。h を 2、3、4 とする。追加の 42 条件は d ＝ 8、12、18、24、30、36、60 に対して (m,r) ＝ (1,2)、(1,4)、(1,6)、(2,3)、(3,4)、(6,6) とし、h を 3、4 とする。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">因数 h</th><th scope="col">課題数</th><th scope="col">成立</th><th scope="col">反例</th></tr>
+</thead><tbody><tr><td>2</td><td>84</td><td>54</td><td>30</td></tr>
+<tr><td>3</td><td>126</td><td>55</td><td>71</td></tr>
+<tr><td>4</td><td>126</td><td>45</td><td>81</td></tr>
+<tr><td>合計</td><td>336</td><td>154</td><td>182</td></tr>
+</tbody></table></div>
+<p>各行にその命題か否定の証明を付け、当初の定義から独立に生成した問題一覧と照合した。各行の判定が正しいこと、問題の欠落と重複がないこと、件数の三点を一つの定理にした。</p>
+<pre class="roll" tabindex="0"><code>theorem classification336 : RightAnswers table ∧ table.map Prod.fst = expected ∧
+    (table.map Prod.fst).Nodup ∧ table.length = 336 ∧
+    (table.filter Prod.snd).length = 154 ∧ (table.filter fun z =&gt; !z.2).length = 182 :=
+  ⟨correct,coverage,uniqueEntries,counts⟩</code></pre>
+<p><a href="./all.csv">全 336 件の表</a>　・　<a href="./Register.lean">集計と数学的主張の対応</a></p>
+</section>
+<section id="lv200"><h2><a href="#lv200">Lv.200</a><span>検証を再現する</span></h2>
+<p><a href="./Reverse.zip">検証用一式</a> を展開し、Reverse フォルダで Python 3.12 と Lean 4.24.0 を使用する。build.py は逆算、反例の証明、登録表を作り直し、前章までの証明も含めてコンパイルする。test.py は誤りを入れた場合の検査も行う。</p>
+<pre class="roll" tabindex="0"><code>python build.py
+python test.py</code></pre>
+<p>主例だけなら <a href="./Case240.lean">Case240.lean</a> を保存して次を実行する。</p>
+<pre class="roll" tabindex="0"><code>lean -s65536 -j4 -DwarningAsError=true Case240.lean</code></pre>
+<p><a href="./audit.txt">432 件の依存公理の照合</a>　・　<a href="./tests.txt">試験結果</a>　・　<a href="./README.md">ファイルと手順の説明</a></p>
+<p>今回の対象は選んだ 336 命題である。新しい形の因数を考える部分には人の判断が残る。自動化したのは、既存の手順から残る命題を抽出する処理、同一命題の共有、与えた式での数値候補の探索、元の課題へ戻す証明、判定表との照合である。</p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../lemma/">← 探索編</a><a href="Reverse.zip" download>証明と生成器</a></nav></main></div></body></html>

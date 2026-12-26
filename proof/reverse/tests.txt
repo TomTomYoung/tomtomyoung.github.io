@@ -1,0 +1,5 @@
+PASS: 336 statements, 182 exact substitutions
+PASS: all triples before 240
+PASS: 13 reductions checked on two periods, 512 subsets and unique size-8 cover
+PASS: all 9 independent Lean files
+PASS: wrong triple, wrong index, wrong prime certificate, wrong total rejected
