@@ -25,6 +25,17 @@
   <script src="/altchan-pages/assets/visits.js" defer></script>
 <style>.physics-launch{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.physics-launch>div{color:#194766;border:1px solid currentColor;border-left:6px solid;background:#e6f5fc;box-shadow:2px 2px #c2cdcf;padding:5px 16px 10px}.physics-launch>div+div{background:#fff1d8;color:#773f18}.physics-launch a{color:inherit;font-weight:bold;text-underline-offset:3px}.physics-launch>.main-lab,.physics-launch .main-lab{display:flex;gap:14px;align-items:center;text-decoration:none}.physics-launch .main-lab:hover{text-decoration:underline}.physics-launch strong{font-size:clamp(1rem,1.8vw,1.25rem)}.physics-launch b{margin-left:auto;white-space:nowrap}.physics-launch>div>div{display:flex;gap:20px;flex-wrap:wrap;margin-left:84px;font-size:.91rem;margin-top:-8px}.physics-launch img{object-fit:contain}@media(max-width:840px){.physics-launch{grid-template-columns:1fr;gap:10px}}@media(max-width:460px){.physics-launch>div{padding:6px 9px}.physics-launch .main-lab{gap:7px}.physics-launch>div>div{margin-left:57px;gap:12px;margin-top:-4px}.physics-launch img{width:50px;height:45px}.physics-launch b{font-size:.81rem}}</style>
 <style>
+#eraser-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;scroll-margin-top:90px}
+#eraser-games a{display:flex;align-items:center;gap:12px;border:1px solid currentColor;border-left-width:6px;background:#e5f3ff;color:#164775;box-shadow:2px 2px #c2cdcf;text-decoration:none;padding:10px 16px}
+#eraser-games a+a{background:#ffefe9;color:#842f3d}
+#eraser-games svg{width:68px;flex:none}
+#eraser-games strong{font-size:clamp(1rem,1.8vw,1.22rem);white-space:nowrap}
+#eraser-games small{display:block;line-height:1.5;font-size:.86rem}
+#eraser-games b{margin-left:auto;white-space:nowrap}
+#eraser-games a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){#eraser-games{grid-template-columns:1fr;gap:10px}}
+@media(max-width:460px){#eraser-games a{gap:7px;padding:9px}#eraser-games svg{width:46px}#eraser-games small,#eraser-games b{font-size:.77rem}}
+@media(max-width:360px){#eraser-games svg{width:34px}#eraser-games strong{font-size:.91rem}}
 #tofu-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;scroll-margin-top:90px}
 #tofu-games a{background:var(--paper);color:var(--edge);border:1px solid;border-left-width:6px;box-shadow:2px 2px #c2cdcf;text-decoration:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:10px 14px;font-size:.9rem}
 #tofu-games a:first-child{--paper:#fff3df;--edge:#82391c}
@@ -86,6 +97,10 @@
   <div class="wrap">
     <div class="physics-launch"><div><a class="main-lab" href="/physics/tofu/"><img width="70" height="60" src="/physics/tofu/silk.webp" alt=""><strong>豆腐の物理演算</strong><b>遊ぶ ▶</b></a><div><a href="/dictionary/tofu/">辞典 27項目</a><a href="/physics/tofu/source.html">ソース全文</a></div></div>
 <div><a class="main-lab" href="/physics/animals/"><img width="70" height="60" src="/physics/animals/hamster.webp" alt=""><strong>動物の物理演算</strong><b>遊ぶ ▶</b></a><div><a href="/dictionary/animals/">辞典 41項目</a><a href="/physics/animals/source.html">ソース全文</a></div></div></div>
+    <nav id="eraser-games" aria-label="消しゴム落とし">
+      <a href="/physics/keshigomu/"><svg aria-hidden="true" viewBox="0 0 78 56"><g fill="none" stroke="#1477ae" stroke-width="3" stroke-linecap="round"><path d="M4 20h12M2 28h10M6 36h7"/><path d="M26 9C35 1 55 3 64 13l-7 1m7-1-1-7"/></g><g transform="rotate(-24 44 30)" stroke="#183856" stroke-linejoin="round" stroke-width="2.4"><rect x="17" y="17" width="53" height="27" rx="4" fill="#fffdf1"/><path d="M27 17h31v27H27z" fill="#2188e7"/><path stroke="white" stroke-width="3.4" d="m32 36 10-12m1 12 10-12"/></g></svg><span><strong>消しゴム落とし 2D</strong><small>真上から狙う支点スピン</small></span><b>遊ぶ ▶</b></a>
+      <a href="/physics/keshigomu-3d/"><svg aria-hidden="true" viewBox="0 0 78 56"><ellipse cx="39" cy="47" rx="27" ry="4" fill="#553245" opacity=".2"/><g stroke="#582c45" stroke-linejoin="round" stroke-width="2.3"><path fill="#d5d9e2" d="M6 22 52 7l19 11v12L26 44 6 33Z"/><path fill="#fffef4" d="M6 22 52 7l19 11-45 15Z"/><path fill="#de3d4a" d="m16 19 25-8 19 11v12l-25 7V30Z"/><path fill="#ff7e64" d="m16 19 25-8 19 11-25 8Z"/><path d="M26 33v11M35 30l25-8" fill="none"/><path stroke="#fff" d="m27 22 6-5m3 7 7-6"/></g></svg><span><strong>消しゴム落とし 3D</strong><small>坂を駆け上がって穴を越える</small></span><b>遊ぶ ▶</b></a>
+    </nav>
     <nav id="tofu-games" aria-label="豆腐ゲーム3作品">
       <a href="/physics/tofu-sumo/"><img src="/physics/tofu-sumo/title.svg" alt="ぷるぷる豆腐相撲"><span>7素材で押し合い勝負</span><b>遊ぶ ▶</b></a>
       <a href="/physics/tofu-pro-wrestling/"><img src="/physics/tofu-pro-wrestling/title.svg" alt="豆腐プロレス"><span>投げて狙う、3カウント</span><b>遊ぶ ▶</b></a>
@@ -183,6 +198,18 @@
         </div>
       </form>
       <div class="works">
+<article class="work" id="repo-keshigomu" data-group="パズル・卓上" data-live data-keywords="けしごむ 消しゴム落とし 2D 文房具 物理演算 アクション チーム戦 2人対戦 打点打ち 支点スピン 片重り ふた 豆腐 スライム">
+  <h3><a href="/physics/keshigomu/">消しゴム落とし 2D</a></h3>
+  <div class="slug">パズル・卓上 / keshigomu</div>
+  <p>打つ位置と回転を選んで、相手の駒を机から落とそう。スライムが残す跡や、砕けた豆腐も勝負に影響します。</p>
+  <div class="pair"><a class="go" href="/physics/keshigomu/" aria-label="消しゴム落とし 2Dで遊ぶ">2Dで遊ぶ ▶</a><a class="go" href="/physics/keshigomu/" download="Keshigomu.html">単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/keshigomu">遊び方とソース</a></div>
+</article>
+<article class="work" id="repo-keshigomu-3d" data-group="パズル・卓上" data-live data-keywords="けしごむ 消しゴム落とし 3D 文房具 物理演算 アクション チーム戦 2人対戦 ジャンプ台 棒磁石 立体 斜面 重力">
+  <h3><a href="/physics/keshigomu-3d/">消しゴム落とし 3D</a></h3>
+  <div class="slug">パズル・卓上 / keshigomu-3d</div>
+  <p>角をはじいて駒を転がしたり、ジャンプ台から中央の穴を飛び越えたりできます。視点は斜め、真上、低めの3通り。</p>
+  <div class="pair"><a class="go" href="/physics/keshigomu-3d/" aria-label="消しゴム落とし 3Dで遊ぶ">3Dで遊ぶ ▶</a><a class="go" href="/physics/keshigomu-3d/" download="Keshigomu-3D.html">単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/keshigomu/tree/main/3d">遊び方とソース</a></div>
+</article>
 <article class="work" id="repo-tofu-sumo" data-group="アクション" data-live data-keywords="豆腐 ぷるぷる 相撲 すもう 物理演算 プリン 生卵 ふたり 2人対戦"><h3><a href="/physics/tofu-sumo/">ぷるぷる豆腐相撲</a></h3><div class="slug">アクション / tofu-sumo</div><p>絹ごし豆腐、プリン、生卵など7素材の相撲。相手を皿から押し出すか、傷みを100％にすると1本です。CPU戦と同じ端末での2人対戦に対応。</p><div class="pair"><a class="go" href="/physics/tofu-sumo/">対戦する ▶</a><a class="go" href="/physics/tofu-sumo/Tofu-Sumo.html" download>単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/physics/tofu-sumo">解説とソース</a></div></article>
 <article class="work" id="repo-tofu-pro-wrestling" data-group="アクション" data-live data-keywords="豆腐 とうふ プロレス レスリング リング 投げ つかみ 物理演算 プリン スライム ふたり 2人対戦">
   <h3><a href="/physics/tofu-pro-wrestling/">豆腐プロレス</a></h3>
