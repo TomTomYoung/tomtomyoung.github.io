@@ -1,0 +1,7 @@
+  have hp := (P t).property
+  have dv : (P t).val ∣ t.val := (leastSpec t.property).2.1
+  have div : ∀ d : Nat, d ∣ (P t).val → d ∣ t.val := fun _ h => Nat.dvd_trans h dv
+  have sq : X n t → ∀ d : Nat, 2 ≤ d → d ≤ n.val → d ∣ (Q t).val → d ∣ t.val :=
+    fun x _ h l b => (coprimeAt x h l).dvd_of_dvd_mul_right b
+  simp only [H, G, M, X, S] at *
+  grind [Nat.dvd_add_right, Nat.dvd_one]

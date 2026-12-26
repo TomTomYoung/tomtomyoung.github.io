@@ -1,0 +1,676 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+$ lean -DwarningAsError=true Atlas.lean
+'ProofNodes.void_MX' depends on axioms: [propext, Quot.sound]
+'ProofNodes.void_HMR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.void_XE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.void_HRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.void_MO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.void_EO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.void_RW' depends on axioms: [propext, Quot.sound]
+'ProofNodes.void_RC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_2_2' does not depend on any axioms
+'ProofNodes.at_M_2_2' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_2_2' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_2_2' does not depend on any axioms
+'ProofNodes.live_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_2_3' does not depend on any axioms
+'ProofNodes.at_H_2_3' does not depend on any axioms
+'ProofNodes.at_X_2_3' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_2_3' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_2_3' does not depend on any axioms
+'ProofNodes.live_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_2_4' does not depend on any axioms
+'ProofNodes.at_H_2_4' does not depend on any axioms
+'ProofNodes.at_M_2_4' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_2_4' does not depend on any axioms
+'ProofNodes.at_W_2_4' does not depend on any axioms
+'ProofNodes.at_C_2_4' depends on axioms: [propext]
+'ProofNodes.live_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_2_9' does not depend on any axioms
+'ProofNodes.at_H_2_9' does not depend on any axioms
+'ProofNodes.at_X_2_9' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_2_9' does not depend on any axioms
+'ProofNodes.at_W_2_9' does not depend on any axioms
+'ProofNodes.at_C_2_9' depends on axioms: [propext]
+'ProofNodes.live_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_IG_G' does not depend on any axioms
+'ProofNodes.law_IG_H' does not depend on any axioms
+'ProofNodes.law_IG_M' depends on axioms: [propext]
+'ProofNodes.law_IG_X' depends on axioms: [propext]
+'ProofNodes.at_R_3_2' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_3_2' does not depend on any axioms
+'ProofNodes.bad_IG_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_4_3' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_4_3' does not depend on any axioms
+'ProofNodes.bad_IG_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_5_4' does not depend on any axioms
+'ProofNodes.at_W_5_4' does not depend on any axioms
+'ProofNodes.at_C_5_4' depends on axioms: [propext]
+'ProofNodes.bad_IG_EWC' depends on axioms: [propext]
+'ProofNodes.at_O_10_9' does not depend on any axioms
+'ProofNodes.at_W_10_9' does not depend on any axioms
+'ProofNodes.at_C_10_9' depends on axioms: [propext]
+'ProofNodes.bad_IG_OWC' depends on axioms: [propext]
+'ProofNodes.law_IH_H' does not depend on any axioms
+'ProofNodes.law_IH_X' depends on axioms: [propext]
+'ProofNodes.law_IH_MW' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_IH_MC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IH_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_3_3' does not depend on any axioms
+'ProofNodes.at_R_3_3' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_3_3' does not depend on any axioms
+'ProofNodes.bad_IH_GRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_4_4' does not depend on any axioms
+'ProofNodes.at_E_4_4' does not depend on any axioms
+'ProofNodes.at_W_4_4' does not depend on any axioms
+'ProofNodes.at_C_4_4' depends on axioms: [propext]
+'ProofNodes.bad_IH_GEWC' depends on axioms: [propext]
+'ProofNodes.at_G_9_9' does not depend on any axioms
+'ProofNodes.at_O_9_9' does not depend on any axioms
+'ProofNodes.at_W_9_9' does not depend on any axioms
+'ProofNodes.at_C_9_9' depends on axioms: [propext]
+'ProofNodes.bad_IH_GOWC' depends on axioms: [propext]
+'ProofNodes.law_IM_M' does not depend on any axioms
+'ProofNodes.law_IM_GRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IM_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IM_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_3_4' does not depend on any axioms
+'ProofNodes.at_H_3_4' does not depend on any axioms
+'ProofNodes.at_E_3_4' does not depend on any axioms
+'ProofNodes.at_W_3_4' does not depend on any axioms
+'ProofNodes.at_C_3_4' depends on axioms: [propext]
+'ProofNodes.bad_IM_GHEWC' depends on axioms: [propext]
+'ProofNodes.bad_IM_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_IX_X' does not depend on any axioms
+'ProofNodes.law_IX_HR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IX_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IX_GRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IX_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_3_9' does not depend on any axioms
+'ProofNodes.at_H_3_9' does not depend on any axioms
+'ProofNodes.at_O_3_9' does not depend on any axioms
+'ProofNodes.at_W_3_9' does not depend on any axioms
+'ProofNodes.at_C_3_9' depends on axioms: [propext]
+'ProofNodes.bad_IX_GHOWC' depends on axioms: [propext]
+'ProofNodes.law_IR_R' does not depend on any axioms
+'ProofNodes.bad_IR_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IR_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_IE_M' depends on axioms: [propext]
+'ProofNodes.law_IE_E' does not depend on any axioms
+'ProofNodes.bad_IE_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IE_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_IO_X' depends on axioms: [propext]
+'ProofNodes.law_IO_HR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_IO_O' does not depend on any axioms
+'ProofNodes.bad_IO_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IO_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_IW_W' does not depend on any axioms
+'ProofNodes.bad_IW_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IW_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_2_6' does not depend on any axioms
+'ProofNodes.at_H_2_6' does not depend on any axioms
+'ProofNodes.at_M_2_6' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_2_6' does not depend on any axioms
+'ProofNodes.at_C_2_6' depends on axioms: [propext]
+'ProofNodes.bad_IW_GHMEC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_2_15' does not depend on any axioms
+'ProofNodes.at_H_2_15' does not depend on any axioms
+'ProofNodes.at_X_2_15' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_2_15' does not depend on any axioms
+'ProofNodes.at_C_2_15' depends on axioms: [propext]
+'ProofNodes.bad_IW_GHXOC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_IC_HM' depends on axioms: [propext]
+'ProofNodes.law_IC_HE' depends on axioms: [propext]
+'ProofNodes.law_IC_W' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_IC_C' does not depend on any axioms
+'ProofNodes.bad_IC_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_IC_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SG_G' does not depend on any axioms
+'ProofNodes.law_SG_H' does not depend on any axioms
+'ProofNodes.law_SG_M' depends on axioms: [propext]
+'ProofNodes.law_SG_X' depends on axioms: [propext]
+'ProofNodes.at_R_4_2' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_4_2' does not depend on any axioms
+'ProofNodes.bad_SG_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_5_3' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_5_3' does not depend on any axioms
+'ProofNodes.bad_SG_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_6_4' does not depend on any axioms
+'ProofNodes.at_W_6_4' does not depend on any axioms
+'ProofNodes.at_C_6_4' depends on axioms: [propext]
+'ProofNodes.bad_SG_EWC' depends on axioms: [propext]
+'ProofNodes.at_O_11_9' does not depend on any axioms
+'ProofNodes.at_W_11_9' does not depend on any axioms
+'ProofNodes.at_C_11_9' depends on axioms: [propext]
+'ProofNodes.bad_SG_OWC' depends on axioms: [propext]
+'ProofNodes.law_SH_G' does not depend on any axioms
+'ProofNodes.law_SH_H' does not depend on any axioms
+'ProofNodes.law_SH_M' depends on axioms: [propext]
+'ProofNodes.law_SH_X' depends on axioms: [propext]
+'ProofNodes.bad_SH_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SH_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SH_EWC' depends on axioms: [propext]
+'ProofNodes.bad_SH_OWC' depends on axioms: [propext]
+'ProofNodes.bad_SM_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_4_5' does not depend on any axioms
+'ProofNodes.at_H_4_5' does not depend on any axioms
+'ProofNodes.at_X_4_5' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_4_5' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_4_5' does not depend on any axioms
+'ProofNodes.bad_SM_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SM_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_3_25' does not depend on any axioms
+'ProofNodes.at_H_3_25' does not depend on any axioms
+'ProofNodes.at_X_3_25' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_3_25' does not depend on any axioms
+'ProofNodes.at_W_3_25' does not depend on any axioms
+'ProofNodes.at_C_3_25' depends on axioms: [propext]
+'ProofNodes.bad_SM_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SX_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.law_SX_GRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SX_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SX_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_5_64' does not depend on any axioms
+'ProofNodes.at_H_5_64' does not depend on any axioms
+'ProofNodes.at_E_5_64' does not depend on any axioms
+'ProofNodes.at_W_5_64' does not depend on any axioms
+'ProofNodes.at_C_5_64' depends on axioms: [propext]
+'ProofNodes.bad_SX_GHEWC' depends on axioms: [propext]
+'ProofNodes.bad_SX_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SR_MR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SR_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SR_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_2_64' does not depend on any axioms
+'ProofNodes.at_H_2_64' does not depend on any axioms
+'ProofNodes.at_M_2_64' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_2_64' does not depend on any axioms
+'ProofNodes.at_W_2_64' does not depend on any axioms
+'ProofNodes.at_C_2_64' depends on axioms: [propext]
+'ProofNodes.bad_SR_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SR_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SE_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SE_HR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SE_O' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SE_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SE_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SO_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SO_E' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SO_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SO_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SW_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_2_5' does not depend on any axioms
+'ProofNodes.at_H_2_5' does not depend on any axioms
+'ProofNodes.at_X_2_5' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_2_5' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_2_5' does not depend on any axioms
+'ProofNodes.bad_SW_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SW_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SW_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SC_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SC_HR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SC_O' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SC_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_SC_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DG_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DG_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DG_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DG_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_5_2' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_5_2' does not depend on any axioms
+'ProofNodes.bad_DG_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_7_3' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_7_3' does not depend on any axioms
+'ProofNodes.bad_DG_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_9_4' does not depend on any axioms
+'ProofNodes.at_W_9_4' does not depend on any axioms
+'ProofNodes.at_C_9_4' depends on axioms: [propext]
+'ProofNodes.bad_DG_EWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_19_9' does not depend on any axioms
+'ProofNodes.at_W_19_9' does not depend on any axioms
+'ProofNodes.at_C_19_9' depends on axioms: [propext]
+'ProofNodes.bad_DG_OWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DH_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DH_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DH_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DH_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DH_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_6_3' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_6_3' does not depend on any axioms
+'ProofNodes.bad_DH_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_8_4' does not depend on any axioms
+'ProofNodes.at_W_8_4' does not depend on any axioms
+'ProofNodes.at_C_8_4' depends on axioms: [propext]
+'ProofNodes.bad_DH_EWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_18_9' does not depend on any axioms
+'ProofNodes.at_W_18_9' does not depend on any axioms
+'ProofNodes.at_C_18_9' depends on axioms: [propext]
+'ProofNodes.bad_DH_OWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DM_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DM_GRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DM_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_3_5' does not depend on any axioms
+'ProofNodes.at_H_3_5' does not depend on any axioms
+'ProofNodes.at_X_3_5' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_3_5' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_3_5' does not depend on any axioms
+'ProofNodes.bad_DM_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DM_GHEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DM_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DX_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DX_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DX_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DX_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DR_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DR_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DR_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DR_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DE_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DO_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DO_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DO_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DO_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DW_MR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DW_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DW_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DW_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_DW_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DC_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_QG_G' does not depend on any axioms
+'ProofNodes.law_QG_H' does not depend on any axioms
+'ProofNodes.law_QG_M' depends on axioms: [propext]
+'ProofNodes.law_QG_X' depends on axioms: [propext]
+'ProofNodes.bad_QG_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_10_3' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_10_3' does not depend on any axioms
+'ProofNodes.bad_QG_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_17_4' does not depend on any axioms
+'ProofNodes.at_W_17_4' does not depend on any axioms
+'ProofNodes.at_C_17_4' depends on axioms: [propext]
+'ProofNodes.bad_QG_EWC' depends on axioms: [propext]
+'ProofNodes.at_O_362881_9' does not depend on any axioms
+'ProofNodes.at_W_362881_9' does not depend on any axioms
+'ProofNodes.at_C_362881_9' depends on axioms: [propext]
+'ProofNodes.bad_QG_OWC' depends on axioms: [propext]
+'ProofNodes.law_QH_G' does not depend on any axioms
+'ProofNodes.law_QH_H' does not depend on any axioms
+'ProofNodes.law_QH_M' depends on axioms: [propext]
+'ProofNodes.law_QH_X' depends on axioms: [propext]
+'ProofNodes.bad_QH_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_R_9_3' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_O_9_3' does not depend on any axioms
+'ProofNodes.bad_QH_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_16_4' does not depend on any axioms
+'ProofNodes.at_W_16_4' does not depend on any axioms
+'ProofNodes.at_C_16_4' depends on axioms: [propext]
+'ProofNodes.bad_QH_EWC' depends on axioms: [propext]
+'ProofNodes.bad_QH_OWC' depends on axioms: [propext]
+'ProofNodes.law_QM_M' depends on axioms: [propext]
+'ProofNodes.law_QM_GRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QM_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QM_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QM_GHEWC' depends on axioms: [propext]
+'ProofNodes.bad_QM_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_QX_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.law_QX_HR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.bad_QX_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QX_GRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QX_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QX_GHOWC' depends on axioms: [propext]
+'ProofNodes.bad_QR_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QR_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QR_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QR_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_QE_M' depends on axioms: [propext]
+'ProofNodes.law_QE_E' depends on axioms: [propext]
+'ProofNodes.bad_QE_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QE_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_QO_X' depends on axioms: [propext]
+'ProofNodes.law_QO_HR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_QO_O' depends on axioms: [propext]
+'ProofNodes.bad_QO_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_QO_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_QW_nil' does not depend on any axioms
+'ProofNodes.law_QC_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FG_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FG_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FG_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FG_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FG_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FG_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_25_4' does not depend on any axioms
+'ProofNodes.at_W_25_4' does not depend on any axioms
+'ProofNodes.at_C_25_4' depends on axioms: [propext]
+'ProofNodes.bad_FG_EWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FG_OWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FH_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FH_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FH_GO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FH_GW' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FH_MW' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FH_GC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FH_MC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FH_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FH_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_24_4' does not depend on any axioms
+'ProofNodes.at_W_24_4' does not depend on any axioms
+'ProofNodes.at_C_24_4' depends on axioms: [propext]
+'ProofNodes.bad_FH_EWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FH_OWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FM_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FM_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FM_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FM_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FM_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FM_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FM_EWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FM_OWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FX_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FX_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FX_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FX_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FR_MR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FR_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FR_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FR_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FR_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FE_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FO_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FO_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FO_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FO_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FW_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FW_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FW_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FW_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FC_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FC_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FC_O' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FC_W' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FC_C' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_FC_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LG_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LG_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LG_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LG_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LG_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LG_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_13_4' does not depend on any axioms
+'ProofNodes.at_W_13_4' does not depend on any axioms
+'ProofNodes.at_C_13_4' depends on axioms: [propext]
+'ProofNodes.bad_LG_EWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LG_OWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LH_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LH_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LH_GO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LH_GW' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LH_MW' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LH_GC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LH_MC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LH_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LH_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_12_4' does not depend on any axioms
+'ProofNodes.at_W_12_4' does not depend on any axioms
+'ProofNodes.at_C_12_4' depends on axioms: [propext]
+'ProofNodes.bad_LH_EWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LH_OWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LM_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LM_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LM_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LM_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LM_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LM_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LM_EWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LM_OWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LX_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LX_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LX_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LX_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LR_MR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LR_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LR_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LR_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LR_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LE_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LO_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LO_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LO_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LO_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LW_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LW_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LW_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LW_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LC_H' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LC_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LC_O' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LC_W' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LC_C' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_LC_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PG_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.law_PG_GR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PG_HR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PG_MR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PG_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PG_RO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_3_36' does not depend on any axioms
+'ProofNodes.at_H_3_36' does not depend on any axioms
+'ProofNodes.at_M_3_36' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_E_3_36' does not depend on any axioms
+'ProofNodes.at_W_3_36' does not depend on any axioms
+'ProofNodes.at_C_3_36' depends on axioms: [propext]
+'ProofNodes.bad_PG_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.at_G_4_9' does not depend on any axioms
+'ProofNodes.at_H_4_9' does not depend on any axioms
+'ProofNodes.at_O_4_9' does not depend on any axioms
+'ProofNodes.at_W_4_9' does not depend on any axioms
+'ProofNodes.at_C_4_9' depends on axioms: [propext]
+'ProofNodes.bad_PG_GHOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PH_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.law_PH_HR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PH_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PH_GRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PH_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PH_GHOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PM_MR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PM_GRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PM_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PM_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PM_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PM_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PX_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.law_PX_HR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PX_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PX_GRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PX_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PX_GHOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PR_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PE_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PE_E' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PE_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PE_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PO_X' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PO_HR' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PO_O' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PO_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PO_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PW_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PW_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PW_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PW_GHXOWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PC_GMRE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PC_GHXRO' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PC_GHMEWC' depends on axioms: [propext, Quot.sound]
+'ProofNodes.bad_PC_GHXOWC' depends on axioms: [propext, Quot.sound]
+Atlas.lean passed, #print axioms = 500, exit = 0
+Coverage 32256 {"valid":3891,"false":4551,"void":23814}
+Usable triples: 129; matched 27 of 27; added 102
+Atomic additions (depth 3): 82
+Prime formulas (depth 4): 16 -> 20; new FSQP, FSPP, LSQP, LSPP
+$ lean -DwarningAsError=true Proofs.lean
+'ProofNodes.leastSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.leastAgain' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SG_G' does not depend on any axioms
+'ProofNodes.law_SX_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.law_SR_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_SO_E' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DG_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DM_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DE_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DW_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_DC_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_QG_G' does not depend on any axioms
+'ProofNodes.law_QH_G' does not depend on any axioms
+'ProofNodes.law_QM_M' depends on axioms: [propext]
+'ProofNodes.law_QX_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.law_QE_E' depends on axioms: [propext]
+'ProofNodes.law_QW_nil' does not depend on any axioms
+'ProofNodes.law_QC_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FG_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FM_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FR_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FE_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FC_W' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_FC_C' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LG_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LM_G' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LR_RE' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LE_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LC_W' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_LC_C' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PH_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.law_PX_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.law_PR_nil' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PE_M' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PE_E' depends on axioms: [propext, Quot.sound]
+'ProofNodes.law_PO_O' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_HR_FSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_LSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_SFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_SLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_DFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_DLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_QFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_QLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_FSQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_FSPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_FDSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_FQSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_FFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_FLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_LSQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_LSPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_LDSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_LQSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_LFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HR_LLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HXCW_FSQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_HXCW_LSQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_X_FSQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_X_FSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_X_LSQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_X_LSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.cert_R_DPS' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_R_DPF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_R_DPL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_R_FPS' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_R_FPF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_R_FPL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_R_LPS' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_R_LPF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_R_LPL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_DP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_FP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_LP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_SDP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_SFP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_SLP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_SPF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_SPL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_DDP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_DQP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_DFP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_DLP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_DPQ' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_DPF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_DPL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_DPP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_QDP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_QFP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_QLP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_QPF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_QPL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_FDP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_FQP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_FFP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_FLP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_FPQ' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_FPF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_FPL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_FPP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_LDP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_LQP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_LFP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_LLP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_LPQ' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_LPF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_LPL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_LPP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PSF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PSL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PDF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PDL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PDP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PQF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PQL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PFQ' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PFF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PFL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PFP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PLQ' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PLF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PLL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PLP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PPF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_E_PPL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_O_DSP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_O_DPS' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_O_FPS' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_O_LPS' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_O_PFS' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_O_PLS' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_W_DPD' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_W_FPD' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_W_LPD' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_C_PDF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_C_PDL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_C_PQF' depends on axioms: [propext, Quot.sound]
+'ProofNodes.cert_C_PQL' depends on axioms: [propext, Quot.sound]
+'ProofNodes.unbounded_prime_FSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_LSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_SFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_SLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_DFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_DLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_QFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_QLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_FSQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_FSPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_FDSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_FQSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_FFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_FLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_LSQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_LSPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_LDSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_LQSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_LFSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_prime_LLSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_square_FSQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.unbounded_square_LSQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.same_FSQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.same_FSPP' depends on axioms: [propext, Quot.sound]
+'ProofNodes.same_LSQP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.same_LSPP' depends on axioms: [propext, Quot.sound]
+Proofs.lean passed, #print axioms = 166, exit = 0
+PASS: 32256 cases; 104 proof graphs; 4 route equalities.

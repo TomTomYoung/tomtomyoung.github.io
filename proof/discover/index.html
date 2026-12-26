@@ -1,0 +1,226 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>補題を探す｜Lv.27〜34｜アルちゃんの数学教室</title><meta name="description" content="前提を変えると補題はどこで破れるか。32,256 候補を全列挙し、Lean の証明と反例から確かめる。合成平方数の証明まで。">
+<link rel="canonical" href="https://tomtomyoung.github.io/proof/discover/"><link rel="stylesheet" href="../reader.css">
+<script src="../reader.js" defer></script><script src="explore.js" defer></script><style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+#lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
+#atoms button,.quick button{font-size:15px;font-weight:bold;line-height:1.35;padding:6px 8px}#atoms button{text-align:left;min-height:43px;display:flex;align-items:center;gap:8px}
+#atoms i{font:700 15px/1.5 ui-monospace,monospace;background:#e8f3f1;border-radius:5px;color:#145952;text-align:center;flex:none;width:26px}
+#lab button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#atoms button[aria-pressed=true] i{background:#fff;color:#065e57}
+#atoms button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#lab .quick [aria-pressed=true]{color:#084a44;background:#def2ea;border-color:#087869;box-shadow:inset 0 -3px #087869}
+.row27{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:15px}.tools{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;padding:8px 0;font-size:14px}.tools a{padding:4px 0}
+.choices label{font-weight:bold;font-size:15px}.choices select{display:block;width:100%;margin-top:5px;min-width:0;font-size:16px;font-weight:normal}
+#clear{font-size:14px;padding:3px 6px;background:none;color:var(--teal);border:none;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#verdict{min-height:150px;border-radius:10px;padding:14px 18px;background:#e6f5ed;color:#124b41;border-left:5px solid #0f826b}
+#verdict[data-kind=false]{background:#fff3d8;color:#733706;border-color:#b96614}#verdict[data-kind=void]{background:#efedf7;color:#493568;border-color:#66508f}
+#tag27{font-size:13px;font-weight:bold}#assertion{font-size:18px;line-height:1.5;font-weight:bold;margin:6px 0}#reason{font-size:15px;line-height:1.65}
+#lab details,#routes details{margin:6px 0;padding:12px 14px;font-size:14px}
+#routeCaption{background:#08463f;color:#fff;font-size:15px;padding:10px 13px;border-radius:8px;min-height:67px;line-height:1.55;display:flex;align-items:center}
+#steps27{height:325px;overflow:auto;margin:12px 0;scrollbar-width:thin;border:1px solid var(--line);border-radius:8px}
+#steps27>a,#steps27>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 10em;align-items:center;color:var(--ink);font-size:14px;line-height:1.45;border-bottom:1px solid var(--line);padding:7px 12px;text-decoration:none;min-height:46px}
+#steps27>a:hover{background:#ecf6f1}#steps27 strong{font-size:13px;text-align:right;text-decoration:underline;text-underline-offset:3px}.key27{font-family:ui-monospace,monospace}
+#steps27 a.fresh{background:#fef4de}#steps27 a.fresh:hover{background:#ffeabb}#steps27 small{color:#4a656c;font-size:13px;display:block}
+.toc b{flex-basis:49px}.steps{padding:14px 22px;border-left:1px solid #649086;line-height:2;font-size:15px}.steps b{display:block;color:var(--sand);font-size:17px}
+@media(max-width:990px){.steps{display:none}.hero{grid-template-columns:1fr}.tabs{gap:12px}}
+@media(max-width:690px){.tools{gap:0 12px}.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#atoms{gap:5px}#atoms button{font-size:13px;flex-direction:column;justify-content:center;gap:3px;min-height:54px;white-space:nowrap;padding:3px 0}#atoms button[aria-pressed=true]:after{display:none}#atoms i{font-size:13px}
+#lab h2,#routes h2{font-size:20px}.choices{gap:6px}.choices label{font-size:13px}.choices select{font-size:14px;padding:4px 2px}
+#verdict{min-height:186px;padding:12px 10px}#assertion{font-size:16px}#reason{font-size:14px}#tag27{font-size:12px}.row27{font-size:14px}
+#steps27>a,#steps27>div{font-size:13px;grid-template-columns:4em minmax(0,1fr) 5.6em;padding:7px}#steps27 strong,#steps27 small{font-size:12px}
+#routeCaption{font-size:14px;min-height:90px}}
+@media(max-width:370px){#atoms button{font-size:12px}.row27 b span{display:none}#verdict{min-height:214px}.tools{font-size:13px}.choices label{font-size:12px}.choices select{font-size:13px}.mini{font-size:13px}.row27{font-size:13px}#tag27{font-size:11px}}
+@media print{#steps27{height:auto;overflow:visible}.tools,#clear{display:none}}#verdict{min-height:162px}
+@media(min-width:901px) and (max-width:1130px){
+ #atoms button[aria-pressed=true]:after{display:none}
+ #atoms button{padding:4px 6px;font-size:14px;gap:5px}
+ #verdict{min-height:174px}
+}
+@media(max-width:690px){#verdict{min-height:198px}.quick button{min-height:43px}}
+@media(max-width:370px){#verdict{min-height:222px}}
+@media(max-width:420px){.choices select{font-size:13px}.mini{line-height:1.62}}
+@media(min-width:901px) and (max-width:1020px){.tabs{gap:14px}}@media(max-width:560px){.tabs{gap:8px}.tabs .use{padding:0 8px}.tabs a:not(.use){flex:none}#jump{max-width:128px;padding-inline:2px}}@media(max-width:390px){.tabs{gap:6px;font-size:12px}.tabs .use{padding:0 6px}#jump{max-width:95px}}@media(max-width:340px){.tabs .use{display:none}}</style></head>
+<body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/math50/">数学教室のプリント</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　補題編　Lv.27〜34</div>
+<h1>証明に使える補題を探す</h1>
+<p>2 から 5 までのどの数でも割り切れない合成平方数を作れますか。条件を変えて反例を探し、任意の上限でも通用する証明を組み立てます。</p>
+<nav><a class="start" href="#lab">条件を変えてみる ↓</a><a class="demo" href="#lv27">Lv.27 から読む</a></nav></div>
+<div class="steps"><b>全 32,256 候補の内訳</b>成立・適用例あり　3,891 件<br>反例あり　4,551 件<br>前提が矛盾　23,814 件</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a aria-current="page" href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　補題を組み立てる</option><option value="#routes">証明　104 本の経路</option><option value="#lv27">Lv.27　候補を数える</option><option value="#lv28">Lv.28　反例を探す</option><option value="#lv29">Lv.29　前提の矛盾</option><option value="#lv30">Lv.30　全件の分類</option><option value="#lv31">Lv.31　規則の復元</option><option value="#lv32">Lv.32　増えた性質</option><option value="#lv33">Lv.33　合成平方数</option><option value="#lv34">Lv.34　同じ値を出す式</option><option value="#source">資料　検証の再現</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>補題を組み立てる</a><a href="#routes"><b>証明</b>104 本の経路</a><a href="#lv27"><b>Lv.27</b>候補を数える</a><a href="#lv28"><b>Lv.28</b>反例を探す</a><a href="#lv29"><b>Lv.29</b>前提の矛盾</a><a href="#lv30"><b>Lv.30</b>全件の分類</a><a href="#lv31"><b>Lv.31</b>規則の復元</a><a href="#lv32"><b>Lv.32</b>増えた性質</a><a href="#lv33"><b>Lv.33</b>合成平方数</a><a href="#lv34"><b>Lv.34</b>同じ値を出す式</a><a href="#source"><b>資料</b>検証の再現</a></nav></aside><main><section id="lab">
+<h2>補題の条件を変えてみる</h2>
+<p class="mini">n と t は 2 以上の自然数です。「約数なし」は 2 から n までの範囲です。</p>
+<div id="quick" class="quick" role="group" aria-label="例を選ぶ"><button value="SX_M">公倍数に＋1</button><button value="SX_GEW">64 の反例</button><button value="QX_X">二乗の補題</button><button value="QR_EO">前提が矛盾</button></div>
+<div class="row27"><b>1　t の条件を選ぶ<span>（複数可）</span></b><button id="clear">条件を外す</button></div>
+<div id="atoms" role="group" aria-label="入力の性質"></div>
+<div class="choices"><label>2　t に行う操作<select id="op"></select></label><label>3　結果に求める性質<select id="out"></select></label></div>
+<div id="verdict" role="status"><div class="row27"><b id="badge27">検証記録を確認中</b><span id="tag27"></span></div><div id="assertion"></div><div id="reason"></div></div>
+<div class="row27 tools"><a href="Atlas.lean">補題と反例の Lean</a><a id="csv" download="cases.csv" href="Discovery.zip">全 32,256 件の CSV</a><a href="run.txt">実行ログ</a></div>
+<details id="evidence"><summary>判定に使った Lean の証明と依存公理</summary><p class="mini" id="how"></p><pre class="roll" id="snippet" tabindex="0"></pre></details>
+<p class="mini">公開前に Lean が検証した定理を、選んだ条件に合わせて表示します。ブラウザでは条件の包含関係を調べます。</p>
+</section>
+<section id="routes">
+<h2>どの証明で使えるか</h2>
+<p class="mini">深さ 3 で新たに導いた性質 82 件、深さ 4 までの素数の証明 20 本、合成平方数の証明 2 本です。各行から根拠の補題へ移動できます。</p>
+<div class="choices"><label>調べたい性質<select id="family"></select></label><label>操作列と式<select id="words"></select></label></div>
+<div id="routeCaption"></div><div id="steps27"></div>
+<details><summary>選択した証明を Lean で読む</summary><pre class="roll" tabindex="0" id="pathCode"></pre></details>
+<div class="row27 tools"><a href="Proofs.lean">全経路の Lean</a><a href="#lv33">合成平方数の解説 ↓</a><a href="#lv34">経路の重複を調べる ↓</a></div>
+</section><section id="lv27"><h2><a href="#lv27">Lv.27</a><span>補題の候補を一つの式にする</span></h2>
+<p>n と t は互いに独立な 2 以上の自然数。n は約数を調べる上限、t は操作の入力である。t が n 以上とは限らない。使える性質を次の 9 種類に固定する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">性質</th><th scope="col">厳密な意味</th></tr>
+</thead><tbody><tr><td>G</td><td>n 以上</td><td>n ≤ t</td></tr>
+<tr><td>H</td><td>n を超える</td><td>n &lt; t</td></tr>
+<tr><td>M</td><td>公倍数</td><td>2 ≤ d ≤ n を満たす全整数 d が t を割り切る</td></tr>
+<tr><td>X</td><td>小さい約数なし</td><td>2 ≤ d ≤ n を満たす全整数 d が t を割り切らない</td></tr>
+<tr><td>R</td><td>素数</td><td>正の約数が 1 と t のみ</td></tr>
+<tr><td>E</td><td>偶数</td><td>2 で割った余りが 0</td></tr>
+<tr><td>O</td><td>奇数</td><td>2 で割った余りが 1</td></tr>
+<tr><td>W</td><td>平方数</td><td>ある自然数 a について t = a²</td></tr>
+<tr><td>C</td><td>合成数</td><td>2 ≤ d &lt; t を満たす約数 d が存在する</td></tr>
+</tbody></table></div>
+<p>例えば n = 5、t = 49 なら、G、H、X、O、W、C が同時に成り立つ。49 は 7 で割れるので合成数だが、2、3、4、5 のどれでも割れない。X は素数であることを要求しない。</p>
+<p>入力 t に 1 回だけ作用する操作も固定する。I は入力をそのまま使う。コード上は等号で表し、CSV と Lean の名前では I と書く。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作</th><th scope="col">出力</th><th scope="col">t = 5 のとき</th></tr>
+</thead><tbody><tr><td>I</td><td>t</td><td>5</td></tr>
+<tr><td>S</td><td>t + 1</td><td>6</td></tr>
+<tr><td>D</td><td>2t</td><td>10</td></tr>
+<tr><td>Q</td><td>t²</td><td>25</td></tr>
+<tr><td>F</td><td>t!</td><td>120</td></tr>
+<tr><td>L</td><td>1 から t の最小公倍数</td><td>60</td></tr>
+<tr><td>P</td><td>t の 2 以上の最小の約数</td><td>5</td></tr>
+</tbody></table></div>
+<p>前提は 9 種類の性質から好きなだけ選び、すべてを同時に要求する。選ばなければ条件なし。どの操作を使い、出力にどの性質を一つ要求するかも選ぶ。一般形は次のようになる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>,</mo><mi>t</mi><mo>≥</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>⋀</mo><mrow><mi>p</mi><mo>∈</mo><mi>A</mi></mrow></munder><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\forall n,t\ge 2,\qquad \left(\bigwedge_{p\in A}p(n,t)\right)\Longrightarrow q(n,f(t))</annotation></semantics></math></p></div>
+<p>A は選んだ前提の集合。偶数のように n を使わない性質も、ここでは表記を統一した。前提の順番と重複は区別しない。9 種類の採否を独立に決めると、前提は空集合を含めて 512 通りになる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>9</mn></msup><mo>×</mo><mn>7</mn><mo>×</mo><mn>9</mn><mo>=</mo><mn>32</mn><mo>,</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">2^9\times 7\times 9=32{,}256</annotation></semantics></math></p></div>
+<p>これで<strong>この形式に入る候補は全件</strong>である。否定を自由に付ける、前提を「または」で結ぶ、別の変数を導入する、出力に操作を二つ重ねる、といった候補は今回の形式に含めていない。採用した規則を何段もつなぐ作業は Lv.32 で行う。</p>
+</section>
+<section id="lv28"><h2><a href="#lv28">Lv.28</a><span>小さな反例と遅れて現れる反例を探す</span></h2>
+<p>まず「偶数に 1 を足せば、2 から n までに約数がない」を試す。n = 3、t = 2 で、結果の 3 は 3 自身で割り切れる。そこで t ≥ n を足す。n = 3、t = 8 なら 9 は 3 で割り切れる。まだ足りない。</p>
+<p>さらに「平方数」も加える。t を 2 から 63 まで調べると、偶数の平方数は 4、16、36 のみ。1 を足した 5、17、37 はいずれも素数で t より大きい。ここまででは反例が出ない。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>5</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mn>64</mn><mo>=</mo><msup><mn>8</mn><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mn>64</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>65</mn><mo>=</mo><mn>5</mn><mo>⋅</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">n=5,\qquad t=64=8^2,\qquad 64+1=65=5\cdot13</annotation></semantics></math></p></div>
+<p>t = 64 でようやく破れる。条件を一つ足すたびに、小さな反例が消えたことと一般に正しくなったことを区別する。<a href="./?rule=SX_GEW#lab">この反例を表示する</a></p>
+<p>探索では t を 2〜64 の 63 通り、n を 2〜64 と 362,881 の計 64 通りにして、4,032 組を全件検査した。大きな n は、奇数の平方数 9 に対して 9! = 362,880 さえ超える上限を試すために加えた。例えば「奇数の平方数の階乗は必ず n 以上」はここで破れる。値の計算には JavaScript の BigInt を使う。</p>
+<p>候補一つに反例が一つあれば全称命題を否定できる。逆に反例が見つからなかっただけの候補には、次の段階で証明を要求する。</p>
+</section>
+<section id="lv29"><h2><a href="#lv29">Lv.29</a><span>前提そのものが成り立つかを確かめる</span></h2>
+<p>「偶数かつ奇数なら、二乗すると素数になる」という命題は、前提を満たす数が一つもないので論理上は真になる。これを推論規則として数えても、適用できる入力は一つも増えない。</p>
+<p>まず、条件を一つでも外すと矛盾が消える組を探す。全 8 組と矛盾の理由は次のとおり。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">前提</th><th scope="col">同時に成り立たない理由</th></tr>
+</thead><tbody><tr><td>MX</td><td>2 は t を割り切り、かつ割り切らない。</td></tr>
+<tr><td>HMR</td><td>公倍数は偶数。偶数の素数は 2 なので n を超えない。</td></tr>
+<tr><td>XE</td><td>2 が約数になれないのに偶数だという。</td></tr>
+<tr><td>HRE</td><td>偶数の素数 2 は n を超えない。</td></tr>
+<tr><td>MO</td><td>2 を約数に持つ公倍数は奇数になれない。</td></tr>
+<tr><td>EO</td><td>2 で割った余りは一つに決まる。</td></tr>
+<tr><td>RW</td><td>2 以上の平方数 a² は 1 と自身以外に a を約数に持つ。</td></tr>
+<tr><td>RC</td><td>1 と自身以外の約数がないのに、そのような約数を要求している。</td></tr>
+</tbody></table></div>
+<p>このどれかを含む前提集合は 378 通り。残りの 134 通りは、次の 4 例のいずれかで実現する。各行から要らない条件を取り除けばよい。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">n</th><th scope="col">t</th><th scope="col">同時に満たす性質</th></tr>
+</thead><tbody><tr><td>2</td><td>2</td><td>GMRE</td></tr>
+<tr><td>2</td><td>3</td><td>GHXRO</td></tr>
+<tr><td>2</td><td>4</td><td>GHMEWC</td></tr>
+<tr><td>2</td><td>9</td><td>GHXOWC</td></tr>
+</tbody></table></div>
+<p>例として「奇数で合成数」は 4 行目の t = 9 が満たす。「素数かつ偶数」は 1 行目の t = 2 が満たす。2 から n までを調べる性質があるため、例には t と一緒に n も残す。この 4 件の存在証明と 8 件の矛盾の証明はすべて Lean で通した。</p>
+</section>
+<section id="lv30"><h2><a href="#lv30">Lv.30</a><span>32,256 件の根拠をたどれるようにする</span></h2>
+<p>出力を固定して前提だけを変えると、証明と反例は逆向きに使い回せる。次の例では出力を X(n, t + 1) に固定する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">出発点</th><th scope="col">そのまま言えること</th><th scope="col">理由</th></tr>
+</thead><tbody><tr><td>M から導ける</td><td>G と M からも導ける</td><td>必要な M は手元に残る。</td></tr>
+<tr><td>G、E、W で破れる</td><td>G、E でも破れる</td><td>同じ 64 は平方数を要求しなくても許される。</td></tr>
+<tr><td>E と O は矛盾する</td><td>E、O、W も矛盾する</td><td>条件を追加しても元の矛盾は残る。</td></tr>
+</tbody></table></div>
+<p>成立側では、包含関係でこれ以上削れない前提を保存した。反例側では、まだ反例が存在する範囲でこれ以上条件を足せない前提を保存した。前者は 138 件、後者は 192 件ある。同じ式で複数の最小前提が競合する場合も、全部残した。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">判定</th><th scope="col">前提と結論の組</th><th scope="col">検証した根拠</th></tr>
+</thead><tbody><tr><td>成立、適用例あり</td><td>3,891</td><td>最小前提の一般証明 138 件</td></tr>
+<tr><td>不成立</td><td>4,551</td><td>反例による否定 192 件</td></tr>
+<tr><td>前提が矛盾</td><td>23,814</td><td>最小矛盾 8 件 × 包含関係</td></tr>
+<tr><td>計</td><td>32,256</td><td>未分類 0 件</td></tr>
+</tbody></table></div>
+<p>Lean はこの 338 件と前節の実現例 4 件を検査した。加えて反例の入力値について 158 件の個別の事実を検査した。計 500 件。32,256 行の対応表は JavaScript が各行の包含方向、前提の実現例、検証済みの定理名、反例探索との一致を照合した。対応表を作るプログラム自体の正しさを Lean 内で証明したわけではない。</p>
+<p>「最小」は選んだ記号を一つも削れないという意味に限る。例えば G、R、E はそれぞれを外せないまま M を含意する。M 一文字と G、R、E の三文字は集合として互いを含まない。論理的な強弱による整理は別の問題になる。</p>
+</section>
+<section id="lv31"><h2><a href="#lv31">Lv.31</a><span>規則を二つ伏せ、復元できるか調べる</span></h2>
+<p>前章の 28 規則のうち規則 1 は出発点 G(n, n)。他の 27 規則が今回の探索形式に入る。規則 14 と 15 は、証明に使う Lean のファイルからも除いた。残る 26 規則と、約数や最大公約数についての補助事実を用意した。</p>
+<p>候補を作る search.mjs は、以前の証明経路も規則表も読まない。prove.mjs は残した規則と補助事実を組み合わせ、残った算術の問題を共通の Lean の手順で解く。手順と補助事実は人が設計した部分で、探索器がゼロから作ったものではない。比較用の元の規則表は証明検査の後に開く。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">照合した規則</th><th scope="col">自動生成された命題</th><th scope="col">Lean の定理名</th></tr>
+</thead><tbody><tr><td>14</td><td>M(n,t) なら X(n,t+1)</td><td>law_SX_M</td></tr>
+<tr><td>15</td><td>X(n,t) なら H(n,P(t))</td><td>law_PH_X</td></tr>
+</tbody></table></div>
+<p>14 の理由を追う。もし範囲内の d が t と t+1 の両方を割り切ると、差の 1 も割り切る。d ≥ 2 に反する。15 は、P(t) 自身が 2 以上の約数なので、n 以下なら X の仮定に反する。</p>
+<p>138 件から「入力にある性質を同じ入力で言い直す」だけの 9 件を除き、129 件を登録した。旧表の 27 件がすべて含まれ、102 件は旧表にない形だった。既存規則の組み合わせで導けるものや、数学的に同値なものも含む。102 件を独立な数学の新定理とは数えない。</p>
+</section>
+<section id="lv32"><h2><a href="#lv32">Lv.32</a><span>証明ノードを組み直して比較する</span></h2>
+<p>最初は G(n,n) 一つから始める。長さ 0、1、2、3 の順に式を処理する。各式では、入力がすでにそろった規則だけを使って新しい性質を記録し、新しく書けるものがなくなるまで繰り返す。</p>
+<p>例えば X から H が導け、H と R から X が導ける。R しかない場合に X と H を互いの根拠として登録してはいけない。すでに証明済みの事実だけを参照すれば、循環した根拠は残らない。</p>
+<p>操作列は左から読む。FSP は階乗、1 を足す、最小約数を取る、の 3 操作。LSP は階乗を最小公倍数に置き換えたもの。長さ 3 以下の全 259 式から、n を超える素数を構成できる式を探した。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">使った規則</th><th scope="col">素数を作れる式</th><th scope="col">操作列</th></tr>
+</thead><tbody><tr><td>元の表</td><td>2</td><td>FSP、LSP</td></tr>
+<tr><td>14 と 15 を伏せた表</td><td>0</td><td>なし</td></tr>
+<tr><td>探索から得た 129 件と出発点</td><td>2</td><td>FSP、LSP</td></tr>
+</tbody></table></div>
+<p>以前の 12 目標と式の組は、復元後も 550 件のまま。一方で、一つの式について一つの性質が導けるかを全件比較すると、結果は次のように変わった。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">性質</th><th scope="col">以前</th><th scope="col">今回</th><th scope="col">増加</th></tr>
+</thead><tbody><tr><td>G　n 以上</td><td>158</td><td>158</td><td>0</td></tr>
+<tr><td>H　n を超える</td><td>143</td><td>143</td><td>0</td></tr>
+<tr><td>M　公倍数</td><td>94</td><td>94</td><td>0</td></tr>
+<tr><td>X　小さい約数なし</td><td>16</td><td>20</td><td>4</td></tr>
+<tr><td>R　素数</td><td>43</td><td>52</td><td>9</td></tr>
+<tr><td>E　偶数</td><td>130</td><td>186</td><td>56</td></tr>
+<tr><td>O　奇数</td><td>27</td><td>33</td><td>6</td></tr>
+<tr><td>W　平方数</td><td>43</td><td>46</td><td>3</td></tr>
+<tr><td>C　合成数</td><td>137</td><td>141</td><td>4</td></tr>
+</tbody></table></div>
+<p>増えた 82 件を全部ノードから Lean に変換し、検査した。例えば DP は 2n の最小約数を取る。これは常に 2 なので偶数と分かる。しかし 2 は n を超えない。そのため「n を超える偶数」の個数は増えない。</p>
+</section>
+<section id="lv33"><h2><a href="#lv33">Lv.33</a><span>小さい約数を持たない合成平方数を作る</span></h2>
+<p>今回の規則の一つを取り出す。「2 から n までのどの整数も t を割らない」とき、同じ範囲のどの整数も t² を割らない。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⇒</mo><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X(n,t)\Longrightarrow X(n,t^2)</annotation></semantics></math></p></div>
+<p>ここで「d が t² を割れば d は t を割る」と言ってしまうと誤りになる。例えば 4 は 6² を割るが 6 は割らない。必要なのは d と t が互いに素であることだ。</p>
+<p>2 ≤ d ≤ n とし、g を d と t の最大公約数とする。もし g ≥ 2 なら、2 ≤ g ≤ d ≤ n かつ g は t の約数になり、X に反する。したがって g = 1。互いに素なので、d が t × t を割るなら d は t を割る。これも X に反する。</p>
+<p>この補題を一つ使うと、冒頭の問題を任意の上限 a に広げられる。n = max(a, 2) とおく。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>F</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>!</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mi>L</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>lcm</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x_F=(n!+1)^2,\qquad x_L=(\operatorname{lcm}(1,\ldots,n)+1)^2</annotation></semantics></math></p></div>
+<p>どちらも a より大きく、平方数であり、平方根が 2 以上で自身より小さな約数になるので合成数でもある。さらに 2 から a までに約数がない。ゆえにすべての素因数は a より大きい。a = 5 で追ってみよう。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">経路</th><th scope="col">公倍数</th><th scope="col">1 を足す</th><th scope="col">二乗する</th><th scope="col">最小の素因数</th></tr>
+</thead><tbody><tr><td>FSQ</td><td>120</td><td>121</td><td>14,641</td><td>11</td></tr>
+<tr><td>LSQ</td><td>60</td><td>61</td><td>3,721</td><td>61</td></tr>
+</tbody></table></div>
+<p>この目標 H、X、C、W は、結果を調べるため今回追加した。以前の表では 0 件、今回の表では上の 2 件を得た。FSQ の実際の Lean コードでは、XFS と XFSQ の行を見比べると、どの性質が二乗の後まで伝わったかが読める。</p>
+<pre class="roll" tabindex="0"><code>theorem cert_HXCW_FSQ (n : B) : H n (Q (S (F n))) ∧ X n (Q (S (F n))) ∧ C (Q (S (F n))) ∧ W (Q (S (F n))) := by
+  have hG : G n n := r01 n
+  have hGF : G n (F n) := law_FG_G n n hG
+  have hGFS : G n (S (F n)) := law_SG_G n (F n) hGF
+  have hHFSQ : H n (Q (S (F n))) := law_QH_G n (S (F n)) hGFS
+  have hMF : M n (F n) := law_FM_G n n hG
+  have hXFS : X n (S (F n)) := law_SX_M n (F n) hMF
+  have hXFSQ : X n (Q (S (F n))) := law_QX_X n (S (F n)) hXFS
+  have hCFSQ : C (Q (S (F n))) := law_QC_nil n (S (F n))
+  have hWFSQ : W (Q (S (F n))) := law_QW_nil n (S (F n))
+  exact ⟨hHFSQ, hXFSQ, hCFSQ, hWFSQ⟩</code></pre>
+<p>最終定理では a を任意の自然数としている。以下は検証した定理そのものである。</p>
+<pre class="roll" tabindex="0"><code>theorem unbounded_square_FSQ (a : Nat) : ∃ x : Nat, a &lt; x ∧ (∀ d : Nat, 2 ≤ d → d ≤ a → ¬ d ∣ x) ∧ (∃ b : Nat, x = b*b) ∧ (∃ d : Nat, 2 ≤ d ∧ d &lt; x ∧ d ∣ x) := by
+  let n : B := ⟨max a 2, Nat.le_max_right _ _⟩
+  obtain ⟨gt, result⟩ := cert_HXCW_FSQ n
+  exact ⟨(Q (S (F n))).val, Nat.lt_of_le_of_lt (Nat.le_max_left a 2) gt, (fun d lo hi =&gt; result.1 d lo (Nat.le_trans hi (Nat.le_max_left a 2))), result.2.2, result.2.1⟩</code></pre>
+</section>
+<section id="lv34"><h2><a href="#lv34">Lv.34</a><span>違う操作列が同じ答えを出す場合を確認する</span></h2>
+<p>操作を 4 回まで許すと 1,555 式になる。n を超える素数を出せる操作列は旧表の 16 本から 20 本に増えた。追加の 4 本は、本当に別の値を作るだろうか。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">増えた操作列</th><th scope="col">同じ値の短い列</th><th scope="col">理由</th></tr>
+</thead><tbody><tr><td>FSQP</td><td>FSP</td><td>二乗しても最小約数は同じ</td></tr>
+<tr><td>FSPP</td><td>FSP</td><td>素数の最小約数はその数</td></tr>
+<tr><td>LSQP</td><td>LSP</td><td>二乗しても最小約数は同じ</td></tr>
+<tr><td>LSPP</td><td>LSP</td><td>素数の最小約数はその数</td></tr>
+</tbody></table></div>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>≥</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(t^2)=P(t),\qquad P(P(t))=P(t)\quad(t\ge 2)</annotation></semantics></math></p></div>
+<p>p = P(t) は t² を割るから、u = P(t²) は p 以下。逆に u &lt; p なら t は 2 から u までに約数を持たない。Lv.33 の補題で t² も同じ性質を持つはずだが、u 自身が約数なので矛盾する。よって u = p。もう一つの等式は P(t) が素数であることから従う。</p>
+<p>4 本とも短い経路との等式を全入力について Lean で証明した。操作列の数は 4 本増えたが、この 4 本が新しく出す素数の値は 0 個。残る 16 本どうしの相異性までは主張していない。</p>
+<h3 id="source">再現と検証範囲</h3>
+<p><a href="./Discovery.zip">再現用一式</a> には候補表、生成コード、Lean の証明、実行ログを収録した。Lean 4.24.0 の標準ライブラリと Node.js 20 以上を用意し、展開先の Discovery で実行する。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>すでに生成した証明だけなら次の 2 ファイルを別々に検査できる。いずれも単独で実行できる。</p>
+<pre class="roll" tabindex="0"><code>lean -DwarningAsError=true Atlas.lean
+lean -DwarningAsError=true Proofs.lean</code></pre>
+<p><a href="./Atlas.lean">補題と反例</a>　・　<a href="./Proofs.lean">ノードから得た証明</a>　・　<a href="./search.mjs">候補生成</a>　・　<a href="./graph.mjs">規則の適用</a>　・　<a href="./run.txt">検証ログ</a></p>
+<p>104 本の内訳は、増加した単独の性質 82 本、深さ 4 以下の素数の経路 20 本、合成平方数の経路 2 本。加えて経路の等式 4 本を確認した。使われた公理は全体で propext、Quot.sound、Classical.choice の範囲に収まり、証明の省略と独自の公理は使っていない。</p>
+<p>候補を網羅したという結論は Lv.27 の文法に限る。上限なしの式の列挙、自由な新概念の発明、任意の予想の自動証明については、この実験からは結論できない。</p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../lean/">← 検証編</a><a href="Discovery.zip" download>再現用一式を保存</a></nav></main></div></body></html>
