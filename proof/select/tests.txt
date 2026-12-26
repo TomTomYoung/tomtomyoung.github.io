@@ -1,0 +1,5 @@
+Forward BFS incl. full requirement sets: 151 goals, 1849 undominated proofs.
+Inclusion-exclusion: each of 1,031,347 subsets of size 0..4 on both datasets. All 293 fixed configurations checked.
+Residual subsets exhaustively checked: 2^18 and 2^20. All inclusion-minimal families match.
+Lean: positive control 1/1; rejected 8/8 including missing lemma, invalid index and hidden second split.
+Independent integer 15627: 22,957,480 products, 69 exact index/input/goal matches.

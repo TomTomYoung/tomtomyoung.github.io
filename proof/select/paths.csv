@@ -1,0 +1,1850 @@
+key,id,need,calls,expanded,splits,proof
+proof_H001_0,H001,L001 L106,2,4,0,.reuse L001 1 .reuse L106 1
+proof_H001_1,H001,L002 L056,2,4,0,.reuse L002 1 .reuse L056 1
+proof_H001_2,H001,L001,3,4,0,.basic (.twin 1 4) .reuse L001 1 .basic (.block 8 3 1)
+proof_H001_3,H001,L002,3,4,0,.basic (.alt 1 4) .reuse L002 1 .basic (.block 12 2 1)
+proof_H001_4,H001,L010,3,4,0,.basic (.alt 1 4) .reuse L010 2 .basic (.block 2 12 1)
+proof_H001_5,H001,L016,3,4,0,.basic (.block 2 2 1) .reuse L016 4 .basic (.block 4 6 1)
+proof_H001_6,H001,L043,3,4,0,.basic (.block 2 3 2) .reuse L043 2 .basic (.block 2 12 1)
+proof_H001_7,H001,L056,3,4,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .reuse L056 1
+proof_H001_8,H001,L102,3,4,0,.basic (.block 2 2 2) .reuse L102 2 .basic (.block 2 12 1)
+proof_H001_9,H001,L106,3,4,0,.basic (.block 2 2 1) .basic (.block 4 2 1) .reuse L106 1
+proof_H001_10,H001,,4,4,0,.basic (.block 2 2 1) .basic (.alt 1 4) .basic (.block 3 2 4) .basic (.block 4 6 1)
+proof_H002_0,H002,L001 L124,2,4,0,.reuse L001 1 .reuse L124 1
+proof_H002_1,H002,L004 L060,2,4,0,.reuse L004 1 .reuse L060 1
+proof_H002_2,H002,L001,3,4,0,.basic (.twin 2 4) .reuse L001 1 .basic (.block 8 5 1)
+proof_H002_3,H002,L004,3,4,0,.basic (.alt 2 4) .reuse L004 1 .basic (.block 20 2 1)
+proof_H002_4,H002,L013,3,4,0,.basic (.alt 2 4) .reuse L013 2 .basic (.block 2 20 1)
+proof_H002_5,H002,L034,3,4,0,.basic (.block 2 2 1) .reuse L034 4 .basic (.block 4 10 1)
+proof_H002_6,H002,L044,3,4,0,.basic (.block 2 5 2) .reuse L044 2 .basic (.block 2 20 1)
+proof_H002_7,H002,L060,3,4,0,.basic (.block 2 2 1) .basic (.block 4 5 1) .reuse L060 1
+proof_H002_8,H002,L117,3,4,0,.basic (.block 2 2 2) .reuse L117 2 .basic (.block 2 20 1)
+proof_H002_9,H002,L124,3,4,0,.basic (.block 2 2 1) .basic (.block 4 2 1) .reuse L124 1
+proof_H002_10,H002,,4,4,0,.basic (.block 2 2 1) .basic (.block 4 2 1) .basic (.twin 2 4) .basic (.block 8 5 1)
+proof_H003_0,H003,L002 L089,2,4,0,.reuse L089 1 .reuse L002 1
+proof_H003_1,H003,L016 L043,2,4,0,.reuse L016 1 .reuse L043 1
+proof_H003_2,H003,L002,3,4,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L002 1
+proof_H003_3,H003,L009,3,4,0,.basic (.alt 1 2) .reuse L009 1 .basic (.block 3 4 1)
+proof_H003_4,H003,L010,3,4,0,.basic (.alt 1 2) .basic (.twin 1 1) .reuse L010 1
+proof_H003_5,H003,L016,3,4,0,.basic (.alt 1 2) .reuse L016 1 .basic (.block 6 2 1)
+proof_H003_6,H003,L041,3,4,0,.basic (.alt 1 1) .reuse L041 1 .basic (.block 3 4 1)
+proof_H003_7,H003,L043,3,4,0,.basic (.alt 1 1) .basic (.block 3 2 1) .reuse L043 1
+proof_H003_8,H003,L045,3,4,0,.basic (.alt 1 1) .basic (.alt 1 2) .reuse L045 1
+proof_H003_9,H003,L069,3,4,0,.basic (.alt 1 2) .reuse L069 1 .basic (.block 2 6 1)
+proof_H003_10,H003,L089,3,4,0,.basic (.block 2 2 1) .reuse L089 1 .basic (.block 4 3 1)
+proof_H003_11,H003,L102,3,4,0,.basic (.block 2 2 1) .basic (.twin 1 1) .reuse L102 1
+proof_H003_12,H003,L093,3,6,1,.basic (.block 2 2 1) .reuse L093 1 .basic (.block 3 4 1)
+proof_H003_13,H003,,4,4,0,.basic (.block 2 2 1) .basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 4 3 1)
+proof_H004_0,H004,L002 L113,2,4,0,.reuse L002 1 .reuse L113 1
+proof_H004_1,H004,L002,3,4,0,.basic (.twin 1 6) .reuse L002 1 .basic (.block 12 3 1)
+proof_H004_2,H004,L022,3,4,0,.basic (.twin 1 6) .reuse L022 2 .basic (.block 2 18 1)
+proof_H004_3,H004,L103,3,4,0,.basic (.block 2 2 1) .reuse L103 2 .basic (.block 4 9 1)
+proof_H004_4,H004,L105,3,4,0,.basic (.block 2 3 2) .reuse L105 2 .basic (.block 2 18 1)
+proof_H004_5,H004,L113,3,4,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .reuse L113 1
+proof_H004_6,H004,,4,4,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_H005_0,H005,L002 L126,2,4,0,.reuse L002 1 .reuse L126 1
+proof_H005_1,H005,L002,3,4,0,.basic (.twin 2 6) .reuse L002 1 .basic (.block 12 5 1)
+proof_H005_2,H005,L024,3,4,0,.basic (.twin 2 6) .reuse L024 2 .basic (.block 2 30 1)
+proof_H005_3,H005,L104,3,4,0,.basic (.block 2 2 1) .reuse L104 2 .basic (.block 4 15 1)
+proof_H005_4,H005,L123,3,4,0,.basic (.block 2 3 2) .reuse L123 2 .basic (.block 2 30 1)
+proof_H005_5,H005,L126,3,4,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .reuse L126 1
+proof_H005_6,H005,,4,4,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_H006_0,H006,L004 L118,2,4,0,.reuse L118 1 .reuse L004 1
+proof_H006_1,H006,L034 L044,2,4,0,.reuse L034 1 .reuse L044 1
+proof_H006_2,H006,L004,3,4,0,.basic (.twin 2 1) .basic (.twin 2 2) .reuse L004 1
+proof_H006_3,H006,L012,3,4,0,.basic (.alt 2 2) .reuse L012 1 .basic (.block 5 4 1)
+proof_H006_4,H006,L013,3,4,0,.basic (.alt 2 2) .basic (.twin 2 1) .reuse L013 1
+proof_H006_5,H006,L034,3,4,0,.basic (.alt 2 2) .reuse L034 1 .basic (.block 10 2 1)
+proof_H006_6,H006,L042,3,4,0,.basic (.alt 2 1) .reuse L042 1 .basic (.block 5 4 1)
+proof_H006_7,H006,L044,3,4,0,.basic (.alt 2 1) .basic (.block 5 2 1) .reuse L044 1
+proof_H006_8,H006,L077,3,4,0,.basic (.alt 2 2) .reuse L077 1 .basic (.block 2 10 1)
+proof_H006_9,H006,L117,3,4,0,.basic (.block 2 2 1) .basic (.twin 2 1) .reuse L117 1
+proof_H006_10,H006,L118,3,4,0,.basic (.block 2 2 1) .reuse L118 1 .basic (.block 4 5 1)
+proof_H006_11,H006,L116,3,6,1,.basic (.block 2 2 1) .reuse L116 1 .basic (.block 5 4 1)
+proof_H006_12,H006,,4,4,0,.basic (.block 2 2 1) .basic (.twin 2 1) .basic (.twin 2 2) .basic (.block 4 5 1)
+proof_H007_0,H007,L009 L055,2,4,0,.reuse L009 1 .reuse L055 1
+proof_H007_1,H007,L019 L041,2,4,0,.reuse L041 2 .reuse L019 1
+proof_H007_2,H007,L001,3,4,0,.basic (.alt 1 1) .basic (.alt 1 4) .reuse L001 3
+proof_H007_3,H007,L009,3,4,0,.basic (.alt 1 4) .reuse L009 1 .basic (.block 4 2 3)
+proof_H007_4,H007,L019,3,4,0,.basic (.alt 1 4) .basic (.block 2 2 6) .reuse L019 1
+proof_H007_5,H007,L041,3,4,0,.basic (.alt 1 1) .reuse L041 2 .basic (.block 2 4 3)
+proof_H007_6,H007,L055,3,4,0,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L055 1
+proof_H007_7,H007,,4,4,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3)
+proof_H008_0,H008,L010 L056,2,4,0,.reuse L010 1 .reuse L056 1
+proof_H008_1,H008,L023 L041,2,4,0,.reuse L041 2 .reuse L023 1
+proof_H008_2,H008,L010,3,4,0,.basic (.alt 1 4) .reuse L010 1 .basic (.block 12 2 1)
+proof_H008_3,H008,L023,3,4,0,.basic (.alt 1 4) .basic (.block 2 2 6) .reuse L023 1
+proof_H008_4,H008,L041,3,4,0,.basic (.block 2 3 1) .reuse L041 2 .basic (.block 6 4 1)
+proof_H008_5,H008,L043,3,4,0,.basic (.block 3 2 2) .reuse L043 2 .basic (.block 2 12 1)
+proof_H008_6,H008,L045,3,4,0,.basic (.alt 1 4) .reuse L045 2 .basic (.block 2 12 1)
+proof_H008_7,H008,L056,3,4,0,.basic (.block 2 3 1) .basic (.block 6 2 1) .reuse L056 1
+proof_H008_8,H008,,4,4,0,.basic (.block 2 3 1) .basic (.alt 1 4) .basic (.block 2 2 6) .basic (.block 6 4 1)
+proof_H009_0,H009,L017 L041,2,4,0,.reuse L017 1 .reuse L041 3
+proof_H009_1,H009,L009 L093,2,6,1,.reuse L009 1 .reuse L093 3
+proof_H009_2,H009,L009,3,4,0,.basic (.alt 1 1) .basic (.alt 1 6) .reuse L009 3
+proof_H009_3,H009,L017,3,4,0,.basic (.alt 1 6) .reuse L017 1 .basic (.block 2 2 9)
+proof_H009_4,H009,L041,3,4,0,.basic (.alt 1 1) .basic (.alt 1 3) .reuse L041 3
+proof_H009_5,H009,L093,3,6,1,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L093 3
+proof_H009_6,H009,,4,4,0,.basic (.alt 1 1) .basic (.alt 1 3) .basic (.alt 1 6) .basic (.block 2 2 9)
+proof_H010_0,H010,L009 L102,2,4,0,.reuse L009 1 .reuse L102 3
+proof_H010_1,H010,L018 L043,2,4,0,.reuse L018 1 .reuse L043 3
+proof_H010_2,H010,L002,3,4,0,.basic (.alt 1 1) .basic (.twin 1 6) .reuse L002 3
+proof_H010_3,H010,L009,3,4,0,.basic (.twin 1 6) .reuse L009 1 .basic (.block 4 3 3)
+proof_H010_4,H010,L010,3,4,0,.basic (.alt 1 1) .basic (.alt 1 6) .reuse L010 3
+proof_H010_5,H010,L016,3,4,0,.basic (.alt 1 1) .reuse L016 6 .basic (.block 2 6 3)
+proof_H010_6,H010,L018,3,4,0,.basic (.alt 1 6) .reuse L018 1 .basic (.block 6 2 3)
+proof_H010_7,H010,L043,3,4,0,.basic (.alt 1 1) .basic (.block 2 3 3) .reuse L043 3
+proof_H010_8,H010,L102,3,4,0,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L102 3
+proof_H010_9,H010,,4,4,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+proof_H011_0,H011,L020 L042,2,4,0,.reuse L020 1 .reuse L042 3
+proof_H011_1,H011,L009 L116,2,6,1,.reuse L009 1 .reuse L116 3
+proof_H011_2,H011,L012,3,4,0,.basic (.alt 1 1) .basic (.alt 2 6) .reuse L012 3
+proof_H011_3,H011,L020,3,4,0,.basic (.alt 2 6) .reuse L020 1 .basic (.block 2 2 15)
+proof_H011_4,H011,L042,3,4,0,.basic (.alt 1 1) .basic (.alt 2 3) .reuse L042 3
+proof_H011_5,H011,L116,3,6,1,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L116 3
+proof_H011_6,H011,,4,4,0,.basic (.alt 1 1) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15)
+proof_H012_0,H012,L009 L117,2,4,0,.reuse L009 1 .reuse L117 3
+proof_H012_1,H012,L021 L044,2,4,0,.reuse L021 1 .reuse L044 3
+proof_H012_2,H012,L004,3,4,0,.basic (.alt 1 1) .basic (.twin 2 6) .reuse L004 3
+proof_H012_3,H012,L009,3,4,0,.basic (.twin 2 6) .reuse L009 1 .basic (.block 4 5 3)
+proof_H012_4,H012,L013,3,4,0,.basic (.alt 1 1) .basic (.alt 2 6) .reuse L013 3
+proof_H012_5,H012,L021,3,4,0,.basic (.alt 2 6) .reuse L021 1 .basic (.block 10 2 3)
+proof_H012_6,H012,L034,3,4,0,.basic (.alt 1 1) .reuse L034 6 .basic (.block 2 10 3)
+proof_H012_7,H012,L044,3,4,0,.basic (.alt 1 1) .basic (.block 2 5 3) .reuse L044 3
+proof_H012_8,H012,L117,3,4,0,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L117 3
+proof_H012_9,H012,,4,4,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+proof_H013_0,H013,L010 L113,2,4,0,.reuse L010 1 .reuse L113 1
+proof_H013_1,H013,L010,3,4,0,.basic (.twin 1 6) .reuse L010 1 .basic (.block 12 3 1)
+proof_H013_2,H013,L016,3,4,0,.basic (.block 2 3 1) .reuse L016 6 .basic (.block 6 6 1)
+proof_H013_3,H013,L022,3,4,0,.basic (.alt 1 6) .reuse L022 1 .basic (.block 18 2 1)
+proof_H013_4,H013,L046,3,4,0,.basic (.twin 1 6) .reuse L046 2 .basic (.block 2 18 1)
+proof_H013_5,H013,L051,3,4,0,.basic (.block 3 3 2) .reuse L051 2 .basic (.block 2 18 1)
+proof_H013_6,H013,L075,3,4,0,.basic (.alt 1 6) .reuse L075 2 .basic (.block 2 18 1)
+proof_H013_7,H013,L105,3,4,0,.basic (.block 3 2 2) .reuse L105 2 .basic (.block 2 18 1)
+proof_H013_8,H013,L113,3,4,0,.basic (.block 2 3 1) .basic (.block 6 2 1) .reuse L113 1
+proof_H013_9,H013,,4,4,0,.basic (.block 2 3 1) .basic (.alt 1 6) .basic (.block 3 2 6) .basic (.block 6 6 1)
+proof_H014_0,H014,L010 L126,2,4,0,.reuse L010 1 .reuse L126 1
+proof_H014_1,H014,L010,3,4,0,.basic (.twin 2 6) .reuse L010 1 .basic (.block 12 5 1)
+proof_H014_2,H014,L024,3,4,0,.basic (.alt 2 6) .reuse L024 1 .basic (.block 30 2 1)
+proof_H014_3,H014,L034,3,4,0,.basic (.block 2 3 1) .reuse L034 6 .basic (.block 6 10 1)
+proof_H014_4,H014,L048,3,4,0,.basic (.twin 2 6) .reuse L048 2 .basic (.block 2 30 1)
+proof_H014_5,H014,L053,3,4,0,.basic (.block 3 5 2) .reuse L053 2 .basic (.block 2 30 1)
+proof_H014_6,H014,L080,3,4,0,.basic (.alt 2 6) .reuse L080 2 .basic (.block 2 30 1)
+proof_H014_7,H014,L123,3,4,0,.basic (.block 3 2 2) .reuse L123 2 .basic (.block 2 30 1)
+proof_H014_8,H014,L126,3,4,0,.basic (.block 2 3 1) .basic (.block 6 2 1) .reuse L126 1
+proof_H014_9,H014,,4,4,0,.basic (.block 2 3 1) .basic (.alt 2 6) .basic (.block 5 2 6) .basic (.block 6 10 1)
+proof_H015_0,H015,L026 L042,2,4,0,.reuse L026 1 .reuse L042 3
+proof_H015_1,H015,L009,3,4,0,.basic (.alt 2 1) .basic (.alt 2 6) .reuse L009 5
+proof_H015_2,H015,L026,3,4,0,.basic (.alt 2 6) .reuse L026 1 .basic (.block 2 2 15)
+proof_H015_3,H015,L042,3,4,0,.basic (.alt 2 1) .basic (.alt 1 5) .reuse L042 3
+proof_H015_4,H015,,4,4,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15)
+proof_H016_0,H016,L016 L105,2,4,0,.reuse L016 1 .reuse L105 1
+proof_H016_1,H016,L017 L075,2,4,0,.reuse L017 1 .reuse L075 1
+proof_H016_2,H016,L016,3,4,0,.basic (.alt 1 1) .reuse L016 3 .basic (.block 3 6 1)
+proof_H016_3,H016,L017,3,4,0,.basic (.block 3 3 1) .reuse L017 1 .basic (.block 9 2 1)
+proof_H016_4,H016,L018,3,4,0,.basic (.twin 1 3) .reuse L018 1 .basic (.block 3 6 1)
+proof_H016_5,H016,L022,3,4,0,.basic (.twin 1 1) .basic (.twin 1 3) .reuse L022 1
+proof_H016_6,H016,L025,3,4,0,.basic (.neg 1 1 1) .reuse L025 1 .basic (.block 3 6 1)
+proof_H016_7,H016,L046,3,4,0,.basic (.alt 1 1) .basic (.twin 1 3) .reuse L046 1
+proof_H016_8,H016,L051,3,4,0,.basic (.alt 1 1) .basic (.block 3 3 1) .reuse L051 1
+proof_H016_9,H016,L075,3,4,0,.basic (.alt 1 1) .basic (.alt 1 3) .reuse L075 1
+proof_H016_10,H016,L090,3,4,0,.basic (.twin 1 3) .reuse L090 1 .basic (.block 2 9 1)
+proof_H016_11,H016,L094,3,4,0,.basic (.block 3 3 1) .reuse L094 1 .basic (.block 2 9 1)
+proof_H016_12,H016,L097,3,4,0,.basic (.neg 1 1 1) .reuse L097 1 .basic (.block 2 9 1)
+proof_H016_13,H016,L103,3,4,0,.basic (.twin 1 1) .reuse L103 1 .basic (.block 2 9 1)
+proof_H016_14,H016,L105,3,4,0,.basic (.alt 1 1) .basic (.block 3 2 1) .reuse L105 1
+proof_H016_15,H016,,4,4,0,.basic (.alt 1 1) .basic (.block 3 2 1) .basic (.twin 1 3) .basic (.block 6 3 1)
+proof_H017_0,H017,L016 L123,2,4,0,.reuse L016 1 .reuse L123 1
+proof_H017_1,H017,L020 L080,2,4,0,.reuse L020 1 .reuse L080 1
+proof_H017_2,H017,L016,3,4,0,.basic (.twin 2 3) .reuse L016 1 .basic (.block 6 5 1)
+proof_H017_3,H017,L020,3,4,0,.basic (.block 3 5 1) .reuse L020 1 .basic (.block 15 2 1)
+proof_H017_4,H017,L021,3,4,0,.basic (.twin 2 3) .reuse L021 1 .basic (.block 3 10 1)
+proof_H017_5,H017,L024,3,4,0,.basic (.twin 1 1) .basic (.twin 2 3) .reuse L024 1
+proof_H017_6,H017,L034,3,4,0,.basic (.alt 1 1) .reuse L034 3 .basic (.block 3 10 1)
+proof_H017_7,H017,L038,3,4,0,.basic (.neg 1 2 1) .reuse L038 1 .basic (.block 3 10 1)
+proof_H017_8,H017,L048,3,4,0,.basic (.alt 1 1) .basic (.twin 2 3) .reuse L048 1
+proof_H017_9,H017,L053,3,4,0,.basic (.alt 1 1) .basic (.block 3 5 1) .reuse L053 1
+proof_H017_10,H017,L080,3,4,0,.basic (.alt 1 1) .basic (.alt 2 3) .reuse L080 1
+proof_H017_11,H017,L092,3,4,0,.basic (.twin 2 3) .reuse L092 1 .basic (.block 2 15 1)
+proof_H017_12,H017,L095,3,4,0,.basic (.block 3 5 1) .reuse L095 1 .basic (.block 2 15 1)
+proof_H017_13,H017,L101,3,4,0,.basic (.neg 1 2 1) .reuse L101 1 .basic (.block 2 15 1)
+proof_H017_14,H017,L104,3,4,0,.basic (.twin 1 1) .reuse L104 1 .basic (.block 2 15 1)
+proof_H017_15,H017,L123,3,4,0,.basic (.alt 1 1) .basic (.block 3 2 1) .reuse L123 1
+proof_H017_16,H017,,4,4,0,.basic (.alt 1 1) .basic (.block 3 2 1) .basic (.twin 2 3) .basic (.block 6 5 1)
+proof_H018_0,H018,L026 L080,2,4,0,.reuse L026 1 .reuse L080 1
+proof_H018_1,H018,L026,3,4,0,.basic (.block 3 5 1) .reuse L026 1 .basic (.block 15 2 1)
+proof_H018_2,H018,L038,3,4,0,.basic (.neg 2 1 1) .reuse L038 1 .basic (.block 3 10 1)
+proof_H018_3,H018,L062,3,4,0,.basic (.alt 2 1) .reuse L062 1 .basic (.block 3 10 1)
+proof_H018_4,H018,L063,3,4,0,.basic (.alt 2 1) .basic (.block 3 5 1) .reuse L063 1
+proof_H018_5,H018,L080,3,4,0,.basic (.alt 2 1) .basic (.alt 1 5) .reuse L080 1
+proof_H018_6,H018,L101,3,4,0,.basic (.neg 2 1 1) .reuse L101 1 .basic (.block 2 15 1)
+proof_H018_7,H018,L111,3,4,0,.basic (.block 3 5 1) .reuse L111 1 .basic (.block 2 15 1)
+proof_H018_8,H018,,4,4,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.block 5 2 3) .basic (.block 3 10 1)
+proof_H019_0,H019,L019 L093,2,6,1,.reuse L093 2 .reuse L019 1
+proof_H019_1,H019,L093,3,6,1,.basic (.alt 1 1) .reuse L093 2 .basic (.block 2 4 3)
+proof_H019_2,H019,L009 L019,4,6,1,.basic (.split 2 2 2) .basic (.alt 1 4) .reuse L009 2 .reuse L019 1
+proof_H019_3,H019,L009 L055,4,6,1,.basic (.split 2 2 2) .basic (.alt 1 2) .reuse L009 1 .reuse L055 1
+proof_H019_4,H019,L019 L041,4,6,1,.basic (.split 2 2 2) .basic (.alt 1 2) .reuse L041 2 .reuse L019 1
+proof_H019_5,H019,L041 L055,4,6,1,.basic (.alt 1 1) .basic (.split 2 2 2) .reuse L041 1 .reuse L055 1
+proof_H019_6,H019,L001,5,6,1,.basic (.alt 1 1) .basic (.split 2 2 2) .basic (.alt 1 2) .basic (.alt 1 4) .reuse L001 3
+proof_H019_7,H019,L009,5,6,1,.basic (.alt 1 1) .basic (.split 2 2 2) .basic (.alt 1 4) .reuse L009 2 .basic (.block 2 4 3)
+proof_H019_8,H019,L019,5,6,1,.basic (.split 2 2 2) .basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6) .reuse L019 1
+proof_H019_9,H019,L041,5,6,1,.basic (.alt 1 1) .basic (.split 2 2 2) .basic (.alt 1 2) .reuse L041 2 .basic (.block 2 4 3)
+proof_H019_10,H019,L055,5,6,1,.basic (.alt 1 1) .basic (.split 2 2 2) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L055 1
+proof_H019_11,H019,,6,6,1,.basic (.alt 1 1) .basic (.split 2 2 2) .basic (.alt 1 2) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3)
+proof_H020_0,H020,L020 L081,2,4,0,.reuse L020 1 .reuse L081 1
+proof_H020_1,H020,L020,3,4,0,.basic (.block 5 3 1) .reuse L020 1 .basic (.block 15 2 1)
+proof_H020_2,H020,L027,3,4,0,.basic (.neg 1 2 1) .reuse L027 1 .basic (.block 5 6 1)
+proof_H020_3,H020,L052,3,4,0,.basic (.alt 1 1) .reuse L052 1 .basic (.block 5 6 1)
+proof_H020_4,H020,L053,3,4,0,.basic (.alt 1 1) .basic (.block 5 3 1) .reuse L053 1
+proof_H020_5,H020,L081,3,4,0,.basic (.alt 1 1) .basic (.alt 2 3) .reuse L081 1
+proof_H020_6,H020,L095,3,4,0,.basic (.block 5 3 1) .reuse L095 1 .basic (.block 2 15 1)
+proof_H020_7,H020,L112,3,4,0,.basic (.neg 1 2 1) .reuse L112 1 .basic (.block 2 15 1)
+proof_H020_8,H020,,4,4,0,.basic (.alt 1 1) .basic (.alt 2 3) .basic (.block 3 2 5) .basic (.block 5 6 1)
+proof_H021_0,H021,L023 L093,2,6,1,.reuse L093 2 .reuse L023 1
+proof_H021_1,H021,L089,3,4,0,.basic (.block 2 4 1) .reuse L089 2 .basic (.block 8 3 1)
+proof_H021_2,H021,L102,3,4,0,.basic (.twin 1 2) .reuse L102 2 .basic (.block 2 12 1)
+proof_H021_3,H021,L106,3,4,0,.basic (.block 2 4 1) .basic (.twin 1 2) .reuse L106 1
+proof_H021_4,H021,L093,3,6,1,.basic (.block 2 3 1) .reuse L093 2 .basic (.block 6 4 1)
+proof_H021_5,H021,,4,4,0,.basic (.block 2 4 1) .basic (.twin 1 2) .basic (.twin 1 4) .basic (.block 8 3 1)
+proof_H022_0,H022,L026 L081,2,4,0,.reuse L026 1 .reuse L081 1
+proof_H022_1,H022,L034 L110,2,4,0,.reuse L034 1 .reuse L110 1
+proof_H022_2,H022,L016,3,4,0,.basic (.alt 2 1) .reuse L016 5 .basic (.block 5 6 1)
+proof_H022_3,H022,L026,3,4,0,.basic (.block 5 3 1) .reuse L026 1 .basic (.block 15 2 1)
+proof_H022_4,H022,L027,3,4,0,.basic (.neg 2 1 1) .reuse L027 1 .basic (.block 5 6 1)
+proof_H022_5,H022,L034,3,4,0,.basic (.twin 1 5) .reuse L034 1 .basic (.block 10 3 1)
+proof_H022_6,H022,L063,3,4,0,.basic (.alt 2 1) .basic (.block 5 3 1) .reuse L063 1
+proof_H022_7,H022,L081,3,4,0,.basic (.alt 2 1) .basic (.alt 1 5) .reuse L081 1
+proof_H022_8,H022,L109,3,4,0,.basic (.twin 2 1) .reuse L109 1 .basic (.block 2 15 1)
+proof_H022_9,H022,L110,3,4,0,.basic (.alt 2 1) .basic (.block 5 2 1) .reuse L110 1
+proof_H022_10,H022,L111,3,4,0,.basic (.block 5 3 1) .reuse L111 1 .basic (.block 2 15 1)
+proof_H022_11,H022,L112,3,4,0,.basic (.neg 2 1 1) .reuse L112 1 .basic (.block 2 15 1)
+proof_H022_12,H022,,4,4,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.block 3 2 5) .basic (.block 5 6 1)
+proof_H023_0,H023,L116,3,6,1,.basic (.alt 2 1) .reuse L116 2 .basic (.block 2 4 5)
+proof_H023_1,H023,L012 L059,4,6,1,.basic (.split 2 2 2) .basic (.alt 2 2) .reuse L012 1 .reuse L059 1
+proof_H023_2,H023,L042 L059,4,6,1,.basic (.alt 2 1) .basic (.split 2 2 2) .reuse L042 1 .reuse L059 1
+proof_H023_3,H023,L001,5,6,1,.basic (.alt 2 1) .basic (.split 2 2 2) .basic (.alt 2 2) .basic (.alt 2 4) .reuse L001 5
+proof_H023_4,H023,L012,5,6,1,.basic (.alt 2 1) .basic (.split 2 2 2) .basic (.alt 2 4) .reuse L012 2 .basic (.block 2 4 5)
+proof_H023_5,H023,L042,5,6,1,.basic (.alt 2 1) .basic (.split 2 2 2) .basic (.alt 2 2) .reuse L042 2 .basic (.block 2 4 5)
+proof_H023_6,H023,L059,5,6,1,.basic (.alt 2 1) .basic (.split 2 2 2) .basic (.alt 2 2) .basic (.block 2 2 5) .reuse L059 1
+proof_H023_7,H023,,6,6,1,.basic (.alt 2 1) .basic (.split 2 2 2) .basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 5) .basic (.block 4 2 5)
+proof_H024_0,H024,L117,3,4,0,.basic (.twin 2 2) .reuse L117 2 .basic (.block 2 20 1)
+proof_H024_1,H024,L118,3,4,0,.basic (.block 2 4 1) .reuse L118 2 .basic (.block 8 5 1)
+proof_H024_2,H024,L124,3,4,0,.basic (.block 2 4 1) .basic (.twin 2 2) .reuse L124 1
+proof_H024_3,H024,L116,3,6,1,.basic (.block 2 5 1) .reuse L116 2 .basic (.block 10 4 1)
+proof_H024_4,H024,,4,4,0,.basic (.block 2 4 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 8 5 1)
+proof_H025_0,H025,L034 L125,2,4,0,.reuse L034 1 .reuse L125 1
+proof_H025_1,H025,L034,3,4,0,.basic (.alt 2 1) .reuse L034 5 .basic (.block 5 10 1)
+proof_H025_2,H025,L035,3,4,0,.basic (.block 5 5 1) .reuse L035 1 .basic (.block 25 2 1)
+proof_H025_3,H025,L122,3,4,0,.basic (.twin 2 1) .reuse L122 1 .basic (.block 2 25 1)
+proof_H025_4,H025,L125,3,4,0,.basic (.alt 2 1) .basic (.block 5 2 1) .reuse L125 1
+proof_H025_5,H025,,4,4,0,.basic (.alt 2 1) .basic (.block 5 2 1) .basic (.twin 2 5) .basic (.block 10 5 1)
+proof_H026_0,H026,L041 L055,2,4,0,.reuse L041 1 .reuse L055 1
+proof_H026_1,H026,L001,3,4,0,.basic (.alt 1 2) .basic (.alt 1 4) .reuse L001 3
+proof_H026_2,H026,L009,3,4,0,.basic (.alt 1 4) .reuse L009 2 .basic (.block 2 4 3)
+proof_H026_3,H026,L041,3,4,0,.basic (.alt 1 2) .reuse L041 2 .basic (.block 2 4 3)
+proof_H026_4,H026,L055,3,4,0,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L055 1
+proof_H026_5,H026,L093,3,6,1,.basic (.block 2 2 2) .reuse L093 2 .basic (.block 2 4 3)
+proof_H026_6,H026,,4,4,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3)
+proof_H027_0,H027,L009 L017,2,4,0,.reuse L017 2 .reuse L009 3
+proof_H027_1,H027,L041 L093,2,6,1,.reuse L041 1 .reuse L093 3
+proof_H027_2,H027,L009,3,4,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L009 3
+proof_H027_3,H027,L017,3,4,0,.basic (.alt 1 3) .reuse L017 2 .basic (.block 2 2 9)
+proof_H027_4,H027,L041,3,4,0,.basic (.alt 1 2) .basic (.alt 1 3) .reuse L041 3
+proof_H027_5,H027,L093,3,6,1,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L093 3
+proof_H027_6,H027,,4,4,0,.basic (.alt 1 2) .basic (.alt 1 3) .basic (.alt 1 6) .basic (.block 2 2 9)
+proof_H028_0,H028,L010 L017,2,4,0,.reuse L017 2 .reuse L010 3
+proof_H028_1,H028,L041 L102,2,4,0,.reuse L041 1 .reuse L102 3
+proof_H028_2,H028,L002,3,4,0,.basic (.alt 1 2) .basic (.twin 1 6) .reuse L002 3
+proof_H028_3,H028,L010,3,4,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L010 3
+proof_H028_4,H028,L016,3,4,0,.basic (.alt 1 2) .reuse L016 6 .basic (.block 2 6 3)
+proof_H028_5,H028,L017,3,4,0,.basic (.block 2 3 3) .reuse L017 2 .basic (.block 6 2 3)
+proof_H028_6,H028,L018,3,4,0,.basic (.twin 1 6) .reuse L018 2 .basic (.block 2 6 3)
+proof_H028_7,H028,L025,3,4,0,.basic (.neg 1 1 2) .reuse L025 2 .basic (.block 2 6 3)
+proof_H028_8,H028,L041,3,4,0,.basic (.twin 1 6) .reuse L041 1 .basic (.block 4 3 3)
+proof_H028_9,H028,L043,3,4,0,.basic (.alt 1 2) .basic (.block 2 3 3) .reuse L043 3
+proof_H028_10,H028,L102,3,4,0,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L102 3
+proof_H028_11,H028,,4,4,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+proof_H029_0,H029,L012 L020,2,4,0,.reuse L020 2 .reuse L012 3
+proof_H029_1,H029,L041 L116,2,6,1,.reuse L041 1 .reuse L116 3
+proof_H029_2,H029,L012,3,4,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L012 3
+proof_H029_3,H029,L020,3,4,0,.basic (.alt 2 3) .reuse L020 2 .basic (.block 2 2 15)
+proof_H029_4,H029,L042,3,4,0,.basic (.alt 1 2) .basic (.alt 2 3) .reuse L042 3
+proof_H029_5,H029,L116,3,6,1,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L116 3
+proof_H029_6,H029,,4,4,0,.basic (.alt 1 2) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15)
+proof_H030_0,H030,L013 L020,2,4,0,.reuse L020 2 .reuse L013 3
+proof_H030_1,H030,L041 L117,2,4,0,.reuse L041 1 .reuse L117 3
+proof_H030_2,H030,L004,3,4,0,.basic (.alt 1 2) .basic (.twin 2 6) .reuse L004 3
+proof_H030_3,H030,L013,3,4,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L013 3
+proof_H030_4,H030,L020,3,4,0,.basic (.block 2 5 3) .reuse L020 2 .basic (.block 10 2 3)
+proof_H030_5,H030,L021,3,4,0,.basic (.twin 2 6) .reuse L021 2 .basic (.block 2 10 3)
+proof_H030_6,H030,L034,3,4,0,.basic (.alt 1 2) .reuse L034 6 .basic (.block 2 10 3)
+proof_H030_7,H030,L038,3,4,0,.basic (.neg 1 2 2) .reuse L038 2 .basic (.block 2 10 3)
+proof_H030_8,H030,L041,3,4,0,.basic (.twin 2 6) .reuse L041 1 .basic (.block 4 5 3)
+proof_H030_9,H030,L044,3,4,0,.basic (.alt 1 2) .basic (.block 2 5 3) .reuse L044 3
+proof_H030_10,H030,L117,3,4,0,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L117 3
+proof_H030_11,H030,,4,4,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+proof_H031_0,H031,L042 L059,2,4,0,.reuse L042 1 .reuse L059 1
+proof_H031_1,H031,L001,3,4,0,.basic (.alt 2 2) .basic (.alt 2 4) .reuse L001 5
+proof_H031_2,H031,L012,3,4,0,.basic (.alt 2 4) .reuse L012 2 .basic (.block 2 4 5)
+proof_H031_3,H031,L042,3,4,0,.basic (.alt 2 2) .reuse L042 2 .basic (.block 2 4 5)
+proof_H031_4,H031,L059,3,4,0,.basic (.alt 2 2) .basic (.block 2 2 5) .reuse L059 1
+proof_H031_5,H031,L116,3,6,1,.basic (.block 2 2 2) .reuse L116 2 .basic (.block 2 4 5)
+proof_H031_6,H031,,4,4,0,.basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 5) .basic (.block 4 2 5)
+proof_H032_0,H032,L002 L089,2,4,0,.reuse L089 2 .reuse L002 2
+proof_H032_1,H032,L016 L043,2,4,0,.reuse L016 2 .reuse L043 2
+proof_H032_2,H032,L002,3,4,0,.basic (.twin 1 2) .basic (.twin 1 4) .reuse L002 2
+proof_H032_3,H032,L009,3,4,0,.basic (.alt 1 4) .reuse L009 2 .basic (.block 3 4 2)
+proof_H032_4,H032,L010,3,4,0,.basic (.alt 1 4) .basic (.twin 1 2) .reuse L010 2
+proof_H032_5,H032,L016,3,4,0,.basic (.alt 1 4) .reuse L016 2 .basic (.block 6 2 2)
+proof_H032_6,H032,L041,3,4,0,.basic (.alt 1 2) .reuse L041 2 .basic (.block 3 4 2)
+proof_H032_7,H032,L043,3,4,0,.basic (.alt 1 2) .basic (.block 3 2 2) .reuse L043 2
+proof_H032_8,H032,L045,3,4,0,.basic (.alt 1 2) .basic (.alt 1 4) .reuse L045 2
+proof_H032_9,H032,L069,3,4,0,.basic (.alt 1 4) .reuse L069 2 .basic (.block 2 6 2)
+proof_H032_10,H032,L089,3,4,0,.basic (.block 2 2 2) .reuse L089 2 .basic (.block 4 3 2)
+proof_H032_11,H032,L102,3,4,0,.basic (.block 2 2 2) .basic (.twin 1 2) .reuse L102 2
+proof_H032_12,H032,L093,3,6,1,.basic (.block 2 2 2) .reuse L093 2 .basic (.block 3 4 2)
+proof_H032_13,H032,,4,4,0,.basic (.block 2 2 2) .basic (.twin 1 2) .basic (.twin 1 4) .basic (.block 4 3 2)
+proof_H033_0,H033,L004 L118,2,4,0,.reuse L118 2 .reuse L004 2
+proof_H033_1,H033,L034 L044,2,4,0,.reuse L034 2 .reuse L044 2
+proof_H033_2,H033,L004,3,4,0,.basic (.twin 2 2) .basic (.twin 2 4) .reuse L004 2
+proof_H033_3,H033,L012,3,4,0,.basic (.alt 2 4) .reuse L012 2 .basic (.block 5 4 2)
+proof_H033_4,H033,L013,3,4,0,.basic (.alt 2 4) .basic (.twin 2 2) .reuse L013 2
+proof_H033_5,H033,L034,3,4,0,.basic (.alt 2 4) .reuse L034 2 .basic (.block 10 2 2)
+proof_H033_6,H033,L042,3,4,0,.basic (.alt 2 2) .reuse L042 2 .basic (.block 5 4 2)
+proof_H033_7,H033,L044,3,4,0,.basic (.alt 2 2) .basic (.block 5 2 2) .reuse L044 2
+proof_H033_8,H033,L077,3,4,0,.basic (.alt 2 4) .reuse L077 2 .basic (.block 2 10 2)
+proof_H033_9,H033,L117,3,4,0,.basic (.block 2 2 2) .basic (.twin 2 2) .reuse L117 2
+proof_H033_10,H033,L118,3,4,0,.basic (.block 2 2 2) .reuse L118 2 .basic (.block 4 5 2)
+proof_H033_11,H033,L116,3,6,1,.basic (.block 2 2 2) .reuse L116 2 .basic (.block 5 4 2)
+proof_H033_12,H033,,4,4,0,.basic (.block 2 2 2) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 4 5 2)
+proof_H034_0,H034,L009 L020,2,4,0,.reuse L020 2 .reuse L009 5
+proof_H034_1,H034,L009,3,4,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L009 5
+proof_H034_2,H034,L020,3,4,0,.basic (.alt 1 5) .reuse L020 2 .basic (.block 2 2 15)
+proof_H034_3,H034,L042,3,4,0,.basic (.alt 1 2) .basic (.alt 1 5) .reuse L042 3
+proof_H034_4,H034,,4,4,0,.basic (.alt 1 2) .basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15)
+proof_H035_0,H035,L016 L105,2,4,0,.reuse L016 2 .reuse L105 2
+proof_H035_1,H035,L017 L075,2,4,0,.reuse L017 2 .reuse L075 2
+proof_H035_2,H035,L016,3,4,0,.basic (.alt 1 2) .reuse L016 6 .basic (.block 3 6 2)
+proof_H035_3,H035,L017,3,4,0,.basic (.block 3 3 2) .reuse L017 2 .basic (.block 9 2 2)
+proof_H035_4,H035,L018,3,4,0,.basic (.twin 1 6) .reuse L018 2 .basic (.block 3 6 2)
+proof_H035_5,H035,L022,3,4,0,.basic (.twin 1 2) .basic (.twin 1 6) .reuse L022 2
+proof_H035_6,H035,L025,3,4,0,.basic (.neg 1 1 2) .reuse L025 2 .basic (.block 3 6 2)
+proof_H035_7,H035,L046,3,4,0,.basic (.alt 1 2) .basic (.twin 1 6) .reuse L046 2
+proof_H035_8,H035,L051,3,4,0,.basic (.alt 1 2) .basic (.block 3 3 2) .reuse L051 2
+proof_H035_9,H035,L075,3,4,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L075 2
+proof_H035_10,H035,L090,3,4,0,.basic (.twin 1 6) .reuse L090 2 .basic (.block 2 9 2)
+proof_H035_11,H035,L094,3,4,0,.basic (.block 3 3 2) .reuse L094 2 .basic (.block 2 9 2)
+proof_H035_12,H035,L097,3,4,0,.basic (.neg 1 1 2) .reuse L097 2 .basic (.block 2 9 2)
+proof_H035_13,H035,L103,3,4,0,.basic (.twin 1 2) .reuse L103 2 .basic (.block 2 9 2)
+proof_H035_14,H035,L105,3,4,0,.basic (.alt 1 2) .basic (.block 3 2 2) .reuse L105 2
+proof_H035_15,H035,,4,4,0,.basic (.alt 1 2) .basic (.block 3 2 2) .basic (.twin 1 6) .basic (.block 6 3 2)
+proof_H036_0,H036,L016 L123,2,4,0,.reuse L016 2 .reuse L123 2
+proof_H036_1,H036,L020 L080,2,4,0,.reuse L020 2 .reuse L080 2
+proof_H036_2,H036,L016,3,4,0,.basic (.twin 2 6) .reuse L016 2 .basic (.block 6 5 2)
+proof_H036_3,H036,L020,3,4,0,.basic (.block 3 5 2) .reuse L020 2 .basic (.block 15 2 2)
+proof_H036_4,H036,L021,3,4,0,.basic (.twin 2 6) .reuse L021 2 .basic (.block 3 10 2)
+proof_H036_5,H036,L024,3,4,0,.basic (.twin 1 2) .basic (.twin 2 6) .reuse L024 2
+proof_H036_6,H036,L034,3,4,0,.basic (.alt 1 2) .reuse L034 6 .basic (.block 3 10 2)
+proof_H036_7,H036,L038,3,4,0,.basic (.neg 1 2 2) .reuse L038 2 .basic (.block 3 10 2)
+proof_H036_8,H036,L048,3,4,0,.basic (.alt 1 2) .basic (.twin 2 6) .reuse L048 2
+proof_H036_9,H036,L053,3,4,0,.basic (.alt 1 2) .basic (.block 3 5 2) .reuse L053 2
+proof_H036_10,H036,L080,3,4,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L080 2
+proof_H036_11,H036,L092,3,4,0,.basic (.twin 2 6) .reuse L092 2 .basic (.block 2 15 2)
+proof_H036_12,H036,L095,3,4,0,.basic (.block 3 5 2) .reuse L095 2 .basic (.block 2 15 2)
+proof_H036_13,H036,L101,3,4,0,.basic (.neg 1 2 2) .reuse L101 2 .basic (.block 2 15 2)
+proof_H036_14,H036,L104,3,4,0,.basic (.twin 1 2) .reuse L104 2 .basic (.block 2 15 2)
+proof_H036_15,H036,L123,3,4,0,.basic (.alt 1 2) .basic (.block 3 2 2) .reuse L123 2
+proof_H036_16,H036,,4,4,0,.basic (.alt 1 2) .basic (.block 3 2 2) .basic (.twin 2 6) .basic (.block 6 5 2)
+proof_H037_0,H037,L017 L069,2,4,0,.reuse L017 2 .reuse L069 3
+proof_H037_1,H037,L018 L089,2,4,0,.reuse L089 3 .reuse L018 2
+proof_H037_2,H037,L016,3,4,0,.basic (.alt 1 2) .basic (.twin 1 3) .reuse L016 6
+proof_H037_3,H037,L017,3,4,0,.basic (.twin 1 3) .reuse L017 2 .basic (.block 3 2 6)
+proof_H037_4,H037,L018,3,4,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L018 2
+proof_H037_5,H037,L025,3,4,0,.basic (.neg 1 1 2) .basic (.twin 1 3) .reuse L025 2
+proof_H037_6,H037,L069,3,4,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L069 3
+proof_H037_7,H037,L089,3,4,0,.basic (.alt 1 2) .reuse L089 3 .basic (.block 2 3 6)
+proof_H037_8,H037,,4,4,0,.basic (.alt 1 2) .basic (.alt 1 6) .basic (.twin 1 3) .basic (.block 3 2 6)
+proof_H038_0,H038,L020 L069,2,4,0,.reuse L020 2 .reuse L069 5
+proof_H038_1,H038,L020,3,4,0,.basic (.twin 1 5) .reuse L020 2 .basic (.block 3 2 10)
+proof_H038_2,H038,L027,3,4,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .reuse L027 2
+proof_H038_3,H038,L052,3,4,0,.basic (.alt 1 2) .basic (.twin 1 5) .reuse L052 2
+proof_H038_4,H038,L069,3,4,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L069 5
+proof_H038_5,H038,,4,4,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 1 5) .basic (.block 3 2 10)
+proof_H039_0,H039,L020 L077,2,4,0,.reuse L020 2 .reuse L077 3
+proof_H039_1,H039,L021 L118,2,4,0,.reuse L118 3 .reuse L021 2
+proof_H039_2,H039,L020,3,4,0,.basic (.twin 2 3) .reuse L020 2 .basic (.block 5 2 6)
+proof_H039_3,H039,L021,3,4,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L021 2
+proof_H039_4,H039,L034,3,4,0,.basic (.alt 1 2) .basic (.twin 2 3) .reuse L034 6
+proof_H039_5,H039,L038,3,4,0,.basic (.neg 1 2 2) .basic (.twin 2 3) .reuse L038 2
+proof_H039_6,H039,L077,3,4,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L077 3
+proof_H039_7,H039,L118,3,4,0,.basic (.alt 1 2) .reuse L118 3 .basic (.block 2 5 6)
+proof_H039_8,H039,,4,4,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 2 3) .basic (.block 5 2 6)
+proof_H040_0,H040,L022 L089,2,4,0,.reuse L089 3 .reuse L022 2
+proof_H040_1,H040,L022,3,4,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L022 2
+proof_H040_2,H040,L089,3,4,0,.basic (.block 2 3 2) .reuse L089 3 .basic (.block 6 3 2)
+proof_H040_3,H040,L103,3,4,0,.basic (.twin 1 3) .reuse L103 2 .basic (.block 2 9 2)
+proof_H040_4,H040,L105,3,4,0,.basic (.block 2 3 2) .basic (.twin 1 3) .reuse L105 2
+proof_H040_5,H040,,4,4,0,.basic (.block 2 3 2) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 6 3 2)
+proof_H041_0,H041,L024 L118,2,4,0,.reuse L118 3 .reuse L024 2
+proof_H041_1,H041,L024,3,4,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L024 2
+proof_H041_2,H041,L104,3,4,0,.basic (.twin 2 3) .reuse L104 2 .basic (.block 2 15 2)
+proof_H041_3,H041,L118,3,4,0,.basic (.block 2 3 2) .reuse L118 3 .basic (.block 6 5 2)
+proof_H041_4,H041,L123,3,4,0,.basic (.block 2 3 2) .basic (.twin 2 3) .reuse L123 2
+proof_H041_5,H041,,4,4,0,.basic (.block 2 3 2) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 6 5 2)
+proof_H042_0,H042,L041 L047,2,4,0,.reuse L041 2 .reuse L047 1
+proof_H042_1,H042,L045 L056,2,4,0,.reuse L045 1 .reuse L056 1
+proof_H042_2,H042,L001,3,4,0,.basic (.alt 1 4) .reuse L001 3 .basic (.block 3 8 1)
+proof_H042_3,H042,L041,3,4,0,.basic (.block 3 2 1) .reuse L041 2 .basic (.block 6 4 1)
+proof_H042_4,H042,L045,3,4,0,.basic (.alt 1 4) .reuse L045 1 .basic (.block 12 2 1)
+proof_H042_5,H042,L047,3,4,0,.basic (.alt 1 4) .basic (.block 2 2 6) .reuse L047 1
+proof_H042_6,H042,L055,3,4,0,.basic (.block 2 2 3) .reuse L055 1 .basic (.block 3 8 1)
+proof_H042_7,H042,L056,3,4,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L056 1
+proof_H042_8,H042,,4,4,0,.basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3) .basic (.block 3 8 1)
+proof_H043_0,H043,L045 L113,2,4,0,.reuse L045 1 .reuse L113 1
+proof_H043_1,H043,L002,3,4,0,.basic (.twin 1 6) .reuse L002 3 .basic (.block 3 12 1)
+proof_H043_2,H043,L010,3,4,0,.basic (.alt 1 6) .reuse L010 3 .basic (.block 3 12 1)
+proof_H043_3,H043,L016,3,4,0,.basic (.block 3 2 1) .reuse L016 6 .basic (.block 6 6 1)
+proof_H043_4,H043,L043,3,4,0,.basic (.block 2 3 3) .reuse L043 3 .basic (.block 3 12 1)
+proof_H043_5,H043,L045,3,4,0,.basic (.twin 1 6) .reuse L045 1 .basic (.block 12 3 1)
+proof_H043_6,H043,L046,3,4,0,.basic (.alt 1 6) .reuse L046 1 .basic (.block 18 2 1)
+proof_H043_7,H043,L102,3,4,0,.basic (.block 2 2 3) .reuse L102 3 .basic (.block 3 12 1)
+proof_H043_8,H043,L113,3,4,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L113 1
+proof_H043_9,H043,,4,4,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_H044_0,H044,L045 L126,2,4,0,.reuse L045 1 .reuse L126 1
+proof_H044_1,H044,L004,3,4,0,.basic (.twin 2 6) .reuse L004 3 .basic (.block 3 20 1)
+proof_H044_2,H044,L013,3,4,0,.basic (.alt 2 6) .reuse L013 3 .basic (.block 3 20 1)
+proof_H044_3,H044,L034,3,4,0,.basic (.block 3 2 1) .reuse L034 6 .basic (.block 6 10 1)
+proof_H044_4,H044,L044,3,4,0,.basic (.block 2 5 3) .reuse L044 3 .basic (.block 3 20 1)
+proof_H044_5,H044,L045,3,4,0,.basic (.twin 2 6) .reuse L045 1 .basic (.block 12 5 1)
+proof_H044_6,H044,L048,3,4,0,.basic (.alt 2 6) .reuse L048 1 .basic (.block 30 2 1)
+proof_H044_7,H044,L117,3,4,0,.basic (.block 2 2 3) .reuse L117 3 .basic (.block 3 20 1)
+proof_H044_8,H044,L126,3,4,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L126 1
+proof_H044_9,H044,,4,4,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_H045_0,H045,L002 L089,2,4,0,.reuse L089 3 .reuse L002 3
+proof_H045_1,H045,L016 L043,2,4,0,.reuse L016 3 .reuse L043 3
+proof_H045_2,H045,L002,3,4,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L002 3
+proof_H045_3,H045,L009,3,4,0,.basic (.alt 1 6) .reuse L009 3 .basic (.block 3 4 3)
+proof_H045_4,H045,L010,3,4,0,.basic (.alt 1 6) .basic (.twin 1 3) .reuse L010 3
+proof_H045_5,H045,L016,3,4,0,.basic (.alt 1 6) .reuse L016 3 .basic (.block 6 2 3)
+proof_H045_6,H045,L041,3,4,0,.basic (.alt 1 3) .reuse L041 3 .basic (.block 3 4 3)
+proof_H045_7,H045,L043,3,4,0,.basic (.alt 1 3) .basic (.block 3 2 3) .reuse L043 3
+proof_H045_8,H045,L045,3,4,0,.basic (.alt 1 3) .basic (.alt 1 6) .reuse L045 3
+proof_H045_9,H045,L069,3,4,0,.basic (.alt 1 6) .reuse L069 3 .basic (.block 2 6 3)
+proof_H045_10,H045,L089,3,4,0,.basic (.block 2 2 3) .reuse L089 3 .basic (.block 4 3 3)
+proof_H045_11,H045,L102,3,4,0,.basic (.block 2 2 3) .basic (.twin 1 3) .reuse L102 3
+proof_H045_12,H045,L093,3,6,1,.basic (.block 2 2 3) .reuse L093 3 .basic (.block 3 4 3)
+proof_H045_13,H045,,4,4,0,.basic (.block 2 2 3) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+proof_H046_0,H046,L012,3,4,0,.basic (.alt 2 6) .reuse L012 3 .basic (.block 3 4 5)
+proof_H046_1,H046,L042,3,4,0,.basic (.alt 2 3) .reuse L042 3 .basic (.block 3 4 5)
+proof_H046_2,H046,L045,3,4,0,.basic (.alt 2 3) .basic (.alt 2 6) .reuse L045 5
+proof_H046_3,H046,L052,3,4,0,.basic (.alt 2 6) .reuse L052 1 .basic (.block 6 2 5)
+proof_H046_4,H046,L116,3,6,1,.basic (.block 2 2 3) .reuse L116 3 .basic (.block 3 4 5)
+proof_H046_5,H046,,4,4,0,.basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_H047_0,H047,L004 L118,2,4,0,.reuse L118 3 .reuse L004 3
+proof_H047_1,H047,L034 L044,2,4,0,.reuse L034 3 .reuse L044 3
+proof_H047_2,H047,L004,3,4,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L004 3
+proof_H047_3,H047,L012,3,4,0,.basic (.alt 2 6) .reuse L012 3 .basic (.block 5 4 3)
+proof_H047_4,H047,L013,3,4,0,.basic (.alt 2 6) .basic (.twin 2 3) .reuse L013 3
+proof_H047_5,H047,L034,3,4,0,.basic (.alt 2 6) .reuse L034 3 .basic (.block 10 2 3)
+proof_H047_6,H047,L042,3,4,0,.basic (.alt 2 3) .reuse L042 3 .basic (.block 5 4 3)
+proof_H047_7,H047,L044,3,4,0,.basic (.alt 2 3) .basic (.block 5 2 3) .reuse L044 3
+proof_H047_8,H047,L077,3,4,0,.basic (.alt 2 6) .reuse L077 3 .basic (.block 2 10 3)
+proof_H047_9,H047,L117,3,4,0,.basic (.block 2 2 3) .basic (.twin 2 3) .reuse L117 3
+proof_H047_10,H047,L118,3,4,0,.basic (.block 2 2 3) .reuse L118 3 .basic (.block 4 5 3)
+proof_H047_11,H047,L116,3,6,1,.basic (.block 2 2 3) .reuse L116 3 .basic (.block 5 4 3)
+proof_H047_12,H047,,4,4,0,.basic (.block 2 2 3) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+proof_H048_0,H048,L047 L093,2,6,1,.reuse L093 2 .reuse L047 1
+proof_H048_1,H048,L093,3,6,1,.basic (.block 3 2 1) .reuse L093 2 .basic (.block 6 4 1)
+proof_H048_2,H048,L009 L047,4,6,1,.basic (.split 2 2 2) .basic (.alt 1 4) .reuse L009 2 .reuse L047 1
+proof_H048_3,H048,L041 L047,4,6,1,.basic (.split 2 2 2) .basic (.alt 1 2) .reuse L041 2 .reuse L047 1
+proof_H048_4,H048,L041 L055,4,6,1,.basic (.split 2 2 2) .reuse L041 1 .reuse L055 1 .basic (.block 3 8 1)
+proof_H048_5,H048,L041 L056,4,6,1,.basic (.split 2 2 2) .reuse L041 1 .basic (.block 3 4 1) .reuse L056 1
+proof_H048_6,H048,L043 L056,4,6,1,.basic (.block 3 2 1) .basic (.split 2 2 2) .reuse L043 1 .reuse L056 1
+proof_H048_7,H048,L045 L056,4,6,1,.basic (.split 2 2 2) .basic (.alt 1 2) .reuse L045 1 .reuse L056 1
+proof_H048_8,H048,L001,5,6,1,.basic (.split 2 2 2) .basic (.alt 1 2) .basic (.alt 1 4) .reuse L001 3 .basic (.block 3 8 1)
+proof_H048_9,H048,L009,5,6,1,.basic (.block 3 2 1) .basic (.split 2 2 2) .basic (.alt 1 4) .reuse L009 2 .basic (.block 6 4 1)
+proof_H048_10,H048,L041,5,6,1,.basic (.block 3 2 1) .basic (.split 2 2 2) .basic (.alt 1 2) .reuse L041 2 .basic (.block 6 4 1)
+proof_H048_11,H048,L043,5,6,1,.basic (.block 3 2 1) .basic (.split 2 2 2) .basic (.alt 1 4) .reuse L043 1 .basic (.block 12 2 1)
+proof_H048_12,H048,L045,5,6,1,.basic (.split 2 2 2) .basic (.alt 1 2) .basic (.alt 1 4) .reuse L045 1 .basic (.block 12 2 1)
+proof_H048_13,H048,L047,5,6,1,.basic (.split 2 2 2) .basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6) .reuse L047 1
+proof_H048_14,H048,L055,5,6,1,.basic (.split 2 2 2) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L055 1 .basic (.block 3 8 1)
+proof_H048_15,H048,L056,5,6,1,.basic (.block 3 2 1) .basic (.split 2 2 2) .basic (.alt 1 2) .basic (.block 6 2 1) .reuse L056 1
+proof_H048_16,H048,L089,5,6,1,.basic (.block 3 2 1) .basic (.split 2 3 1) .basic (.block 2 4 1) .reuse L089 2 .basic (.block 8 3 1)
+proof_H048_17,H048,L102,5,6,1,.basic (.block 3 2 1) .basic (.split 2 3 1) .basic (.twin 1 2) .reuse L102 2 .basic (.block 2 12 1)
+proof_H048_18,H048,L106,5,6,1,.basic (.block 3 2 1) .basic (.split 2 3 1) .basic (.block 2 4 1) .basic (.twin 1 2) .reuse L106 1
+proof_H048_19,H048,,6,6,1,.basic (.block 3 2 1) .basic (.split 2 2 2) .basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6) .basic (.block 6 4 1)
+proof_H049_0,H049,L041 L091,2,4,0,.reuse L041 2 .reuse L091 1
+proof_H049_1,H049,L043 L069,2,4,0,.reuse L069 1 .reuse L043 2
+proof_H049_2,H049,L041,3,4,0,.basic (.twin 1 1) .reuse L041 2 .basic (.block 3 4 2)
+proof_H049_3,H049,L043,3,4,0,.basic (.twin 1 1) .basic (.block 3 2 2) .reuse L043 2
+proof_H049_4,H049,L045,3,4,0,.basic (.alt 1 4) .basic (.twin 1 1) .reuse L045 2
+proof_H049_5,H049,L069,3,4,0,.basic (.alt 1 4) .reuse L069 1 .basic (.block 6 2 2)
+proof_H049_6,H049,L091,3,4,0,.basic (.alt 1 4) .basic (.block 2 2 6) .reuse L091 1
+proof_H049_7,H049,,4,4,0,.basic (.alt 1 4) .basic (.block 2 2 6) .basic (.twin 1 1) .basic (.block 3 4 2)
+proof_H050_0,H050,L016 L089,2,4,0,.reuse L089 1 .reuse L016 4
+proof_H050_1,H050,L016,3,4,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L016 4
+proof_H050_2,H050,L069,3,4,0,.basic (.alt 1 4) .basic (.twin 1 1) .reuse L069 2
+proof_H050_3,H050,L089,3,4,0,.basic (.alt 1 4) .reuse L089 1 .basic (.block 3 2 4)
+proof_H050_4,H050,,4,4,0,.basic (.alt 1 4) .basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 3 2 4)
+proof_H051_0,H051,L055 L093,2,6,1,.reuse L093 1 .reuse L055 1
+proof_H051_1,H051,L093,3,6,1,.basic (.alt 1 4) .reuse L093 1 .basic (.block 4 2 3)
+proof_H051_2,H051,L009 L019,4,6,1,.basic (.alt 1 4) .basic (.split 2 2 1) .reuse L009 2 .reuse L019 1
+proof_H051_3,H051,L009 L055,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .reuse L055 1
+proof_H051_4,H051,L019 L041,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L041 2 .reuse L019 1
+proof_H051_5,H051,L041 L055,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .reuse L055 1
+proof_H051_6,H051,L001,5,6,1,.basic (.alt 1 4) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L001 3
+proof_H051_7,H051,L009,5,6,1,.basic (.alt 1 4) .basic (.split 2 2 1) .basic (.alt 1 1) .reuse L009 2 .basic (.block 2 4 3)
+proof_H051_8,H051,L019,5,6,1,.basic (.alt 1 4) .basic (.split 2 2 1) .basic (.alt 1 2) .basic (.block 2 2 6) .reuse L019 1
+proof_H051_9,H051,L041,5,6,1,.basic (.alt 1 4) .basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .basic (.block 4 2 3)
+proof_H051_10,H051,L055,5,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L055 1
+proof_H051_11,H051,,6,6,1,.basic (.alt 1 4) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .basic (.block 4 2 3)
+proof_H052_0,H052,L056 L102,2,4,0,.reuse L102 1 .reuse L056 1
+proof_H052_1,H052,L016,3,4,0,.basic (.twin 1 2) .reuse L016 4 .basic (.block 4 6 1)
+proof_H052_2,H052,L056,3,4,0,.basic (.twin 1 2) .basic (.block 4 3 1) .reuse L056 1
+proof_H052_3,H052,L069,3,4,0,.basic (.alt 1 4) .reuse L069 2 .basic (.block 4 6 1)
+proof_H052_4,H052,L089,3,4,0,.basic (.block 4 2 1) .reuse L089 2 .basic (.block 8 3 1)
+proof_H052_5,H052,L102,3,4,0,.basic (.alt 1 4) .reuse L102 1 .basic (.block 12 2 1)
+proof_H052_6,H052,L106,3,4,0,.basic (.block 4 2 1) .basic (.twin 1 2) .reuse L106 1
+proof_H052_7,H052,,4,4,0,.basic (.alt 1 4) .basic (.twin 1 2) .basic (.block 3 2 4) .basic (.block 4 6 1)
+proof_H053_0,H053,L059 L116,2,6,1,.reuse L116 1 .reuse L059 1
+proof_H053_1,H053,L116,3,6,1,.basic (.alt 2 4) .reuse L116 1 .basic (.block 4 2 5)
+proof_H053_2,H053,L012 L059,4,6,1,.basic (.split 2 2 1) .basic (.alt 2 2) .reuse L012 1 .reuse L059 1
+proof_H053_3,H053,L042 L059,4,6,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L042 1 .reuse L059 1
+proof_H053_4,H053,L001,5,6,1,.basic (.alt 2 4) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 2 2) .reuse L001 5
+proof_H053_5,H053,L012,5,6,1,.basic (.alt 2 4) .basic (.split 2 2 1) .basic (.alt 2 1) .reuse L012 2 .basic (.block 2 4 5)
+proof_H053_6,H053,L042,5,6,1,.basic (.alt 2 4) .basic (.split 2 2 1) .basic (.alt 2 1) .reuse L042 1 .basic (.block 4 2 5)
+proof_H053_7,H053,L059,5,6,1,.basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 2 2) .basic (.block 2 2 5) .reuse L059 1
+proof_H053_8,H053,,6,6,1,.basic (.alt 2 4) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 2 2) .basic (.block 2 2 5) .basic (.block 4 2 5)
+proof_H054_0,H054,L060 L117,2,4,0,.reuse L117 1 .reuse L060 1
+proof_H054_1,H054,L034,3,4,0,.basic (.twin 2 2) .reuse L034 4 .basic (.block 4 10 1)
+proof_H054_2,H054,L060,3,4,0,.basic (.twin 2 2) .basic (.block 4 5 1) .reuse L060 1
+proof_H054_3,H054,L077,3,4,0,.basic (.alt 2 4) .reuse L077 2 .basic (.block 4 10 1)
+proof_H054_4,H054,L117,3,4,0,.basic (.alt 2 4) .reuse L117 1 .basic (.block 20 2 1)
+proof_H054_5,H054,L118,3,4,0,.basic (.block 4 2 1) .reuse L118 2 .basic (.block 8 5 1)
+proof_H054_6,H054,L124,3,4,0,.basic (.block 4 2 1) .basic (.twin 2 2) .reuse L124 1
+proof_H054_7,H054,,4,4,0,.basic (.block 4 2 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 8 5 1)
+proof_H055_0,H055,L034 L118,2,4,0,.reuse L118 1 .reuse L034 4
+proof_H055_1,H055,L034,3,4,0,.basic (.twin 2 1) .basic (.twin 2 2) .reuse L034 4
+proof_H055_2,H055,L077,3,4,0,.basic (.alt 2 4) .basic (.twin 2 1) .reuse L077 2
+proof_H055_3,H055,L118,3,4,0,.basic (.alt 2 4) .reuse L118 1 .basic (.block 5 2 4)
+proof_H055_4,H055,,4,4,0,.basic (.alt 2 4) .basic (.twin 2 1) .basic (.twin 2 2) .basic (.block 5 2 4)
+proof_H056_0,H056,L009,3,4,0,.basic (.alt 2 6) .reuse L009 5 .basic (.block 3 4 5)
+proof_H056_1,H056,L010,3,4,0,.basic (.alt 2 6) .basic (.twin 1 5) .reuse L010 5
+proof_H056_2,H056,L016,3,4,0,.basic (.alt 2 6) .reuse L016 5 .basic (.block 6 2 5)
+proof_H056_3,H056,L042,3,4,0,.basic (.alt 1 5) .reuse L042 3 .basic (.block 3 4 5)
+proof_H056_4,H056,L045,3,4,0,.basic (.alt 1 5) .basic (.alt 2 6) .reuse L045 5
+proof_H056_5,H056,L052,3,4,0,.basic (.twin 1 5) .reuse L052 2 .basic (.block 2 6 5)
+proof_H056_6,H056,L069,3,4,0,.basic (.alt 2 6) .reuse L069 5 .basic (.block 2 6 5)
+proof_H056_7,H056,,4,4,0,.basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_H057_0,H057,L044 L062,2,4,0,.reuse L062 1 .reuse L044 3
+proof_H057_1,H057,L009,3,4,0,.basic (.alt 2 6) .reuse L009 5 .basic (.block 5 4 3)
+proof_H057_2,H057,L042,3,4,0,.basic (.alt 1 5) .reuse L042 3 .basic (.block 5 4 3)
+proof_H057_3,H057,L044,3,4,0,.basic (.alt 1 5) .basic (.block 5 2 3) .reuse L044 3
+proof_H057_4,H057,L062,3,4,0,.basic (.alt 2 6) .reuse L062 1 .basic (.block 10 2 3)
+proof_H057_5,H057,,4,4,0,.basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 5 4 3)
+proof_H058_0,H058,L116,3,6,1,.basic (.block 5 2 1) .reuse L116 2 .basic (.block 10 4 1)
+proof_H058_1,H058,L042 L059,4,6,1,.basic (.split 2 2 2) .reuse L042 1 .reuse L059 1 .basic (.block 5 8 1)
+proof_H058_2,H058,L042 L060,4,6,1,.basic (.split 2 2 2) .reuse L042 1 .basic (.block 5 4 1) .reuse L060 1
+proof_H058_3,H058,L044 L060,4,6,1,.basic (.block 5 2 1) .basic (.split 2 2 2) .reuse L044 1 .reuse L060 1
+proof_H058_4,H058,L001,5,6,1,.basic (.split 2 2 2) .basic (.alt 2 2) .basic (.alt 2 4) .reuse L001 5 .basic (.block 5 8 1)
+proof_H058_5,H058,L012,5,6,1,.basic (.block 5 2 1) .basic (.split 2 2 2) .basic (.alt 2 4) .reuse L012 2 .basic (.block 10 4 1)
+proof_H058_6,H058,L042,5,6,1,.basic (.block 5 2 1) .basic (.split 2 2 2) .basic (.alt 2 2) .reuse L042 2 .basic (.block 10 4 1)
+proof_H058_7,H058,L044,5,6,1,.basic (.block 5 2 1) .basic (.split 2 2 2) .basic (.alt 2 4) .reuse L044 1 .basic (.block 20 2 1)
+proof_H058_8,H058,L059,5,6,1,.basic (.split 2 2 2) .basic (.alt 2 2) .basic (.block 2 2 5) .reuse L059 1 .basic (.block 5 8 1)
+proof_H058_9,H058,L060,5,6,1,.basic (.block 5 2 1) .basic (.split 2 2 2) .basic (.alt 2 2) .basic (.block 10 2 1) .reuse L060 1
+proof_H058_10,H058,L117,5,6,1,.basic (.block 5 2 1) .basic (.split 2 5 1) .basic (.twin 2 2) .reuse L117 2 .basic (.block 2 20 1)
+proof_H058_11,H058,L118,5,6,1,.basic (.block 5 2 1) .basic (.split 2 5 1) .basic (.block 2 4 1) .reuse L118 2 .basic (.block 8 5 1)
+proof_H058_12,H058,L124,5,6,1,.basic (.block 5 2 1) .basic (.split 2 5 1) .basic (.block 2 4 1) .basic (.twin 2 2) .reuse L124 1
+proof_H058_13,H058,,6,6,1,.basic (.block 5 2 1) .basic (.split 2 2 2) .basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 10) .basic (.block 10 4 1)
+proof_H059_0,H059,L051 L090,2,4,0,.reuse L090 1 .reuse L051 2
+proof_H059_1,H059,L069 L105,2,4,0,.reuse L069 1 .reuse L105 2
+proof_H059_2,H059,L016,3,4,0,.basic (.twin 1 1) .reuse L016 6 .basic (.block 3 6 2)
+proof_H059_3,H059,L046,3,4,0,.basic (.twin 1 1) .basic (.twin 1 6) .reuse L046 2
+proof_H059_4,H059,L051,3,4,0,.basic (.twin 1 1) .basic (.block 3 3 2) .reuse L051 2
+proof_H059_5,H059,L069,3,4,0,.basic (.twin 1 6) .reuse L069 1 .basic (.block 6 3 2)
+proof_H059_6,H059,L075,3,4,0,.basic (.alt 1 6) .basic (.twin 1 1) .reuse L075 2
+proof_H059_7,H059,L090,3,4,0,.basic (.alt 1 6) .reuse L090 1 .basic (.block 9 2 2)
+proof_H059_8,H059,L105,3,4,0,.basic (.twin 1 1) .basic (.block 3 2 2) .reuse L105 2
+proof_H059_9,H059,,4,4,0,.basic (.alt 1 6) .basic (.block 3 2 6) .basic (.twin 1 1) .basic (.block 3 6 2)
+proof_H060_0,H060,L053 L092,2,4,0,.reuse L092 1 .reuse L053 2
+proof_H060_1,H060,L069 L123,2,4,0,.reuse L069 1 .reuse L123 2
+proof_H060_2,H060,L034,3,4,0,.basic (.twin 1 1) .reuse L034 6 .basic (.block 3 10 2)
+proof_H060_3,H060,L048,3,4,0,.basic (.twin 1 1) .basic (.twin 2 6) .reuse L048 2
+proof_H060_4,H060,L053,3,4,0,.basic (.twin 1 1) .basic (.block 3 5 2) .reuse L053 2
+proof_H060_5,H060,L069,3,4,0,.basic (.twin 2 6) .reuse L069 1 .basic (.block 6 5 2)
+proof_H060_6,H060,L080,3,4,0,.basic (.alt 2 6) .basic (.twin 1 1) .reuse L080 2
+proof_H060_7,H060,L092,3,4,0,.basic (.alt 2 6) .reuse L092 1 .basic (.block 15 2 2)
+proof_H060_8,H060,L123,3,4,0,.basic (.twin 1 1) .basic (.block 3 2 2) .reuse L123 2
+proof_H060_9,H060,,4,4,0,.basic (.alt 2 6) .basic (.block 5 2 6) .basic (.twin 1 1) .basic (.block 3 10 2)
+proof_H061_0,H061,L046 L089,2,4,0,.reuse L089 3 .reuse L046 2
+proof_H061_1,H061,L051 L103,2,4,0,.reuse L103 1 .reuse L051 2
+proof_H061_2,H061,L016,3,4,0,.basic (.twin 1 3) .reuse L016 6 .basic (.block 3 6 2)
+proof_H061_3,H061,L046,3,4,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L046 2
+proof_H061_4,H061,L051,3,4,0,.basic (.twin 1 3) .basic (.block 3 3 2) .reuse L051 2
+proof_H061_5,H061,L069,3,4,0,.basic (.alt 1 6) .reuse L069 3 .basic (.block 3 6 2)
+proof_H061_6,H061,L075,3,4,0,.basic (.alt 1 6) .basic (.twin 1 3) .reuse L075 2
+proof_H061_7,H061,L089,3,4,0,.basic (.block 3 2 2) .reuse L089 3 .basic (.block 6 3 2)
+proof_H061_8,H061,L103,3,4,0,.basic (.alt 1 6) .reuse L103 1 .basic (.block 9 2 2)
+proof_H061_9,H061,L105,3,4,0,.basic (.block 3 2 2) .basic (.twin 1 3) .reuse L105 2
+proof_H061_10,H061,,4,4,0,.basic (.block 3 2 2) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 6 3 2)
+proof_H062_0,H062,L048 L118,2,4,0,.reuse L118 3 .reuse L048 2
+proof_H062_1,H062,L053 L104,2,4,0,.reuse L104 1 .reuse L053 2
+proof_H062_2,H062,L034,3,4,0,.basic (.twin 2 3) .reuse L034 6 .basic (.block 3 10 2)
+proof_H062_3,H062,L048,3,4,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L048 2
+proof_H062_4,H062,L053,3,4,0,.basic (.twin 2 3) .basic (.block 3 5 2) .reuse L053 2
+proof_H062_5,H062,L077,3,4,0,.basic (.alt 2 6) .reuse L077 3 .basic (.block 3 10 2)
+proof_H062_6,H062,L080,3,4,0,.basic (.alt 2 6) .basic (.twin 2 3) .reuse L080 2
+proof_H062_7,H062,L104,3,4,0,.basic (.alt 2 6) .reuse L104 1 .basic (.block 15 2 2)
+proof_H062_8,H062,L118,3,4,0,.basic (.block 3 2 2) .reuse L118 3 .basic (.block 6 5 2)
+proof_H062_9,H062,L123,3,4,0,.basic (.block 3 2 2) .basic (.twin 2 3) .reuse L123 2
+proof_H062_10,H062,,4,4,0,.basic (.block 3 2 2) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 6 5 2)
+proof_H063_0,H063,L053 L109,2,4,0,.reuse L109 1 .reuse L053 2
+proof_H063_1,H063,L052,3,4,0,.basic (.twin 1 5) .reuse L052 2 .basic (.block 5 6 2)
+proof_H063_2,H063,L053,3,4,0,.basic (.twin 1 5) .basic (.block 5 3 2) .reuse L053 2
+proof_H063_3,H063,L069,3,4,0,.basic (.alt 2 6) .reuse L069 5 .basic (.block 5 6 2)
+proof_H063_4,H063,L081,3,4,0,.basic (.alt 2 6) .basic (.twin 1 5) .reuse L081 2
+proof_H063_5,H063,L109,3,4,0,.basic (.alt 2 6) .reuse L109 1 .basic (.block 15 2 2)
+proof_H063_6,H063,,4,4,0,.basic (.alt 2 6) .basic (.twin 1 5) .basic (.block 3 2 10) .basic (.block 5 6 2)
+proof_H064_0,H064,L089 L102,2,4,0,.reuse L089 1 .reuse L102 2
+proof_H064_1,H064,L091 L093,2,6,1,.reuse L093 2 .reuse L091 1
+proof_H064_2,H064,L089,3,4,0,.basic (.twin 1 1) .reuse L089 2 .basic (.block 4 3 2)
+proof_H064_3,H064,L102,3,4,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L102 2
+proof_H064_4,H064,L093,3,6,1,.basic (.twin 1 1) .reuse L093 2 .basic (.block 3 4 2)
+proof_H064_5,H064,,4,4,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 4) .basic (.block 4 3 2)
+proof_H065_0,H065,L089 L103,2,4,0,.reuse L089 1 .reuse L103 2
+proof_H065_1,H065,L090 L094,2,4,0,.reuse L090 1 .reuse L094 2
+proof_H065_2,H065,L089,3,4,0,.basic (.twin 1 6) .reuse L089 1 .basic (.block 3 3 4)
+proof_H065_3,H065,L090,3,4,0,.basic (.twin 1 1) .basic (.twin 1 6) .reuse L090 2
+proof_H065_4,H065,L094,3,4,0,.basic (.twin 1 1) .basic (.block 3 3 2) .reuse L094 2
+proof_H065_5,H065,L097,3,4,0,.basic (.twin 1 1) .basic (.neg 1 1 2) .reuse L097 2
+proof_H065_6,H065,L103,3,4,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L103 2
+proof_H065_7,H065,,4,4,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 6) .basic (.block 3 3 4)
+proof_H066_0,H066,L089 L104,2,4,0,.reuse L089 1 .reuse L104 2
+proof_H066_1,H066,L092 L095,2,4,0,.reuse L092 1 .reuse L095 2
+proof_H066_2,H066,L089,3,4,0,.basic (.twin 2 6) .reuse L089 1 .basic (.block 3 5 4)
+proof_H066_3,H066,L092,3,4,0,.basic (.twin 1 1) .basic (.twin 2 6) .reuse L092 2
+proof_H066_4,H066,L095,3,4,0,.basic (.twin 1 1) .basic (.block 3 5 2) .reuse L095 2
+proof_H066_5,H066,L101,3,4,0,.basic (.twin 1 1) .basic (.neg 1 2 2) .reuse L101 2
+proof_H066_6,H066,L104,3,4,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L104 2
+proof_H066_7,H066,,4,4,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 2 6) .basic (.block 3 5 4)
+proof_H067_0,H067,L089,3,4,0,.basic (.block 3 4 1) .reuse L089 3 .basic (.block 12 3 1)
+proof_H067_1,H067,L102,3,4,0,.basic (.twin 1 3) .reuse L102 3 .basic (.block 3 12 1)
+proof_H067_2,H067,L113,3,4,0,.basic (.block 3 4 1) .basic (.twin 1 3) .reuse L113 1
+proof_H067_3,H067,L093,3,6,1,.basic (.block 3 3 1) .reuse L093 3 .basic (.block 9 4 1)
+proof_H067_4,H067,,4,4,0,.basic (.block 3 4 1) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_H068_0,H068,L117,3,4,0,.basic (.twin 2 3) .reuse L117 3 .basic (.block 3 20 1)
+proof_H068_1,H068,L118,3,4,0,.basic (.block 3 4 1) .reuse L118 3 .basic (.block 12 5 1)
+proof_H068_2,H068,L126,3,4,0,.basic (.block 3 4 1) .basic (.twin 2 3) .reuse L126 1
+proof_H068_3,H068,L116,3,6,1,.basic (.block 3 5 1) .reuse L116 3 .basic (.block 15 4 1)
+proof_H068_4,H068,,4,4,0,.basic (.block 3 4 1) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_H069_0,H069,L017,4,6,1,.basic (.split 2 2 1) .reuse L017 1 .reuse L017 2 .basic (.block 2 2 9)
+proof_H069_1,H069,L009,5,6,1,.basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 4 2) .reuse L009 3
+proof_H069_2,H069,L041,5,6,1,.basic (.neg 1 1 1) .basic (.split 2 2 1) .basic (.alt 4 1) .basic (.alt 1 2) .reuse L041 3
+proof_H069_3,H069,,6,6,1,.basic (.neg 1 1 1) .basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 4 1) .basic (.alt 4 2) .basic (.block 2 2 9)
+proof_H070_0,H070,L093 L102,2,6,1,.reuse L093 1 .reuse L102 3
+proof_H070_1,H070,L093,3,6,1,.basic (.twin 1 6) .reuse L093 1 .basic (.block 4 3 3)
+proof_H070_2,H070,L009 L102,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .reuse L102 3
+proof_H070_3,H070,L010 L017,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L017 2 .reuse L010 3
+proof_H070_4,H070,L017 L018,4,6,1,.basic (.split 2 2 1) .reuse L018 1 .reuse L017 2 .basic (.block 6 2 3)
+proof_H070_5,H070,L018 L043,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L018 1 .reuse L043 3
+proof_H070_6,H070,L041 L102,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .reuse L102 3
+proof_H070_7,H070,L002,5,6,1,.basic (.twin 1 6) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L002 3
+proof_H070_8,H070,L009,5,6,1,.basic (.twin 1 6) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .basic (.block 4 3 3)
+proof_H070_9,H070,L010,5,6,1,.basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 4 2) .reuse L010 3
+proof_H070_10,H070,L016,5,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L016 6 .basic (.block 2 6 3)
+proof_H070_11,H070,L017,5,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.block 2 3 3) .reuse L017 2 .basic (.block 6 2 3)
+proof_H070_12,H070,L018,5,6,1,.basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 4 2) .reuse L018 1 .basic (.block 6 2 3)
+proof_H070_13,H070,L025,5,6,1,.basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 1 1) .reuse L025 2 .basic (.block 2 6 3)
+proof_H070_14,H070,L041,5,6,1,.basic (.twin 1 6) .basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .basic (.block 4 3 3)
+proof_H070_15,H070,L043,5,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 3 3) .reuse L043 3
+proof_H070_16,H070,L102,5,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L102 3
+proof_H070_17,H070,,6,6,1,.basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 4 2) .basic (.block 2 3 3) .basic (.block 6 2 3)
+proof_H071_0,H071,L020,4,6,1,.basic (.split 2 2 1) .reuse L020 1 .reuse L020 2 .basic (.block 2 2 15)
+proof_H071_1,H071,L012,5,6,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .reuse L012 3
+proof_H071_2,H071,L042,5,6,1,.basic (.neg 1 2 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 1 2) .reuse L042 3
+proof_H071_3,H071,,6,6,1,.basic (.neg 1 2 1) .basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 7 2) .basic (.block 2 2 15)
+proof_H072_0,H072,L093 L117,2,6,1,.reuse L093 1 .reuse L117 3
+proof_H072_1,H072,L093,3,6,1,.basic (.twin 2 6) .reuse L093 1 .basic (.block 4 5 3)
+proof_H072_2,H072,L009 L117,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .reuse L117 3
+proof_H072_3,H072,L013 L020,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L020 2 .reuse L013 3
+proof_H072_4,H072,L020 L021,4,6,1,.basic (.split 2 2 1) .reuse L021 1 .reuse L020 2 .basic (.block 10 2 3)
+proof_H072_5,H072,L021 L044,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L021 1 .reuse L044 3
+proof_H072_6,H072,L041 L117,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .reuse L117 3
+proof_H072_7,H072,L004,5,6,1,.basic (.twin 2 6) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L004 3
+proof_H072_8,H072,L009,5,6,1,.basic (.twin 2 6) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .basic (.block 4 5 3)
+proof_H072_9,H072,L013,5,6,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .reuse L013 3
+proof_H072_10,H072,L020,5,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.block 2 5 3) .reuse L020 2 .basic (.block 10 2 3)
+proof_H072_11,H072,L021,5,6,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 2) .reuse L021 1 .basic (.block 10 2 3)
+proof_H072_12,H072,L034,5,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L034 6 .basic (.block 2 10 3)
+proof_H072_13,H072,L038,5,6,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .reuse L038 2 .basic (.block 2 10 3)
+proof_H072_14,H072,L041,5,6,1,.basic (.twin 2 6) .basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .basic (.block 4 5 3)
+proof_H072_15,H072,L044,5,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 5 3) .reuse L044 3
+proof_H072_16,H072,L117,5,6,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L117 3
+proof_H072_17,H072,,6,6,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .basic (.block 2 5 3) .basic (.block 10 2 3)
+proof_H073_0,H073,L089 L090,2,4,0,.reuse L089 3 .reuse L090 2
+proof_H073_1,H073,L094 L103,2,4,0,.reuse L103 1 .reuse L094 2
+proof_H073_2,H073,L089,3,4,0,.basic (.twin 1 2) .reuse L089 3 .basic (.block 3 3 4)
+proof_H073_3,H073,L090,3,4,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L090 2
+proof_H073_4,H073,L094,3,4,0,.basic (.twin 1 3) .basic (.block 3 3 2) .reuse L094 2
+proof_H073_5,H073,L097,3,4,0,.basic (.neg 1 1 2) .basic (.twin 1 3) .reuse L097 2
+proof_H073_6,H073,L103,3,4,0,.basic (.twin 1 2) .basic (.twin 1 3) .reuse L103 2
+proof_H073_7,H073,,4,4,0,.basic (.twin 1 2) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 3 3 4)
+proof_H074_0,H074,L102 L113,2,4,0,.reuse L102 1 .reuse L113 1
+proof_H074_1,H074,L090,3,4,0,.basic (.twin 1 6) .reuse L090 2 .basic (.block 4 9 1)
+proof_H074_2,H074,L094,3,4,0,.basic (.block 3 3 2) .reuse L094 2 .basic (.block 4 9 1)
+proof_H074_3,H074,L097,3,4,0,.basic (.neg 1 1 2) .reuse L097 2 .basic (.block 4 9 1)
+proof_H074_4,H074,L102,3,4,0,.basic (.twin 1 6) .reuse L102 1 .basic (.block 12 3 1)
+proof_H074_5,H074,L103,3,4,0,.basic (.twin 1 2) .reuse L103 2 .basic (.block 4 9 1)
+proof_H074_6,H074,L113,3,4,0,.basic (.twin 1 2) .basic (.block 4 3 1) .reuse L113 1
+proof_H074_7,H074,,4,4,0,.basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_H075_0,H075,L102 L126,2,4,0,.reuse L102 1 .reuse L126 1
+proof_H075_1,H075,L092,3,4,0,.basic (.twin 2 6) .reuse L092 2 .basic (.block 4 15 1)
+proof_H075_2,H075,L095,3,4,0,.basic (.block 3 5 2) .reuse L095 2 .basic (.block 4 15 1)
+proof_H075_3,H075,L101,3,4,0,.basic (.neg 1 2 2) .reuse L101 2 .basic (.block 4 15 1)
+proof_H075_4,H075,L102,3,4,0,.basic (.twin 2 6) .reuse L102 1 .basic (.block 12 5 1)
+proof_H075_5,H075,L104,3,4,0,.basic (.twin 1 2) .reuse L104 2 .basic (.block 4 15 1)
+proof_H075_6,H075,L126,3,4,0,.basic (.twin 1 2) .basic (.block 4 3 1) .reuse L126 1
+proof_H075_7,H075,,4,4,0,.basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_H076_0,H076,L092 L118,2,4,0,.reuse L118 3 .reuse L092 2
+proof_H076_1,H076,L095 L104,2,4,0,.reuse L104 1 .reuse L095 2
+proof_H076_2,H076,L092,3,4,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L092 2
+proof_H076_3,H076,L095,3,4,0,.basic (.twin 2 3) .basic (.block 3 5 2) .reuse L095 2
+proof_H076_4,H076,L101,3,4,0,.basic (.neg 1 2 2) .basic (.twin 2 3) .reuse L101 2
+proof_H076_5,H076,L104,3,4,0,.basic (.twin 1 2) .basic (.twin 2 3) .reuse L104 2
+proof_H076_6,H076,L118,3,4,0,.basic (.twin 1 2) .reuse L118 3 .basic (.block 3 5 4)
+proof_H076_7,H076,,4,4,0,.basic (.twin 1 2) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 3 5 4)
+proof_H077_0,H077,L095 L109,2,4,0,.reuse L109 1 .reuse L095 2
+proof_H077_1,H077,L095,3,4,0,.basic (.twin 1 5) .basic (.block 5 3 2) .reuse L095 2
+proof_H077_2,H077,L109,3,4,0,.basic (.neg 1 2 2) .reuse L109 1 .basic (.twin 7 2)
+proof_H077_3,H077,L112,3,4,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .reuse L112 2
+proof_H077_4,H077,,4,4,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .basic (.block 5 3 2) .basic (.twin 7 2)
+proof_H078_0,H078,L009 L020,4,6,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L009 5
+proof_H078_1,H078,L020 L026,4,6,1,.basic (.split 2 2 1) .reuse L026 1 .reuse L020 2 .basic (.block 2 2 15)
+proof_H078_2,H078,L026 L042,4,6,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L026 1 .reuse L042 3
+proof_H078_3,H078,L009,5,6,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 7 2) .reuse L009 5
+proof_H078_4,H078,L020,5,6,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .reuse L020 2 .basic (.block 2 2 15)
+proof_H078_5,H078,L026,5,6,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 2) .reuse L026 1 .basic (.block 2 2 15)
+proof_H078_6,H078,L042,5,6,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 1 2) .reuse L042 3
+proof_H078_7,H078,,6,6,1,.basic (.neg 1 2 2) .basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 7 2) .basic (.block 2 2 15)
+proof_H079_0,H079,L089,3,4,0,.basic (.block 4 3 1) .reuse L089 3 .basic (.block 12 3 1)
+proof_H079_1,H079,L103,3,4,0,.basic (.twin 1 3) .reuse L103 2 .basic (.block 4 9 1)
+proof_H079_2,H079,L113,3,4,0,.basic (.twin 1 3) .basic (.block 4 3 1) .reuse L113 1
+proof_H079_3,H079,,4,4,0,.basic (.twin 1 3) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_H080_0,H080,L104,3,4,0,.basic (.twin 2 3) .reuse L104 2 .basic (.block 4 15 1)
+proof_H080_1,H080,L118,3,4,0,.basic (.block 4 3 1) .reuse L118 3 .basic (.block 12 5 1)
+proof_H080_2,H080,L126,3,4,0,.basic (.block 4 3 1) .basic (.twin 2 3) .reuse L126 1
+proof_H080_3,H080,,4,4,0,.basic (.block 4 3 1) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_H081_0,H081,L116,3,6,1,.basic (.block 5 3 1) .reuse L116 3 .basic (.block 15 4 1)
+proof_H081_1,H081,L012,5,6,1,.basic (.block 5 3 1) .basic (.split 2 2 3) .basic (.alt 2 6) .reuse L012 3 .basic (.block 15 4 1)
+proof_H081_2,H081,L042,5,6,1,.basic (.block 5 3 1) .basic (.split 2 2 3) .basic (.alt 2 3) .reuse L042 3 .basic (.block 15 4 1)
+proof_H081_3,H081,L045,5,6,1,.basic (.split 2 2 3) .basic (.alt 2 3) .basic (.alt 2 6) .reuse L045 5 .basic (.block 5 12 1)
+proof_H081_4,H081,L052,5,6,1,.basic (.split 2 2 3) .basic (.alt 2 6) .reuse L052 1 .basic (.block 6 2 5) .basic (.block 5 12 1)
+proof_H081_5,H081,L053,5,6,1,.basic (.block 5 3 1) .basic (.split 2 2 3) .basic (.alt 2 6) .reuse L053 1 .basic (.block 30 2 1)
+proof_H081_6,H081,L081,5,6,1,.basic (.split 2 2 3) .basic (.alt 2 3) .basic (.alt 2 6) .reuse L081 1 .basic (.block 30 2 1)
+proof_H081_7,H081,L117,5,6,1,.basic (.block 5 3 1) .basic (.split 3 5 1) .basic (.twin 2 3) .reuse L117 3 .basic (.block 3 20 1)
+proof_H081_8,H081,L118,5,6,1,.basic (.block 5 3 1) .basic (.split 3 5 1) .basic (.block 3 4 1) .reuse L118 3 .basic (.block 12 5 1)
+proof_H081_9,H081,L126,5,6,1,.basic (.block 5 3 1) .basic (.split 3 5 1) .basic (.block 3 4 1) .basic (.twin 2 3) .reuse L126 1
+proof_H081_10,H081,,6,6,1,.basic (.block 5 3 1) .basic (.split 2 2 3) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 15 4 1)
+proof_H082_0,H082,L117 L118,2,4,0,.reuse L118 1 .reuse L117 2
+proof_H082_1,H082,L117,3,4,0,.basic (.twin 2 1) .basic (.twin 2 2) .reuse L117 2
+proof_H082_2,H082,L118,3,4,0,.basic (.twin 2 1) .reuse L118 2 .basic (.block 4 5 2)
+proof_H082_3,H082,L116,3,6,1,.basic (.twin 2 1) .reuse L116 2 .basic (.block 5 4 2)
+proof_H082_4,H082,,4,4,0,.basic (.twin 2 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 4 5 2)
+proof_T001_0,T001,L009 L019,3,5,0,.basic (.alt 1 4) .reuse L009 2 .reuse L019 1
+proof_T001_1,T001,L009 L055,3,5,0,.basic (.alt 1 2) .reuse L009 1 .reuse L055 1
+proof_T001_2,T001,L019 L041,3,5,0,.basic (.alt 1 2) .reuse L041 2 .reuse L019 1
+proof_T001_3,T001,L041 L055,3,5,0,.basic (.alt 1 1) .reuse L041 1 .reuse L055 1
+proof_T001_4,T001,L019 L093,3,7,1,.basic (.block 2 2 2) .reuse L093 2 .reuse L019 1
+proof_T001_5,T001,L055 L093,3,7,1,.basic (.block 2 2 1) .reuse L093 1 .reuse L055 1
+proof_T001_6,T001,L001,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.alt 1 4) .reuse L001 3
+proof_T001_7,T001,L009,4,5,0,.basic (.alt 1 1) .basic (.alt 1 4) .reuse L009 2 .basic (.block 2 4 3)
+proof_T001_8,T001,L019,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6) .reuse L019 1
+proof_T001_9,T001,L041,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .reuse L041 2 .basic (.block 2 4 3)
+proof_T001_10,T001,L055,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L055 1
+proof_T001_11,T001,L093,4,7,1,.basic (.block 2 2 1) .basic (.alt 1 4) .reuse L093 1 .basic (.block 4 2 3)
+proof_T001_12,T001,,5,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3)
+proof_T002_0,T002,L001 L089,3,5,0,.reuse L001 1 .reuse L089 2 .basic (.block 8 3 1)
+proof_T002_1,T002,L001 L106,3,5,0,.basic (.twin 1 2) .reuse L001 1 .reuse L106 1
+proof_T002_2,T002,L002 L056,3,5,0,.basic (.twin 1 2) .reuse L002 1 .reuse L056 1
+proof_T002_3,T002,L002 L089,3,5,0,.reuse L089 2 .reuse L002 2 .basic (.block 2 12 1)
+proof_T002_4,T002,L009 L023,3,5,0,.basic (.alt 1 4) .reuse L009 2 .reuse L023 1
+proof_T002_5,T002,L010 L056,3,5,0,.basic (.alt 1 2) .reuse L010 1 .reuse L056 1
+proof_T002_6,T002,L016 L043,3,5,0,.reuse L016 2 .reuse L043 2 .basic (.block 2 12 1)
+proof_T002_7,T002,L016 L056,3,5,0,.reuse L016 2 .basic (.block 2 6 1) .reuse L056 1
+proof_T002_8,T002,L023 L041,3,5,0,.basic (.alt 1 2) .reuse L041 2 .reuse L023 1
+proof_T002_9,T002,L043 L056,3,5,0,.basic (.block 2 3 1) .reuse L043 1 .reuse L056 1
+proof_T002_10,T002,L056 L102,3,5,0,.basic (.block 2 2 1) .reuse L102 1 .reuse L056 1
+proof_T002_11,T002,L023 L093,3,7,1,.basic (.block 2 2 2) .reuse L093 2 .reuse L023 1
+proof_T002_12,T002,L001,4,5,0,.basic (.twin 1 2) .basic (.twin 1 4) .reuse L001 1 .basic (.block 8 3 1)
+proof_T002_13,T002,L002,4,5,0,.basic (.alt 1 4) .basic (.twin 1 2) .reuse L002 1 .basic (.block 12 2 1)
+proof_T002_14,T002,L009,4,5,0,.basic (.block 2 3 1) .basic (.alt 1 4) .reuse L009 2 .basic (.block 6 4 1)
+proof_T002_15,T002,L010,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .reuse L010 1 .basic (.block 12 2 1)
+proof_T002_16,T002,L016,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 2) .reuse L016 4 .basic (.block 4 6 1)
+proof_T002_17,T002,L023,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6) .reuse L023 1
+proof_T002_18,T002,L041,4,5,0,.basic (.block 2 3 1) .basic (.alt 1 2) .reuse L041 2 .basic (.block 6 4 1)
+proof_T002_19,T002,L043,4,5,0,.basic (.block 2 3 1) .basic (.alt 1 4) .reuse L043 1 .basic (.block 12 2 1)
+proof_T002_20,T002,L045,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .reuse L045 2 .basic (.block 2 12 1)
+proof_T002_21,T002,L056,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 2) .basic (.block 4 3 1) .reuse L056 1
+proof_T002_22,T002,L069,4,5,0,.basic (.block 2 2 1) .basic (.alt 1 4) .reuse L069 2 .basic (.block 4 6 1)
+proof_T002_23,T002,L089,4,5,0,.basic (.block 2 2 1) .basic (.block 4 2 1) .reuse L089 2 .basic (.block 8 3 1)
+proof_T002_24,T002,L102,4,5,0,.basic (.block 2 2 1) .basic (.alt 1 4) .reuse L102 1 .basic (.block 12 2 1)
+proof_T002_25,T002,L106,4,5,0,.basic (.block 2 2 1) .basic (.block 4 2 1) .basic (.twin 1 2) .reuse L106 1
+proof_T002_26,T002,L093,4,7,1,.basic (.block 2 3 1) .basic (.block 2 2 2) .reuse L093 2 .basic (.block 6 4 1)
+proof_T002_27,T002,,5,5,0,.basic (.block 2 2 1) .basic (.alt 1 4) .basic (.twin 1 2) .basic (.block 3 2 4) .basic (.block 4 6 1)
+proof_T003_0,T003,L012 L059,3,5,0,.basic (.alt 2 2) .reuse L012 1 .reuse L059 1
+proof_T003_1,T003,L042 L059,3,5,0,.basic (.alt 2 1) .reuse L042 1 .reuse L059 1
+proof_T003_2,T003,L059 L116,3,7,1,.basic (.block 2 2 1) .reuse L116 1 .reuse L059 1
+proof_T003_3,T003,L001,4,5,0,.basic (.alt 2 1) .basic (.alt 2 2) .basic (.alt 2 4) .reuse L001 5
+proof_T003_4,T003,L012,4,5,0,.basic (.alt 2 1) .basic (.alt 2 4) .reuse L012 2 .basic (.block 2 4 5)
+proof_T003_5,T003,L042,4,5,0,.basic (.alt 2 1) .basic (.alt 2 2) .reuse L042 2 .basic (.block 2 4 5)
+proof_T003_6,T003,L059,4,5,0,.basic (.alt 2 1) .basic (.alt 2 2) .basic (.block 2 2 5) .reuse L059 1
+proof_T003_7,T003,L116,4,7,1,.basic (.block 2 2 1) .basic (.alt 2 4) .reuse L116 1 .basic (.block 4 2 5)
+proof_T003_8,T003,,5,5,0,.basic (.alt 2 1) .basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 5) .basic (.block 4 2 5)
+proof_T004_0,T004,L001 L118,3,5,0,.reuse L001 1 .reuse L118 2 .basic (.block 8 5 1)
+proof_T004_1,T004,L001 L124,3,5,0,.basic (.twin 2 2) .reuse L001 1 .reuse L124 1
+proof_T004_2,T004,L004 L060,3,5,0,.basic (.twin 2 2) .reuse L004 1 .reuse L060 1
+proof_T004_3,T004,L004 L118,3,5,0,.reuse L118 2 .reuse L004 2 .basic (.block 2 20 1)
+proof_T004_4,T004,L013 L060,3,5,0,.basic (.alt 2 2) .reuse L013 1 .reuse L060 1
+proof_T004_5,T004,L034 L044,3,5,0,.reuse L034 2 .reuse L044 2 .basic (.block 2 20 1)
+proof_T004_6,T004,L034 L060,3,5,0,.reuse L034 2 .basic (.block 2 10 1) .reuse L060 1
+proof_T004_7,T004,L044 L060,3,5,0,.basic (.block 2 5 1) .reuse L044 1 .reuse L060 1
+proof_T004_8,T004,L060 L117,3,5,0,.basic (.block 2 2 1) .reuse L117 1 .reuse L060 1
+proof_T004_9,T004,L001,4,5,0,.basic (.twin 2 2) .basic (.twin 2 4) .reuse L001 1 .basic (.block 8 5 1)
+proof_T004_10,T004,L004,4,5,0,.basic (.alt 2 4) .basic (.twin 2 2) .reuse L004 1 .basic (.block 20 2 1)
+proof_T004_11,T004,L012,4,5,0,.basic (.block 2 5 1) .basic (.alt 2 4) .reuse L012 2 .basic (.block 10 4 1)
+proof_T004_12,T004,L013,4,5,0,.basic (.alt 2 2) .basic (.alt 2 4) .reuse L013 1 .basic (.block 20 2 1)
+proof_T004_13,T004,L034,4,5,0,.basic (.block 2 2 1) .basic (.twin 2 2) .reuse L034 4 .basic (.block 4 10 1)
+proof_T004_14,T004,L042,4,5,0,.basic (.block 2 5 1) .basic (.alt 2 2) .reuse L042 2 .basic (.block 10 4 1)
+proof_T004_15,T004,L044,4,5,0,.basic (.block 2 5 1) .basic (.alt 2 4) .reuse L044 1 .basic (.block 20 2 1)
+proof_T004_16,T004,L060,4,5,0,.basic (.block 2 2 1) .basic (.twin 2 2) .basic (.block 4 5 1) .reuse L060 1
+proof_T004_17,T004,L077,4,5,0,.basic (.block 2 2 1) .basic (.alt 2 4) .reuse L077 2 .basic (.block 4 10 1)
+proof_T004_18,T004,L117,4,5,0,.basic (.block 2 2 1) .basic (.alt 2 4) .reuse L117 1 .basic (.block 20 2 1)
+proof_T004_19,T004,L118,4,5,0,.basic (.block 2 2 1) .basic (.block 4 2 1) .reuse L118 2 .basic (.block 8 5 1)
+proof_T004_20,T004,L124,4,5,0,.basic (.block 2 2 1) .basic (.block 4 2 1) .basic (.twin 2 2) .reuse L124 1
+proof_T004_21,T004,L116,4,7,1,.basic (.block 2 5 1) .basic (.block 2 2 2) .reuse L116 2 .basic (.block 10 4 1)
+proof_T004_22,T004,,5,5,0,.basic (.block 2 2 1) .basic (.block 4 2 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 8 5 1)
+proof_T005_0,T005,L017,3,5,0,.reuse L017 1 .reuse L017 2 .basic (.block 2 2 9)
+proof_T005_1,T005,L009 L093,3,7,1,.basic (.alt 1 2) .reuse L009 1 .reuse L093 3
+proof_T005_2,T005,L041 L093,3,7,1,.basic (.alt 1 1) .reuse L041 1 .reuse L093 3
+proof_T005_3,T005,L009,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.alt 1 6) .reuse L009 3
+proof_T005_4,T005,L041,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.alt 1 3) .reuse L041 3
+proof_T005_5,T005,L093,4,7,1,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L093 3
+proof_T005_6,T005,,5,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.alt 1 3) .basic (.alt 1 6) .basic (.block 2 2 9)
+proof_T006_0,T006,L009 L102,3,5,0,.basic (.alt 1 2) .reuse L009 1 .reuse L102 3
+proof_T006_1,T006,L010 L017,3,5,0,.basic (.alt 1 1) .reuse L017 2 .reuse L010 3
+proof_T006_2,T006,L017 L018,3,5,0,.reuse L018 1 .reuse L017 2 .basic (.block 6 2 3)
+proof_T006_3,T006,L018 L043,3,5,0,.basic (.alt 1 2) .reuse L018 1 .reuse L043 3
+proof_T006_4,T006,L041 L102,3,5,0,.basic (.alt 1 1) .reuse L041 1 .reuse L102 3
+proof_T006_5,T006,L093 L102,3,7,1,.basic (.block 2 2 1) .reuse L093 1 .reuse L102 3
+proof_T006_6,T006,L002,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.twin 1 6) .reuse L002 3
+proof_T006_7,T006,L009,4,5,0,.basic (.alt 1 2) .basic (.twin 1 6) .reuse L009 1 .basic (.block 4 3 3)
+proof_T006_8,T006,L010,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.alt 1 6) .reuse L010 3
+proof_T006_9,T006,L016,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .reuse L016 6 .basic (.block 2 6 3)
+proof_T006_10,T006,L017,4,5,0,.basic (.alt 1 1) .basic (.block 2 3 3) .reuse L017 2 .basic (.block 6 2 3)
+proof_T006_11,T006,L018,4,5,0,.basic (.alt 1 1) .basic (.twin 1 6) .reuse L018 2 .basic (.block 2 6 3)
+proof_T006_12,T006,L025,4,5,0,.basic (.alt 1 1) .basic (.neg 1 1 2) .reuse L025 2 .basic (.block 2 6 3)
+proof_T006_13,T006,L041,4,5,0,.basic (.alt 1 1) .basic (.twin 1 6) .reuse L041 1 .basic (.block 4 3 3)
+proof_T006_14,T006,L043,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 3 3) .reuse L043 3
+proof_T006_15,T006,L102,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L102 3
+proof_T006_16,T006,L093,4,7,1,.basic (.block 2 2 1) .basic (.twin 1 6) .reuse L093 1 .basic (.block 4 3 3)
+proof_T006_17,T006,,5,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+proof_T007_0,T007,L020,3,5,0,.reuse L020 1 .reuse L020 2 .basic (.block 2 2 15)
+proof_T007_1,T007,L009 L116,3,7,1,.basic (.alt 1 2) .reuse L009 1 .reuse L116 3
+proof_T007_2,T007,L041 L116,3,7,1,.basic (.alt 1 1) .reuse L041 1 .reuse L116 3
+proof_T007_3,T007,L012,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.alt 2 6) .reuse L012 3
+proof_T007_4,T007,L042,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.alt 2 3) .reuse L042 3
+proof_T007_5,T007,L116,4,7,1,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L116 3
+proof_T007_6,T007,,5,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15)
+proof_T008_0,T008,L009 L117,3,5,0,.basic (.alt 1 2) .reuse L009 1 .reuse L117 3
+proof_T008_1,T008,L013 L020,3,5,0,.basic (.alt 1 1) .reuse L020 2 .reuse L013 3
+proof_T008_2,T008,L020 L021,3,5,0,.reuse L021 1 .reuse L020 2 .basic (.block 10 2 3)
+proof_T008_3,T008,L021 L044,3,5,0,.basic (.alt 1 2) .reuse L021 1 .reuse L044 3
+proof_T008_4,T008,L041 L117,3,5,0,.basic (.alt 1 1) .reuse L041 1 .reuse L117 3
+proof_T008_5,T008,L093 L117,3,7,1,.basic (.block 2 2 1) .reuse L093 1 .reuse L117 3
+proof_T008_6,T008,L004,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.twin 2 6) .reuse L004 3
+proof_T008_7,T008,L009,4,5,0,.basic (.alt 1 2) .basic (.twin 2 6) .reuse L009 1 .basic (.block 4 5 3)
+proof_T008_8,T008,L013,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.alt 2 6) .reuse L013 3
+proof_T008_9,T008,L020,4,5,0,.basic (.alt 1 1) .basic (.block 2 5 3) .reuse L020 2 .basic (.block 10 2 3)
+proof_T008_10,T008,L021,4,5,0,.basic (.alt 1 1) .basic (.twin 2 6) .reuse L021 2 .basic (.block 2 10 3)
+proof_T008_11,T008,L034,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .reuse L034 6 .basic (.block 2 10 3)
+proof_T008_12,T008,L038,4,5,0,.basic (.alt 1 1) .basic (.neg 1 2 2) .reuse L038 2 .basic (.block 2 10 3)
+proof_T008_13,T008,L041,4,5,0,.basic (.alt 1 1) .basic (.twin 2 6) .reuse L041 1 .basic (.block 4 5 3)
+proof_T008_14,T008,L044,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 5 3) .reuse L044 3
+proof_T008_15,T008,L117,4,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L117 3
+proof_T008_16,T008,L093,4,7,1,.basic (.block 2 2 1) .basic (.twin 2 6) .reuse L093 1 .basic (.block 4 5 3)
+proof_T008_17,T008,,5,5,0,.basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+proof_T009_0,T009,L002 L113,3,5,0,.basic (.twin 1 2) .reuse L002 1 .reuse L113 1
+proof_T009_1,T009,L010 L113,3,5,0,.basic (.alt 1 2) .reuse L010 1 .reuse L113 1
+proof_T009_2,T009,L016 L105,3,5,0,.reuse L016 2 .reuse L105 2 .basic (.block 2 18 1)
+proof_T009_3,T009,L016 L113,3,5,0,.reuse L016 2 .basic (.block 2 6 1) .reuse L113 1
+proof_T009_4,T009,L017 L022,3,5,0,.reuse L022 1 .reuse L017 2 .basic (.block 18 2 1)
+proof_T009_5,T009,L017 L075,3,5,0,.reuse L017 2 .reuse L075 2 .basic (.block 2 18 1)
+proof_T009_6,T009,L043 L113,3,5,0,.basic (.block 2 3 1) .reuse L043 1 .reuse L113 1
+proof_T009_7,T009,L102 L113,3,5,0,.basic (.block 2 2 1) .reuse L102 1 .reuse L113 1
+proof_T009_8,T009,L002,4,5,0,.basic (.twin 1 2) .basic (.twin 1 6) .reuse L002 1 .basic (.block 12 3 1)
+proof_T009_9,T009,L010,4,5,0,.basic (.alt 1 2) .basic (.twin 1 6) .reuse L010 1 .basic (.block 12 3 1)
+proof_T009_10,T009,L016,4,5,0,.basic (.block 2 3 1) .basic (.alt 1 2) .reuse L016 6 .basic (.block 6 6 1)
+proof_T009_11,T009,L017,4,5,0,.basic (.block 2 3 1) .basic (.block 6 3 1) .reuse L017 2 .basic (.block 18 2 1)
+proof_T009_12,T009,L018,4,5,0,.basic (.block 2 3 1) .basic (.twin 1 6) .reuse L018 2 .basic (.block 6 6 1)
+proof_T009_13,T009,L022,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L022 1 .basic (.block 18 2 1)
+proof_T009_14,T009,L025,4,5,0,.basic (.block 2 3 1) .basic (.neg 1 1 2) .reuse L025 2 .basic (.block 6 6 1)
+proof_T009_15,T009,L043,4,5,0,.basic (.block 2 3 1) .basic (.twin 1 6) .reuse L043 1 .basic (.block 12 3 1)
+proof_T009_16,T009,L046,4,5,0,.basic (.alt 1 2) .basic (.twin 1 6) .reuse L046 2 .basic (.block 2 18 1)
+proof_T009_17,T009,L051,4,5,0,.basic (.alt 1 2) .basic (.block 3 3 2) .reuse L051 2 .basic (.block 2 18 1)
+proof_T009_18,T009,L075,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L075 2 .basic (.block 2 18 1)
+proof_T009_19,T009,L090,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 6) .reuse L090 2 .basic (.block 4 9 1)
+proof_T009_20,T009,L094,4,5,0,.basic (.block 2 2 1) .basic (.block 3 3 2) .reuse L094 2 .basic (.block 4 9 1)
+proof_T009_21,T009,L097,4,5,0,.basic (.block 2 2 1) .basic (.neg 1 1 2) .reuse L097 2 .basic (.block 4 9 1)
+proof_T009_22,T009,L102,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 6) .reuse L102 1 .basic (.block 12 3 1)
+proof_T009_23,T009,L103,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 2) .reuse L103 2 .basic (.block 4 9 1)
+proof_T009_24,T009,L105,4,5,0,.basic (.alt 1 2) .basic (.block 3 2 2) .reuse L105 2 .basic (.block 2 18 1)
+proof_T009_25,T009,L113,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 2) .basic (.block 4 3 1) .reuse L113 1
+proof_T009_26,T009,,5,5,0,.basic (.block 2 2 1) .basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_T010_0,T010,L002 L126,3,5,0,.basic (.twin 1 2) .reuse L002 1 .reuse L126 1
+proof_T010_1,T010,L010 L126,3,5,0,.basic (.alt 1 2) .reuse L010 1 .reuse L126 1
+proof_T010_2,T010,L016 L123,3,5,0,.reuse L016 2 .reuse L123 2 .basic (.block 2 30 1)
+proof_T010_3,T010,L016 L126,3,5,0,.reuse L016 2 .basic (.block 2 6 1) .reuse L126 1
+proof_T010_4,T010,L020 L024,3,5,0,.reuse L024 1 .reuse L020 2 .basic (.block 30 2 1)
+proof_T010_5,T010,L020 L080,3,5,0,.reuse L020 2 .reuse L080 2 .basic (.block 2 30 1)
+proof_T010_6,T010,L043 L126,3,5,0,.basic (.block 2 3 1) .reuse L043 1 .reuse L126 1
+proof_T010_7,T010,L102 L126,3,5,0,.basic (.block 2 2 1) .reuse L102 1 .reuse L126 1
+proof_T010_8,T010,L002,4,5,0,.basic (.twin 1 2) .basic (.twin 2 6) .reuse L002 1 .basic (.block 12 5 1)
+proof_T010_9,T010,L010,4,5,0,.basic (.alt 1 2) .basic (.twin 2 6) .reuse L010 1 .basic (.block 12 5 1)
+proof_T010_10,T010,L016,4,5,0,.basic (.twin 2 6) .reuse L016 2 .basic (.block 2 6 1) .basic (.block 12 5 1)
+proof_T010_11,T010,L020,4,5,0,.basic (.block 2 3 1) .basic (.block 6 5 1) .reuse L020 2 .basic (.block 30 2 1)
+proof_T010_12,T010,L021,4,5,0,.basic (.block 2 3 1) .basic (.twin 2 6) .reuse L021 2 .basic (.block 6 10 1)
+proof_T010_13,T010,L024,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L024 1 .basic (.block 30 2 1)
+proof_T010_14,T010,L034,4,5,0,.basic (.block 2 3 1) .basic (.alt 1 2) .reuse L034 6 .basic (.block 6 10 1)
+proof_T010_15,T010,L038,4,5,0,.basic (.block 2 3 1) .basic (.neg 1 2 2) .reuse L038 2 .basic (.block 6 10 1)
+proof_T010_16,T010,L043,4,5,0,.basic (.block 2 3 1) .basic (.twin 2 6) .reuse L043 1 .basic (.block 12 5 1)
+proof_T010_17,T010,L048,4,5,0,.basic (.alt 1 2) .basic (.twin 2 6) .reuse L048 2 .basic (.block 2 30 1)
+proof_T010_18,T010,L053,4,5,0,.basic (.alt 1 2) .basic (.block 3 5 2) .reuse L053 2 .basic (.block 2 30 1)
+proof_T010_19,T010,L080,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L080 2 .basic (.block 2 30 1)
+proof_T010_20,T010,L092,4,5,0,.basic (.block 2 2 1) .basic (.twin 2 6) .reuse L092 2 .basic (.block 4 15 1)
+proof_T010_21,T010,L095,4,5,0,.basic (.block 2 2 1) .basic (.block 3 5 2) .reuse L095 2 .basic (.block 4 15 1)
+proof_T010_22,T010,L101,4,5,0,.basic (.block 2 2 1) .basic (.neg 1 2 2) .reuse L101 2 .basic (.block 4 15 1)
+proof_T010_23,T010,L102,4,5,0,.basic (.block 2 2 1) .basic (.twin 2 6) .reuse L102 1 .basic (.block 12 5 1)
+proof_T010_24,T010,L104,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 2) .reuse L104 2 .basic (.block 4 15 1)
+proof_T010_25,T010,L123,4,5,0,.basic (.alt 1 2) .basic (.block 3 2 2) .reuse L123 2 .basic (.block 2 30 1)
+proof_T010_26,T010,L126,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 2) .basic (.block 4 3 1) .reuse L126 1
+proof_T010_27,T010,,5,5,0,.basic (.block 2 2 1) .basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_T011_0,T011,L009 L020,3,5,0,.basic (.alt 2 1) .reuse L020 2 .reuse L009 5
+proof_T011_1,T011,L020 L026,3,5,0,.reuse L026 1 .reuse L020 2 .basic (.block 2 2 15)
+proof_T011_2,T011,L026 L042,3,5,0,.basic (.alt 1 2) .reuse L026 1 .reuse L042 3
+proof_T011_3,T011,L009,4,5,0,.basic (.alt 2 1) .basic (.alt 1 2) .basic (.alt 2 6) .reuse L009 5
+proof_T011_4,T011,L020,4,5,0,.basic (.alt 2 1) .basic (.alt 1 5) .reuse L020 2 .basic (.block 2 2 15)
+proof_T011_5,T011,L026,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L026 1 .basic (.block 2 2 15)
+proof_T011_6,T011,L042,4,5,0,.basic (.alt 2 1) .basic (.alt 1 2) .basic (.alt 1 5) .reuse L042 3
+proof_T011_7,T011,,5,5,0,.basic (.alt 2 1) .basic (.alt 1 2) .basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15)
+proof_T012_0,T012,L002 L089,3,5,0,.reuse L002 1 .reuse L089 3 .basic (.block 12 3 1)
+proof_T012_1,T012,L002 L113,3,5,0,.basic (.twin 1 3) .reuse L002 1 .reuse L113 1
+proof_T012_2,T012,L022 L089,3,5,0,.reuse L089 3 .reuse L022 2 .basic (.block 2 18 1)
+proof_T012_3,T012,L002,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L002 1 .basic (.block 12 3 1)
+proof_T012_4,T012,L022,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L022 2 .basic (.block 2 18 1)
+proof_T012_5,T012,L089,4,5,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .reuse L089 3 .basic (.block 12 3 1)
+proof_T012_6,T012,L103,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 3) .reuse L103 2 .basic (.block 4 9 1)
+proof_T012_7,T012,L105,4,5,0,.basic (.block 2 3 2) .basic (.twin 1 3) .reuse L105 2 .basic (.block 2 18 1)
+proof_T012_8,T012,L113,4,5,0,.basic (.block 2 2 1) .basic (.twin 1 3) .basic (.block 4 3 1) .reuse L113 1
+proof_T012_9,T012,,5,5,0,.basic (.block 2 2 1) .basic (.twin 1 3) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_T013_0,T013,L002 L118,3,5,0,.reuse L002 1 .reuse L118 3 .basic (.block 12 5 1)
+proof_T013_1,T013,L002 L126,3,5,0,.basic (.twin 2 3) .reuse L002 1 .reuse L126 1
+proof_T013_2,T013,L024 L118,3,5,0,.reuse L118 3 .reuse L024 2 .basic (.block 2 30 1)
+proof_T013_3,T013,L002,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L002 1 .basic (.block 12 5 1)
+proof_T013_4,T013,L024,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L024 2 .basic (.block 2 30 1)
+proof_T013_5,T013,L104,4,5,0,.basic (.block 2 2 1) .basic (.twin 2 3) .reuse L104 2 .basic (.block 4 15 1)
+proof_T013_6,T013,L118,4,5,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .reuse L118 3 .basic (.block 12 5 1)
+proof_T013_7,T013,L123,4,5,0,.basic (.block 2 3 2) .basic (.twin 2 3) .reuse L123 2 .basic (.block 2 30 1)
+proof_T013_8,T013,L126,4,5,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .basic (.twin 2 3) .reuse L126 1
+proof_T013_9,T013,,5,5,0,.basic (.block 2 2 1) .basic (.block 4 3 1) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_T014_0,T014,L009 L055,3,5,0,.reuse L009 1 .reuse L055 1 .basic (.block 3 8 1)
+proof_T014_1,T014,L009 L056,3,5,0,.reuse L009 1 .basic (.block 3 4 1) .reuse L056 1
+proof_T014_2,T014,L010 L056,3,5,0,.basic (.twin 1 1) .reuse L010 1 .reuse L056 1
+proof_T014_3,T014,L016 L041,3,5,0,.reuse L016 1 .reuse L041 2 .basic (.block 6 4 1)
+proof_T014_4,T014,L016 L056,3,5,0,.reuse L016 1 .basic (.block 6 2 1) .reuse L056 1
+proof_T014_5,T014,L019 L041,3,5,0,.reuse L041 2 .reuse L019 1 .basic (.block 3 8 1)
+proof_T014_6,T014,L023 L041,3,5,0,.basic (.twin 1 1) .reuse L041 2 .reuse L023 1
+proof_T014_7,T014,L041 L047,3,5,0,.basic (.alt 1 1) .reuse L041 2 .reuse L047 1
+proof_T014_8,T014,L041 L091,3,5,0,.reuse L041 2 .reuse L091 1 .basic (.block 2 12 1)
+proof_T014_9,T014,L043 L069,3,5,0,.reuse L069 1 .reuse L043 2 .basic (.block 2 12 1)
+proof_T014_10,T014,L045 L056,3,5,0,.basic (.alt 1 1) .reuse L045 1 .reuse L056 1
+proof_T014_11,T014,L056 L069,3,5,0,.reuse L069 1 .basic (.block 2 6 1) .reuse L056 1
+proof_T014_12,T014,L001,4,5,0,.basic (.alt 1 1) .basic (.alt 1 4) .reuse L001 3 .basic (.block 3 8 1)
+proof_T014_13,T014,L009,4,5,0,.basic (.alt 1 4) .reuse L009 1 .basic (.block 4 2 3) .basic (.block 3 8 1)
+proof_T014_14,T014,L010,4,5,0,.basic (.alt 1 4) .basic (.twin 1 1) .reuse L010 1 .basic (.block 12 2 1)
+proof_T014_15,T014,L016,4,5,0,.basic (.alt 1 4) .basic (.block 2 2 6) .reuse L016 1 .basic (.block 6 4 1)
+proof_T014_16,T014,L019,4,5,0,.basic (.alt 1 4) .basic (.block 2 2 6) .reuse L019 1 .basic (.block 3 8 1)
+proof_T014_17,T014,L023,4,5,0,.basic (.alt 1 4) .basic (.block 2 2 6) .basic (.twin 1 1) .reuse L023 1
+proof_T014_18,T014,L041,4,5,0,.basic (.alt 1 1) .basic (.block 3 2 1) .reuse L041 2 .basic (.block 6 4 1)
+proof_T014_19,T014,L043,4,5,0,.basic (.twin 1 1) .basic (.block 3 2 2) .reuse L043 2 .basic (.block 2 12 1)
+proof_T014_20,T014,L045,4,5,0,.basic (.alt 1 1) .basic (.alt 1 4) .reuse L045 1 .basic (.block 12 2 1)
+proof_T014_21,T014,L047,4,5,0,.basic (.alt 1 1) .basic (.alt 1 4) .basic (.block 2 2 6) .reuse L047 1
+proof_T014_22,T014,L055,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L055 1 .basic (.block 3 8 1)
+proof_T014_23,T014,L056,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L056 1
+proof_T014_24,T014,L069,4,5,0,.basic (.alt 1 4) .reuse L069 1 .basic (.block 2 6 1) .basic (.block 12 2 1)
+proof_T014_25,T014,L091,4,5,0,.basic (.alt 1 4) .basic (.block 2 2 6) .reuse L091 1 .basic (.block 2 12 1)
+proof_T014_26,T014,,5,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3) .basic (.block 3 8 1)
+proof_T015_0,T015,L016,3,5,0,.reuse L016 1 .reuse L016 6 .basic (.block 6 6 1)
+proof_T015_1,T015,L009 L102,3,5,0,.reuse L009 1 .reuse L102 3 .basic (.block 3 12 1)
+proof_T015_2,T015,L009 L113,3,5,0,.reuse L009 1 .basic (.block 3 4 1) .reuse L113 1
+proof_T015_3,T015,L010 L113,3,5,0,.basic (.twin 1 1) .reuse L010 1 .reuse L113 1
+proof_T015_4,T015,L018 L043,3,5,0,.reuse L018 1 .reuse L043 3 .basic (.block 3 12 1)
+proof_T015_5,T015,L045 L113,3,5,0,.basic (.alt 1 1) .reuse L045 1 .reuse L113 1
+proof_T015_6,T015,L051 L090,3,5,0,.reuse L090 1 .reuse L051 2 .basic (.block 2 18 1)
+proof_T015_7,T015,L069 L105,3,5,0,.reuse L069 1 .reuse L105 2 .basic (.block 2 18 1)
+proof_T015_8,T015,L069 L113,3,5,0,.reuse L069 1 .basic (.block 2 6 1) .reuse L113 1
+proof_T015_9,T015,L002,4,5,0,.basic (.alt 1 1) .basic (.twin 1 6) .reuse L002 3 .basic (.block 3 12 1)
+proof_T015_10,T015,L009,4,5,0,.basic (.twin 1 6) .reuse L009 1 .basic (.block 3 4 1) .basic (.block 12 3 1)
+proof_T015_11,T015,L010,4,5,0,.basic (.alt 1 1) .basic (.alt 1 6) .reuse L010 3 .basic (.block 3 12 1)
+proof_T015_12,T015,L018,4,5,0,.basic (.alt 1 6) .reuse L018 1 .basic (.block 6 2 3) .basic (.block 3 12 1)
+proof_T015_13,T015,L022,4,5,0,.basic (.alt 1 6) .basic (.twin 1 1) .reuse L022 1 .basic (.block 18 2 1)
+proof_T015_14,T015,L043,4,5,0,.basic (.alt 1 1) .basic (.block 2 3 3) .reuse L043 3 .basic (.block 3 12 1)
+proof_T015_15,T015,L045,4,5,0,.basic (.alt 1 1) .basic (.twin 1 6) .reuse L045 1 .basic (.block 12 3 1)
+proof_T015_16,T015,L046,4,5,0,.basic (.alt 1 1) .basic (.alt 1 6) .reuse L046 1 .basic (.block 18 2 1)
+proof_T015_17,T015,L051,4,5,0,.basic (.twin 1 1) .basic (.block 3 3 2) .reuse L051 2 .basic (.block 2 18 1)
+proof_T015_18,T015,L069,4,5,0,.basic (.twin 1 6) .reuse L069 1 .basic (.block 2 6 1) .basic (.block 12 3 1)
+proof_T015_19,T015,L075,4,5,0,.basic (.alt 1 6) .basic (.twin 1 1) .reuse L075 2 .basic (.block 2 18 1)
+proof_T015_20,T015,L090,4,5,0,.basic (.alt 1 6) .reuse L090 1 .basic (.block 2 9 1) .basic (.block 18 2 1)
+proof_T015_21,T015,L102,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L102 3 .basic (.block 3 12 1)
+proof_T015_22,T015,L105,4,5,0,.basic (.twin 1 1) .basic (.block 3 2 2) .reuse L105 2 .basic (.block 2 18 1)
+proof_T015_23,T015,L113,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L113 1
+proof_T015_24,T015,,5,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_T016_0,T016,L009 L117,3,5,0,.reuse L009 1 .reuse L117 3 .basic (.block 3 20 1)
+proof_T016_1,T016,L009 L126,3,5,0,.reuse L009 1 .basic (.block 3 4 1) .reuse L126 1
+proof_T016_2,T016,L010 L126,3,5,0,.basic (.twin 1 1) .reuse L010 1 .reuse L126 1
+proof_T016_3,T016,L016 L034,3,5,0,.reuse L016 1 .reuse L034 6 .basic (.block 6 10 1)
+proof_T016_4,T016,L016 L126,3,5,0,.reuse L016 1 .basic (.block 6 2 1) .reuse L126 1
+proof_T016_5,T016,L021 L044,3,5,0,.reuse L021 1 .reuse L044 3 .basic (.block 3 20 1)
+proof_T016_6,T016,L045 L126,3,5,0,.basic (.alt 1 1) .reuse L045 1 .reuse L126 1
+proof_T016_7,T016,L053 L092,3,5,0,.reuse L092 1 .reuse L053 2 .basic (.block 2 30 1)
+proof_T016_8,T016,L069 L123,3,5,0,.reuse L069 1 .reuse L123 2 .basic (.block 2 30 1)
+proof_T016_9,T016,L069 L126,3,5,0,.reuse L069 1 .basic (.block 2 6 1) .reuse L126 1
+proof_T016_10,T016,L004,4,5,0,.basic (.alt 1 1) .basic (.twin 2 6) .reuse L004 3 .basic (.block 3 20 1)
+proof_T016_11,T016,L009,4,5,0,.basic (.twin 2 6) .reuse L009 1 .basic (.block 3 4 1) .basic (.block 12 5 1)
+proof_T016_12,T016,L010,4,5,0,.basic (.twin 1 1) .basic (.twin 2 6) .reuse L010 1 .basic (.block 12 5 1)
+proof_T016_13,T016,L013,4,5,0,.basic (.alt 1 1) .basic (.alt 2 6) .reuse L013 3 .basic (.block 3 20 1)
+proof_T016_14,T016,L016,4,5,0,.basic (.alt 2 6) .basic (.block 5 2 6) .reuse L016 1 .basic (.block 6 10 1)
+proof_T016_15,T016,L021,4,5,0,.basic (.alt 2 6) .reuse L021 1 .basic (.block 10 2 3) .basic (.block 3 20 1)
+proof_T016_16,T016,L024,4,5,0,.basic (.alt 2 6) .basic (.twin 1 1) .reuse L024 1 .basic (.block 30 2 1)
+proof_T016_17,T016,L034,4,5,0,.basic (.alt 1 1) .basic (.block 3 2 1) .reuse L034 6 .basic (.block 6 10 1)
+proof_T016_18,T016,L044,4,5,0,.basic (.alt 1 1) .basic (.block 2 5 3) .reuse L044 3 .basic (.block 3 20 1)
+proof_T016_19,T016,L045,4,5,0,.basic (.alt 1 1) .basic (.twin 2 6) .reuse L045 1 .basic (.block 12 5 1)
+proof_T016_20,T016,L048,4,5,0,.basic (.alt 1 1) .basic (.alt 2 6) .reuse L048 1 .basic (.block 30 2 1)
+proof_T016_21,T016,L053,4,5,0,.basic (.twin 1 1) .basic (.block 3 5 2) .reuse L053 2 .basic (.block 2 30 1)
+proof_T016_22,T016,L069,4,5,0,.basic (.twin 2 6) .reuse L069 1 .basic (.block 2 6 1) .basic (.block 12 5 1)
+proof_T016_23,T016,L080,4,5,0,.basic (.alt 2 6) .basic (.twin 1 1) .reuse L080 2 .basic (.block 2 30 1)
+proof_T016_24,T016,L092,4,5,0,.basic (.alt 2 6) .reuse L092 1 .basic (.block 2 15 1) .basic (.block 30 2 1)
+proof_T016_25,T016,L117,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L117 3 .basic (.block 3 20 1)
+proof_T016_26,T016,L123,4,5,0,.basic (.twin 1 1) .basic (.block 3 2 2) .reuse L123 2 .basic (.block 2 30 1)
+proof_T016_27,T016,L126,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L126 1
+proof_T016_28,T016,,5,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_T017_0,T017,L002 L089,3,5,0,.basic (.alt 1 1) .reuse L089 3 .reuse L002 3
+proof_T017_1,T017,L009 L089,3,5,0,.reuse L009 1 .reuse L089 3 .basic (.block 4 3 3)
+proof_T017_2,T017,L009 L102,3,5,0,.basic (.twin 1 3) .reuse L009 1 .reuse L102 3
+proof_T017_3,T017,L016 L043,3,5,0,.basic (.alt 1 1) .reuse L016 3 .reuse L043 3
+proof_T017_4,T017,L017 L041,3,5,0,.reuse L017 1 .reuse L041 3 .basic (.block 3 4 3)
+proof_T017_5,T017,L017 L043,3,5,0,.reuse L017 1 .basic (.block 3 2 3) .reuse L043 3
+proof_T017_6,T017,L017 L045,3,5,0,.basic (.alt 1 6) .reuse L017 1 .reuse L045 3
+proof_T017_7,T017,L018 L043,3,5,0,.basic (.twin 1 3) .reuse L018 1 .reuse L043 3
+proof_T017_8,T017,L025 L043,3,5,0,.basic (.neg 1 1 1) .reuse L025 1 .reuse L043 3
+proof_T017_9,T017,L009 L093,3,7,1,.reuse L009 1 .reuse L093 3 .basic (.block 3 4 3)
+proof_T017_10,T017,L002,4,5,0,.basic (.alt 1 1) .basic (.twin 1 3) .basic (.twin 1 6) .reuse L002 3
+proof_T017_11,T017,L009,4,5,0,.basic (.alt 1 1) .basic (.alt 1 6) .reuse L009 3 .basic (.block 3 4 3)
+proof_T017_12,T017,L010,4,5,0,.basic (.alt 1 1) .basic (.alt 1 6) .basic (.twin 1 3) .reuse L010 3
+proof_T017_13,T017,L016,4,5,0,.basic (.alt 1 1) .basic (.alt 1 6) .reuse L016 3 .basic (.block 6 2 3)
+proof_T017_14,T017,L017,4,5,0,.basic (.alt 1 6) .reuse L017 1 .basic (.block 2 2 9) .basic (.block 3 4 3)
+proof_T017_15,T017,L018,4,5,0,.basic (.alt 1 6) .basic (.twin 1 3) .reuse L018 1 .basic (.block 6 2 3)
+proof_T017_16,T017,L025,4,5,0,.basic (.alt 1 6) .basic (.neg 1 1 1) .reuse L025 1 .basic (.block 6 2 3)
+proof_T017_17,T017,L041,4,5,0,.basic (.alt 1 1) .basic (.alt 1 3) .reuse L041 3 .basic (.block 3 4 3)
+proof_T017_18,T017,L043,4,5,0,.basic (.alt 1 1) .basic (.alt 1 3) .basic (.block 3 2 3) .reuse L043 3
+proof_T017_19,T017,L045,4,5,0,.basic (.alt 1 1) .basic (.alt 1 3) .basic (.alt 1 6) .reuse L045 3
+proof_T017_20,T017,L069,4,5,0,.basic (.alt 1 1) .basic (.alt 1 6) .reuse L069 3 .basic (.block 2 6 3)
+proof_T017_21,T017,L089,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L089 3 .basic (.block 4 3 3)
+proof_T017_22,T017,L102,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.twin 1 3) .reuse L102 3
+proof_T017_23,T017,L093,4,7,1,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L093 3 .basic (.block 3 4 3)
+proof_T017_24,T017,,5,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+proof_T018_0,T018,L020 L042,3,5,0,.reuse L020 1 .reuse L042 3 .basic (.block 3 4 5)
+proof_T018_1,T018,L020 L045,3,5,0,.basic (.alt 2 6) .reuse L020 1 .reuse L045 5
+proof_T018_2,T018,L009 L116,3,7,1,.reuse L009 1 .reuse L116 3 .basic (.block 3 4 5)
+proof_T018_3,T018,L012,4,5,0,.basic (.alt 1 1) .basic (.alt 2 6) .reuse L012 3 .basic (.block 3 4 5)
+proof_T018_4,T018,L020,4,5,0,.basic (.alt 2 6) .reuse L020 1 .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_T018_5,T018,L027,4,5,0,.basic (.alt 2 6) .basic (.neg 1 2 1) .reuse L027 1 .basic (.block 6 2 5)
+proof_T018_6,T018,L042,4,5,0,.basic (.alt 1 1) .basic (.alt 2 3) .reuse L042 3 .basic (.block 3 4 5)
+proof_T018_7,T018,L045,4,5,0,.basic (.alt 1 1) .basic (.alt 2 3) .basic (.alt 2 6) .reuse L045 5
+proof_T018_8,T018,L052,4,5,0,.basic (.alt 1 1) .basic (.alt 2 6) .reuse L052 1 .basic (.block 6 2 5)
+proof_T018_9,T018,L116,4,7,1,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L116 3 .basic (.block 3 4 5)
+proof_T018_10,T018,,5,5,0,.basic (.alt 1 1) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_T019_0,T019,L004 L118,3,5,0,.basic (.alt 1 1) .reuse L118 3 .reuse L004 3
+proof_T019_1,T019,L009 L117,3,5,0,.basic (.twin 2 3) .reuse L009 1 .reuse L117 3
+proof_T019_2,T019,L009 L118,3,5,0,.reuse L009 1 .reuse L118 3 .basic (.block 4 5 3)
+proof_T019_3,T019,L020 L042,3,5,0,.reuse L020 1 .reuse L042 3 .basic (.block 5 4 3)
+proof_T019_4,T019,L020 L044,3,5,0,.reuse L020 1 .basic (.block 5 2 3) .reuse L044 3
+proof_T019_5,T019,L021 L044,3,5,0,.basic (.twin 2 3) .reuse L021 1 .reuse L044 3
+proof_T019_6,T019,L034 L044,3,5,0,.basic (.alt 1 1) .reuse L034 3 .reuse L044 3
+proof_T019_7,T019,L038 L044,3,5,0,.basic (.neg 1 2 1) .reuse L038 1 .reuse L044 3
+proof_T019_8,T019,L009 L116,3,7,1,.reuse L009 1 .reuse L116 3 .basic (.block 5 4 3)
+proof_T019_9,T019,L004,4,5,0,.basic (.alt 1 1) .basic (.twin 2 3) .basic (.twin 2 6) .reuse L004 3
+proof_T019_10,T019,L009,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L009 1 .basic (.block 4 5 3)
+proof_T019_11,T019,L012,4,5,0,.basic (.alt 1 1) .basic (.alt 2 6) .reuse L012 3 .basic (.block 5 4 3)
+proof_T019_12,T019,L013,4,5,0,.basic (.alt 1 1) .basic (.alt 2 6) .basic (.twin 2 3) .reuse L013 3
+proof_T019_13,T019,L020,4,5,0,.basic (.alt 2 6) .reuse L020 1 .basic (.block 2 2 15) .basic (.block 5 4 3)
+proof_T019_14,T019,L021,4,5,0,.basic (.alt 2 6) .basic (.twin 2 3) .reuse L021 1 .basic (.block 10 2 3)
+proof_T019_15,T019,L034,4,5,0,.basic (.alt 1 1) .basic (.alt 2 6) .reuse L034 3 .basic (.block 10 2 3)
+proof_T019_16,T019,L038,4,5,0,.basic (.alt 2 6) .basic (.neg 1 2 1) .reuse L038 1 .basic (.block 10 2 3)
+proof_T019_17,T019,L042,4,5,0,.basic (.alt 1 1) .basic (.alt 2 3) .reuse L042 3 .basic (.block 5 4 3)
+proof_T019_18,T019,L044,4,5,0,.basic (.alt 1 1) .basic (.alt 2 3) .basic (.block 5 2 3) .reuse L044 3
+proof_T019_19,T019,L077,4,5,0,.basic (.alt 1 1) .basic (.alt 2 6) .reuse L077 3 .basic (.block 2 10 3)
+proof_T019_20,T019,L117,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.twin 2 3) .reuse L117 3
+proof_T019_21,T019,L118,4,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L118 3 .basic (.block 4 5 3)
+proof_T019_22,T019,L116,4,7,1,.basic (.alt 1 1) .basic (.block 2 2 3) .reuse L116 3 .basic (.block 5 4 3)
+proof_T019_23,T019,,5,5,0,.basic (.alt 1 1) .basic (.block 2 2 3) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+proof_T020_0,T020,L010 L089,3,5,0,.reuse L010 1 .reuse L089 3 .basic (.block 12 3 1)
+proof_T020_1,T020,L010 L113,3,5,0,.basic (.twin 1 3) .reuse L010 1 .reuse L113 1
+proof_T020_2,T020,L046 L089,3,5,0,.reuse L089 3 .reuse L046 2 .basic (.block 2 18 1)
+proof_T020_3,T020,L051 L103,3,5,0,.reuse L103 1 .reuse L051 2 .basic (.block 2 18 1)
+proof_T020_4,T020,L010,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L010 1 .basic (.block 12 3 1)
+proof_T020_5,T020,L016,4,5,0,.basic (.block 2 3 1) .basic (.twin 1 3) .reuse L016 6 .basic (.block 6 6 1)
+proof_T020_6,T020,L022,4,5,0,.basic (.alt 1 6) .basic (.twin 1 3) .reuse L022 1 .basic (.block 18 2 1)
+proof_T020_7,T020,L046,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L046 2 .basic (.block 2 18 1)
+proof_T020_8,T020,L051,4,5,0,.basic (.twin 1 3) .basic (.block 3 3 2) .reuse L051 2 .basic (.block 2 18 1)
+proof_T020_9,T020,L069,4,5,0,.basic (.block 2 3 1) .basic (.alt 1 6) .reuse L069 3 .basic (.block 6 6 1)
+proof_T020_10,T020,L075,4,5,0,.basic (.alt 1 6) .basic (.twin 1 3) .reuse L075 2 .basic (.block 2 18 1)
+proof_T020_11,T020,L089,4,5,0,.basic (.block 2 3 1) .basic (.block 6 2 1) .reuse L089 3 .basic (.block 12 3 1)
+proof_T020_12,T020,L103,4,5,0,.basic (.alt 1 6) .reuse L103 1 .basic (.block 2 9 1) .basic (.block 18 2 1)
+proof_T020_13,T020,L105,4,5,0,.basic (.block 2 3 1) .basic (.alt 1 6) .reuse L105 1 .basic (.block 18 2 1)
+proof_T020_14,T020,L113,4,5,0,.basic (.block 2 3 1) .basic (.block 6 2 1) .basic (.twin 1 3) .reuse L113 1
+proof_T020_15,T020,,5,5,0,.basic (.block 2 3 1) .basic (.alt 1 6) .basic (.twin 1 3) .basic (.block 3 2 6) .basic (.block 6 6 1)
+proof_T021_0,T021,L010 L118,3,5,0,.reuse L010 1 .reuse L118 3 .basic (.block 12 5 1)
+proof_T021_1,T021,L010 L126,3,5,0,.basic (.twin 2 3) .reuse L010 1 .reuse L126 1
+proof_T021_2,T021,L048 L118,3,5,0,.reuse L118 3 .reuse L048 2 .basic (.block 2 30 1)
+proof_T021_3,T021,L053 L104,3,5,0,.reuse L104 1 .reuse L053 2 .basic (.block 2 30 1)
+proof_T021_4,T021,L010,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L010 1 .basic (.block 12 5 1)
+proof_T021_5,T021,L024,4,5,0,.basic (.alt 2 6) .basic (.twin 2 3) .reuse L024 1 .basic (.block 30 2 1)
+proof_T021_6,T021,L034,4,5,0,.basic (.block 2 3 1) .basic (.twin 2 3) .reuse L034 6 .basic (.block 6 10 1)
+proof_T021_7,T021,L048,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L048 2 .basic (.block 2 30 1)
+proof_T021_8,T021,L053,4,5,0,.basic (.twin 2 3) .basic (.block 3 5 2) .reuse L053 2 .basic (.block 2 30 1)
+proof_T021_9,T021,L077,4,5,0,.basic (.block 2 3 1) .basic (.alt 2 6) .reuse L077 3 .basic (.block 6 10 1)
+proof_T021_10,T021,L080,4,5,0,.basic (.alt 2 6) .basic (.twin 2 3) .reuse L080 2 .basic (.block 2 30 1)
+proof_T021_11,T021,L104,4,5,0,.basic (.alt 2 6) .reuse L104 1 .basic (.block 2 15 1) .basic (.block 30 2 1)
+proof_T021_12,T021,L118,4,5,0,.basic (.block 2 3 1) .basic (.block 6 2 1) .reuse L118 3 .basic (.block 12 5 1)
+proof_T021_13,T021,L123,4,5,0,.basic (.block 2 3 1) .basic (.alt 2 6) .reuse L123 1 .basic (.block 30 2 1)
+proof_T021_14,T021,L126,4,5,0,.basic (.block 2 3 1) .basic (.block 6 2 1) .basic (.twin 2 3) .reuse L126 1
+proof_T021_15,T021,,5,5,0,.basic (.block 2 3 1) .basic (.alt 2 6) .basic (.twin 2 3) .basic (.block 5 2 6) .basic (.block 6 10 1)
+proof_T022_0,T022,L026 L042,3,5,0,.reuse L026 1 .reuse L042 3 .basic (.block 3 4 5)
+proof_T022_1,T022,L026 L045,3,5,0,.basic (.alt 2 6) .reuse L026 1 .reuse L045 5
+proof_T022_2,T022,L009,4,5,0,.basic (.alt 2 1) .basic (.alt 2 6) .reuse L009 5 .basic (.block 3 4 5)
+proof_T022_3,T022,L010,4,5,0,.basic (.alt 2 1) .basic (.alt 2 6) .basic (.twin 1 5) .reuse L010 5
+proof_T022_4,T022,L016,4,5,0,.basic (.alt 2 1) .basic (.alt 2 6) .reuse L016 5 .basic (.block 6 2 5)
+proof_T022_5,T022,L026,4,5,0,.basic (.alt 2 6) .reuse L026 1 .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_T022_6,T022,L027,4,5,0,.basic (.alt 2 6) .basic (.neg 2 1 1) .reuse L027 1 .basic (.block 6 2 5)
+proof_T022_7,T022,L042,4,5,0,.basic (.alt 2 1) .basic (.alt 1 5) .reuse L042 3 .basic (.block 3 4 5)
+proof_T022_8,T022,L045,4,5,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.alt 2 6) .reuse L045 5
+proof_T022_9,T022,L052,4,5,0,.basic (.alt 2 1) .basic (.twin 1 5) .reuse L052 2 .basic (.block 2 6 5)
+proof_T022_10,T022,L069,4,5,0,.basic (.alt 2 1) .basic (.alt 2 6) .reuse L069 5 .basic (.block 2 6 5)
+proof_T022_11,T022,,5,5,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_T023_0,T023,L053 L109,3,5,0,.reuse L109 1 .reuse L053 2 .basic (.block 2 30 1)
+proof_T023_1,T023,L052,4,5,0,.basic (.block 2 5 1) .basic (.twin 1 5) .reuse L052 2 .basic (.block 10 6 1)
+proof_T023_2,T023,L053,4,5,0,.basic (.twin 1 5) .basic (.block 5 3 2) .reuse L053 2 .basic (.block 2 30 1)
+proof_T023_3,T023,L069,4,5,0,.basic (.block 2 5 1) .basic (.alt 2 6) .reuse L069 5 .basic (.block 10 6 1)
+proof_T023_4,T023,L081,4,5,0,.basic (.alt 2 6) .basic (.twin 1 5) .reuse L081 2 .basic (.block 2 30 1)
+proof_T023_5,T023,L109,4,5,0,.basic (.alt 2 6) .reuse L109 1 .basic (.block 2 15 1) .basic (.block 30 2 1)
+proof_T023_6,T023,L110,4,5,0,.basic (.block 2 5 1) .basic (.alt 2 6) .reuse L110 1 .basic (.block 30 2 1)
+proof_T023_7,T023,,5,5,0,.basic (.block 2 5 1) .basic (.alt 2 6) .basic (.twin 1 5) .basic (.block 3 2 10) .basic (.block 10 6 1)
+proof_T024_0,T024,L026 L042,3,5,0,.reuse L026 1 .reuse L042 3 .basic (.block 5 4 3)
+proof_T024_1,T024,L026 L044,3,5,0,.reuse L026 1 .basic (.block 5 2 3) .reuse L044 3
+proof_T024_2,T024,L038 L044,3,5,0,.basic (.neg 2 1 1) .reuse L038 1 .reuse L044 3
+proof_T024_3,T024,L044 L062,3,5,0,.basic (.alt 2 1) .reuse L062 1 .reuse L044 3
+proof_T024_4,T024,L009,4,5,0,.basic (.alt 2 1) .basic (.alt 2 6) .reuse L009 5 .basic (.block 5 4 3)
+proof_T024_5,T024,L026,4,5,0,.basic (.alt 2 6) .reuse L026 1 .basic (.block 2 2 15) .basic (.block 5 4 3)
+proof_T024_6,T024,L038,4,5,0,.basic (.alt 2 6) .basic (.neg 2 1 1) .reuse L038 1 .basic (.block 10 2 3)
+proof_T024_7,T024,L042,4,5,0,.basic (.alt 2 1) .basic (.alt 1 5) .reuse L042 3 .basic (.block 5 4 3)
+proof_T024_8,T024,L044,4,5,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.block 5 2 3) .reuse L044 3
+proof_T024_9,T024,L062,4,5,0,.basic (.alt 2 1) .basic (.alt 2 6) .reuse L062 1 .basic (.block 10 2 3)
+proof_T024_10,T024,,5,5,0,.basic (.alt 2 1) .basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 5 4 3)
+proof_T025_0,T025,L089 L102,3,5,0,.reuse L089 1 .reuse L102 2 .basic (.block 2 12 1)
+proof_T025_1,T025,L089 L106,3,5,0,.basic (.block 2 4 1) .reuse L089 1 .reuse L106 1
+proof_T025_2,T025,L016 L093,3,7,1,.reuse L016 1 .reuse L093 2 .basic (.block 6 4 1)
+proof_T025_3,T025,L019 L093,3,7,1,.reuse L093 2 .reuse L019 1 .basic (.block 3 8 1)
+proof_T025_4,T025,L023 L093,3,7,1,.basic (.twin 1 1) .reuse L093 2 .reuse L023 1
+proof_T025_5,T025,L047 L093,3,7,1,.basic (.alt 1 1) .reuse L093 2 .reuse L047 1
+proof_T025_6,T025,L091 L093,3,7,1,.reuse L093 2 .reuse L091 1 .basic (.block 2 12 1)
+proof_T025_7,T025,L089,4,5,0,.basic (.block 2 4 1) .basic (.twin 1 1) .reuse L089 2 .basic (.block 8 3 1)
+proof_T025_8,T025,L102,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L102 2 .basic (.block 2 12 1)
+proof_T025_9,T025,L106,4,5,0,.basic (.block 2 4 1) .basic (.twin 1 1) .basic (.twin 1 2) .reuse L106 1
+proof_T025_10,T025,L093,4,7,1,.basic (.alt 1 1) .basic (.block 3 2 1) .reuse L093 2 .basic (.block 6 4 1)
+proof_T025_11,T025,L016 L043 L056,4,7,1,.basic (.split 2 2 2) .reuse L016 1 .reuse L043 1 .reuse L056 1
+proof_T025_12,T025,,5,5,0,.basic (.block 2 4 1) .basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 4) .basic (.block 8 3 1)
+proof_T026_0,T026,L117 L118,3,5,0,.reuse L118 1 .reuse L117 2 .basic (.block 2 20 1)
+proof_T026_1,T026,L118 L124,3,5,0,.basic (.block 2 4 1) .reuse L118 1 .reuse L124 1
+proof_T026_2,T026,L034 L116,3,7,1,.reuse L034 1 .reuse L116 2 .basic (.block 10 4 1)
+proof_T026_3,T026,L117,4,5,0,.basic (.twin 2 1) .basic (.twin 2 2) .reuse L117 2 .basic (.block 2 20 1)
+proof_T026_4,T026,L118,4,5,0,.basic (.block 2 4 1) .basic (.twin 2 1) .reuse L118 2 .basic (.block 8 5 1)
+proof_T026_5,T026,L124,4,5,0,.basic (.block 2 4 1) .basic (.twin 2 1) .basic (.twin 2 2) .reuse L124 1
+proof_T026_6,T026,L116,4,7,1,.basic (.alt 2 1) .basic (.block 5 2 1) .reuse L116 2 .basic (.block 10 4 1)
+proof_T026_7,T026,L034 L044 L060,4,7,1,.basic (.split 2 2 2) .reuse L034 1 .reuse L044 1 .reuse L060 1
+proof_T026_8,T026,,5,5,0,.basic (.block 2 4 1) .basic (.twin 2 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 8 5 1)
+proof_T027_0,T027,L009 L047,3,5,0,.basic (.alt 1 4) .reuse L009 2 .reuse L047 1
+proof_T027_1,T027,L041 L047,3,5,0,.basic (.alt 1 2) .reuse L041 2 .reuse L047 1
+proof_T027_2,T027,L041 L055,3,5,0,.reuse L041 1 .reuse L055 1 .basic (.block 3 8 1)
+proof_T027_3,T027,L041 L056,3,5,0,.reuse L041 1 .basic (.block 3 4 1) .reuse L056 1
+proof_T027_4,T027,L043 L056,3,5,0,.basic (.block 3 2 1) .reuse L043 1 .reuse L056 1
+proof_T027_5,T027,L045 L056,3,5,0,.basic (.alt 1 2) .reuse L045 1 .reuse L056 1
+proof_T027_6,T027,L047 L093,3,7,1,.basic (.block 2 2 2) .reuse L093 2 .reuse L047 1
+proof_T027_7,T027,L001,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .reuse L001 3 .basic (.block 3 8 1)
+proof_T027_8,T027,L009,4,5,0,.basic (.block 3 2 1) .basic (.alt 1 4) .reuse L009 2 .basic (.block 6 4 1)
+proof_T027_9,T027,L041,4,5,0,.basic (.alt 1 2) .basic (.block 3 2 1) .reuse L041 2 .basic (.block 6 4 1)
+proof_T027_10,T027,L043,4,5,0,.basic (.block 3 2 1) .basic (.alt 1 4) .reuse L043 1 .basic (.block 12 2 1)
+proof_T027_11,T027,L045,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .reuse L045 1 .basic (.block 12 2 1)
+proof_T027_12,T027,L047,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6) .reuse L047 1
+proof_T027_13,T027,L055,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L055 1 .basic (.block 3 8 1)
+proof_T027_14,T027,L056,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L056 1
+proof_T027_15,T027,L093,4,7,1,.basic (.block 2 2 2) .basic (.block 3 2 1) .reuse L093 2 .basic (.block 6 4 1)
+proof_T027_16,T027,,5,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.alt 1 4) .basic (.block 4 2 3) .basic (.block 3 8 1)
+proof_T028_0,T028,L010 L017,3,5,0,.reuse L017 2 .reuse L010 3 .basic (.block 3 12 1)
+proof_T028_1,T028,L017 L046,3,5,0,.reuse L017 2 .reuse L046 1 .basic (.block 18 2 1)
+proof_T028_2,T028,L041 L102,3,5,0,.reuse L041 1 .reuse L102 3 .basic (.block 3 12 1)
+proof_T028_3,T028,L041 L113,3,5,0,.reuse L041 1 .basic (.block 3 4 1) .reuse L113 1
+proof_T028_4,T028,L043 L113,3,5,0,.basic (.block 3 2 1) .reuse L043 1 .reuse L113 1
+proof_T028_5,T028,L045 L113,3,5,0,.basic (.alt 1 2) .reuse L045 1 .reuse L113 1
+proof_T028_6,T028,L002,4,5,0,.basic (.alt 1 2) .basic (.twin 1 6) .reuse L002 3 .basic (.block 3 12 1)
+proof_T028_7,T028,L010,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L010 3 .basic (.block 3 12 1)
+proof_T028_8,T028,L016,4,5,0,.basic (.alt 1 2) .basic (.block 3 2 1) .reuse L016 6 .basic (.block 6 6 1)
+proof_T028_9,T028,L017,4,5,0,.basic (.block 3 2 1) .basic (.block 6 3 1) .reuse L017 2 .basic (.block 18 2 1)
+proof_T028_10,T028,L018,4,5,0,.basic (.block 3 2 1) .basic (.twin 1 6) .reuse L018 2 .basic (.block 6 6 1)
+proof_T028_11,T028,L025,4,5,0,.basic (.block 3 2 1) .basic (.neg 1 1 2) .reuse L025 2 .basic (.block 6 6 1)
+proof_T028_12,T028,L041,4,5,0,.basic (.twin 1 6) .reuse L041 1 .basic (.block 3 4 1) .basic (.block 12 3 1)
+proof_T028_13,T028,L043,4,5,0,.basic (.alt 1 2) .basic (.block 2 3 3) .reuse L043 3 .basic (.block 3 12 1)
+proof_T028_14,T028,L045,4,5,0,.basic (.alt 1 2) .basic (.twin 1 6) .reuse L045 1 .basic (.block 12 3 1)
+proof_T028_15,T028,L046,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L046 1 .basic (.block 18 2 1)
+proof_T028_16,T028,L102,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L102 3 .basic (.block 3 12 1)
+proof_T028_17,T028,L113,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L113 1
+proof_T028_18,T028,,5,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_T029_0,T029,L013 L020,3,5,0,.reuse L020 2 .reuse L013 3 .basic (.block 3 20 1)
+proof_T029_1,T029,L020 L048,3,5,0,.reuse L020 2 .reuse L048 1 .basic (.block 30 2 1)
+proof_T029_2,T029,L041 L117,3,5,0,.reuse L041 1 .reuse L117 3 .basic (.block 3 20 1)
+proof_T029_3,T029,L041 L126,3,5,0,.reuse L041 1 .basic (.block 3 4 1) .reuse L126 1
+proof_T029_4,T029,L043 L126,3,5,0,.basic (.block 3 2 1) .reuse L043 1 .reuse L126 1
+proof_T029_5,T029,L045 L126,3,5,0,.basic (.alt 1 2) .reuse L045 1 .reuse L126 1
+proof_T029_6,T029,L004,4,5,0,.basic (.alt 1 2) .basic (.twin 2 6) .reuse L004 3 .basic (.block 3 20 1)
+proof_T029_7,T029,L013,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L013 3 .basic (.block 3 20 1)
+proof_T029_8,T029,L020,4,5,0,.basic (.block 3 2 1) .basic (.block 6 5 1) .reuse L020 2 .basic (.block 30 2 1)
+proof_T029_9,T029,L021,4,5,0,.basic (.block 3 2 1) .basic (.twin 2 6) .reuse L021 2 .basic (.block 6 10 1)
+proof_T029_10,T029,L034,4,5,0,.basic (.alt 1 2) .basic (.block 3 2 1) .reuse L034 6 .basic (.block 6 10 1)
+proof_T029_11,T029,L038,4,5,0,.basic (.block 3 2 1) .basic (.neg 1 2 2) .reuse L038 2 .basic (.block 6 10 1)
+proof_T029_12,T029,L041,4,5,0,.basic (.twin 2 6) .reuse L041 1 .basic (.block 3 4 1) .basic (.block 12 5 1)
+proof_T029_13,T029,L043,4,5,0,.basic (.block 3 2 1) .basic (.twin 2 6) .reuse L043 1 .basic (.block 12 5 1)
+proof_T029_14,T029,L044,4,5,0,.basic (.alt 1 2) .basic (.block 2 5 3) .reuse L044 3 .basic (.block 3 20 1)
+proof_T029_15,T029,L045,4,5,0,.basic (.alt 1 2) .basic (.twin 2 6) .reuse L045 1 .basic (.block 12 5 1)
+proof_T029_16,T029,L048,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L048 1 .basic (.block 30 2 1)
+proof_T029_17,T029,L117,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L117 3 .basic (.block 3 20 1)
+proof_T029_18,T029,L126,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L126 1
+proof_T029_19,T029,,5,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_T030_0,T030,L002 L089,3,5,0,.basic (.alt 1 2) .reuse L089 3 .reuse L002 3
+proof_T030_1,T030,L009 L017,3,5,0,.reuse L017 2 .reuse L009 3 .basic (.block 3 4 3)
+proof_T030_2,T030,L010 L017,3,5,0,.basic (.twin 1 3) .reuse L017 2 .reuse L010 3
+proof_T030_3,T030,L016 L017,3,5,0,.reuse L017 2 .reuse L016 3 .basic (.block 6 2 3)
+proof_T030_4,T030,L016 L043,3,5,0,.basic (.alt 1 2) .reuse L016 3 .reuse L043 3
+proof_T030_5,T030,L017 L045,3,5,0,.basic (.alt 1 3) .reuse L017 2 .reuse L045 3
+proof_T030_6,T030,L017 L069,3,5,0,.reuse L017 2 .reuse L069 3 .basic (.block 2 6 3)
+proof_T030_7,T030,L018 L089,3,5,0,.reuse L089 3 .reuse L018 2 .basic (.block 2 6 3)
+proof_T030_8,T030,L041 L089,3,5,0,.reuse L041 1 .reuse L089 3 .basic (.block 4 3 3)
+proof_T030_9,T030,L041 L102,3,5,0,.basic (.twin 1 3) .reuse L041 1 .reuse L102 3
+proof_T030_10,T030,L041 L093,3,7,1,.reuse L041 1 .reuse L093 3 .basic (.block 3 4 3)
+proof_T030_11,T030,L002,4,5,0,.basic (.alt 1 2) .basic (.twin 1 3) .basic (.twin 1 6) .reuse L002 3
+proof_T030_12,T030,L009,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L009 3 .basic (.block 3 4 3)
+proof_T030_13,T030,L010,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .basic (.twin 1 3) .reuse L010 3
+proof_T030_14,T030,L016,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L016 3 .basic (.block 6 2 3)
+proof_T030_15,T030,L017,4,5,0,.basic (.alt 1 3) .basic (.block 3 2 3) .reuse L017 2 .basic (.block 6 2 3)
+proof_T030_16,T030,L018,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L018 2 .basic (.block 2 6 3)
+proof_T030_17,T030,L025,4,5,0,.basic (.neg 1 1 2) .basic (.twin 1 3) .reuse L025 2 .basic (.block 2 6 3)
+proof_T030_18,T030,L041,4,5,0,.basic (.alt 1 2) .basic (.alt 1 3) .reuse L041 3 .basic (.block 3 4 3)
+proof_T030_19,T030,L043,4,5,0,.basic (.alt 1 2) .basic (.alt 1 3) .basic (.block 3 2 3) .reuse L043 3
+proof_T030_20,T030,L045,4,5,0,.basic (.alt 1 2) .basic (.alt 1 3) .basic (.alt 1 6) .reuse L045 3
+proof_T030_21,T030,L069,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L069 3 .basic (.block 2 6 3)
+proof_T030_22,T030,L089,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L089 3 .basic (.block 4 3 3)
+proof_T030_23,T030,L102,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 1 3) .reuse L102 3
+proof_T030_24,T030,L093,4,7,1,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L093 3 .basic (.block 3 4 3)
+proof_T030_25,T030,,5,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 4 3 3)
+proof_T031_0,T031,L012 L020,3,5,0,.reuse L020 2 .reuse L012 3 .basic (.block 3 4 5)
+proof_T031_1,T031,L020 L045,3,5,0,.basic (.alt 2 3) .reuse L020 2 .reuse L045 5
+proof_T031_2,T031,L020 L052,3,5,0,.reuse L020 2 .reuse L052 1 .basic (.block 6 2 5)
+proof_T031_3,T031,L041 L116,3,7,1,.reuse L041 1 .reuse L116 3 .basic (.block 3 4 5)
+proof_T031_4,T031,L012,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L012 3 .basic (.block 3 4 5)
+proof_T031_5,T031,L020,4,5,0,.basic (.alt 2 3) .basic (.block 3 2 5) .reuse L020 2 .basic (.block 6 2 5)
+proof_T031_6,T031,L042,4,5,0,.basic (.alt 1 2) .basic (.alt 2 3) .reuse L042 3 .basic (.block 3 4 5)
+proof_T031_7,T031,L045,4,5,0,.basic (.alt 1 2) .basic (.alt 2 3) .basic (.alt 2 6) .reuse L045 5
+proof_T031_8,T031,L052,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L052 1 .basic (.block 6 2 5)
+proof_T031_9,T031,L116,4,7,1,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L116 3 .basic (.block 3 4 5)
+proof_T031_10,T031,,5,5,0,.basic (.alt 1 2) .basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_T032_0,T032,L004 L118,3,5,0,.basic (.alt 1 2) .reuse L118 3 .reuse L004 3
+proof_T032_1,T032,L012 L020,3,5,0,.reuse L020 2 .reuse L012 3 .basic (.block 5 4 3)
+proof_T032_2,T032,L013 L020,3,5,0,.basic (.twin 2 3) .reuse L020 2 .reuse L013 3
+proof_T032_3,T032,L020 L034,3,5,0,.reuse L020 2 .reuse L034 3 .basic (.block 10 2 3)
+proof_T032_4,T032,L020 L077,3,5,0,.reuse L020 2 .reuse L077 3 .basic (.block 2 10 3)
+proof_T032_5,T032,L021 L118,3,5,0,.reuse L118 3 .reuse L021 2 .basic (.block 2 10 3)
+proof_T032_6,T032,L034 L044,3,5,0,.basic (.alt 1 2) .reuse L034 3 .reuse L044 3
+proof_T032_7,T032,L041 L117,3,5,0,.basic (.twin 2 3) .reuse L041 1 .reuse L117 3
+proof_T032_8,T032,L041 L118,3,5,0,.reuse L041 1 .reuse L118 3 .basic (.block 4 5 3)
+proof_T032_9,T032,L041 L116,3,7,1,.reuse L041 1 .reuse L116 3 .basic (.block 5 4 3)
+proof_T032_10,T032,L004,4,5,0,.basic (.alt 1 2) .basic (.twin 2 3) .basic (.twin 2 6) .reuse L004 3
+proof_T032_11,T032,L012,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L012 3 .basic (.block 5 4 3)
+proof_T032_12,T032,L013,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 2 3) .reuse L013 3
+proof_T032_13,T032,L020,4,5,0,.basic (.alt 2 3) .basic (.block 5 2 3) .reuse L020 2 .basic (.block 10 2 3)
+proof_T032_14,T032,L021,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L021 2 .basic (.block 2 10 3)
+proof_T032_15,T032,L034,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L034 3 .basic (.block 10 2 3)
+proof_T032_16,T032,L038,4,5,0,.basic (.neg 1 2 2) .basic (.twin 2 3) .reuse L038 2 .basic (.block 2 10 3)
+proof_T032_17,T032,L041,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L041 1 .basic (.block 4 5 3)
+proof_T032_18,T032,L042,4,5,0,.basic (.alt 1 2) .basic (.alt 2 3) .reuse L042 3 .basic (.block 5 4 3)
+proof_T032_19,T032,L044,4,5,0,.basic (.alt 1 2) .basic (.alt 2 3) .basic (.block 5 2 3) .reuse L044 3
+proof_T032_20,T032,L077,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L077 3 .basic (.block 2 10 3)
+proof_T032_21,T032,L117,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 2 3) .reuse L117 3
+proof_T032_22,T032,L118,4,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L118 3 .basic (.block 4 5 3)
+proof_T032_23,T032,L116,4,7,1,.basic (.alt 1 2) .basic (.block 2 2 3) .reuse L116 3 .basic (.block 5 4 3)
+proof_T032_24,T032,,5,5,0,.basic (.alt 1 2) .basic (.block 2 2 3) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 4 5 3)
+proof_T033_0,T033,L042 L059,3,5,0,.reuse L042 1 .reuse L059 1 .basic (.block 5 8 1)
+proof_T033_1,T033,L042 L060,3,5,0,.reuse L042 1 .basic (.block 5 4 1) .reuse L060 1
+proof_T033_2,T033,L044 L060,3,5,0,.basic (.block 5 2 1) .reuse L044 1 .reuse L060 1
+proof_T033_3,T033,L001,4,5,0,.basic (.alt 2 2) .basic (.alt 2 4) .reuse L001 5 .basic (.block 5 8 1)
+proof_T033_4,T033,L012,4,5,0,.basic (.alt 2 4) .basic (.block 5 2 1) .reuse L012 2 .basic (.block 10 4 1)
+proof_T033_5,T033,L042,4,5,0,.basic (.alt 2 2) .basic (.block 5 2 1) .reuse L042 2 .basic (.block 10 4 1)
+proof_T033_6,T033,L044,4,5,0,.basic (.alt 2 4) .basic (.block 5 2 1) .reuse L044 1 .basic (.block 20 2 1)
+proof_T033_7,T033,L059,4,5,0,.basic (.alt 2 2) .basic (.block 2 2 5) .reuse L059 1 .basic (.block 5 8 1)
+proof_T033_8,T033,L060,4,5,0,.basic (.alt 2 2) .basic (.block 2 2 5) .basic (.block 5 4 1) .reuse L060 1
+proof_T033_9,T033,L116,4,7,1,.basic (.block 2 2 2) .basic (.block 5 2 1) .reuse L116 2 .basic (.block 10 4 1)
+proof_T033_10,T033,,5,5,0,.basic (.alt 2 2) .basic (.alt 2 4) .basic (.block 2 2 5) .basic (.block 4 2 5) .basic (.block 5 8 1)
+proof_T034_0,T034,L002 L089,3,5,0,.basic (.twin 1 1) .reuse L089 2 .reuse L002 2
+proof_T034_1,T034,L009 L091,3,5,0,.basic (.alt 1 4) .reuse L009 2 .reuse L091 1
+proof_T034_2,T034,L010 L089,3,5,0,.basic (.alt 1 4) .reuse L089 1 .reuse L010 2
+proof_T034_3,T034,L016 L043,3,5,0,.basic (.twin 1 1) .reuse L016 2 .reuse L043 2
+proof_T034_4,T034,L016 L089,3,5,0,.reuse L089 1 .reuse L016 4 .basic (.block 2 6 2)
+proof_T034_5,T034,L041 L091,3,5,0,.basic (.alt 1 2) .reuse L041 2 .reuse L091 1
+proof_T034_6,T034,L043 L069,3,5,0,.basic (.alt 1 2) .reuse L069 1 .reuse L043 2
+proof_T034_7,T034,L043 L089,3,5,0,.reuse L089 1 .basic (.block 2 3 2) .reuse L043 2
+proof_T034_8,T034,L089 L102,3,5,0,.basic (.block 2 2 2) .reuse L089 1 .reuse L102 2
+proof_T034_9,T034,L091 L093,3,7,1,.basic (.block 2 2 2) .reuse L093 2 .reuse L091 1
+proof_T034_10,T034,L002,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 4) .reuse L002 2
+proof_T034_11,T034,L009,4,5,0,.basic (.alt 1 4) .basic (.twin 1 1) .reuse L009 2 .basic (.block 3 4 2)
+proof_T034_12,T034,L010,4,5,0,.basic (.alt 1 4) .basic (.twin 1 1) .basic (.twin 1 2) .reuse L010 2
+proof_T034_13,T034,L016,4,5,0,.basic (.alt 1 4) .basic (.twin 1 1) .reuse L016 2 .basic (.block 6 2 2)
+proof_T034_14,T034,L041,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .reuse L041 2 .basic (.block 3 4 2)
+proof_T034_15,T034,L043,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .basic (.block 3 2 2) .reuse L043 2
+proof_T034_16,T034,L045,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .basic (.twin 1 1) .reuse L045 2
+proof_T034_17,T034,L069,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .reuse L069 1 .basic (.block 6 2 2)
+proof_T034_18,T034,L089,4,5,0,.basic (.block 2 2 2) .basic (.twin 1 1) .reuse L089 2 .basic (.block 4 3 2)
+proof_T034_19,T034,L091,4,5,0,.basic (.alt 1 2) .basic (.alt 1 4) .basic (.block 2 2 6) .reuse L091 1
+proof_T034_20,T034,L102,4,5,0,.basic (.block 2 2 2) .basic (.twin 1 1) .basic (.twin 1 2) .reuse L102 2
+proof_T034_21,T034,L093,4,7,1,.basic (.block 2 2 2) .basic (.twin 1 1) .reuse L093 2 .basic (.block 3 4 2)
+proof_T034_22,T034,,5,5,0,.basic (.block 2 2 2) .basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 4) .basic (.block 4 3 2)
+proof_T035_0,T035,L004 L118,3,5,0,.basic (.twin 2 1) .reuse L118 2 .reuse L004 2
+proof_T035_1,T035,L013 L118,3,5,0,.basic (.alt 2 4) .reuse L118 1 .reuse L013 2
+proof_T035_2,T035,L034 L044,3,5,0,.basic (.twin 2 1) .reuse L034 2 .reuse L044 2
+proof_T035_3,T035,L034 L118,3,5,0,.reuse L118 1 .reuse L034 4 .basic (.block 2 10 2)
+proof_T035_4,T035,L044 L077,3,5,0,.basic (.alt 2 2) .reuse L077 1 .reuse L044 2
+proof_T035_5,T035,L044 L118,3,5,0,.reuse L118 1 .basic (.block 2 5 2) .reuse L044 2
+proof_T035_6,T035,L117 L118,3,5,0,.basic (.block 2 2 2) .reuse L118 1 .reuse L117 2
+proof_T035_7,T035,L004,4,5,0,.basic (.twin 2 1) .basic (.twin 2 2) .basic (.twin 2 4) .reuse L004 2
+proof_T035_8,T035,L012,4,5,0,.basic (.alt 2 4) .basic (.twin 2 1) .reuse L012 2 .basic (.block 5 4 2)
+proof_T035_9,T035,L013,4,5,0,.basic (.alt 2 4) .basic (.twin 2 1) .basic (.twin 2 2) .reuse L013 2
+proof_T035_10,T035,L034,4,5,0,.basic (.alt 2 4) .basic (.twin 2 1) .reuse L034 2 .basic (.block 10 2 2)
+proof_T035_11,T035,L042,4,5,0,.basic (.alt 2 2) .basic (.twin 2 1) .reuse L042 2 .basic (.block 5 4 2)
+proof_T035_12,T035,L044,4,5,0,.basic (.alt 2 2) .basic (.twin 2 1) .basic (.block 5 2 2) .reuse L044 2
+proof_T035_13,T035,L077,4,5,0,.basic (.alt 2 2) .basic (.alt 2 4) .reuse L077 1 .basic (.block 10 2 2)
+proof_T035_14,T035,L117,4,5,0,.basic (.block 2 2 2) .basic (.twin 2 1) .basic (.twin 2 2) .reuse L117 2
+proof_T035_15,T035,L118,4,5,0,.basic (.block 2 2 2) .basic (.twin 2 1) .reuse L118 2 .basic (.block 4 5 2)
+proof_T035_16,T035,L116,4,7,1,.basic (.block 2 2 2) .basic (.twin 2 1) .reuse L116 2 .basic (.block 5 4 2)
+proof_T035_17,T035,,5,5,0,.basic (.block 2 2 2) .basic (.twin 2 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 4 5 2)
+proof_T036_0,T036,L009 L020,3,5,0,.reuse L020 2 .reuse L009 5 .basic (.block 3 4 5)
+proof_T036_1,T036,L010 L020,3,5,0,.basic (.twin 1 5) .reuse L020 2 .reuse L010 5
+proof_T036_2,T036,L016 L020,3,5,0,.reuse L020 2 .reuse L016 5 .basic (.block 6 2 5)
+proof_T036_3,T036,L020 L045,3,5,0,.basic (.alt 1 5) .reuse L020 2 .reuse L045 5
+proof_T036_4,T036,L020 L069,3,5,0,.reuse L020 2 .reuse L069 5 .basic (.block 2 6 5)
+proof_T036_5,T036,L009,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L009 5 .basic (.block 3 4 5)
+proof_T036_6,T036,L010,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 1 5) .reuse L010 5
+proof_T036_7,T036,L016,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L016 5 .basic (.block 6 2 5)
+proof_T036_8,T036,L020,4,5,0,.basic (.alt 1 5) .basic (.block 3 2 5) .reuse L020 2 .basic (.block 6 2 5)
+proof_T036_9,T036,L027,4,5,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .reuse L027 2 .basic (.block 2 6 5)
+proof_T036_10,T036,L042,4,5,0,.basic (.alt 1 2) .basic (.alt 1 5) .reuse L042 3 .basic (.block 3 4 5)
+proof_T036_11,T036,L045,4,5,0,.basic (.alt 1 2) .basic (.alt 1 5) .basic (.alt 2 6) .reuse L045 5
+proof_T036_12,T036,L052,4,5,0,.basic (.alt 1 2) .basic (.twin 1 5) .reuse L052 2 .basic (.block 2 6 5)
+proof_T036_13,T036,L069,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L069 5 .basic (.block 2 6 5)
+proof_T036_14,T036,,5,5,0,.basic (.alt 1 2) .basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_T037_0,T037,L009 L020,3,5,0,.reuse L020 2 .reuse L009 5 .basic (.block 5 4 3)
+proof_T037_1,T037,L020 L062,3,5,0,.reuse L020 2 .reuse L062 1 .basic (.block 10 2 3)
+proof_T037_2,T037,L044 L062,3,5,0,.basic (.alt 1 2) .reuse L062 1 .reuse L044 3
+proof_T037_3,T037,L009,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L009 5 .basic (.block 5 4 3)
+proof_T037_4,T037,L020,4,5,0,.basic (.alt 1 5) .basic (.block 5 2 3) .reuse L020 2 .basic (.block 10 2 3)
+proof_T037_5,T037,L042,4,5,0,.basic (.alt 1 2) .basic (.alt 1 5) .reuse L042 3 .basic (.block 5 4 3)
+proof_T037_6,T037,L044,4,5,0,.basic (.alt 1 2) .basic (.alt 1 5) .basic (.block 5 2 3) .reuse L044 3
+proof_T037_7,T037,L062,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L062 1 .basic (.block 10 2 3)
+proof_T037_8,T037,,5,5,0,.basic (.alt 1 2) .basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 5 4 3)
+proof_T038_0,T038,L016 L105,3,5,0,.basic (.twin 1 1) .reuse L016 2 .reuse L105 2
+proof_T038_1,T038,L017 L075,3,5,0,.basic (.twin 1 1) .reuse L017 2 .reuse L075 2
+proof_T038_2,T038,L017 L090,3,5,0,.reuse L017 2 .reuse L090 1 .basic (.block 9 2 2)
+proof_T038_3,T038,L022 L089,3,5,0,.basic (.twin 1 6) .reuse L089 1 .reuse L022 2
+proof_T038_4,T038,L051 L090,3,5,0,.basic (.alt 1 2) .reuse L090 1 .reuse L051 2
+proof_T038_5,T038,L069 L105,3,5,0,.basic (.alt 1 2) .reuse L069 1 .reuse L105 2
+proof_T038_6,T038,L089 L103,3,5,0,.reuse L089 1 .reuse L103 2 .basic (.block 2 9 2)
+proof_T038_7,T038,L089 L105,3,5,0,.reuse L089 1 .basic (.block 2 3 2) .reuse L105 2
+proof_T038_8,T038,L090 L094,3,5,0,.reuse L090 1 .reuse L094 2 .basic (.block 2 9 2)
+proof_T038_9,T038,L016,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .reuse L016 6 .basic (.block 3 6 2)
+proof_T038_10,T038,L017,4,5,0,.basic (.twin 1 1) .basic (.block 3 3 2) .reuse L017 2 .basic (.block 9 2 2)
+proof_T038_11,T038,L018,4,5,0,.basic (.twin 1 1) .basic (.twin 1 6) .reuse L018 2 .basic (.block 3 6 2)
+proof_T038_12,T038,L022,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 6) .reuse L022 2
+proof_T038_13,T038,L025,4,5,0,.basic (.twin 1 1) .basic (.neg 1 1 2) .reuse L025 2 .basic (.block 3 6 2)
+proof_T038_14,T038,L046,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .basic (.twin 1 6) .reuse L046 2
+proof_T038_15,T038,L051,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .basic (.block 3 3 2) .reuse L051 2
+proof_T038_16,T038,L069,4,5,0,.basic (.alt 1 2) .basic (.twin 1 6) .reuse L069 1 .basic (.block 6 3 2)
+proof_T038_17,T038,L075,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .basic (.twin 1 1) .reuse L075 2
+proof_T038_18,T038,L089,4,5,0,.basic (.twin 1 6) .reuse L089 1 .basic (.block 2 3 2) .basic (.block 6 3 2)
+proof_T038_19,T038,L090,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L090 1 .basic (.block 9 2 2)
+proof_T038_20,T038,L094,4,5,0,.basic (.twin 1 1) .basic (.block 3 3 2) .reuse L094 2 .basic (.block 2 9 2)
+proof_T038_21,T038,L097,4,5,0,.basic (.twin 1 1) .basic (.neg 1 1 2) .reuse L097 2 .basic (.block 2 9 2)
+proof_T038_22,T038,L103,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L103 2 .basic (.block 2 9 2)
+proof_T038_23,T038,L105,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .basic (.block 3 2 2) .reuse L105 2
+proof_T038_24,T038,,5,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .basic (.block 3 2 6) .basic (.twin 1 1) .basic (.block 3 6 2)
+proof_T039_0,T039,L016 L123,3,5,0,.basic (.twin 1 1) .reuse L016 2 .reuse L123 2
+proof_T039_1,T039,L020 L080,3,5,0,.basic (.twin 1 1) .reuse L020 2 .reuse L080 2
+proof_T039_2,T039,L020 L092,3,5,0,.reuse L020 2 .reuse L092 1 .basic (.block 15 2 2)
+proof_T039_3,T039,L024 L089,3,5,0,.basic (.twin 2 6) .reuse L089 1 .reuse L024 2
+proof_T039_4,T039,L053 L092,3,5,0,.basic (.alt 1 2) .reuse L092 1 .reuse L053 2
+proof_T039_5,T039,L069 L123,3,5,0,.basic (.alt 1 2) .reuse L069 1 .reuse L123 2
+proof_T039_6,T039,L089 L104,3,5,0,.reuse L089 1 .reuse L104 2 .basic (.block 2 15 2)
+proof_T039_7,T039,L089 L123,3,5,0,.reuse L089 1 .basic (.block 2 3 2) .reuse L123 2
+proof_T039_8,T039,L092 L095,3,5,0,.reuse L092 1 .reuse L095 2 .basic (.block 2 15 2)
+proof_T039_9,T039,L016,4,5,0,.basic (.twin 1 1) .basic (.twin 2 6) .reuse L016 2 .basic (.block 6 5 2)
+proof_T039_10,T039,L020,4,5,0,.basic (.twin 1 1) .basic (.block 3 5 2) .reuse L020 2 .basic (.block 15 2 2)
+proof_T039_11,T039,L021,4,5,0,.basic (.twin 1 1) .basic (.twin 2 6) .reuse L021 2 .basic (.block 3 10 2)
+proof_T039_12,T039,L024,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 2 6) .reuse L024 2
+proof_T039_13,T039,L034,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .reuse L034 6 .basic (.block 3 10 2)
+proof_T039_14,T039,L038,4,5,0,.basic (.twin 1 1) .basic (.neg 1 2 2) .reuse L038 2 .basic (.block 3 10 2)
+proof_T039_15,T039,L048,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .basic (.twin 2 6) .reuse L048 2
+proof_T039_16,T039,L053,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .basic (.block 3 5 2) .reuse L053 2
+proof_T039_17,T039,L069,4,5,0,.basic (.alt 1 2) .basic (.twin 2 6) .reuse L069 1 .basic (.block 6 5 2)
+proof_T039_18,T039,L080,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 1 1) .reuse L080 2
+proof_T039_19,T039,L089,4,5,0,.basic (.twin 2 6) .reuse L089 1 .basic (.block 2 3 2) .basic (.block 6 5 2)
+proof_T039_20,T039,L092,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L092 1 .basic (.block 15 2 2)
+proof_T039_21,T039,L095,4,5,0,.basic (.twin 1 1) .basic (.block 3 5 2) .reuse L095 2 .basic (.block 2 15 2)
+proof_T039_22,T039,L101,4,5,0,.basic (.twin 1 1) .basic (.neg 1 2 2) .reuse L101 2 .basic (.block 2 15 2)
+proof_T039_23,T039,L104,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L104 2 .basic (.block 2 15 2)
+proof_T039_24,T039,L123,4,5,0,.basic (.alt 1 2) .basic (.twin 1 1) .basic (.block 3 2 2) .reuse L123 2
+proof_T039_25,T039,,5,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.block 5 2 6) .basic (.twin 1 1) .basic (.block 3 10 2)
+proof_T040_0,T040,L016 L089,3,5,0,.reuse L016 2 .reuse L089 3 .basic (.block 6 3 2)
+proof_T040_1,T040,L016 L105,3,5,0,.basic (.twin 1 3) .reuse L016 2 .reuse L105 2
+proof_T040_2,T040,L017 L069,3,5,0,.reuse L017 2 .reuse L069 3 .basic (.block 3 6 2)
+proof_T040_3,T040,L017 L075,3,5,0,.basic (.twin 1 3) .reuse L017 2 .reuse L075 2
+proof_T040_4,T040,L017 L103,3,5,0,.reuse L017 2 .reuse L103 1 .basic (.block 9 2 2)
+proof_T040_5,T040,L018 L089,3,5,0,.reuse L089 3 .reuse L018 2 .basic (.block 3 6 2)
+proof_T040_6,T040,L022 L089,3,5,0,.basic (.twin 1 2) .reuse L089 3 .reuse L022 2
+proof_T040_7,T040,L046 L089,3,5,0,.basic (.alt 1 2) .reuse L089 3 .reuse L046 2
+proof_T040_8,T040,L051 L103,3,5,0,.basic (.alt 1 2) .reuse L103 1 .reuse L051 2
+proof_T040_9,T040,L089 L090,3,5,0,.reuse L089 3 .reuse L090 2 .basic (.block 2 9 2)
+proof_T040_10,T040,L094 L103,3,5,0,.reuse L103 1 .reuse L094 2 .basic (.block 2 9 2)
+proof_T040_11,T040,L016,4,5,0,.basic (.alt 1 2) .basic (.twin 1 3) .reuse L016 6 .basic (.block 3 6 2)
+proof_T040_12,T040,L017,4,5,0,.basic (.twin 1 3) .basic (.block 3 3 2) .reuse L017 2 .basic (.block 9 2 2)
+proof_T040_13,T040,L018,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L018 2 .basic (.block 3 6 2)
+proof_T040_14,T040,L022,4,5,0,.basic (.twin 1 2) .basic (.twin 1 3) .basic (.twin 1 6) .reuse L022 2
+proof_T040_15,T040,L025,4,5,0,.basic (.neg 1 1 2) .basic (.twin 1 3) .reuse L025 2 .basic (.block 3 6 2)
+proof_T040_16,T040,L046,4,5,0,.basic (.alt 1 2) .basic (.twin 1 3) .basic (.twin 1 6) .reuse L046 2
+proof_T040_17,T040,L051,4,5,0,.basic (.alt 1 2) .basic (.twin 1 3) .basic (.block 3 3 2) .reuse L051 2
+proof_T040_18,T040,L069,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L069 3 .basic (.block 3 6 2)
+proof_T040_19,T040,L075,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .basic (.twin 1 3) .reuse L075 2
+proof_T040_20,T040,L089,4,5,0,.basic (.alt 1 2) .basic (.block 3 2 2) .reuse L089 3 .basic (.block 6 3 2)
+proof_T040_21,T040,L090,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L090 2 .basic (.block 2 9 2)
+proof_T040_22,T040,L094,4,5,0,.basic (.twin 1 3) .basic (.block 3 3 2) .reuse L094 2 .basic (.block 2 9 2)
+proof_T040_23,T040,L097,4,5,0,.basic (.neg 1 1 2) .basic (.twin 1 3) .reuse L097 2 .basic (.block 2 9 2)
+proof_T040_24,T040,L103,4,5,0,.basic (.alt 1 2) .basic (.alt 1 6) .reuse L103 1 .basic (.block 9 2 2)
+proof_T040_25,T040,L105,4,5,0,.basic (.alt 1 2) .basic (.block 3 2 2) .basic (.twin 1 3) .reuse L105 2
+proof_T040_26,T040,,5,5,0,.basic (.alt 1 2) .basic (.block 3 2 2) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 6 3 2)
+proof_T041_0,T041,L016 L118,3,5,0,.reuse L016 2 .reuse L118 3 .basic (.block 6 5 2)
+proof_T041_1,T041,L016 L123,3,5,0,.basic (.twin 2 3) .reuse L016 2 .reuse L123 2
+proof_T041_2,T041,L020 L077,3,5,0,.reuse L020 2 .reuse L077 3 .basic (.block 3 10 2)
+proof_T041_3,T041,L020 L080,3,5,0,.basic (.twin 2 3) .reuse L020 2 .reuse L080 2
+proof_T041_4,T041,L020 L104,3,5,0,.reuse L020 2 .reuse L104 1 .basic (.block 15 2 2)
+proof_T041_5,T041,L021 L118,3,5,0,.reuse L118 3 .reuse L021 2 .basic (.block 3 10 2)
+proof_T041_6,T041,L024 L118,3,5,0,.basic (.twin 1 2) .reuse L118 3 .reuse L024 2
+proof_T041_7,T041,L048 L118,3,5,0,.basic (.alt 1 2) .reuse L118 3 .reuse L048 2
+proof_T041_8,T041,L053 L104,3,5,0,.basic (.alt 1 2) .reuse L104 1 .reuse L053 2
+proof_T041_9,T041,L092 L118,3,5,0,.reuse L118 3 .reuse L092 2 .basic (.block 2 15 2)
+proof_T041_10,T041,L095 L104,3,5,0,.reuse L104 1 .reuse L095 2 .basic (.block 2 15 2)
+proof_T041_11,T041,L016,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L016 2 .basic (.block 6 5 2)
+proof_T041_12,T041,L020,4,5,0,.basic (.twin 2 3) .basic (.block 3 5 2) .reuse L020 2 .basic (.block 15 2 2)
+proof_T041_13,T041,L021,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L021 2 .basic (.block 3 10 2)
+proof_T041_14,T041,L024,4,5,0,.basic (.twin 1 2) .basic (.twin 2 3) .basic (.twin 2 6) .reuse L024 2
+proof_T041_15,T041,L034,4,5,0,.basic (.alt 1 2) .basic (.twin 2 3) .reuse L034 6 .basic (.block 3 10 2)
+proof_T041_16,T041,L038,4,5,0,.basic (.neg 1 2 2) .basic (.twin 2 3) .reuse L038 2 .basic (.block 3 10 2)
+proof_T041_17,T041,L048,4,5,0,.basic (.alt 1 2) .basic (.twin 2 3) .basic (.twin 2 6) .reuse L048 2
+proof_T041_18,T041,L053,4,5,0,.basic (.alt 1 2) .basic (.twin 2 3) .basic (.block 3 5 2) .reuse L053 2
+proof_T041_19,T041,L077,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L077 3 .basic (.block 3 10 2)
+proof_T041_20,T041,L080,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 2 3) .reuse L080 2
+proof_T041_21,T041,L092,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L092 2 .basic (.block 2 15 2)
+proof_T041_22,T041,L095,4,5,0,.basic (.twin 2 3) .basic (.block 3 5 2) .reuse L095 2 .basic (.block 2 15 2)
+proof_T041_23,T041,L101,4,5,0,.basic (.neg 1 2 2) .basic (.twin 2 3) .reuse L101 2 .basic (.block 2 15 2)
+proof_T041_24,T041,L104,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L104 1 .basic (.block 15 2 2)
+proof_T041_25,T041,L118,4,5,0,.basic (.alt 1 2) .basic (.block 3 2 2) .reuse L118 3 .basic (.block 6 5 2)
+proof_T041_26,T041,L123,4,5,0,.basic (.alt 1 2) .basic (.block 3 2 2) .basic (.twin 2 3) .reuse L123 2
+proof_T041_27,T041,,5,5,0,.basic (.alt 1 2) .basic (.block 3 2 2) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 6 5 2)
+proof_T042_0,T042,L020 L069,3,5,0,.reuse L020 2 .reuse L069 5 .basic (.block 5 6 2)
+proof_T042_1,T042,L020 L081,3,5,0,.basic (.twin 1 5) .reuse L020 2 .reuse L081 2
+proof_T042_2,T042,L020 L109,3,5,0,.reuse L020 2 .reuse L109 1 .basic (.block 15 2 2)
+proof_T042_3,T042,L053 L109,3,5,0,.basic (.alt 1 2) .reuse L109 1 .reuse L053 2
+proof_T042_4,T042,L095 L109,3,5,0,.reuse L109 1 .reuse L095 2 .basic (.block 2 15 2)
+proof_T042_5,T042,L020,4,5,0,.basic (.twin 1 5) .basic (.block 5 3 2) .reuse L020 2 .basic (.block 15 2 2)
+proof_T042_6,T042,L027,4,5,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .reuse L027 2 .basic (.block 5 6 2)
+proof_T042_7,T042,L052,4,5,0,.basic (.alt 1 2) .basic (.twin 1 5) .reuse L052 2 .basic (.block 5 6 2)
+proof_T042_8,T042,L053,4,5,0,.basic (.alt 1 2) .basic (.twin 1 5) .basic (.block 5 3 2) .reuse L053 2
+proof_T042_9,T042,L069,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L069 5 .basic (.block 5 6 2)
+proof_T042_10,T042,L081,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 1 5) .reuse L081 2
+proof_T042_11,T042,L095,4,5,0,.basic (.twin 1 5) .basic (.block 5 3 2) .reuse L095 2 .basic (.block 2 15 2)
+proof_T042_12,T042,L109,4,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .reuse L109 1 .basic (.block 15 2 2)
+proof_T042_13,T042,L112,4,5,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .reuse L112 2 .basic (.block 2 15 2)
+proof_T042_14,T042,,5,5,0,.basic (.alt 1 2) .basic (.alt 2 6) .basic (.twin 1 5) .basic (.block 3 2 10) .basic (.block 5 6 2)
+proof_T043_0,T043,L002 L089,3,5,0,.reuse L089 3 .reuse L002 3 .basic (.block 3 12 1)
+proof_T043_1,T043,L016 L043,3,5,0,.reuse L016 3 .reuse L043 3 .basic (.block 3 12 1)
+proof_T043_2,T043,L045 L089,3,5,0,.reuse L045 1 .reuse L089 3 .basic (.block 12 3 1)
+proof_T043_3,T043,L045 L113,3,5,0,.basic (.twin 1 3) .reuse L045 1 .reuse L113 1
+proof_T043_4,T043,L002,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L002 3 .basic (.block 3 12 1)
+proof_T043_5,T043,L009,4,5,0,.basic (.alt 1 6) .basic (.block 3 3 1) .reuse L009 3 .basic (.block 9 4 1)
+proof_T043_6,T043,L010,4,5,0,.basic (.alt 1 6) .basic (.twin 1 3) .reuse L010 3 .basic (.block 3 12 1)
+proof_T043_7,T043,L016,4,5,0,.basic (.block 3 2 1) .basic (.twin 1 3) .reuse L016 6 .basic (.block 6 6 1)
+proof_T043_8,T043,L041,4,5,0,.basic (.alt 1 3) .basic (.block 3 3 1) .reuse L041 3 .basic (.block 9 4 1)
+proof_T043_9,T043,L043,4,5,0,.basic (.alt 1 3) .basic (.block 3 2 3) .reuse L043 3 .basic (.block 3 12 1)
+proof_T043_10,T043,L045,4,5,0,.basic (.alt 1 3) .basic (.alt 1 6) .reuse L045 3 .basic (.block 3 12 1)
+proof_T043_11,T043,L046,4,5,0,.basic (.alt 1 6) .basic (.twin 1 3) .reuse L046 1 .basic (.block 18 2 1)
+proof_T043_12,T043,L051,4,5,0,.basic (.alt 1 6) .basic (.block 3 3 1) .reuse L051 1 .basic (.block 18 2 1)
+proof_T043_13,T043,L069,4,5,0,.basic (.block 3 2 1) .basic (.alt 1 6) .reuse L069 3 .basic (.block 6 6 1)
+proof_T043_14,T043,L075,4,5,0,.basic (.alt 1 3) .basic (.alt 1 6) .reuse L075 1 .basic (.block 18 2 1)
+proof_T043_15,T043,L089,4,5,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L089 3 .basic (.block 12 3 1)
+proof_T043_16,T043,L102,4,5,0,.basic (.block 2 2 3) .basic (.twin 1 3) .reuse L102 3 .basic (.block 3 12 1)
+proof_T043_17,T043,L105,4,5,0,.basic (.block 3 2 1) .basic (.alt 1 6) .reuse L105 1 .basic (.block 18 2 1)
+proof_T043_18,T043,L113,4,5,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 1 3) .reuse L113 1
+proof_T043_19,T043,L093,4,7,1,.basic (.block 2 2 3) .basic (.block 3 3 1) .reuse L093 3 .basic (.block 9 4 1)
+proof_T043_20,T043,,5,5,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_T044_0,T044,L004 L118,3,5,0,.reuse L118 3 .reuse L004 3 .basic (.block 3 20 1)
+proof_T044_1,T044,L034 L044,3,5,0,.reuse L034 3 .reuse L044 3 .basic (.block 3 20 1)
+proof_T044_2,T044,L045 L118,3,5,0,.reuse L045 1 .reuse L118 3 .basic (.block 12 5 1)
+proof_T044_3,T044,L045 L126,3,5,0,.basic (.twin 2 3) .reuse L045 1 .reuse L126 1
+proof_T044_4,T044,L004,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L004 3 .basic (.block 3 20 1)
+proof_T044_5,T044,L012,4,5,0,.basic (.alt 2 6) .basic (.block 3 5 1) .reuse L012 3 .basic (.block 15 4 1)
+proof_T044_6,T044,L013,4,5,0,.basic (.alt 2 6) .basic (.twin 2 3) .reuse L013 3 .basic (.block 3 20 1)
+proof_T044_7,T044,L034,4,5,0,.basic (.block 3 2 1) .basic (.twin 2 3) .reuse L034 6 .basic (.block 6 10 1)
+proof_T044_8,T044,L042,4,5,0,.basic (.alt 2 3) .basic (.block 3 5 1) .reuse L042 3 .basic (.block 15 4 1)
+proof_T044_9,T044,L044,4,5,0,.basic (.alt 2 3) .basic (.block 5 2 3) .reuse L044 3 .basic (.block 3 20 1)
+proof_T044_10,T044,L045,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L045 1 .basic (.block 12 5 1)
+proof_T044_11,T044,L048,4,5,0,.basic (.alt 2 6) .basic (.twin 2 3) .reuse L048 1 .basic (.block 30 2 1)
+proof_T044_12,T044,L053,4,5,0,.basic (.alt 2 6) .basic (.block 3 5 1) .reuse L053 1 .basic (.block 30 2 1)
+proof_T044_13,T044,L077,4,5,0,.basic (.block 3 2 1) .basic (.alt 2 6) .reuse L077 3 .basic (.block 6 10 1)
+proof_T044_14,T044,L080,4,5,0,.basic (.alt 2 3) .basic (.alt 2 6) .reuse L080 1 .basic (.block 30 2 1)
+proof_T044_15,T044,L117,4,5,0,.basic (.block 2 2 3) .basic (.twin 2 3) .reuse L117 3 .basic (.block 3 20 1)
+proof_T044_16,T044,L118,4,5,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .reuse L118 3 .basic (.block 12 5 1)
+proof_T044_17,T044,L123,4,5,0,.basic (.block 3 2 1) .basic (.alt 2 6) .reuse L123 1 .basic (.block 30 2 1)
+proof_T044_18,T044,L126,4,5,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 2 3) .reuse L126 1
+proof_T044_19,T044,L116,4,7,1,.basic (.block 2 2 3) .basic (.block 3 5 1) .reuse L116 3 .basic (.block 15 4 1)
+proof_T044_20,T044,,5,5,0,.basic (.block 2 2 3) .basic (.block 3 4 1) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_T045_0,T045,L012,4,5,0,.basic (.alt 2 6) .basic (.block 5 3 1) .reuse L012 3 .basic (.block 15 4 1)
+proof_T045_1,T045,L042,4,5,0,.basic (.alt 2 3) .basic (.block 5 3 1) .reuse L042 3 .basic (.block 15 4 1)
+proof_T045_2,T045,L045,4,5,0,.basic (.alt 2 3) .basic (.alt 2 6) .reuse L045 5 .basic (.block 5 12 1)
+proof_T045_3,T045,L052,4,5,0,.basic (.alt 2 6) .reuse L052 1 .basic (.block 6 2 5) .basic (.block 5 12 1)
+proof_T045_4,T045,L053,4,5,0,.basic (.alt 2 6) .basic (.block 5 3 1) .reuse L053 1 .basic (.block 30 2 1)
+proof_T045_5,T045,L081,4,5,0,.basic (.alt 2 3) .basic (.alt 2 6) .reuse L081 1 .basic (.block 30 2 1)
+proof_T045_6,T045,L116,4,7,1,.basic (.block 2 2 3) .basic (.block 5 3 1) .reuse L116 3 .basic (.block 15 4 1)
+proof_T045_7,T045,,5,5,0,.basic (.alt 2 3) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5) .basic (.block 5 12 1)
+proof_T046_0,T046,L016 L089,3,5,0,.reuse L089 1 .reuse L016 4 .basic (.block 4 6 1)
+proof_T046_1,T046,L056 L089,3,5,0,.reuse L089 1 .basic (.block 4 3 1) .reuse L056 1
+proof_T046_2,T046,L056 L102,3,5,0,.basic (.twin 1 1) .reuse L102 1 .reuse L056 1
+proof_T046_3,T046,L089 L106,3,5,0,.basic (.block 4 2 1) .reuse L089 1 .reuse L106 1
+proof_T046_4,T046,L055 L093,3,7,1,.reuse L093 1 .reuse L055 1 .basic (.block 3 8 1)
+proof_T046_5,T046,L056 L093,3,7,1,.reuse L093 1 .basic (.block 3 4 1) .reuse L056 1
+proof_T046_6,T046,L016,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L016 4 .basic (.block 4 6 1)
+proof_T046_7,T046,L056,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 4 3 1) .reuse L056 1
+proof_T046_8,T046,L069,4,5,0,.basic (.alt 1 4) .basic (.twin 1 1) .reuse L069 2 .basic (.block 4 6 1)
+proof_T046_9,T046,L089,4,5,0,.basic (.alt 1 4) .reuse L089 1 .basic (.block 3 2 4) .basic (.block 4 6 1)
+proof_T046_10,T046,L102,4,5,0,.basic (.alt 1 4) .basic (.twin 1 1) .reuse L102 1 .basic (.block 12 2 1)
+proof_T046_11,T046,L106,4,5,0,.basic (.block 4 2 1) .basic (.twin 1 1) .basic (.twin 1 2) .reuse L106 1
+proof_T046_12,T046,L093,4,7,1,.basic (.alt 1 4) .reuse L093 1 .basic (.block 4 2 3) .basic (.block 3 8 1)
+proof_T046_13,T046,,5,5,0,.basic (.alt 1 4) .basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 3 2 4) .basic (.block 4 6 1)
+proof_T047_0,T047,L034 L118,3,5,0,.reuse L118 1 .reuse L034 4 .basic (.block 4 10 1)
+proof_T047_1,T047,L060 L117,3,5,0,.basic (.twin 2 1) .reuse L117 1 .reuse L060 1
+proof_T047_2,T047,L060 L118,3,5,0,.reuse L118 1 .basic (.block 4 5 1) .reuse L060 1
+proof_T047_3,T047,L118 L124,3,5,0,.basic (.block 4 2 1) .reuse L118 1 .reuse L124 1
+proof_T047_4,T047,L059 L116,3,7,1,.reuse L116 1 .reuse L059 1 .basic (.block 5 8 1)
+proof_T047_5,T047,L060 L116,3,7,1,.reuse L116 1 .basic (.block 5 4 1) .reuse L060 1
+proof_T047_6,T047,L034,4,5,0,.basic (.twin 2 1) .basic (.twin 2 2) .reuse L034 4 .basic (.block 4 10 1)
+proof_T047_7,T047,L060,4,5,0,.basic (.twin 2 1) .basic (.twin 2 2) .basic (.block 4 5 1) .reuse L060 1
+proof_T047_8,T047,L077,4,5,0,.basic (.alt 2 4) .basic (.twin 2 1) .reuse L077 2 .basic (.block 4 10 1)
+proof_T047_9,T047,L117,4,5,0,.basic (.alt 2 4) .basic (.twin 2 1) .reuse L117 1 .basic (.block 20 2 1)
+proof_T047_10,T047,L118,4,5,0,.basic (.block 4 2 1) .basic (.twin 2 1) .reuse L118 2 .basic (.block 8 5 1)
+proof_T047_11,T047,L124,4,5,0,.basic (.block 4 2 1) .basic (.twin 2 1) .basic (.twin 2 2) .reuse L124 1
+proof_T047_12,T047,L116,4,7,1,.basic (.alt 2 4) .reuse L116 1 .basic (.block 4 2 5) .basic (.block 5 8 1)
+proof_T047_13,T047,,5,5,0,.basic (.block 4 2 1) .basic (.twin 2 1) .basic (.twin 2 2) .basic (.twin 2 4) .basic (.block 8 5 1)
+proof_T048_0,T048,L044 L062,3,5,0,.reuse L062 1 .reuse L044 3 .basic (.block 3 20 1)
+proof_T048_1,T048,L009,4,5,0,.basic (.alt 2 6) .basic (.block 3 5 1) .reuse L009 5 .basic (.block 15 4 1)
+proof_T048_2,T048,L042,4,5,0,.basic (.alt 1 5) .basic (.block 3 5 1) .reuse L042 3 .basic (.block 15 4 1)
+proof_T048_3,T048,L044,4,5,0,.basic (.alt 1 5) .basic (.block 5 2 3) .reuse L044 3 .basic (.block 3 20 1)
+proof_T048_4,T048,L062,4,5,0,.basic (.alt 2 6) .reuse L062 1 .basic (.block 10 2 3) .basic (.block 3 20 1)
+proof_T048_5,T048,L063,4,5,0,.basic (.alt 2 6) .basic (.block 3 5 1) .reuse L063 1 .basic (.block 30 2 1)
+proof_T048_6,T048,L080,4,5,0,.basic (.alt 1 5) .basic (.alt 2 6) .reuse L080 1 .basic (.block 30 2 1)
+proof_T048_7,T048,,5,5,0,.basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 5 1) .basic (.block 15 4 1)
+proof_T049_0,T049,L009,4,5,0,.basic (.alt 2 6) .basic (.block 5 3 1) .reuse L009 5 .basic (.block 15 4 1)
+proof_T049_1,T049,L010,4,5,0,.basic (.alt 2 6) .basic (.twin 1 5) .reuse L010 5 .basic (.block 5 12 1)
+proof_T049_2,T049,L016,4,5,0,.basic (.alt 2 6) .reuse L016 5 .basic (.block 6 2 5) .basic (.block 5 12 1)
+proof_T049_3,T049,L042,4,5,0,.basic (.alt 1 5) .basic (.block 5 3 1) .reuse L042 3 .basic (.block 15 4 1)
+proof_T049_4,T049,L045,4,5,0,.basic (.alt 1 5) .basic (.alt 2 6) .reuse L045 5 .basic (.block 5 12 1)
+proof_T049_5,T049,L052,4,5,0,.basic (.block 5 2 1) .basic (.twin 1 5) .reuse L052 2 .basic (.block 10 6 1)
+proof_T049_6,T049,L063,4,5,0,.basic (.alt 2 6) .basic (.block 5 3 1) .reuse L063 1 .basic (.block 30 2 1)
+proof_T049_7,T049,L069,4,5,0,.basic (.block 5 2 1) .basic (.alt 2 6) .reuse L069 5 .basic (.block 10 6 1)
+proof_T049_8,T049,L081,4,5,0,.basic (.alt 1 5) .basic (.alt 2 6) .reuse L081 1 .basic (.block 30 2 1)
+proof_T049_9,T049,L110,4,5,0,.basic (.block 5 2 1) .basic (.alt 2 6) .reuse L110 1 .basic (.block 30 2 1)
+proof_T049_10,T049,,5,5,0,.basic (.alt 1 5) .basic (.alt 2 6) .basic (.block 2 2 15) .basic (.block 3 4 5) .basic (.block 5 12 1)
+proof_T050_0,T050,L046 L089,3,5,0,.basic (.twin 1 1) .reuse L089 3 .reuse L046 2
+proof_T050_1,T050,L051 L090,3,5,0,.basic (.twin 1 3) .reuse L090 1 .reuse L051 2
+proof_T050_2,T050,L051 L094,3,5,0,.basic (.block 3 3 1) .reuse L094 1 .reuse L051 2
+proof_T050_3,T050,L051 L097,3,5,0,.basic (.neg 1 1 1) .reuse L097 1 .reuse L051 2
+proof_T050_4,T050,L051 L103,3,5,0,.basic (.twin 1 1) .reuse L103 1 .reuse L051 2
+proof_T050_5,T050,L069 L089,3,5,0,.reuse L069 1 .reuse L089 3 .basic (.block 6 3 2)
+proof_T050_6,T050,L069 L105,3,5,0,.basic (.twin 1 3) .reuse L069 1 .reuse L105 2
+proof_T050_7,T050,L016,4,5,0,.basic (.twin 1 1) .basic (.twin 1 3) .reuse L016 6 .basic (.block 3 6 2)
+proof_T050_8,T050,L046,4,5,0,.basic (.twin 1 1) .basic (.twin 1 3) .basic (.twin 1 6) .reuse L046 2
+proof_T050_9,T050,L051,4,5,0,.basic (.twin 1 1) .basic (.twin 1 3) .basic (.block 3 3 2) .reuse L051 2
+proof_T050_10,T050,L069,4,5,0,.basic (.alt 1 6) .basic (.twin 1 1) .reuse L069 3 .basic (.block 3 6 2)
+proof_T050_11,T050,L075,4,5,0,.basic (.alt 1 6) .basic (.twin 1 1) .basic (.twin 1 3) .reuse L075 2
+proof_T050_12,T050,L089,4,5,0,.basic (.twin 1 1) .basic (.block 3 2 2) .reuse L089 3 .basic (.block 6 3 2)
+proof_T050_13,T050,L090,4,5,0,.basic (.alt 1 6) .basic (.twin 1 3) .reuse L090 1 .basic (.block 9 2 2)
+proof_T050_14,T050,L094,4,5,0,.basic (.alt 1 6) .basic (.block 3 3 1) .reuse L094 1 .basic (.block 9 2 2)
+proof_T050_15,T050,L097,4,5,0,.basic (.alt 1 6) .basic (.neg 1 1 1) .reuse L097 1 .basic (.block 9 2 2)
+proof_T050_16,T050,L103,4,5,0,.basic (.alt 1 6) .basic (.twin 1 1) .reuse L103 1 .basic (.block 9 2 2)
+proof_T050_17,T050,L105,4,5,0,.basic (.twin 1 1) .basic (.block 3 2 2) .basic (.twin 1 3) .reuse L105 2
+proof_T050_18,T050,,5,5,0,.basic (.alt 1 6) .basic (.twin 1 1) .basic (.twin 1 3) .basic (.block 3 2 6) .basic (.block 3 6 2)
+proof_T051_0,T051,L048 L118,3,5,0,.basic (.twin 1 1) .reuse L118 3 .reuse L048 2
+proof_T051_1,T051,L053 L092,3,5,0,.basic (.twin 2 3) .reuse L092 1 .reuse L053 2
+proof_T051_2,T051,L053 L095,3,5,0,.basic (.block 3 5 1) .reuse L095 1 .reuse L053 2
+proof_T051_3,T051,L053 L101,3,5,0,.basic (.neg 1 2 1) .reuse L101 1 .reuse L053 2
+proof_T051_4,T051,L053 L104,3,5,0,.basic (.twin 1 1) .reuse L104 1 .reuse L053 2
+proof_T051_5,T051,L069 L118,3,5,0,.reuse L069 1 .reuse L118 3 .basic (.block 6 5 2)
+proof_T051_6,T051,L069 L123,3,5,0,.basic (.twin 2 3) .reuse L069 1 .reuse L123 2
+proof_T051_7,T051,L034,4,5,0,.basic (.twin 1 1) .basic (.twin 2 3) .reuse L034 6 .basic (.block 3 10 2)
+proof_T051_8,T051,L048,4,5,0,.basic (.twin 1 1) .basic (.twin 2 3) .basic (.twin 2 6) .reuse L048 2
+proof_T051_9,T051,L053,4,5,0,.basic (.twin 1 1) .basic (.twin 2 3) .basic (.block 3 5 2) .reuse L053 2
+proof_T051_10,T051,L069,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L069 1 .basic (.block 6 5 2)
+proof_T051_11,T051,L077,4,5,0,.basic (.alt 2 6) .basic (.twin 1 1) .reuse L077 3 .basic (.block 3 10 2)
+proof_T051_12,T051,L080,4,5,0,.basic (.alt 2 6) .basic (.twin 1 1) .basic (.twin 2 3) .reuse L080 2
+proof_T051_13,T051,L092,4,5,0,.basic (.alt 2 6) .basic (.twin 2 3) .reuse L092 1 .basic (.block 15 2 2)
+proof_T051_14,T051,L095,4,5,0,.basic (.alt 2 6) .basic (.block 3 5 1) .reuse L095 1 .basic (.block 15 2 2)
+proof_T051_15,T051,L101,4,5,0,.basic (.alt 2 6) .basic (.neg 1 2 1) .reuse L101 1 .basic (.block 15 2 2)
+proof_T051_16,T051,L104,4,5,0,.basic (.alt 2 6) .basic (.twin 1 1) .reuse L104 1 .basic (.block 15 2 2)
+proof_T051_17,T051,L118,4,5,0,.basic (.twin 1 1) .basic (.block 3 2 2) .reuse L118 3 .basic (.block 6 5 2)
+proof_T051_18,T051,L123,4,5,0,.basic (.twin 1 1) .basic (.block 3 2 2) .basic (.twin 2 3) .reuse L123 2
+proof_T051_19,T051,,5,5,0,.basic (.alt 2 6) .basic (.twin 1 1) .basic (.twin 2 3) .basic (.block 5 2 6) .basic (.block 3 10 2)
+proof_T052_0,T052,L053 L101,3,5,0,.basic (.neg 2 1 1) .reuse L101 1 .reuse L053 2
+proof_T052_1,T052,L053 L111,3,5,0,.basic (.block 3 5 1) .reuse L111 1 .reuse L053 2
+proof_T052_2,T052,L053,4,5,0,.basic (.block 3 5 1) .basic (.neg 2 1 1) .basic (.twin 7 1) .reuse L053 2
+proof_T052_3,T052,L101,4,5,0,.basic (.alt 2 6) .basic (.neg 2 1 1) .reuse L101 1 .basic (.block 15 2 2)
+proof_T052_4,T052,L111,4,5,0,.basic (.alt 2 6) .basic (.block 3 5 1) .reuse L111 1 .basic (.block 15 2 2)
+proof_T052_5,T052,,5,5,0,.basic (.alt 2 6) .basic (.block 3 5 1) .basic (.neg 2 1 1) .basic (.twin 7 1) .basic (.block 15 2 2)
+proof_T053_0,T053,L053 L095,3,5,0,.basic (.block 5 3 1) .reuse L095 1 .reuse L053 2
+proof_T053_1,T053,L053 L112,3,5,0,.basic (.neg 1 2 1) .reuse L112 1 .reuse L053 2
+proof_T053_2,T053,L053,4,5,0,.basic (.neg 1 2 1) .basic (.block 5 3 1) .basic (.twin 7 1) .reuse L053 2
+proof_T053_3,T053,L095,4,5,0,.basic (.alt 2 6) .basic (.block 5 3 1) .reuse L095 1 .basic (.block 15 2 2)
+proof_T053_4,T053,L112,4,5,0,.basic (.alt 2 6) .basic (.neg 1 2 1) .reuse L112 1 .basic (.block 15 2 2)
+proof_T053_5,T053,,5,5,0,.basic (.alt 2 6) .basic (.neg 1 2 1) .basic (.block 5 3 1) .basic (.twin 7 1) .basic (.block 15 2 2)
+proof_T054_0,T054,L053 L109,3,5,0,.basic (.twin 2 1) .reuse L109 1 .reuse L053 2
+proof_T054_1,T054,L053 L111,3,5,0,.basic (.block 5 3 1) .reuse L111 1 .reuse L053 2
+proof_T054_2,T054,L053 L112,3,5,0,.basic (.neg 2 1 1) .reuse L112 1 .reuse L053 2
+proof_T054_3,T054,L052,4,5,0,.basic (.twin 1 5) .basic (.twin 2 1) .reuse L052 2 .basic (.block 5 6 2)
+proof_T054_4,T054,L053,4,5,0,.basic (.twin 1 5) .basic (.twin 2 1) .basic (.block 5 3 2) .reuse L053 2
+proof_T054_5,T054,L069,4,5,0,.basic (.alt 2 6) .basic (.twin 2 1) .reuse L069 5 .basic (.block 5 6 2)
+proof_T054_6,T054,L081,4,5,0,.basic (.alt 2 6) .basic (.twin 1 5) .basic (.twin 2 1) .reuse L081 2
+proof_T054_7,T054,L109,4,5,0,.basic (.alt 2 6) .basic (.twin 2 1) .reuse L109 1 .basic (.block 15 2 2)
+proof_T054_8,T054,L111,4,5,0,.basic (.alt 2 6) .basic (.block 5 3 1) .reuse L111 1 .basic (.block 15 2 2)
+proof_T054_9,T054,L112,4,5,0,.basic (.alt 2 6) .basic (.neg 2 1 1) .reuse L112 1 .basic (.block 15 2 2)
+proof_T054_10,T054,,5,5,0,.basic (.alt 2 6) .basic (.twin 1 5) .basic (.block 3 2 10) .basic (.twin 2 1) .basic (.block 5 6 2)
+proof_T055_0,T055,L089,3,5,0,.reuse L089 1 .reuse L089 3 .basic (.block 3 3 4)
+proof_T055_1,T055,L094,3,5,0,.basic (.block 3 3 1) .reuse L094 1 .reuse L094 2
+proof_T055_2,T055,L090,4,5,0,.basic (.twin 1 1) .basic (.twin 1 3) .basic (.twin 1 6) .reuse L090 2
+proof_T055_3,T055,L097,4,5,0,.basic (.twin 1 1) .basic (.neg 1 1 2) .basic (.twin 1 3) .reuse L097 2
+proof_T055_4,T055,L103,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 3) .reuse L103 2
+proof_T055_5,T055,,5,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 1 3) .basic (.twin 1 6) .basic (.block 3 3 4)
+proof_T056_0,T056,L089 L103,3,5,0,.reuse L089 1 .reuse L103 2 .basic (.block 4 9 1)
+proof_T056_1,T056,L089 L113,3,5,0,.reuse L089 1 .basic (.block 4 3 1) .reuse L113 1
+proof_T056_2,T056,L090 L094,3,5,0,.reuse L090 1 .reuse L094 2 .basic (.block 4 9 1)
+proof_T056_3,T056,L102 L113,3,5,0,.basic (.twin 1 1) .reuse L102 1 .reuse L113 1
+proof_T056_4,T056,L093 L102,3,7,1,.reuse L093 1 .reuse L102 3 .basic (.block 3 12 1)
+proof_T056_5,T056,L093 L113,3,7,1,.reuse L093 1 .basic (.block 3 4 1) .reuse L113 1
+proof_T056_6,T056,L089,4,5,0,.basic (.twin 1 6) .reuse L089 1 .basic (.block 3 3 4) .basic (.block 4 9 1)
+proof_T056_7,T056,L090,4,5,0,.basic (.twin 1 1) .basic (.twin 1 6) .reuse L090 2 .basic (.block 4 9 1)
+proof_T056_8,T056,L094,4,5,0,.basic (.twin 1 1) .basic (.block 3 3 2) .reuse L094 2 .basic (.block 4 9 1)
+proof_T056_9,T056,L097,4,5,0,.basic (.twin 1 1) .basic (.neg 1 1 2) .reuse L097 2 .basic (.block 4 9 1)
+proof_T056_10,T056,L102,4,5,0,.basic (.twin 1 1) .basic (.twin 1 6) .reuse L102 1 .basic (.block 12 3 1)
+proof_T056_11,T056,L103,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L103 2 .basic (.block 4 9 1)
+proof_T056_12,T056,L113,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 4 3 1) .reuse L113 1
+proof_T056_13,T056,L093,4,7,1,.basic (.twin 1 6) .reuse L093 1 .basic (.block 3 4 1) .basic (.block 12 3 1)
+proof_T056_14,T056,,5,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_T057_0,T057,L089 L104,3,5,0,.reuse L089 1 .reuse L104 2 .basic (.block 4 15 1)
+proof_T057_1,T057,L089 L126,3,5,0,.reuse L089 1 .basic (.block 4 3 1) .reuse L126 1
+proof_T057_2,T057,L092 L095,3,5,0,.reuse L092 1 .reuse L095 2 .basic (.block 4 15 1)
+proof_T057_3,T057,L102 L126,3,5,0,.basic (.twin 1 1) .reuse L102 1 .reuse L126 1
+proof_T057_4,T057,L093 L117,3,7,1,.reuse L093 1 .reuse L117 3 .basic (.block 3 20 1)
+proof_T057_5,T057,L093 L126,3,7,1,.reuse L093 1 .basic (.block 3 4 1) .reuse L126 1
+proof_T057_6,T057,L089,4,5,0,.basic (.twin 2 6) .reuse L089 1 .basic (.block 4 3 1) .basic (.block 12 5 1)
+proof_T057_7,T057,L092,4,5,0,.basic (.twin 1 1) .basic (.twin 2 6) .reuse L092 2 .basic (.block 4 15 1)
+proof_T057_8,T057,L095,4,5,0,.basic (.twin 1 1) .basic (.block 3 5 2) .reuse L095 2 .basic (.block 4 15 1)
+proof_T057_9,T057,L101,4,5,0,.basic (.twin 1 1) .basic (.neg 1 2 2) .reuse L101 2 .basic (.block 4 15 1)
+proof_T057_10,T057,L102,4,5,0,.basic (.twin 1 1) .basic (.twin 2 6) .reuse L102 1 .basic (.block 12 5 1)
+proof_T057_11,T057,L104,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L104 2 .basic (.block 4 15 1)
+proof_T057_12,T057,L126,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 4 3 1) .reuse L126 1
+proof_T057_13,T057,L093,4,7,1,.basic (.twin 2 6) .reuse L093 1 .basic (.block 3 4 1) .basic (.block 12 5 1)
+proof_T057_14,T057,,5,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_T058_0,T058,L095,3,5,0,.basic (.block 3 5 1) .reuse L095 1 .reuse L095 2
+proof_T058_1,T058,L089 L104,3,5,0,.basic (.twin 2 3) .reuse L089 1 .reuse L104 2
+proof_T058_2,T058,L089 L118,3,5,0,.reuse L089 1 .reuse L118 3 .basic (.block 3 5 4)
+proof_T058_3,T058,L092 L118,3,5,0,.basic (.twin 1 1) .reuse L118 3 .reuse L092 2
+proof_T058_4,T058,L089,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L089 1 .basic (.block 3 5 4)
+proof_T058_5,T058,L092,4,5,0,.basic (.twin 1 1) .basic (.twin 2 3) .basic (.twin 2 6) .reuse L092 2
+proof_T058_6,T058,L101,4,5,0,.basic (.twin 1 1) .basic (.neg 1 2 2) .basic (.twin 2 3) .reuse L101 2
+proof_T058_7,T058,L104,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 2 3) .reuse L104 2
+proof_T058_8,T058,L118,4,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .reuse L118 3 .basic (.block 3 5 4)
+proof_T058_9,T058,,5,5,0,.basic (.twin 1 1) .basic (.twin 1 2) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 3 5 4)
+proof_T059_0,T059,L095 L101,3,5,0,.basic (.neg 2 1 1) .reuse L101 1 .reuse L095 2
+proof_T059_1,T059,L095 L111,3,5,0,.basic (.block 3 5 1) .reuse L111 1 .reuse L095 2
+proof_T059_2,T059,L095,4,5,0,.basic (.block 3 5 1) .basic (.neg 2 1 1) .basic (.twin 7 1) .reuse L095 2
+proof_T059_3,T059,L101,4,5,0,.basic (.neg 1 2 2) .basic (.neg 2 1 1) .reuse L101 1 .basic (.twin 7 2)
+proof_T059_4,T059,L111,4,5,0,.basic (.block 3 5 1) .basic (.neg 1 2 2) .reuse L111 1 .basic (.twin 7 2)
+proof_T059_5,T059,,5,5,0,.basic (.block 3 5 1) .basic (.neg 1 2 2) .basic (.neg 2 1 1) .basic (.twin 7 1) .basic (.twin 7 2)
+proof_T060_0,T060,L089 L093,3,7,1,.reuse L093 1 .reuse L089 3 .basic (.block 4 3 3)
+proof_T060_1,T060,L093 L102,3,7,1,.basic (.twin 1 3) .reuse L093 1 .reuse L102 3
+proof_T060_2,T060,L093,4,7,1,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L093 1 .basic (.block 4 3 3)
+proof_T060_3,T060,L017 L045,4,7,1,.basic (.split 2 2 1) .reuse L017 1 .reuse L017 2 .reuse L045 3
+proof_T060_4,T060,L017,5,7,1,.basic (.split 2 2 1) .reuse L017 1 .basic (.block 3 2 3) .reuse L017 2 .basic (.block 6 2 3)
+proof_T060_5,T060,L002 L089,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L089 3 .reuse L002 3
+proof_T060_6,T060,L009 L089,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .reuse L089 3 .basic (.block 4 3 3)
+proof_T060_7,T060,L009 L102,5,7,1,.basic (.twin 1 3) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .reuse L102 3
+proof_T060_8,T060,L016 L043,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L016 3 .reuse L043 3
+proof_T060_9,T060,L018 L043,5,7,1,.basic (.twin 1 3) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L018 1 .reuse L043 3
+proof_T060_10,T060,L018 L089,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L089 3 .reuse L018 2 .basic (.block 2 6 3)
+proof_T060_11,T060,L025 L043,5,7,1,.basic (.neg 1 1 1) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L025 1 .reuse L043 3
+proof_T060_12,T060,L041 L089,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .reuse L089 3 .basic (.block 4 3 3)
+proof_T060_13,T060,L041 L102,5,7,1,.basic (.twin 1 3) .basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .reuse L102 3
+proof_T060_14,T060,L002,6,7,1,.basic (.twin 1 3) .basic (.twin 1 6) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L002 3
+proof_T060_15,T060,L009,6,7,1,.basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 4 2) .reuse L009 3 .basic (.block 3 4 3)
+proof_T060_16,T060,L010,6,7,1,.basic (.neg 1 1 2) .basic (.twin 1 3) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 4 2) .reuse L010 3
+proof_T060_17,T060,L016,6,7,1,.basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 4 2) .reuse L016 3 .basic (.block 6 2 3)
+proof_T060_18,T060,L018,6,7,1,.basic (.neg 1 1 2) .basic (.twin 1 3) .basic (.split 2 2 1) .basic (.alt 4 2) .reuse L018 1 .basic (.block 6 2 3)
+proof_T060_19,T060,L025,6,7,1,.basic (.neg 1 1 1) .basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 4 2) .reuse L025 1 .basic (.block 6 2 3)
+proof_T060_20,T060,L041,6,7,1,.basic (.neg 1 1 1) .basic (.split 2 2 1) .basic (.alt 4 1) .basic (.alt 1 2) .reuse L041 3 .basic (.block 3 4 3)
+proof_T060_21,T060,L043,6,7,1,.basic (.neg 1 1 1) .basic (.split 2 2 1) .basic (.alt 4 1) .basic (.alt 1 2) .basic (.block 3 2 3) .reuse L043 3
+proof_T060_22,T060,L045,6,7,1,.basic (.neg 1 1 1) .basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 4 1) .basic (.alt 4 2) .reuse L045 3
+proof_T060_23,T060,L069,6,7,1,.basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 4 2) .reuse L069 3 .basic (.block 2 6 3)
+proof_T060_24,T060,L089,6,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L089 3 .basic (.block 4 3 3)
+proof_T060_25,T060,L102,6,7,1,.basic (.twin 1 3) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L102 3
+proof_T060_26,T060,,7,7,1,.basic (.neg 1 1 1) .basic (.neg 1 1 2) .basic (.split 2 2 1) .basic (.alt 4 1) .basic (.alt 4 2) .basic (.block 2 2 9) .basic (.block 3 4 3)
+proof_T061_0,T061,L020 L045,4,7,1,.basic (.split 2 2 1) .reuse L020 1 .reuse L020 2 .reuse L045 5
+proof_T061_1,T061,L020,5,7,1,.basic (.split 2 2 1) .reuse L020 1 .basic (.block 3 2 5) .reuse L020 2 .basic (.block 6 2 5)
+proof_T061_2,T061,L012,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .reuse L012 3 .basic (.block 3 4 5)
+proof_T061_3,T061,L027,6,7,1,.basic (.neg 1 2 1) .basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 2) .reuse L027 1 .basic (.block 6 2 5)
+proof_T061_4,T061,L042,6,7,1,.basic (.neg 1 2 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 1 2) .reuse L042 3 .basic (.block 3 4 5)
+proof_T061_5,T061,L045,6,7,1,.basic (.neg 1 2 1) .basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 7 2) .reuse L045 5
+proof_T061_6,T061,L052,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .reuse L052 1 .basic (.block 6 2 5)
+proof_T061_7,T061,,7,7,1,.basic (.neg 1 2 1) .basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 7 2) .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_T062_0,T062,L095,3,5,0,.basic (.block 5 3 1) .reuse L095 1 .reuse L095 2
+proof_T062_1,T062,L112,4,5,0,.basic (.neg 1 2 1) .basic (.neg 1 2 2) .reuse L112 1 .basic (.twin 7 2)
+proof_T062_2,T062,,5,5,0,.basic (.neg 1 2 1) .basic (.neg 1 2 2) .basic (.block 5 3 1) .basic (.twin 7 1) .basic (.twin 7 2)
+proof_T063_0,T063,L093 L117,3,7,1,.basic (.twin 2 3) .reuse L093 1 .reuse L117 3
+proof_T063_1,T063,L093 L118,3,7,1,.reuse L093 1 .reuse L118 3 .basic (.block 4 5 3)
+proof_T063_2,T063,L093,4,7,1,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L093 1 .basic (.block 4 5 3)
+proof_T063_3,T063,L020,5,7,1,.basic (.split 2 2 1) .reuse L020 1 .basic (.block 5 2 3) .reuse L020 2 .basic (.block 10 2 3)
+proof_T063_4,T063,L004 L118,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L118 3 .reuse L004 3
+proof_T063_5,T063,L009 L117,5,7,1,.basic (.twin 2 3) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .reuse L117 3
+proof_T063_6,T063,L009 L118,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .reuse L118 3 .basic (.block 4 5 3)
+proof_T063_7,T063,L021 L044,5,7,1,.basic (.twin 2 3) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L021 1 .reuse L044 3
+proof_T063_8,T063,L021 L118,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L118 3 .reuse L021 2 .basic (.block 2 10 3)
+proof_T063_9,T063,L034 L044,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L034 3 .reuse L044 3
+proof_T063_10,T063,L038 L044,5,7,1,.basic (.neg 1 2 1) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L038 1 .reuse L044 3
+proof_T063_11,T063,L041 L117,5,7,1,.basic (.twin 2 3) .basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .reuse L117 3
+proof_T063_12,T063,L041 L118,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .reuse L118 3 .basic (.block 4 5 3)
+proof_T063_13,T063,L004,6,7,1,.basic (.twin 2 3) .basic (.twin 2 6) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .reuse L004 3
+proof_T063_14,T063,L009,6,7,1,.basic (.twin 2 3) .basic (.twin 2 6) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L009 1 .basic (.block 4 5 3)
+proof_T063_15,T063,L012,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .reuse L012 3 .basic (.block 5 4 3)
+proof_T063_16,T063,L013,6,7,1,.basic (.neg 1 2 2) .basic (.twin 2 3) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .reuse L013 3
+proof_T063_17,T063,L021,6,7,1,.basic (.neg 1 2 2) .basic (.twin 2 3) .basic (.split 2 2 1) .basic (.alt 7 2) .reuse L021 1 .basic (.block 10 2 3)
+proof_T063_18,T063,L034,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .reuse L034 3 .basic (.block 10 2 3)
+proof_T063_19,T063,L038,6,7,1,.basic (.neg 1 2 1) .basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 2) .reuse L038 1 .basic (.block 10 2 3)
+proof_T063_20,T063,L041,6,7,1,.basic (.twin 2 3) .basic (.twin 2 6) .basic (.split 2 2 1) .basic (.alt 1 1) .reuse L041 1 .basic (.block 4 5 3)
+proof_T063_21,T063,L042,6,7,1,.basic (.neg 1 2 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 1 2) .reuse L042 3 .basic (.block 5 4 3)
+proof_T063_22,T063,L044,6,7,1,.basic (.neg 1 2 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 1 2) .basic (.block 5 2 3) .reuse L044 3
+proof_T063_23,T063,L077,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 7 2) .reuse L077 3 .basic (.block 2 10 3)
+proof_T063_24,T063,L117,6,7,1,.basic (.twin 2 3) .basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L117 3
+proof_T063_25,T063,L118,6,7,1,.basic (.split 2 2 1) .basic (.alt 1 1) .basic (.alt 1 2) .basic (.block 2 2 3) .reuse L118 3 .basic (.block 4 5 3)
+proof_T063_26,T063,,7,7,1,.basic (.neg 1 2 1) .basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 7 2) .basic (.block 2 2 15) .basic (.block 5 4 3)
+proof_T064_0,T064,L089 L090,3,5,0,.reuse L089 3 .reuse L090 2 .basic (.block 4 9 1)
+proof_T064_1,T064,L089 L102,3,5,0,.reuse L102 1 .reuse L089 3 .basic (.block 12 3 1)
+proof_T064_2,T064,L094 L103,3,5,0,.reuse L103 1 .reuse L094 2 .basic (.block 4 9 1)
+proof_T064_3,T064,L102 L113,3,5,0,.basic (.twin 1 3) .reuse L102 1 .reuse L113 1
+proof_T064_4,T064,L089,4,5,0,.basic (.twin 1 2) .basic (.block 4 3 1) .reuse L089 3 .basic (.block 12 3 1)
+proof_T064_5,T064,L090,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L090 2 .basic (.block 4 9 1)
+proof_T064_6,T064,L094,4,5,0,.basic (.twin 1 3) .basic (.block 3 3 2) .reuse L094 2 .basic (.block 4 9 1)
+proof_T064_7,T064,L097,4,5,0,.basic (.neg 1 1 2) .basic (.twin 1 3) .reuse L097 2 .basic (.block 4 9 1)
+proof_T064_8,T064,L102,4,5,0,.basic (.twin 1 3) .basic (.twin 1 6) .reuse L102 1 .basic (.block 12 3 1)
+proof_T064_9,T064,L103,4,5,0,.basic (.twin 1 2) .basic (.twin 1 3) .reuse L103 2 .basic (.block 4 9 1)
+proof_T064_10,T064,L113,4,5,0,.basic (.twin 1 2) .basic (.twin 1 3) .basic (.block 4 3 1) .reuse L113 1
+proof_T064_11,T064,,5,5,0,.basic (.twin 1 2) .basic (.twin 1 3) .basic (.block 4 3 1) .basic (.twin 1 6) .basic (.block 12 3 1)
+proof_T065_0,T065,L092 L118,3,5,0,.reuse L118 3 .reuse L092 2 .basic (.block 4 15 1)
+proof_T065_1,T065,L095 L104,3,5,0,.reuse L104 1 .reuse L095 2 .basic (.block 4 15 1)
+proof_T065_2,T065,L102 L118,3,5,0,.reuse L102 1 .reuse L118 3 .basic (.block 12 5 1)
+proof_T065_3,T065,L102 L126,3,5,0,.basic (.twin 2 3) .reuse L102 1 .reuse L126 1
+proof_T065_4,T065,L092,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L092 2 .basic (.block 4 15 1)
+proof_T065_5,T065,L095,4,5,0,.basic (.twin 2 3) .basic (.block 3 5 2) .reuse L095 2 .basic (.block 4 15 1)
+proof_T065_6,T065,L101,4,5,0,.basic (.neg 1 2 2) .basic (.twin 2 3) .reuse L101 2 .basic (.block 4 15 1)
+proof_T065_7,T065,L102,4,5,0,.basic (.twin 2 3) .basic (.twin 2 6) .reuse L102 1 .basic (.block 12 5 1)
+proof_T065_8,T065,L104,4,5,0,.basic (.twin 1 2) .basic (.twin 2 3) .reuse L104 2 .basic (.block 4 15 1)
+proof_T065_9,T065,L118,4,5,0,.basic (.twin 1 2) .basic (.block 4 3 1) .reuse L118 3 .basic (.block 12 5 1)
+proof_T065_10,T065,L126,4,5,0,.basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 2 3) .reuse L126 1
+proof_T065_11,T065,,5,5,0,.basic (.twin 1 2) .basic (.block 4 3 1) .basic (.twin 2 3) .basic (.twin 2 6) .basic (.block 12 5 1)
+proof_T066_0,T066,L020 L026 L045,4,7,1,.basic (.split 2 2 1) .reuse L026 1 .reuse L020 2 .reuse L045 5
+proof_T066_1,T066,L009 L020,5,7,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L009 5 .basic (.block 3 4 5)
+proof_T066_2,T066,L010 L020,5,7,1,.basic (.twin 1 5) .basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L010 5
+proof_T066_3,T066,L016 L020,5,7,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L016 5 .basic (.block 6 2 5)
+proof_T066_4,T066,L020 L026,5,7,1,.basic (.split 2 2 1) .reuse L026 1 .basic (.block 3 2 5) .reuse L020 2 .basic (.block 6 2 5)
+proof_T066_5,T066,L020 L027,5,7,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .reuse L027 1 .reuse L020 2 .basic (.block 6 2 5)
+proof_T066_6,T066,L020 L045,5,7,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .reuse L020 2 .reuse L045 5
+proof_T066_7,T066,L020 L069,5,7,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L069 5 .basic (.block 2 6 5)
+proof_T066_8,T066,L026 L042,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L026 1 .reuse L042 3 .basic (.block 3 4 5)
+proof_T066_9,T066,L026 L045,5,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 2) .reuse L026 1 .reuse L045 5
+proof_T066_10,T066,L009,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 7 2) .reuse L009 5 .basic (.block 3 4 5)
+proof_T066_11,T066,L010,6,7,1,.basic (.neg 1 2 2) .basic (.twin 1 5) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 7 2) .reuse L010 5
+proof_T066_12,T066,L016,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 7 2) .reuse L016 5 .basic (.block 6 2 5)
+proof_T066_13,T066,L020,6,7,1,.basic (.twin 1 5) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.block 2 3 5) .reuse L020 2 .basic (.block 6 2 5)
+proof_T066_14,T066,L026,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 2) .reuse L026 1 .basic (.block 2 2 15) .basic (.block 3 4 5)
+proof_T066_15,T066,L027,6,7,1,.basic (.neg 1 2 2) .basic (.twin 1 5) .basic (.split 2 2 1) .basic (.alt 2 1) .reuse L027 2 .basic (.block 2 6 5)
+proof_T066_16,T066,L042,6,7,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 1 2) .reuse L042 3 .basic (.block 3 4 5)
+proof_T066_17,T066,L045,6,7,1,.basic (.neg 1 2 2) .basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 7 2) .reuse L045 5
+proof_T066_18,T066,L052,6,7,1,.basic (.twin 1 5) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 1 2) .reuse L052 2 .basic (.block 2 6 5)
+proof_T066_19,T066,L069,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 7 2) .reuse L069 5 .basic (.block 2 6 5)
+proof_T066_20,T066,,7,7,1,.basic (.neg 1 2 2) .basic (.twin 1 5) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 7 2) .basic (.block 2 3 5) .basic (.block 6 2 5)
+proof_T067_0,T067,L095 L109,3,5,0,.reuse L109 1 .reuse L095 2 .basic (.block 4 15 1)
+proof_T067_1,T067,L095,4,5,0,.basic (.twin 1 5) .basic (.block 5 3 2) .reuse L095 2 .basic (.block 4 15 1)
+proof_T067_2,T067,L109,4,5,0,.basic (.neg 1 2 2) .reuse L109 1 .basic (.twin 7 2) .basic (.block 4 15 1)
+proof_T067_3,T067,L112,4,5,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .reuse L112 2 .basic (.block 4 15 1)
+proof_T067_4,T067,,5,5,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .basic (.block 5 3 2) .basic (.twin 7 2) .basic (.block 4 15 1)
+proof_T068_0,T068,L095 L109,3,5,0,.basic (.twin 2 1) .reuse L109 1 .reuse L095 2
+proof_T068_1,T068,L095 L111,3,5,0,.basic (.block 5 3 1) .reuse L111 1 .reuse L095 2
+proof_T068_2,T068,L095 L112,3,5,0,.basic (.neg 2 1 1) .reuse L112 1 .reuse L095 2
+proof_T068_3,T068,L095,4,5,0,.basic (.twin 1 5) .basic (.twin 2 1) .basic (.block 5 3 2) .reuse L095 2
+proof_T068_4,T068,L109,4,5,0,.basic (.neg 1 2 2) .basic (.twin 2 1) .reuse L109 1 .basic (.twin 7 2)
+proof_T068_5,T068,L111,4,5,0,.basic (.neg 1 2 2) .basic (.block 5 3 1) .reuse L111 1 .basic (.twin 7 2)
+proof_T068_6,T068,L112,4,5,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .basic (.twin 2 1) .reuse L112 2
+proof_T068_7,T068,,5,5,0,.basic (.neg 1 2 2) .basic (.twin 1 5) .basic (.twin 2 1) .basic (.block 5 3 2) .basic (.twin 7 2)
+proof_T069_0,T069,L009 L020,5,7,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L009 5 .basic (.block 5 4 3)
+proof_T069_1,T069,L020 L026,5,7,1,.basic (.split 2 2 1) .reuse L026 1 .basic (.block 5 2 3) .reuse L020 2 .basic (.block 10 2 3)
+proof_T069_2,T069,L020 L038,5,7,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .reuse L038 1 .reuse L020 2 .basic (.block 10 2 3)
+proof_T069_3,T069,L020 L062,5,7,1,.basic (.split 2 2 1) .basic (.alt 2 1) .reuse L020 2 .reuse L062 1 .basic (.block 10 2 3)
+proof_T069_4,T069,L026 L042,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L026 1 .reuse L042 3 .basic (.block 5 4 3)
+proof_T069_5,T069,L026 L044,5,7,1,.basic (.split 2 2 1) .basic (.alt 1 2) .reuse L026 1 .basic (.block 5 2 3) .reuse L044 3
+proof_T069_6,T069,L038 L044,5,7,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 1 2) .reuse L038 1 .reuse L044 3
+proof_T069_7,T069,L044 L062,5,7,1,.basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 1 2) .reuse L062 1 .reuse L044 3
+proof_T069_8,T069,L009,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 7 2) .reuse L009 5 .basic (.block 5 4 3)
+proof_T069_9,T069,L020,6,7,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.block 5 2 3) .reuse L020 2 .basic (.block 10 2 3)
+proof_T069_10,T069,L026,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 7 2) .reuse L026 1 .basic (.block 2 2 15) .basic (.block 5 4 3)
+proof_T069_11,T069,L038,6,7,1,.basic (.neg 1 2 2) .basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 2) .reuse L038 1 .basic (.block 10 2 3)
+proof_T069_12,T069,L042,6,7,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 1 2) .reuse L042 3 .basic (.block 5 4 3)
+proof_T069_13,T069,L044,6,7,1,.basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 1 2) .basic (.block 5 2 3) .reuse L044 3
+proof_T069_14,T069,L062,6,7,1,.basic (.neg 1 2 2) .basic (.split 2 2 1) .basic (.alt 2 1) .basic (.alt 7 2) .reuse L062 1 .basic (.block 10 2 3)
+proof_T069_15,T069,,7,7,1,.basic (.neg 1 2 2) .basic (.neg 2 1 1) .basic (.split 2 2 1) .basic (.alt 7 1) .basic (.alt 7 2) .basic (.block 2 2 15) .basic (.block 5 4 3)
