@@ -1,0 +1,178 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>証明規則を自動で探す｜Lv.61〜64｜アルちゃんの数学教室</title><meta name="description" content="未判定の144問から書き換えと因数分解の規則を発見。4本の規則を切り替えて全16通りを調べます。">
+<link rel="canonical" href="https://tomtomyoung.github.io/proof/rules/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="rules.js"></script>
+<style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+#lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
+#atoms button,.quick button{font-size:15px;font-weight:bold;line-height:1.35;padding:6px 8px}#atoms button{text-align:left;min-height:43px;display:flex;align-items:center;gap:8px}
+#atoms i{font:700 15px/1.5 ui-monospace,monospace;background:#e8f3f1;border-radius:5px;color:#145952;text-align:center;flex:none;width:26px}
+#lab button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#atoms button[aria-pressed=true] i{background:#fff;color:#065e57}
+#atoms button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#lab .quick [aria-pressed=true]{color:#084a44;background:#def2ea;border-color:#087869;box-shadow:inset 0 -3px #087869}
+.row27{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:15px}.tools{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;padding:8px 0;font-size:14px}.tools a{padding:4px 0}
+.choices label{font-weight:bold;font-size:15px}.choices select{display:block;width:100%;margin-top:5px;min-width:0;font-size:16px;font-weight:normal}
+#clear{font-size:14px;padding:3px 6px;background:none;color:var(--teal);border:none;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#verdict{min-height:150px;border-radius:10px;padding:14px 18px;background:#e6f5ed;color:#124b41;border-left:5px solid #0f826b}
+#verdict[data-kind=false]{background:#fff3d8;color:#733706;border-color:#b96614}#verdict[data-kind=void]{background:#efedf7;color:#493568;border-color:#66508f}
+#tag27{font-size:13px;font-weight:bold}#assertion{font-size:18px;line-height:1.5;font-weight:bold;margin:6px 0}#reason{font-size:15px;line-height:1.65}
+#lab details,#routes details{margin:6px 0;padding:12px 14px;font-size:14px}
+#routeCaption{background:#08463f;color:#fff;font-size:15px;padding:10px 13px;border-radius:8px;min-height:67px;line-height:1.55;display:flex;align-items:center}
+#steps27{height:325px;overflow:auto;margin:12px 0;scrollbar-width:thin;border:1px solid var(--line);border-radius:8px}
+#steps27>a,#steps27>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 10em;align-items:center;color:var(--ink);font-size:14px;line-height:1.45;border-bottom:1px solid var(--line);padding:7px 12px;text-decoration:none;min-height:46px}
+#steps27>a:hover{background:#ecf6f1}#steps27 strong{font-size:13px;text-align:right;text-decoration:underline;text-underline-offset:3px}.key27{font-family:ui-monospace,monospace}
+#steps27 a.fresh{background:#fef4de}#steps27 a.fresh:hover{background:#ffeabb}#steps27 small{color:#4a656c;font-size:13px;display:block}
+.toc b{flex-basis:49px}.steps{padding:14px 22px;border-left:1px solid #649086;line-height:2;font-size:15px}.steps b{display:block;color:var(--sand);font-size:17px}
+@media(max-width:990px){.steps{display:none}.hero{grid-template-columns:1fr}.tabs{gap:12px}}
+@media(max-width:690px){.tools{gap:0 12px}.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#atoms{gap:5px}#atoms button{font-size:13px;flex-direction:column;justify-content:center;gap:3px;min-height:54px;white-space:nowrap;padding:3px 0}#atoms button[aria-pressed=true]:after{display:none}#atoms i{font-size:13px}
+#lab h2,#routes h2{font-size:20px}.choices{gap:6px}.choices label{font-size:13px}.choices select{font-size:14px;padding:4px 2px}
+#verdict{min-height:186px;padding:12px 10px}#assertion{font-size:16px}#reason{font-size:14px}#tag27{font-size:12px}.row27{font-size:14px}
+#steps27>a,#steps27>div{font-size:13px;grid-template-columns:4em minmax(0,1fr) 5.6em;padding:7px}#steps27 strong,#steps27 small{font-size:12px}
+#routeCaption{font-size:14px;min-height:90px}}
+@media(max-width:370px){#atoms button{font-size:12px}.row27 b span{display:none}#verdict{min-height:214px}.tools{font-size:13px}.choices label{font-size:12px}.choices select{font-size:13px}.mini{font-size:13px}.row27{font-size:13px}#tag27{font-size:11px}}
+@media print{#steps27{height:auto;overflow:visible}.tools,#clear{display:none}}#verdict{min-height:162px}
+@media(min-width:901px) and (max-width:1130px){
+ #atoms button[aria-pressed=true]:after{display:none}
+ #atoms button{padding:4px 6px;font-size:14px;gap:5px}
+ #verdict{min-height:174px}
+}
+@media(max-width:690px){#verdict{min-height:198px}.quick button{min-height:43px}}
+@media(max-width:370px){#verdict{min-height:222px}}
+@media(max-width:420px){.choices select{font-size:13px}.mini{line-height:1.62}}
+.rctrl,.rhits,.rgrid{display:flex;gap:8px;flex-wrap:wrap}.rgrid{display:grid;grid-template-columns:repeat(2,1fr);margin:14px 0}.rgrid label,.rctrl button,.rhits span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #afc9c3;border-radius:8px;padding:9px 13px;color:var(--deep);font-weight:600;cursor:pointer;font-size:15px;line-height:1.5;min-height:44px}.rgrid label:has(:checked){background:#d9f1e9;border-color:#399885}.rgrid input{width:18px;height:18px;accent-color:var(--teal);flex:none;margin:0}.rctrl button:hover,.rctrl button[aria-pressed=true]{background:var(--deep);color:white}.rhits span{cursor:auto;font:14px monospace;min-height:30px;padding:5px 8px;color:#596768;border:1px dashed #bfcecc}.rhits span.on{background:#116857;color:white;border:1px solid #116857}.rbox{padding:16px;background:#f0f6f4;margin:16px 0;border-radius:12px}.rbox strong{font-size:21px}.rbox p{font-size:15px;margin:8px 0 14px;min-height:3.6em}.rctrl button{font:inherit;font-size:14px;font-weight:700}#lab p{line-height:1.7}.rgrid label:hover{box-shadow:0 0 0 1px #116857}#lab summary{font-weight:bold;color:var(--teal);cursor:pointer}#lab .rhits{gap:6px}
+@media(max-width:630px){.rgrid{gap:6px}.rgrid label{padding:9px 6px;font-size:13px;gap:5px}.rctrl button{padding:6px 9px}.rbox{padding:12px}.rbox strong{font-size:18px}.rbox p{font-size:14px}.rhits span{font-size:12px;padding:4px}.rgrid input{width:15px;height:15px}}
+@media(max-width:389px){.rgrid{grid-template-columns:1fr}.rgrid label{padding:5px 10px}.rctrl{gap:5px}.rctrl button{padding:5px 7px;font-size:13px}}
+.tabs small{display:none}.tabs{gap:14px}@media(max-width:940px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:142px}}@media(max-width:650px){.tabs{font-size:13px;gap:6px}#jump{max-width:92px;padding-inline:1px}}@media(max-width:525px){.tabs{display:grid;grid-template-columns:repeat(4,1fr) minmax(58px,1.25fr);gap:0 4px;padding-block:2px;font-size:13px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{grid-area:1/5/3/6;width:100%;min-height:43px;font-size:12px}:root{scroll-padding-top:80px}}</style></head>
+<body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　規則編　Lv.61〜64</div><h1>足りない証明規則を探す</h1>
+<p>平方してから 2 回倍にする。先に倍にしてから平方する。どちらも同じ数になると分かるだけで、10 問に証明が付きます。</p>
+<nav><a href="#lab" class="start">規則を選ぶ ↓</a><a href="#lv61" class="demo">Lv.61 から読む</a></nav></div>
+<div class="steps"><b>未判定だった 144 問</b>新しい規則　4 本<br>証明できた問題　13 問<br>7 操作の別問題　22 問</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a aria-current="page" href="/proof/rules/">規則編<small>　Lv.61〜64</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　規則を選ぶ</option><option value="#lv61">Lv.61　短く書き換える</option><option value="#lv62">Lv.62　末尾を調べる</option><option value="#lv63">Lv.63　全 16 通りの比較</option><option value="#lv64">Lv.64　7 操作への応用</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>規則を選ぶ</a><a href="#lv61"><b>Lv.61</b>短く書き換える</a><a href="#lv62"><b>Lv.62</b>末尾を調べる</a><a href="#lv63"><b>Lv.63</b>全 16 通りの比較</a><a href="#lv64"><b>Lv.64</b>7 操作への応用</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>どの規則を残せば、13 問に届くか</span></h2>
+<p>新しく見つけた規則を切り替えてください。S は ＋1、D は 2 倍、Q は平方です。選んだ規則で証明できる問題に色が付きます。</p>
+<div class="rctrl"><button value="15">全 4 本</button><button value="10">最少の 2 本</button><button value="2">② だけ</button><button value="0">全解除</button></div>
+<div class="rgrid"><label><input type="checkbox" value="1">① DSS → SD</label><label><input type="checkbox" value="2">② QDD → DQ</label><label><input type="checkbox" value="4">③ QQDDS の積</label><label><input type="checkbox" value="8">④ QQSSSS の積</label></div>
+<div class="rbox" aria-live="polite"><strong id="rnum"></strong><p id="rmsg"></p><div class="rhits"></div></div>
+<details><summary>差がつく 1 問を追う　W_DDQDDS</summary>
+<p>平方数という条件を先頭の Q として書くと、QDDQDDS。③の QQDDS は末尾にありません。②で冒頭を短くすると DQQDDS、もう一度②を使うと DQDQS。最後の QDQS が以前に証明した形です。</p><a href="#lv63">Lean の証明を読む ↓</a></details>
+</section>
+<section id="lv61"><h2><a href="#lv61">Lv.61</a><span>同じ結果を返す短い手順を探す</span></h2>
+<p>入力は 2 以上の自然数。A は任意の入力、W は平方数に限る。S は 1 を足し、D は 2 倍し、Q は平方する。操作は左から読む。問うのは「許されたすべての入力について、出力に 1 と自分自身以外の正の約数があるか」。</p>
+<p>たとえば W_QDDS は、平方数を平方し、2 回倍にして最後に 1 を加える。9 から始めると 81、162、324、325 と進む。325 が 13 × 25 だと気づいても、これだけではすべての平方数について言えない。</p>
+<p>平方数の入力を最初の Q に置き換える。9 の場合は 3 から始めて QQDDS を実行する。一般にも平方根は 2 以上で、W_QDDS と A_QQDDS は同じ範囲を走る。この形にそろえると 144 問には 119 種類の操作列が現れる。元の問題番号は別々に残す。</p>
+<p>長さ 1、2、3 の操作列は 3、9、27 本。長い列と短い列を選ぶ方法は 9 × 3 ＋ 27 × 12 ＝ 351 通り。各列を入力が x ＋ 2 の多項式に展開し、全係数が一致する組を残す。得られた等式は次の 2 本。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">元の手順</th><th scope="col">短い手順</th><th scope="col">一致する理由</th></tr>
+</thead><tbody><tr><td>DSS</td><td>SD</td><td>2t ＋ 2 ＝ 2(t ＋ 1)</td></tr>
+<tr><td>QDD</td><td>DQ</td><td>4t² ＝ (2t)²</td></tr>
+</tbody></table></div>
+<p>同じ値なら、その後どの操作を続けても結果は変わらない。QQDDS の中央の QDD を DQ にすると QDQS になる。これは「平方数を倍にし、平方して 1 を足す」という <a href="https://tomtomyoung.github.io/proof/synthesis/#lv51">Lv.51 の補題</a> の入力条件を満たす。</p>
+<pre class="roll" tabindex="0"><code>theorem mine_W_QDDS (t : B) (ht : W t) : C (S (D (D (Q t)))) := by
+  obtain ⟨x,hx⟩ := squareCoordinates t ht
+  let a : B := ⟨x+2, by omega⟩
+  have h : t = Q a := Subtype.ext hx
+  rw [h]
+  rw [short_QDD (Q a)]
+  exact node_W_DQS_0 (Q a) ⟨a.val, rfl⟩</code></pre>
+<p>rw [h] で入力を平方根の二乗に直し、rw [short_QDD (Q a)] で式の内部を書き換える。最後の行は平方数である証拠も添えて既存の補題を呼ぶ。<a href="./rewrites.csv">全 351 組の照合表</a></p>
+</section>
+<section id="lv62"><h2><a href="#lv62">Lv.62</a><span>末尾だけで合成数を保証する</span></h2>
+<p>どの操作も 2 以上の数を再び 2 以上にする。したがって、ある末尾だけで必ず合成数になるなら、その前に何を置いてもよい。119 列から重複を除くと空でない末尾は 206 種類になる。</p>
+<p>因数の候補は下式の U と同じ形に限定する。V も独立に同じ範囲から選ぶ。定数項の下限を 2 にしたのは、x が 0 でも両方が 2 以上になるようにするためである。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mn>2</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mn>16</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>≤</mo><mn>16</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>x</mi><mo>=</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U(x)=a+bx+cx^2,\quad 2\le a\le16,\quad 0\le b,c\le16,\quad x=t-2\ge0</annotation></semantics></math></p></div>
+<p>係数は整数。候補は 15 × 17² ＝ 4,335 個。順序を区別せず重複を許すと 9,398,280 組になる。積は高々 4 次なので、次数が 4 を超える 102 種類は除ける。残り 104 種類の係数を同じ表で照合すると、次の 2 種類が各 1 組ずつ一致した。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">末尾</th><th scope="col">出力</th><th scope="col">U(x)</th><th scope="col">V(x)</th></tr>
+</thead><tbody><tr><td>QQDDS</td><td>4t⁴ ＋ 1</td><td>2x² ＋ 6x ＋ 5</td><td>2x² ＋ 10x ＋ 13</td></tr>
+<tr><td>QQSSSS</td><td>t⁴ ＋ 4</td><td>x² ＋ 2x ＋ 2</td><td>x² ＋ 6x ＋ 10</td></tr>
+</tbody></table></div>
+<p>たとえば QQSSSS に 3 を入れると 3⁴ ＋ 4 ＝ 85。x は 1 なので U は 5、V は 17 になる。一般の t に戻すと、なぜこの二つが現れたのかが見える。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t^4+4=(t^2+2)^2-(2t)^2=(t^2-2t+2)(t^2+2t+2)</annotation></semantics></math></p></div>
+<p>引いている 4t² が展開時の余分な項を打ち消す。Lean には探索した係数のまま渡し、積の一致と両因数の下限を別々に証明する。<a href="./tails.csv">末尾 206 種類の全記録</a></p>
+<pre class="roll" tabindex="0"><code>theorem split_QQSSSS_0 (t : B) : C (S (S (S (S (Q (Q t)))))) := by
+  obtain ⟨x,hx⟩ := coordinates t
+  let d := 2 + 2*x + 1*x*x
+  let k := 10 + 6*x + 1*x*x
+  apply fromProduct _ d k (by unfold d; omega) (by unfold k; omega)
+  change ((((((t.val*t.val)*(t.val*t.val))+1)+1)+1)+1) = d*k
+  rw [hx]
+  dsimp [d,k]
+  grind only</code></pre>
+</section>
+<section id="lv63"><h2><a href="#lv63">Lv.63</a><span>4 本のどれが効いたのか</span></h2>
+<p>新しい規則を選ぶ全 16 通りを調べる。現在の列で既存の積の補題か選んだ末尾規則を使えれば終了する。使えなければ、選んだ短縮規則が当てはまるすべての位置を試し、得た列を短縮回数の少ない順に調べる。1 回につき長さが 1 減り、同じ列を二度調べないので停止する。</p>
+<p>表の①は DSS → SD、②は QDD → DQ、③は QQDDS の積、④は QQSSSS の積を表す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">①</th><th scope="col">②</th><th scope="col">③</th><th scope="col">④</th><th scope="col">証明した問題数</th></tr>
+</thead><tbody><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>0</td></tr>
+<tr><td>○</td><td>—</td><td>—</td><td>—</td><td>0</td></tr>
+<tr><td>—</td><td>○</td><td>—</td><td>—</td><td>10</td></tr>
+<tr><td>○</td><td>○</td><td>—</td><td>—</td><td>10</td></tr>
+<tr><td>—</td><td>—</td><td>○</td><td>—</td><td>9</td></tr>
+<tr><td>○</td><td>—</td><td>○</td><td>—</td><td>9</td></tr>
+<tr><td>—</td><td>○</td><td>○</td><td>—</td><td>10</td></tr>
+<tr><td>○</td><td>○</td><td>○</td><td>—</td><td>10</td></tr>
+<tr><td>—</td><td>—</td><td>—</td><td>○</td><td>3</td></tr>
+<tr><td>○</td><td>—</td><td>—</td><td>○</td><td>3</td></tr>
+<tr><td>—</td><td>○</td><td>—</td><td>○</td><td>13</td></tr>
+<tr><td>○</td><td>○</td><td>—</td><td>○</td><td>13</td></tr>
+<tr><td>—</td><td>—</td><td>○</td><td>○</td><td>12</td></tr>
+<tr><td>○</td><td>—</td><td>○</td><td>○</td><td>12</td></tr>
+<tr><td>—</td><td>○</td><td>○</td><td>○</td><td>13</td></tr>
+<tr><td>○</td><td>○</td><td>○</td><td>○</td><td>13</td></tr>
+</tbody></table></div>
+<p><strong>最少は②と④の 2 本だけ。</strong> ③単独で届く 9 問は、すべて②でも届く。差がつく 1 問は W_DDQDDS。末尾の一致だけでは拾えず、②だけを使うなら短縮を 2 回必要とする。</p>
+<pre class="roll" tabindex="0"><code>QDDQDDS → DQQDDS → DQDQS</code></pre>
+<p>入力 4 なら平方根は 2。元の手順は 4 → 8 → 16 → 256 → 512 → 1,024 → 1,025。短縮後は 2 → 4 → 16 → 32 → 1,024 → 1,025 となる。最初の 2 段で平方数 16 を作ったため、残りの DQS に既存の補題を使える。</p>
+<pre class="roll" tabindex="0"><code>theorem mine_W_DDQDDS (t : B) (ht : W t) : C (S (D (D (Q (D (D t)))))) := by
+  obtain ⟨x,hx⟩ := squareCoordinates t ht
+  let a : B := ⟨x+2, by omega⟩
+  have h : t = Q a := Subtype.ext hx
+  rw [h]
+  rw [short_QDD a]
+  rw [short_QDD (Q (D a))]
+  exact node_W_DQS_0 (Q (D a)) ⟨(D a).val, rfl⟩</code></pre>
+<p><a href="./subsets.csv">全 16 通りの対応表</a>　・　<a href="./mined.csv">全 144 問の判定</a>　・　<a href="./Rules.lean">Lean のソース</a></p>
+</section>
+<section id="lv64"><h2><a href="#lv64">Lv.64</a><span>発見に使わなかった長さで試す</span></h2>
+<p>2 本を固定してから、7 操作の全 2 × 3⁷ ＝ 4,374 問に適用した。従来の積・平方数の記録と 2〜12 を法とする検査で証明できるものを除くと 860 問。このうち 22 問に新しい証明が付いた。次の表には元の 13 問をすべて挙げる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">元の問題</th><th scope="col">変換後</th><th scope="col">短縮した列の順序</th></tr>
+</thead><tbody><tr><td>W_QDDS</td><td>QQDDS</td><td>QDQS</td></tr>
+<tr><td>W_QSSSS</td><td>QQSSSS</td><td>直接、積を使う</td></tr>
+<tr><td>A_QQDDS</td><td>QQDDS</td><td>QDQS</td></tr>
+<tr><td>W_QQDDS</td><td>QQQDDS</td><td>QQDQS</td></tr>
+<tr><td>A_SQQDDS</td><td>SQQDDS</td><td>SQDQS</td></tr>
+<tr><td>W_SQQDDS</td><td>QSQQDDS</td><td>QSQDQS</td></tr>
+<tr><td>W_DDQDDS</td><td>QDDQDDS</td><td>DQQDDS → DQDQS</td></tr>
+<tr><td>A_DQQDDS</td><td>DQQDDS</td><td>DQDQS</td></tr>
+<tr><td>W_DQQDDS</td><td>QDQQDDS</td><td>QDQDQS</td></tr>
+<tr><td>A_QQSSSS</td><td>QQSSSS</td><td>直接、積を使う</td></tr>
+<tr><td>W_QQSSSS</td><td>QQQSSSS</td><td>直接、積を使う</td></tr>
+<tr><td>A_QQQDDS</td><td>QQQDDS</td><td>QQDQS</td></tr>
+<tr><td>W_QQQDDS</td><td>QQQQDDS</td><td>QQQDQS</td></tr>
+</tbody></table></div>
+<p>7 操作の 22 問も全件を列挙する。元の問題と操作数が違っても、入力条件を先頭の Q にすると同じ列になることがある。そこで、発見時の 119 列との一致も記録した。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">7 操作の問題</th><th scope="col">変換後</th><th scope="col">119 列との一致</th></tr>
+</thead><tbody><tr><td>A_SSQQDDS</td><td>SSQQDDS</td><td>新しい列</td></tr>
+<tr><td>A_SDQQDDS</td><td>SDQQDDS</td><td>新しい列</td></tr>
+<tr><td>A_SQQSSSS</td><td>SQQSSSS</td><td>新しい列</td></tr>
+<tr><td>A_SQQQDDS</td><td>SQQQDDS</td><td>新しい列</td></tr>
+<tr><td>A_DSQQDDS</td><td>DSQQDDS</td><td>新しい列</td></tr>
+<tr><td>A_DDQQDDS</td><td>DDQQDDS</td><td>新しい列</td></tr>
+<tr><td>A_DQQQDDS</td><td>DQQQDDS</td><td>新しい列</td></tr>
+<tr><td>A_QSQQDDS</td><td>QSQQDDS</td><td>一致</td></tr>
+<tr><td>A_QDDQDDS</td><td>QDDQDDS</td><td>一致</td></tr>
+<tr><td>A_QDQQDDS</td><td>QDQQDDS</td><td>一致</td></tr>
+<tr><td>A_QQQSSSS</td><td>QQQSSSS</td><td>一致</td></tr>
+<tr><td>A_QQQQDDS</td><td>QQQQDDS</td><td>一致</td></tr>
+<tr><td>W_SDQQDDS</td><td>QSDQQDDS</td><td>新しい列</td></tr>
+<tr><td>W_SQQSSSS</td><td>QSQQSSSS</td><td>新しい列</td></tr>
+<tr><td>W_SQQQDDS</td><td>QSQQQDDS</td><td>新しい列</td></tr>
+<tr><td>W_DDQQDDS</td><td>QDDQQDDS</td><td>新しい列</td></tr>
+<tr><td>W_DQDDDDS</td><td>QDQDDDDS</td><td>新しい列</td></tr>
+<tr><td>W_DQQQDDS</td><td>QDQQQDDS</td><td>新しい列</td></tr>
+<tr><td>W_QDDQDDS</td><td>QQDDQDDS</td><td>新しい列</td></tr>
+<tr><td>W_QDQQDDS</td><td>QQDQQDDS</td><td>新しい列</td></tr>
+<tr><td>W_QQQSSSS</td><td>QQQQSSSS</td><td>新しい列</td></tr>
+<tr><td>W_QQQQDDS</td><td>QQQQQDDS</td><td>新しい列</td></tr>
+</tbody></table></div>
+<p>22 問中 17 問は変換後の列も新しい。7 操作の 22 問は別集計で、元の 2,106 問には加えない。<a href="./transfer.csv">7 操作で追加した全証明の対応表</a></p>
+<p><strong>検査の範囲</strong>　Lean 4.24.0 は 4 本の規則と 13 ＋ 22 本の定理を検査した。候補の列挙、16 通りの比較、最少性の集計は JavaScript で実行した。最少という結論は、ここで発見した 4 本とこの探索手順に限る。</p>
+<p><a href="./Rules.zip">再現用 ZIP</a> を展開し、Node.js 20 以上と Lean 4.24.0 のある環境で Rules フォルダから次を実行する。<a href="./run.txt">実行記録</a> の末尾と照合できる。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../synthesis/">← 発見編</a><a href="Rules.zip" download>証明と生成器</a></nav></main></div></body></html>
