@@ -167,7 +167,7 @@ function show(pick){
  $('codebox').open=false
  document.querySelectorAll('#presets button').forEach(e=>e.setAttribute('aria-pressed',String(e.value===[d,m,r].join(','))))
  if(!hits.length){
-  $('result').innerHTML='<b>この範囲では証明を作れませんでした</b>'+(trials?'試した '+fmt(trials)+' 件はすべて除外されました。':'二つの行を両方とも分解する候補がありません。')+'命題が偽とは限りません。'
+  $('result').innerHTML='<b>この範囲では証明を作れませんでした</b>'+(trials?'試した '+fmt(trials)+' 件はすべて除外されました。':'二つの行を両方とも分解する候補がありません。')+'命題が偽とは限りません。'+ '<br><a href="/proof/retry/?case='+key+'#lab">戦略編でこの条件の証明・反例を見る →</a>' 
   $('lean').textContent='';$('download').removeAttribute('href');$('method').replaceChildren();return
  }
  $('alternatives').hidden=hits.length===1
