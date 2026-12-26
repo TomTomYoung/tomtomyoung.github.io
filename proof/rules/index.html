@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>証明規則を自動で探す｜Lv.61〜64｜アルちゃんの数学教室</title><meta name="description" content="未判定の144問から書き換えと因数分解の規則を発見。4本の規則を切り替えて全16通りを調べます。">
+<title>証明規則を自動で探す｜Lv.61〜70｜アルちゃんの数学教室</title><meta name="description" content="未判定の144問から書き換えと因数分解の規則を発見。4本の規則を切り替えて全16通りを調べます。">
 <link rel="canonical" href="https://tomtomyoung.github.io/proof/rules/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="rules.js"></script>
 <style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
 #lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
@@ -41,13 +41,33 @@
 .rctrl,.rhits,.rgrid{display:flex;gap:8px;flex-wrap:wrap}.rgrid{display:grid;grid-template-columns:repeat(2,1fr);margin:14px 0}.rgrid label,.rctrl button,.rhits span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #afc9c3;border-radius:8px;padding:9px 13px;color:var(--deep);font-weight:600;cursor:pointer;font-size:15px;line-height:1.5;min-height:44px}.rgrid label:has(:checked){background:#d9f1e9;border-color:#399885}.rgrid input{width:18px;height:18px;accent-color:var(--teal);flex:none;margin:0}.rctrl button:hover,.rctrl button[aria-pressed=true]{background:var(--deep);color:white}.rhits span{cursor:auto;font:14px monospace;min-height:30px;padding:5px 8px;color:#596768;border:1px dashed #bfcecc}.rhits span.on{background:#116857;color:white;border:1px solid #116857}.rbox{padding:16px;background:#f0f6f4;margin:16px 0;border-radius:12px}.rbox strong{font-size:21px}.rbox p{font-size:15px;margin:8px 0 14px;min-height:3.6em}.rctrl button{font:inherit;font-size:14px;font-weight:700}#lab p{line-height:1.7}.rgrid label:hover{box-shadow:0 0 0 1px #116857}#lab summary{font-weight:bold;color:var(--teal);cursor:pointer}#lab .rhits{gap:6px}
 @media(max-width:630px){.rgrid{gap:6px}.rgrid label{padding:9px 6px;font-size:13px;gap:5px}.rctrl button{padding:6px 9px}.rbox{padding:12px}.rbox strong{font-size:18px}.rbox p{font-size:14px}.rhits span{font-size:12px;padding:4px}.rgrid input{width:15px;height:15px}}
 @media(max-width:389px){.rgrid{grid-template-columns:1fr}.rgrid label{padding:5px 10px}.rctrl{gap:5px}.rctrl button{padding:5px 7px;font-size:13px}}
-.tabs small{display:none}.tabs{gap:14px}@media(max-width:940px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:142px}}@media(max-width:650px){.tabs{font-size:13px;gap:6px}#jump{max-width:92px;padding-inline:1px}}@media(max-width:525px){.tabs{display:grid;grid-template-columns:repeat(4,1fr) minmax(58px,1.25fr);gap:0 4px;padding-block:2px;font-size:13px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{grid-area:1/5/3/6;width:100%;min-height:43px;font-size:12px}:root{scroll-padding-top:80px}}</style></head>
+.tabs small{display:none}.tabs{gap:14px}@media(max-width:940px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:142px}}@media(max-width:650px){.tabs{font-size:13px;gap:6px}#jump{max-width:92px;padding-inline:1px}}@media(max-width:525px){.tabs{display:grid;grid-template-columns:repeat(4,1fr) minmax(58px,1.25fr);gap:0 4px;padding-block:2px;font-size:13px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{grid-area:1/5/3/6;width:100%;min-height:43px;font-size:12px}:root{scroll-padding-top:80px}}</style><style>.select65{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin:17px 0 10px}
+.select65 label{min-width:0;font-size:14px;font-weight:bold;line-height:1.6}
+.select65 :is(select,input),.pager65 button{min-height:44px;background:white;border:1px solid #8eaaa5;padding:7px 9px;font-size:16px;color:var(--ink);border-radius:7px;max-width:100%}
+.select65 :is(select,input){display:block;margin-top:5px;width:100%}
+.select65 select,.pager65 button{cursor:pointer}
+.pager65{display:flex;align-items:center;gap:18px;justify-content:center;font-size:14px}.pager65 button{width:84px;font-size:14px}.pager65 button:hover{background:var(--pale)}.pager65 span{font-variant-numeric:tabular-nums;min-width:104px;text-align:center}
+#report65{display:grid;gap:9px;line-height:1.7;font-size:15px;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+#report65[data-kind=refuted]{background:#fff5de;color:#513618}
+#report65 strong{line-height:1.4;color:inherit}.steps65{background:rgba(255,255,255,.68);font-weight:600;font-size:16px;padding:7px 12px;border-radius:6px;font-variant-numeric:tabular-nums}
+#lean65 summary{cursor:pointer;color:var(--teal);font-weight:bold;padding:6px 0}
+.links65{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+#source65{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}#check p.bottom65{margin-bottom:0;font-size:14px}#pos65{font-size:14px}
+@media(max-width:680px){.select65{grid-template-columns:1fr 1fr;gap:8px}.select65 label:first-child{grid-column:1/-1}.select65 label{font-size:13px}.select65 :is(select,input){padding:6px 4px}.pager65{gap:7px}#check .rctrl button{padding:7px;font-size:13px}#report65{font-size:14px}#report65 strong{font-size:17px}.steps65{font-size:15px}#source65{padding:10px;font-size:12px}}
+#report65 details.prime65{background:#fffdf8;min-width:0;margin:0;border:1px solid #ead7ad;padding:0 10px;border-radius:7px;overflow-wrap:anywhere}
+#report65 details.prime65[open]{padding-bottom:12px}
+#report65 .prime65 .prime65{border-right:0;border-block:0;border-left:2px solid #dab670;padding-right:0;margin-top:5px}
+#report65 .prime65 summary{font-size:15px;font-weight:bold;cursor:pointer;padding:8px 0;line-height:1.8;color:#77400b}
+#report65 .prime65 p{min-height:0;margin:8px 0}
+.pow65{background:#fdf2dd;line-height:1.8;padding:9px 12px;margin-bottom:10px;border-radius:6px;font-size:14px}
+#lean65{scroll-margin-top:10px}
+</style><script defer src="results.js"></script></head>
 <body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
-<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　規則編　Lv.61〜64</div><h1>足りない証明規則を探す</h1>
-<p>平方してから 2 回倍にする。先に倍にしてから平方する。どちらも同じ数になると分かるだけで、10 問に証明が付きます。</p>
-<nav><a href="#lab" class="start">規則を選ぶ ↓</a><a href="#lv61" class="demo">Lv.61 から読む</a></nav></div>
-<div class="steps"><b>未判定だった 144 問</b>新しい規則　4 本<br>証明できた問題　13 問<br>7 操作の別問題　22 問</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a aria-current="page" href="/proof/rules/">規則編<small>　Lv.61〜64</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　規則を選ぶ</option><option value="#lv61">Lv.61　短く書き換える</option><option value="#lv62">Lv.62　末尾を調べる</option><option value="#lv63">Lv.63　全 16 通りの比較</option><option value="#lv64">Lv.64　7 操作への応用</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
-<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>規則を選ぶ</a><a href="#lv61"><b>Lv.61</b>短く書き換える</a><a href="#lv62"><b>Lv.62</b>末尾を調べる</a><a href="#lv63"><b>Lv.63</b>全 16 通りの比較</a><a href="#lv64"><b>Lv.64</b>7 操作への応用</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>どの規則を残せば、13 問に届くか</span></h2>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　規則編　Lv.61〜70</div><h1>足りない証明規則を探す</h1>
+<p>未判定の 144 問から 4 本の規則を発見。13 問を証明し、残る 131 問には素数の反例を見つけました。</p>
+<nav><a href="#check" class="start">全問の結果を見る ↓</a><a href="#lab" class="demo">規則を選ぶ</a><a href="#lv61" class="demo">Lv.61 から読む</a></nav></div>
+<div class="steps"><b>4〜6 操作　全 2,106 問</b>常に合成数　1,664 問<br>反例あり　442 問<br>未判定　0 問</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a aria-current="page" href="/proof/rules/">規則編<small>　Lv.61〜70</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　規則を選ぶ</option><option value="#lv61">Lv.61　短く書き換える</option><option value="#lv62">Lv.62　末尾を調べる</option><option value="#lv63">Lv.63　全 16 通りの比較</option><option value="#lv64">Lv.64　7 操作への応用</option><option value="#check">全問　判定と証明を調べる</option><option value="#lv65">Lv.65　上限と反例</option><option value="#lv66">Lv.66　素数の判定</option><option value="#lv67">Lv.67　判定法の証明</option><option value="#lv68">Lv.68　指数を分ける</option><option value="#lv69">Lv.69　反例の組み立て</option><option value="#lv70">Lv.70　全 2,106 問の結果</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>規則を選ぶ</a><a href="#lv61"><b>Lv.61</b>短く書き換える</a><a href="#lv62"><b>Lv.62</b>末尾を調べる</a><a href="#lv63"><b>Lv.63</b>全 16 通りの比較</a><a href="#lv64"><b>Lv.64</b>7 操作への応用</a><a href="#check"><b>全問</b>判定と証明を調べる</a><a href="#lv65"><b>Lv.65</b>上限と反例</a><a href="#lv66"><b>Lv.66</b>素数の判定</a><a href="#lv67"><b>Lv.67</b>判定法の証明</a><a href="#lv68"><b>Lv.68</b>指数を分ける</a><a href="#lv69"><b>Lv.69</b>反例の組み立て</a><a href="#lv70"><b>Lv.70</b>全 2,106 問の結果</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>どの規則を残せば、13 問に届くか</span></h2>
 <p>新しく見つけた規則を切り替えてください。S は ＋1、D は 2 倍、Q は平方です。選んだ規則で証明できる問題に色が付きます。</p>
 <div class="rctrl"><button value="15">全 4 本</button><button value="10">最少の 2 本</button><button value="2">② だけ</button><button value="0">全解除</button></div>
 <div class="rgrid"><label><input type="checkbox" value="1">① DSS → SD</label><label><input type="checkbox" value="2">② QDD → DQ</label><label><input type="checkbox" value="4">③ QQDDS の積</label><label><input type="checkbox" value="8">④ QQSSSS の積</label></div>
@@ -175,4 +195,293 @@
 <p>22 問中 17 問は変換後の列も新しい。7 操作の 22 問は別集計で、元の 2,106 問には加えない。<a href="./transfer.csv">7 操作で追加した全証明の対応表</a></p>
 <p><strong>検査の範囲</strong>　Lean 4.24.0 は 4 本の規則と 13 ＋ 22 本の定理を検査した。候補の列挙、16 通りの比較、最少性の集計は JavaScript で実行した。最少という結論は、ここで発見した 4 本とこの探索手順に限る。</p>
 <p><a href="./Rules.zip">再現用 ZIP</a> を展開し、Node.js 20 以上と Lean 4.24.0 のある環境で Rules フォルダから次を実行する。<a href="./run.txt">実行記録</a> の末尾と照合できる。</p>
-<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../synthesis/">← 発見編</a><a href="Rules.zip" download>証明と生成器</a></nav></main></div></body></html>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre></section><section id="check"><h2><a href="#check">全問</a><span>2,106 問の判定と証明</span></h2>
+<p>2 以上の自然数に、左から S（＋1）、D（2 倍）、Q（平方）を適用します。A は任意の入力、W は平方数。どの入力でも出力は合成数になるでしょうか。</p>
+<div class="rctrl" id="presets65"><button value="W_QQQS">65,537 の反例</button><button value="W_DDQDDS">2 回の書き換え</button><button value="W_QQQQQS">129 桁の反例</button></div>
+<div class="select65">
+<label>調べる範囲<select id="filter65"><option value="all">全 2,106 問</option><option value="resolved">元の未判定 144 問</option><option value="proved">常に合成数 1,664 問</option><option value="refuted">反例あり 442 問</option><option value="rule">新規則の 13 問</option><option value="counter">新しい反例 131 問</option></select></label>
+<label>操作列で絞り込む<input id="find65" type="search" placeholder="例　QQQS" autocomplete="off" autocapitalize="characters" maxlength="18" spellcheck="false"></label>
+<label>問題を選ぶ<select id="item65"></select></label>
+</div>
+<div class="pager65"><button id="prev65" aria-label="前の問題">← 前</button><span id="pos65"></span><button id="next65" aria-label="次の問題">次 →</button></div>
+<div id="report65" aria-live="polite" class="rbox"></div>
+<details id="lean65"><summary>この問題の Lean 証明を読む</summary>
+<div class="links65"></div><pre id="source65" tabindex="0" class="roll"></pre></details>
+<p class="bottom65"><a href="complete.csv" download>全件 CSV</a>　<a href="Closure.zip" download>一括検証用 ZIP</a>　<a href="#lv65">反例の仕組み ↓</a></p>
+</section>
+<section id="lv65"><h2><a href="#lv65">Lv.65</a><span>65,537 が見つからなかった理由</span></h2>
+<p>A は 2 以上の任意の自然数、W はそのうち平方数の入力。左から S で 1 を加え、D で 2 倍し、Q で平方する。問題 W_QQQS は「どの平方数も、3 回平方して 1 を加えると合成数になるか」。最小の入力 4 を試す。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mover><mo>→</mo><mi>Q</mi></mover><mn>16</mn><mover><mo>→</mo><mi>Q</mi></mover><mn>256</mn><mover><mo>→</mo><mi>Q</mi></mover><mn>65</mn><mspace width="0.167em"></mspace><mn>536</mn><mover><mo>→</mo><mi>S</mi></mover><mn>65</mn><mspace width="0.167em"></mspace><mn>537</mn></mrow><annotation encoding="application/x-tex">4\xrightarrow{Q}16\xrightarrow{Q}256\xrightarrow{Q}65\,536\xrightarrow{S}65\,537</annotation></semantics></math></p></div>
+<p>この出力は素数だった。以前の探索は出力 60,000 を超えると止まっていたため、最初の入力から反例を飛ばしていた。上限を超えたことと、式が常に合成数を返すことは別の話である。</p>
+<p>前章と同じく W の場合は平方根、A の場合は入力そのものを r と呼ぶ。今回の探索では 2 ≦ r ≦ 1,152、出力 150 桁以下までを対象とした。131 問すべてに反例が見つかった。選んだ反例のうち、91 問は以前の r の上限 20 に収まる。40 問は r も 20 を超えた。</p>
+<p>次の 14 問は入力や操作が異なるが、同じ 65,537 に着く。素数であることを一度証明して、14 本の反例からその証明を参照する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">問題</th><th scope="col">入力から出力まで</th></tr>
+</thead><tbody><tr><td>W_QQQS</td><td>4 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_SQQQS</td><td>3 → 4 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_DDQQS</td><td>4 → 8 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>W_DDQQS</td><td>4 → 8 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_DQQQS</td><td>2 → 4 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_QQQQS</td><td>2 → 4 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_SSDQQS</td><td>6 → 7 → 8 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_SSQQQS</td><td>2 → 3 → 4 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_SDDQQS</td><td>3 → 4 → 8 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>W_DDDDQS</td><td>16 → 32 → 64 → 128 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_DDDQQS</td><td>2 → 4 → 8 → 16 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_DQDDQS</td><td>4 → 8 → 64 → 128 → 256 → 65536 → 65537</td></tr>
+<tr><td>W_DQDDQS</td><td>4 → 8 → 64 → 128 → 256 → 65536 → 65537</td></tr>
+<tr><td>A_QDDQQS</td><td>2 → 4 → 8 → 16 → 256 → 65536 → 65537</td></tr>
+</tbody></table></div>
+</section>
+<section id="lv66"><h2><a href="#lv66">Lv.66</a><span>一つの素数を保証するには</span></h2>
+<p>65,537 が 2 以上であることはすぐ分かる。1 と自分自身以外の約数がないことを、ここではルーカスの素数判定法で証明する。候補を n、n − 1 を N とし、一つの自然数 a について次の二条件を調べる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>N</mi></msup><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>a</mi><mrow><mi>N</mi><mi>/</mi><mi>q</mi></mrow></msup><mo>≢</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> は </mtext><mspace width="0.333em"></mspace></mrow><mi>N</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> の各素因数</mtext></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a^N\equiv1\pmod n,\qquad a^{N/q}\not\equiv1\pmod n\quad(q\text{ は }N\text{ の各素因数})</annotation></semantics></math></p></div>
+<p>n が 65,537 なら N ＝ 65,536 ＝ 2¹⁶。調べる素因数 q は 2 だけでよい。a に 3 を選ぶ。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>65536</mn></msup><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>65537</mn></mrow><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mn>3</mn><mn>32768</mn></msup><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>65537</mn></mrow><mo>=</mo><mn>65536</mn></mrow><annotation encoding="application/x-tex">3^{65536}\bmod 65537=1,\qquad 3^{32768}\bmod 65537=65536</annotation></semantics></math></p></div>
+<p>最初の条件だけでは危ない。たとえば n ＝ 15、a ＝ 4 なら 4² を 15 で割った余りは 1。したがって 4¹⁴ でも余りは 1 だが、15 は合成数である。そこで 14 の素因数 7 について、14 ÷ 7 ＝ 2 のときの余りも調べる。ここで 1 になるので、この証拠は採用されない。</p>
+<p>次が 65,537 そのものに対して生成した証明。primeNode0 が 2 の素数性を担い、factorStep が指数 16 の分まで一度に扱う。</p>
+<pre class="roll" tabindex="0"><code>theorem primeNode82 : Prime 65537 :=
+  certify 65537 3 17 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (factorStep 65537 3 1 2 16 16 primeNode0 (by decide +kernel) (by decide +kernel)
+      (coverOne 65537 3))</code></pre>
+</section>
+<section id="lv67"><h2><a href="#lv67">Lv.67</a><span>なぜこの二条件で十分か</span></h2>
+<p><strong>第一段階　余りが 1 に戻る最初の正の指数を決める。</strong> 最初の条件により、該当する指数は少なくとも N がある。最小のものを d とする。N を d で割って余りを r とおく。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>k</mi><mi>d</mi><mo>+</mo><mi>r</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mn>1</mn><mo>≡</mo><msup><mi>a</mi><mi>N</mi></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><msup><mi>a</mi><mi>r</mi></msup><mo>≡</mo><msup><mi>a</mi><mi>r</mi></msup><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N=kd+r,\quad 0\le r&lt;d,\qquad 1\equiv a^N=(a^d)^ka^r\equiv a^r\pmod n</annotation></semantics></math></p></div>
+<p>r が正なら d の最小性に反する。よって d は N を割る。もし d が N より小さければ、N ÷ d は 1 を超え、素因数 q を持つ。すると N ÷ q は d の倍数だから、その指数でも 1 に戻ってしまう。第二条件に反するので d ＝ N である。</p>
+<p><strong>第二段階　使える余りを数える。</strong> 指数 0 から N − 1 までの余りは全部異なる。仮に j ＜ i ＜ N で二つの余りが一致したとして、両辺に a の N − j 乗を掛けてみる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>i</mi></msup><mo>≡</mo><msup><mi>a</mi><mi>j</mi></msup><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msup><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mi>j</mi></mrow></msup><msup><mi>a</mi><mi>N</mi></msup><mo>≡</mo><msup><mi>a</mi><mi>N</mi></msup><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msup><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mi>j</mi></mrow></msup><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a^i\equiv a^j\quad\Longrightarrow\quad a^{i-j}a^N\equiv a^N\quad\Longrightarrow\quad a^{i-j}\equiv1\pmod n</annotation></semantics></math></p></div>
+<p>0 ＜ i − j ＜ N なので、これも最小性に反する。また、どれかの余りが 0 なら、そのまま指数を N まで進めても 0 になり、最初の条件に反する。</p>
+<p><strong>第三段階　約数の居場所がなくなる。</strong> 0 以外の余りはちょうど N 個。そこに異なる N 個の余りがあるため、1 から n − 1 の全数が出る。もし 1 ＜ b ＜ n で b が n を割るなら、余りが b になる指数 i が存在する。b は n も余りも割るので、元の数 aⁱ を割り、さらに aᴺ を割る。一方で aᴺ を n で割った余りは 1。したがって b が 1 を割ることになり、矛盾する。</p>
+<p><a href="./Lucas.lean">Lucas.lean</a> の firstHit が第一段階、lucas が第二・第三段階を証明する。slots は「k 個を異なる n 個の枠に重ならずに入れたら k ≦ n」を帰納法で示す。実装では余り 0 と b を除いて枠を二つ減らし、n − 1 個を n − 2 個に入れる矛盾を得る。</p>
+</section>
+<section id="lv68"><h2><a href="#lv68">Lv.68</a><span>大きな指数を小さな計算に分ける</span></h2>
+<p>指数 e を 2 で割る。商を h、余りを b とすると、まず h 乗の余りを求め、その二乗を用いる。b が 1 のときだけ、さらに a を掛ける。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>2</mn><mi>h</mi><mo>+</mo><mi>b</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>a</mi><mi>e</mi></msup><mo>≡</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mi>h</mi></msup><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>n</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><msup><mi>a</mi><mi>b</mi></msup><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e=2h+b,\quad b\in\{0,1\},\qquad a^e\equiv(a^h\bmod n)^2a^b\pmod n</annotation></semantics></math></p></div>
+<p>たとえば 3¹³ を 17 で割った余りを求める。指数を 13、6、3、1、0 と小さくし、戻る順に計算する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">指数</th><th scope="col">前の余りからの計算</th><th scope="col">17 で割った余り</th></tr>
+</thead><tbody><tr><td>0</td><td>初期値 1</td><td>1</td></tr>
+<tr><td>1</td><td>1² × 3</td><td>3</td></tr>
+<tr><td>3</td><td>3² × 3</td><td>10</td></tr>
+<tr><td>6</td><td>10²</td><td>15</td></tr>
+<tr><td>13</td><td>15² × 3</td><td>12</td></tr>
+</tbody></table></div>
+<p>Lean では指数の桁数の上限 k を与え、e ＜ 2ᵏ であることも証明する。modPow_eq がこの手順と通常のべき乗の余りが一致することを保証する。</p>
+<pre class="roll" tabindex="0"><code>theorem modPow_eq (a n k e : Nat) (lim : e &lt; 2^k) :
+    modPow a n k e = a^e % n := by
+  induction k generalizing e with
+  | zero =&gt;
+    simp only [Nat.pow_zero] at lim
+    have h : e = 0 := by omega
+    simp [h,modPow]
+  | succ k ih =&gt;
+    rw [Nat.pow_succ] at lim
+    have h := ih (e/2) (by omega)
+    rw [modPow,h,Nat.pow_two,Nat.mod_mul_mod (a^(e/2)),Nat.mul_mod_mod,Nat.mod_mul_mod]
+    have p : a^(e/2)*a^(e/2) = a^(e/2+e/2) := (Nat.pow_add ..).symm
+    rw [p]
+    split
+    · rw [← Nat.pow_succ,show (e/2+e/2).succ = e by omega]
+    · rw [Nat.mul_one,show e/2+e/2 = e by omega]
+
+theorem hit (a n e k : Nat) (lim : e &lt; 2^k) (v : modPow a n k e = 1) :
+    a^e % n = 1 := (modPow_eq a n k e lim).symm.trans v
+
+theorem miss (a n e k : Nat) (lim : e &lt; 2^k) (v : modPow a n k e ≠ 1) :
+    a^e % n ≠ 1 := by rw [← modPow_eq a n k e lim]; exact v
+
+theorem minimumOf (p : Nat → Prop) (k : Nat) (h : p k) :
+    ∃ d, p d ∧ ∀ i, p i → d ≤ i := by
+  induction k using Nat.strongRecOn with
+  | ind k ih =&gt;
+    by_cases ex : ∃ i, i &lt; k ∧ p i
+    · obtain ⟨i,lt,v⟩ := ex
+      exact ih i lt v
+    · exact ⟨k,h,fun i v =&gt; Nat.le_of_not_gt (fun lt =&gt; ex ⟨i,lt,v⟩)⟩
+
+theorem copOfPrime {p u : Nat} (hp : Prime p) (h : ¬ p ∣ u) : Nat.Coprime p u := by
+  apply Nat.coprime_iff_gcd_eq_one.mpr
+  rcases hp.2 _ (Nat.gcd_dvd_left p u) with one | same
+  · exact one
+  · exact False.elim (h (same ▸ Nat.gcd_dvd_right p u))
+
+-- Every nontrivial divisor of z contains a tested prime factor.
+def Covered (n a z : Nat) : Prop :=
+  ∀ b : Nat, b ∣ z → 1 &lt; b → ∃ q, 0 &lt; q ∧ q ∣ b ∧ a^((n-1)/q) % n ≠ 1
+
+theorem coverOne (n a : Nat) : Covered n a 1 := by
+  intro b h gt
+  have := Nat.le_of_dvd (by decide) h
+  omega
+
+theorem coverPower (n a z q k : Nat) (hp : Prime q)
+    (hm : a^((n-1)/q) % n ≠ 1) (prev : Covered n a z) :
+    Covered n a (q^k*z) := by
+  induction k with
+  | zero =&gt; simpa using prev
+  | succ k ih =&gt;
+    rw [Nat.pow_succ,Nat.mul_comm (q^k),Nat.mul_assoc]
+    intro b hb gt
+    by_cases hd : q ∣ b
+    · exact ⟨q,Nat.lt_of_lt_of_le (by decide) hp.1,hd,hm⟩
+    · exact ih b ((copOfPrime hp hd).symm.dvd_of_dvd_mul_left hb) gt
+
+theorem repeatHit {n a d : Nat} (hn : 2 ≤ n) (hd : a^d % n = 1) (k : Nat) :
+    a^(d*k) % n = 1 := by
+  induction k with
+  | zero =&gt; simp [Nat.mod_eq_of_lt (show 1 &lt; n by omega)]
+  | succ k ih =&gt;
+    rw [Nat.mul_succ,Nat.pow_add,Nat.mul_mod,ih,hd,Nat.one_mul,Nat.mod_eq_of_lt (by omega)]
+
+theorem firstHit {n a : Nat} (hn : 2 ≤ n) (ok : a^(n-1) % n = 1) (all : Covered n a (n-1)) :
+    ∀ i, 0 &lt; i → a^i % n = 1 → n-1 ≤ i := by
+  obtain ⟨d,⟨pos,hd⟩,least⟩ := minimumOf (fun i =&gt; 0 &lt; i ∧ a^i % n = 1) (n-1) ⟨by omega,ok⟩
+  have dvd : d ∣ n-1 := by
+    have r : a^((n-1)%d) % n = 1 := by
+      have h := ok
+      conv at h =&gt; lhs; arg 1; arg 2; rw [← Nat.mod_add_div (n-1) d]
+      rw [Nat.pow_add,Nat.mul_mod,repeatHit hn hd,Nat.mul_one,Nat.mod_mod] at h
+      exact h
+    apply Nat.dvd_of_mod_eq_zero
+    apply Classical.byContradiction; intro nonzero
+    have := least _ ⟨by omega,r⟩
+    have := Nat.mod_lt (n-1) pos
+    omega
+  have ge : n-1 ≤ d := by
+    apply Classical.byContradiction; intro bad
+    obtain ⟨b,hb⟩ := dvd
+    have big : 1 &lt; b := by
+      by_cases zero : b = 0
+      · rw [zero,Nat.mul_zero] at hb; omega
+      by_cases one : b = 1
+      · rw [one,Nat.mul_one] at hb; omega
+      omega
+    obtain ⟨q,hq,div,missed⟩ := all b ⟨d,hb.trans (Nat.mul_comm ..)⟩ big
+    obtain ⟨l,hl⟩ := div
+    apply missed
+    rw [hb,hl,Nat.mul_left_comm,Nat.mul_div_cancel_left _ hq]
+    exact repeatHit hn hd l
+  exact fun i p h =&gt; Nat.le_trans ge (least i ⟨p,h⟩)
+
+-- Peel off f(k) by moving the last available label into its place.
+theorem slots (k n : Nat) (f : Nat → Nat)
+    (bound : ∀ i, i &lt; k → f i &lt; n)
+    (inj : ∀ i, i &lt; k → ∀ j, j &lt; k → f i = f j → i = j) : k ≤ n := by
+  induction k generalizing f n with
+  | zero =&gt; omega
+  | succ k ih =&gt;
+    have b := bound k (by omega)
+    let g := fun i =&gt; if f i = n-1 then f k else f i
+    have neq : ∀ i, i &lt; k → f i ≠ f k := by
+      intro i lt eq
+      have := inj i (by omega) k (by omega) eq
+      omega
+    have gb : ∀ i, i &lt; k → g i &lt; n-1 := by
+      intro i lt
+      have := bound i (by omega)
+      have := neq i lt
+      unfold g; split &lt;;&gt; omega
+    have gi : ∀ i, i &lt; k → ∀ j, j &lt; k → g i = g j → i = j := by
+      intro i li j lj h
+      apply inj i (by omega) j (by omega)
+      have := neq i li
+      have := neq j lj
+      unfold g at h
+      split at h &lt;;&gt; split at h &lt;;&gt; omega
+    have := ih (n-1) g gb gi
+    omega
+
+theorem lucas (n a : Nat) (hn : 2 ≤ n) (ok : a^(n-1) % n = 1)
+    (all : Covered n a (n-1)) : Prime n := by
+  let f := fun i : Nat =&gt; a^i % n
+  have distinct : ∀ i, i &lt; n-1 → ∀ j, j &lt; i → f i ≠ f j := by
+    intro i li j lj eq
+    have same : a^(i+(n-1-j)) % n = a^(j+(n-1-j)) % n := by
+      unfold f at eq
+      rw [Nat.pow_add,Nat.pow_add a j,Nat.mul_mod,Nat.mul_mod (a^j),eq]
+    rw [show i+(n-1-j) = i-j+(n-1) by omega,show j+(n-1-j) = n-1 by omega,
+        Nat.pow_add,Nat.mul_mod,ok,Nat.mul_one,Nat.mod_mod] at same
+    have := firstHit hn ok all (i-j) (by omega) same
+    omega
+  have avoid : ∀ i, i &lt; n-1 → ∀ d, d ∣ n → f i = d → d = 1 := by
+    intro i li d dv eq
+    have p : d ∣ a^i := (Nat.dvd_mod_iff dv).mp (show d ∣ f i by rw [eq]; exact Nat.dvd_refl _)
+    have h : d ∣ a^(n-1) := by
+      rw [show n-1=i+(n-1-i) by omega,Nat.pow_add]
+      exact Nat.dvd_mul_right_of_dvd p _
+    have h1 := (Nat.dvd_mod_iff dv).mpr h
+    rw [ok] at h1
+    exact Nat.eq_one_of_dvd_one h1
+  have pos : ∀ i, i &lt; n-1 → 0 &lt; f i := by
+    intro i li
+    by_cases h : f i = 0
+    · have z : a^i % n = 0 := h
+      have d : n ∣ a^i := Nat.dvd_of_mod_eq_zero z
+      have p : n ∣ a^(n-1) := by
+        rw [show n-1=i+(n-1-i) by omega,Nat.pow_add]
+        exact Nat.dvd_mul_right_of_dvd d _
+      have r := Nat.mod_eq_zero_of_dvd p
+      omega
+    · omega
+  refine ⟨hn,?_⟩
+  intro d dv
+  by_cases trivial : d = 1 ∨ d = n
+  · exact trivial
+  have dl := Nat.le_of_dvd (by omega) dv
+  have dp := Nat.pos_of_dvd_of_pos dv (by omega)
+  let g := fun i =&gt; if f i &lt; d then f i-1 else f i-2
+  have gb : ∀ i, i &lt; n-1 → g i &lt; n-2 := by
+    intro i li
+    have : f i &lt; n := Nat.mod_lt _ (by omega)
+    have := pos i li
+    unfold g; split &lt;;&gt; omega
+  have gi : ∀ i, i &lt; n-1 → ∀ j, j &lt; n-1 → g i = g j → i = j := by
+    intro i li j lj eq
+    have n1 : f i ≠ d := fun h =&gt; by have := avoid i li d dv h; omega
+    have n2 : f j ≠ d := fun h =&gt; by have := avoid j lj d dv h; omega
+    have fi := pos i li
+    have fj := pos j lj
+    have same : f i = f j := by
+      unfold g at eq
+      split at eq &lt;;&gt; split at eq &lt;;&gt; omega
+    by_cases hi : j &lt; i
+    · exact False.elim (distinct i li j hi same)
+    by_cases hj : i &lt; j
+    · exact False.elim (distinct j lj i hj same.symm)
+    omega
+  have := slots _ _ g gb gi
+  omega</code></pre>
+<p>今回の反例で最大の出力は W_QQQQQS の 129 桁。入力は 10,404 ＝ 102²。そこから 5 回平方するので、出力は 102⁶⁴ ＋ 1 になる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>=</mo><msup><mn>102</mn><mn>64</mn></msup><mo>=</mo><msup><mn>2</mn><mn>64</mn></msup><mo>⋅</mo><msup><mn>3</mn><mn>64</mn></msup><mo>⋅</mo><msup><mn>17</mn><mn>64</mn></msup></mrow><annotation encoding="application/x-tex">n-1=102^{64}=2^{64}\cdot3^{64}\cdot17^{64}</annotation></semantics></math></p></div>
+<p>a ＝ 5 を使い、指数 N と、N を 2、3、17 で割った指数で余りを検査した。実験で選んだ最大の r は別の問題 W_QQDQQS の 1,122。対応する入力は 1,258,884 である。<a href="./?goal=W_QQQQQS#check">129 桁の反例を表示</a></p>
+</section>
+<section id="lv69"><h2><a href="#lv69">Lv.69</a><span>素数の証明を反例に接続する</span></h2>
+<p>素数候補の探索には Python と SymPy を使う。そこから Lean に渡すのは、入力の値、出力、判定に使う底と素因数分解の候補である。Lean は素因数をさらに小さな素数の証明へつなぎ、2,000 未満では試し割りを使う。素数の証明は補助的な素数を含めて 176 本。内訳は試し割り 62 本、ルーカスの判定 114 本である。</p>
+<pre class="roll" tabindex="0"><code>theorem reject_W_QQQS : ¬ (∀ t : B, W t → C (S (Q (Q (Q t))))) := by
+  intro h
+  have hp : Prime (S (Q (Q (Q (⟨4, by decide⟩ : B))))).val := primeNode82
+  exact notComposite _ hp (h (⟨4, by decide⟩ : B) ⟨2, by decide⟩)</code></pre>
+<p>h は問題文を真と仮定したもの。入力 4 が平方数である証拠として平方根 2 を渡すと、h は 65,537 が合成数だと主張する。hp は、同じ数が素数だという既に検証した証明。両者を notComposite で突き合わせる。</p>
+<p>131 問に現れた出力は 67 種類。全 176 本の <a href="./primes.csv">素数の証明一覧</a>、<a href="./Certificates.lean">証明の本体</a>、<a href="./Counterexamples.lean">反例 131 本</a> を分けて掲載した。</p>
+</section>
+<section id="lv70"><h2><a href="#lv70">Lv.70</a><span>対象の全 2,106 問を閉じる</span></h2>
+<p>長さが 4〜6 の列、各段の選択肢が S・D・Q の 3 種、入力条件が A・W の 2 種。列と入力条件の組を 1 問と数える。同じ式に簡約できても元の列が違えば別の問題として残す。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>3</mn><mn>4</mn></msup><mo>+</mo><msup><mn>3</mn><mn>5</mn></msup><mo>+</mo><msup><mn>3</mn><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>81</mn><mo>+</mo><mn>243</mn><mo>+</mo><mn>729</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2106</mn></mrow><annotation encoding="application/x-tex">2(3^4+3^5+3^6)=2(81+243+729)=2106</annotation></semantics></math></p></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作数</th><th scope="col">入力</th><th scope="col">問題数</th><th scope="col">常に合成数</th><th scope="col">反例あり</th></tr>
+</thead><tbody><tr><td>4</td><td>A</td><td>81</td><td>60</td><td>21</td></tr>
+<tr><td>4</td><td>W</td><td>81</td><td>63</td><td>18</td></tr>
+<tr><td>5</td><td>A</td><td>243</td><td>187</td><td>56</td></tr>
+<tr><td>5</td><td>W</td><td>243</td><td>193</td><td>50</td></tr>
+<tr><td>6</td><td>A</td><td>729</td><td>575</td><td>154</td></tr>
+<tr><td>6</td><td>W</td><td>729</td><td>586</td><td>143</td></tr>
+<tr><td>合計</td><td>両方</td><td>2,106</td><td>1,664</td><td>442</td></tr>
+</tbody></table></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">段階</th><th scope="col">常に合成数</th><th scope="col">反例あり</th><th scope="col">未判定</th></tr>
+</thead><tbody><tr><td>Lv.60</td><td>1,651</td><td>311</td><td>144</td></tr>
+<tr><td>Lv.64</td><td>1,664</td><td>311</td><td>131</td></tr>
+<tr><td>Lv.70</td><td>1,664</td><td>442</td><td>0</td></tr>
+</tbody></table></div>
+<p><strong>何を全件検査したか。</strong> <a href="./complete.csv">全件 CSV</a> の各行から入力条件と操作列を読み、期待する命題を組み立てた。反例のある行は命題全体に否定を付けた。<a href="./AllGoals.lean">AllGoals.lean</a> では 2,106 個の命題それぞれに対応する証明を代入し、型が合うことを検査した。元の 144 問だけを見るには <a href="./resolved.csv">差分の全件表</a> を使える。</p>
+<p><strong>範囲の限界。</strong> すべての自然数について言えるのは、証明した 1,664 本の各命題が指定する入力範囲内である。残る 442 問は「常に合成数になる」という主張を一つずつ否定した。どの入力でも素数になるとは言っていない。任意の長さの操作列について必ず真偽を決められる保証もない。</p>
+<p><a href="./Closure.zip">検証一式</a> を展開し、Python 3.10 以上と Lean 4.24.0 が使える環境で Closure フォルダから次を実行する。</p>
+<pre class="roll" tabindex="0"><code>python verify.py</code></pre>
+<p>保存済みの候補だけを使って再検査できる。全列の列挙と件数の照合は Python、個々の命題の型と証明は Lean が検査する。<a href="./audit.txt">実行記録</a> の末尾に PASS がある。別途、候補の探索から繰り返す場合は SymPy 1.14.0 を用意し、先に search.py を実行する。</p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="Rules.zip" download>規則を探す</a><a href="Closure.zip" download>全問を検証する</a></nav></main></div></body></html>
