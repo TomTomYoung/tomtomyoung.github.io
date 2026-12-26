@@ -1,0 +1,246 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平方根から因数を作る｜証明の履歴編 Lv.43〜50｜アルちゃんの数学教室</title><meta name="description" content="3 操作の補題 995,328 件を全列挙。途中の関係をノードとして残し、二つの因数を作る証明を Lean で確かめました。">
+<link rel="canonical" href="https://tomtomyoung.github.io/proof/history/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="history.js"></script>
+<style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+#lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
+#atoms button,.quick button{font-size:15px;font-weight:bold;line-height:1.35;padding:6px 8px}#atoms button{text-align:left;min-height:43px;display:flex;align-items:center;gap:8px}
+#atoms i{font:700 15px/1.5 ui-monospace,monospace;background:#e8f3f1;border-radius:5px;color:#145952;text-align:center;flex:none;width:26px}
+#lab button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#atoms button[aria-pressed=true] i{background:#fff;color:#065e57}
+#atoms button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#lab .quick [aria-pressed=true]{color:#084a44;background:#def2ea;border-color:#087869;box-shadow:inset 0 -3px #087869}
+.row27{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:15px}.tools{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;padding:8px 0;font-size:14px}.tools a{padding:4px 0}
+.choices label{font-weight:bold;font-size:15px}.choices select{display:block;width:100%;margin-top:5px;min-width:0;font-size:16px;font-weight:normal}
+#clear{font-size:14px;padding:3px 6px;background:none;color:var(--teal);border:none;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#verdict{min-height:150px;border-radius:10px;padding:14px 18px;background:#e6f5ed;color:#124b41;border-left:5px solid #0f826b}
+#verdict[data-kind=false]{background:#fff3d8;color:#733706;border-color:#b96614}#verdict[data-kind=void]{background:#efedf7;color:#493568;border-color:#66508f}
+#tag27{font-size:13px;font-weight:bold}#assertion{font-size:18px;line-height:1.5;font-weight:bold;margin:6px 0}#reason{font-size:15px;line-height:1.65}
+#lab details,#routes details{margin:6px 0;padding:12px 14px;font-size:14px}
+#routeCaption{background:#08463f;color:#fff;font-size:15px;padding:10px 13px;border-radius:8px;min-height:67px;line-height:1.55;display:flex;align-items:center}
+#steps27{height:325px;overflow:auto;margin:12px 0;scrollbar-width:thin;border:1px solid var(--line);border-radius:8px}
+#steps27>a,#steps27>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 10em;align-items:center;color:var(--ink);font-size:14px;line-height:1.45;border-bottom:1px solid var(--line);padding:7px 12px;text-decoration:none;min-height:46px}
+#steps27>a:hover{background:#ecf6f1}#steps27 strong{font-size:13px;text-align:right;text-decoration:underline;text-underline-offset:3px}.key27{font-family:ui-monospace,monospace}
+#steps27 a.fresh{background:#fef4de}#steps27 a.fresh:hover{background:#ffeabb}#steps27 small{color:#4a656c;font-size:13px;display:block}
+.toc b{flex-basis:49px}.steps{padding:14px 22px;border-left:1px solid #649086;line-height:2;font-size:15px}.steps b{display:block;color:var(--sand);font-size:17px}
+@media(max-width:990px){.steps{display:none}.hero{grid-template-columns:1fr}.tabs{gap:12px}}
+@media(max-width:690px){.tools{gap:0 12px}.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#atoms{gap:5px}#atoms button{font-size:13px;flex-direction:column;justify-content:center;gap:3px;min-height:54px;white-space:nowrap;padding:3px 0}#atoms button[aria-pressed=true]:after{display:none}#atoms i{font-size:13px}
+#lab h2,#routes h2{font-size:20px}.choices{gap:6px}.choices label{font-size:13px}.choices select{font-size:14px;padding:4px 2px}
+#verdict{min-height:186px;padding:12px 10px}#assertion{font-size:16px}#reason{font-size:14px}#tag27{font-size:12px}.row27{font-size:14px}
+#steps27>a,#steps27>div{font-size:13px;grid-template-columns:4em minmax(0,1fr) 5.6em;padding:7px}#steps27 strong,#steps27 small{font-size:12px}
+#routeCaption{font-size:14px;min-height:90px}}
+@media(max-width:370px){#atoms button{font-size:12px}.row27 b span{display:none}#verdict{min-height:214px}.tools{font-size:13px}.choices label{font-size:12px}.choices select{font-size:13px}.mini{font-size:13px}.row27{font-size:13px}#tag27{font-size:11px}}
+@media print{#steps27{height:auto;overflow:visible}.tools,#clear{display:none}}#verdict{min-height:162px}
+@media(min-width:901px) and (max-width:1130px){
+ #atoms button[aria-pressed=true]:after{display:none}
+ #atoms button{padding:4px 6px;font-size:14px;gap:5px}
+ #verdict{min-height:174px}
+}
+@media(max-width:690px){#verdict{min-height:198px}.quick button{min-height:43px}}
+@media(max-width:370px){#verdict{min-height:222px}}
+@media(max-width:420px){.choices select{font-size:13px}.mini{line-height:1.62}}
+#mode,#nodes{display:grid;gap:7px}
+#mode{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mode button{font-weight:bold;padding:6px 3px;font-size:15px}
+#pick{display:flex;gap:15px;align-items:center;padding:15px 0}
+#pick label{font-weight:700}#pick output{font:700 20px/1.2 monospace;width:2.5em;text-align:center;background:#e4f1ed;color:#135448;border-radius:7px;padding:5px}
+#pick input{min-width:45px;flex:1}
+#nodes{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#nodes div{background:#f5f8f7;border:1px solid #c3dbd6;border-radius:9px;text-align:center;display:grid;align-items:center;padding:12px 0;line-height:1.4}
+#nodes strong{font-size:clamp(18px,2vw,25px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;padding:9px 0}
+#nodes small{font-size:14px;font-weight:bold;color:#355f5b}
+#nodes span{color:#075c52;border-radius:6px;font-size:15px;font-weight:bold;background:#dff1eb;justify-self:center;padding:3px 9px}
+#nodes div:last-child{border-color:#9bbdb5;background:#e7f5ec}
+#story,#route{margin:14px 0 4px;background:#e5f4ed;padding:12px 15px;border-left:5px solid var(--teal);border-radius:7px;font-size:15px;line-height:1.68;color:#124b41}
+#story{min-height:138px}#story b{font-size:18px;display:block;margin-bottom:6px}
+#story[data-mode=plain]{background:#ebeff5;color:#294259;border-color:#4c648c}
+#story[data-mode=off],#verdict[data-kind=bad]{background:#fff3d8;color:#733706;border-color:#b96614}
+#verdict[data-kind=open]{background:#ebeff5;color:#294259;border-color:#4c648c}
+#all h2,#more h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}
+#all .choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#all button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#all .quick button[aria-pressed=true]{box-shadow:inset 0 -3px var(--teal);color:#084a44;background:#def2ea}
+#all .choices select{padding-inline:4px;font-size:14px}
+#trail{list-style:none;font-size:15px;padding:0;margin:10px 0}
+#trail li{display:grid;grid-template-columns:6em 1fr;border-bottom:1px solid var(--line);padding:7px;line-height:1.6}
+#all details,#more details{margin:9px 0;font-size:15px;padding:11px}
+#leanCode,#lcode{font-size:14px;max-height:320px}
+#verdict{min-height:182px}
+@media(max-width:690px){
+#all .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+#all .choices select{margin-top:1px}
+#story{min-height:168px;padding:11px;font-size:14px}
+#story b{font-size:16px}
+#mode button{font-size:13px;line-height:1.4}
+#nodes{gap:5px}#nodes small{font-size:12px}#nodes span{font-size:13px;padding:4px}
+#nodes strong{font-size:16px}
+#trail li{font-size:14px;grid-template-columns:5.5em 1fr}
+#verdict{min-height:218px}
+}
+@media(max-width:440px){
+#story{min-height:190px}#nodes{grid-template-columns:repeat(2,minmax(0,1fr))}
+#nodes div{grid-template-columns:1fr 1fr;row-gap:5px;padding:8px 0}
+#nodes small{grid-column:1/-1}
+#nodes strong{font-size:14px;letter-spacing:-.05em;padding:0}
+#nodes span{font-size:12px;padding:3px}
+#pick{padding:9px 0}
+#mode button{font-size:12px}
+#verdict{min-height:229px}
+}
+@media(max-width:365px){#story{min-height:208px}#nodes div{display:flex;flex-direction:column}#nodes strong{font-size:17px}#mode button{height:49px}#verdict{min-height:246px}}
+@media(max-width:1279px){.tabs small{display:none}.tabs{gap:17px}}@media(max-width:780px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:150px}}@media(max-width:550px){.tabs{font-size:13px;gap:7px}#jump{max-width:122px;padding-inline:1px}}@media(max-width:439px){.tabs{font-size:12px;gap:6px}#jump{max-width:94px}}@media(max-width:374px){.tabs{font-size:12px;gap:4px}#jump{max-width:62px}}</style></head>
+<body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　履歴編　Lv.43〜50</div><h1>平方根から因数を作る</h1>
+<p>9 → 18 → 324 → 325。出発点の平方根 3 を覚えておくと、最後の 325 を 13 × 25 に分けられます。</p>
+<nav><a href="#lab" class="start">平方根を動かす ↓</a><a href="#all" class="demo">3 操作を調べる</a><a href="#lv43" class="demo">Lv.43 から読む</a></nav></div>
+<div class="steps"><b>3 操作の全 995,328 候補</b>証明あり　108,927 件<br>反例あり　148,479 件<br>前提矛盾　734,832 件<br>未判定　　　3,090 件</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a aria-current="page" href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　平方根と因数</option><option value="#all">判定　3 操作の全候補</option><option value="#more">追跡　4〜8 操作の証明</option><option value="#lv43">Lv.43　不足する情報</option><option value="#lv44">Lv.44　平方根を残す</option><option value="#lv45">Lv.45　二つの因数</option><option value="#lv46">Lv.46　Lean への変換</option><option value="#lv47">Lv.47　3 操作を全列挙</option><option value="#lv48">Lv.48　追加の 320 件</option><option value="#lv49">Lv.49　任意の長さへ</option><option value="#lv50">Lv.50　未判定の内訳</option><option value="#source">資料　検証の再現</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>平方根と因数</a><a href="#all"><b>判定</b>3 操作の全候補</a><a href="#more"><b>追跡</b>4〜8 操作の証明</a><a href="#lv43"><b>Lv.43</b>不足する情報</a><a href="#lv44"><b>Lv.44</b>平方根を残す</a><a href="#lv45"><b>Lv.45</b>二つの因数</a><a href="#lv46"><b>Lv.46</b>Lean への変換</a><a href="#lv47"><b>Lv.47</b>3 操作を全列挙</a><a href="#lv48"><b>Lv.48</b>追加の 320 件</a><a href="#lv49"><b>Lv.49</b>任意の長さへ</a><a href="#lv50"><b>Lv.50</b>未判定の内訳</a><a href="#source"><b>資料</b>検証の再現</a></nav></aside><main><section id="lab">
+<h2>平方根を覚えておくと、どこまで分かる？</h2>
+<p class="mini">平方数を 2 倍し、二乗して 1 を足すと、必ず合成数になるでしょうか。3 通りの調べ方を比べます。</p>
+<div id="mode" role="group" aria-label="証明の条件"><button value="root">平方根を残す</button><button value="plain">性質だけ渡す</button><button value="off">条件を外す</button></div>
+<div id="pick"><label for="root">平方根 a</label><input type="range" min="2" max="20" value="3" id="root"><output for="root" id="aValue">3</output></div>
+<div id="nodes"></div>
+<div id="story" aria-live="polite"></div>
+<nav class="row27 tools"><a id="jumpCase" href="#all">Lean の根拠を見る ↓</a><a href="#lv45">因数を作る計算へ</a><a href="Relations.lean">関係の定義</a></nav>
+</section>
+<section id="all">
+<h2>3 操作の補題を調べる</h2>
+<p class="mini">n と t は 2 以上の自然数です。公倍数と「約数なし」は 2 から n までを調べます。入力の条件は同時に満たすものとします。</p>
+<div id="quick" class="quick" aria-label="例を選ぶ"><button value="DQSC_W">平方数の例</button><button value="DQSC_">反例を見る</button><button value="QQPG_GR">元に戻る例</button><button value="DFSC_">未判定の例</button></div>
+<div class="row27"><b>入力 t の条件</b><button id="clear">条件を外す</button></div>
+<div id="atoms" role="group" aria-label="前提を選ぶ"></div>
+<div class="choices"><label>1 回目<select id="first"></select></label><label>2 回目<select id="second"></select></label><label>3 回目<select id="third"></select></label><label>結論<select id="goal"></select></label></div>
+<div id="verdict" role="status"><b id="status43"></b><div id="assertion"></div><div id="reason"></div></div>
+<details id="detail"><summary>根拠と Lean の証明を確認</summary><p class="mini" id="why"></p><pre id="leanCode" class="roll" tabindex="0"></pre><a id="file"></a></details>
+<nav class="row27 tools"><a href="History.zip" download>全件 CSV と検証一式</a><a href="open.csv" download>未判定の CSV</a><a href="#lv47">全件の内訳 ↓</a></nav>
+</section>
+<section id="more">
+<h2>入力から因数までをたどる</h2>
+<p class="mini">2 倍と二乗を組み合わせ、最後に 1 を足します。4〜8 操作の 248 列から、同じ因数分解で証明できた 41 列を選べます。</p>
+<div class="choices"><label>操作数<select id="length"></select></label><label>操作列<select id="chain"></select></label></div>
+<div id="route" role="status"></div>
+<ol id="trail"></ol>
+<details id="longlean"><summary>この列の Lean を見る</summary><pre id="lcode" class="roll" tabindex="0"></pre></details>
+<nav class="row27 tools"><a href="chains.csv" download>全 248 列の CSV</a><a href="#lv49">何回でも繰り返す証明 ↓</a></nav>
+</section>
+<section id="lv43"><h2><a href="#lv43">Lv.43</a><span>数字を二つ並べて、足りない情報を探す</span></h2>
+<p>t を 2 以上の自然数とする。D は 2 倍、Q は二乗、S は 1 を足す操作。DQS は左からこの順で実行する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">出発点 t</th><th scope="col">D</th><th scope="col">Q</th><th scope="col">S</th><th scope="col">結果</th></tr>
+</thead><tbody><tr><td>9 = 3²</td><td>18</td><td>324</td><td>325</td><td>13 × 25</td></tr>
+<tr><td>4 = 2²</td><td>8</td><td>64</td><td>65</td><td>5 × 13</td></tr>
+<tr><td>2</td><td>4</td><td>16</td><td>17</td><td>素数</td></tr>
+</tbody></table></div>
+<p>324 も 16 も偶数の平方数で、合成数でもある。ところが 1 を足すと片方は合成数、片方は素数になる。「今は偶数の平方数」という情報だけでは二つを区別できない。</p>
+<p>前章の規則で 9 の例を追うと、2 倍した時点で平方数の印が消える。二乗の後で再び平方数の印が付いても、その平方根が <strong>平方数の 2 倍</strong> だったことは分からない。そこで、現在値と出発点の関係を表すノードを追加する。</p>
+</section>
+<section id="lv44"><h2><a href="#lv44">Lv.44</a><span>平方根を証明の中に残す</span></h2>
+<p>入力に W(t)、すなわち「ある自然数 a があって t = a²」と仮定する。a はこの等式を成り立たせる具体的な数で、数学では存在の証人と呼ぶ。t ≥ 2 なので a = 0, 1 はどちらも不可能。したがって a ≥ 2 である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">位置</th><th scope="col">値の式</th><th scope="col">記録する内容</th><th scope="col">a = 3</th></tr>
+</thead><tbody><tr><td>入力</td><td>a²</td><td>W　平方根 a がある</td><td>9</td></tr>
+<tr><td>D の後</td><td>2a²</td><td>Twice　平方数の 2 倍</td><td>18</td></tr>
+<tr><td>Q の後</td><td>(2a²)²</td><td>Fourth　平方数の 2 倍を二乗した値</td><td>324</td></tr>
+<tr><td>S の後</td><td>4a⁴ + 1</td><td>C　1 より大きい二因子の積</td><td>325</td></tr>
+</tbody></table></div>
+<p>各ノードには位置と値の式を付ける。W は入力 t に対する事実として残り、18 に誤って適用されることはない。Twice と Fourth の定義は次のとおり。</p>
+<pre class="roll" tabindex="0"><code>def Twice (x : B) : Prop := ∃ a : Nat, 2 ≤ a ∧ x.val = 2*(a*a)
+def Fourth (x : B) : Prop := ∃ a : Nat, 2 ≤ a ∧ x.val = (2*(a*a))*(2*(a*a))</code></pre>
+<p>Lean の B は 2 以上の自然数を集めた型で、x.val はその数値を表す。次の補題は、Twice から取り出した a を、そのまま二乗後の Fourth の証人に使う。</p>
+<pre class="roll" tabindex="0"><code>theorem remember {x : B} (h : Twice x) : Fourth (Q x) := by
+  obtain ⟨a, b, ha⟩ := h
+  exact ⟨a,b,congrArg (fun z =&gt; z*z) ha⟩</code></pre>
+</section>
+<section id="lv45"><h2><a href="#lv45">Lv.45</a><span>二つの因数を元の平方根から作る</span></h2>
+<p>4a⁴ + 1 の両端は平方数だ。真ん中に 4a² を足して引くと平方の差になる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>4</mn><msup><mi>a</mi><mn>4</mn></msup><mo>+</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}4a^4+1&amp;=(2a^2+1)^2-(2a)^2\\&amp;=(2a^2-2a+1)(2a^2+2a+1).\end{aligned}</annotation></semantics></math></p></div>
+<p>これはソフィー・ジェルマンの恒等式の一例である。積の形を得たら、二つとも 1 より大きいことを確かめる。a ≥ 2 なので小さい方でも 2a(a−1)+1 ≥ 5。大きい方はそれをさらに 4a 上回る。したがって小さい方は 1 より大きく、積より小さい約数である。</p>
+<p>a = 3 なら、2a² + 1 = 19 から 2a = 6 を引くと 13、足すと 25 になる。13 × 25 = 325。因数がどちらも素数である必要はない。</p>
+</section>
+<section id="lv46"><h2><a href="#lv46">Lv.46</a><span>ノードを Lean の証明に変える</span></h2>
+<p>結論 C から逆にたどる。splitFactors は Fourth の証明を必要とし、remember は Twice を必要とし、shift は入力の W を必要とする。これを順につないで出力した定理が次の 1 本である。</p>
+<pre class="roll" tabindex="0"><code>theorem memory_DQSC_W (_n t : B) (hW0 : W t) : C (S (Q (D t))) := by
+  exact splitFactors (remember (shift (hW0)))</code></pre>
+<p>前提の W を外すと shift に渡す根拠がなくなる。証明を作れないことだけでは命題の誤りは分からない。ここでは t = 2 で実際に 17 になり、2、3、4 のいずれも 17 を割らない。4² &lt; 17 &lt; 5² なので 17 は素数で、条件を外した命題には反例がある。</p>
+<p><a href="./Relations.lean">平方根の引き継ぎと因数の証明</a>　・　<a href="./Memory.lean">生成した補題</a>　・　<a href="./FailD.lean">2 を使う反例</a></p>
+</section>
+<section id="lv47"><h2><a href="#lv47">Lv.47</a><span>3 操作の候補をすべて列挙する</span></h2>
+<p>入力 t と比較の基準 n はどちらも 2 以上の自然数とし、互いの大小関係は指定がある場合だけ仮定する。6 操作は繰り返しを許し、順序を区別する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">入力 x に施す操作</th></tr>
+</thead><tbody><tr><td>S</td><td>x + 1</td></tr>
+<tr><td>D</td><td>2x</td></tr>
+<tr><td>Q</td><td>x²</td></tr>
+<tr><td>F</td><td>x の階乗</td></tr>
+<tr><td>L</td><td>1 から x までの最小公倍数</td></tr>
+<tr><td>P</td><td>x の 2 以上の最小約数</td></tr>
+</tbody></table></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">入力と出力の両方で使う性質</th></tr>
+</thead><tbody><tr><td>G</td><td>n 以上</td></tr>
+<tr><td>H</td><td>n を超える</td></tr>
+<tr><td>M</td><td>2 から n までの全整数で割り切れる</td></tr>
+<tr><td>X</td><td>2 から n までに約数がない</td></tr>
+<tr><td>R</td><td>素数</td></tr>
+<tr><td>E</td><td>偶数</td></tr>
+<tr><td>O</td><td>奇数</td></tr>
+<tr><td>W</td><td>平方数</td></tr>
+<tr><td>C</td><td>合成数</td></tr>
+</tbody></table></div>
+<p>9 条件の部分集合を入力に課し、3 操作後に一つの性質が必ず成り立つかを問う。例えば W → DQS → C が先ほどの命題。条件なしも 1 通りとする。数そのものは無限にあるが、この形式なら候補の個数が決まる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>9</mn></msup><mo>⋅</mo><msup><mn>6</mn><mn>3</mn></msup><mo>⋅</mo><mn>9</mn><mo>=</mo><mn>512</mn><mo>⋅</mo><mn>216</mn><mo>⋅</mo><mn>9</mn><mo>=</mo><mn>995</mn><mo>,</mo><mn>328</mn></mrow><annotation encoding="application/x-tex">2^9\cdot6^3\cdot 9=512\cdot216\cdot9=995{,}328</annotation></semantics></math></p></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">分類</th><th scope="col">件数</th><th scope="col">どのように判定したか</th></tr>
+</thead><tbody><tr><td>成立</td><td>108,927</td><td>全入力に通用する証明がある</td></tr>
+<tr><td>反例あり</td><td>148,479</td><td>前提を満たし結論を満たさない入力がある</td></tr>
+<tr><td>前提矛盾</td><td>734,832</td><td>入力条件を同時に満たす n, t がない</td></tr>
+<tr><td>未判定</td><td>3,090</td><td>今回の規則と反例探索では決着しなかった</td></tr>
+<tr><td>合計</td><td>995,328</td><td>すべての候補を 1 回ずつ集計</td></tr>
+</tbody></table></div>
+<p>前提が矛盾する例は E と O の同時指定。論理上、この前提からの含意は空虚に真だが、ここでは実際に使える補題の数から外した。入力が存在する前提は 512 通りのうち 134 通りであり、対象は 260,496 件になる。</p>
+</section>
+<section id="lv48"><h2><a href="#lv48">Lv.48</a><span>追加の 320 件はどこから来たか</span></h2>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">初めて結論を得た方法</th><th scope="col">候補数</th></tr>
+</thead><tbody><tr><td>前章の 44 規則だけで順に推論</td><td>107,899</td></tr>
+<tr><td>前章の 2 操作の補題 10 本も使う</td><td>708</td></tr>
+<tr><td>入力や基準の値を確定して計算</td><td>261</td></tr>
+<tr><td>平方根を保持して因数を構成</td><td>56</td></tr>
+<tr><td>元の値への復帰を利用</td><td>3</td></tr>
+</tbody></table></div>
+<p><strong>値の確定。</strong> 素数かつ偶数なら t = 2 しかない。D、D、S と操作すれば 2 → 4 → 8 → 9。最後は平方数かつ合成数だ。さらに G もある場合は 2 ≤ n ≤ t = 2 なので n = 2 まで決まる。</p>
+<p><strong>元の値への復帰。</strong> t を素数とすると、二乗を 2 回行って最小約数を取る QQP の答えは t に戻る。したがって入力が n 以上なら出力も n 以上だ。これは二乗しても最小約数が変わらないという前章の補題を 2 回使い、素数の最小約数が自分自身であることを使えば示せる。</p>
+<pre class="roll" tabindex="0"><code></code></pre>
+<p><strong>件数の読み方。</strong> 例えば「平方数なら成立」は「偶数かつ平方数なら成立」にも使える。DQS の同じ因数分解が 56 件に適用できた。表は判定できた候補の数であり、独立した新定理が 56 本あるという意味ではない。複数の方法が使えるときは先に照合した方法に数えた。</p>
+</section>
+<section id="lv49"><h2><a href="#lv49">Lv.49</a><span>同じ仕組みで操作を何回まで延ばせるか</span></h2>
+<p>4〜8 操作については、D と Q を任意に並べて最後に S を置く列をすべて調べた。目標は合成数であること。入力条件なしで試し、次に入力が平方数ならこの因数分解が使えるかを試した。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作数</th><th scope="col">全列</th><th scope="col">条件なしで証明</th><th scope="col">平方数を仮定して証明</th><th scope="col">この方法は適用外</th></tr>
+</thead><tbody><tr><td>4</td><td>8</td><td>1</td><td>0</td><td>7</td></tr>
+<tr><td>5</td><td>16</td><td>2</td><td>1</td><td>13</td></tr>
+<tr><td>6</td><td>32</td><td>5</td><td>0</td><td>27</td></tr>
+<tr><td>7</td><td>64</td><td>10</td><td>1</td><td>53</td></tr>
+<tr><td>8</td><td>128</td><td>21</td><td>0</td><td>107</td></tr>
+<tr><td>合計</td><td>248</td><td>39</td><td>2</td><td>207</td></tr>
+</tbody></table></div>
+<p>例えば QDQS は最初の Q で必ず平方数になるので入力条件なしでよい。DDDQS は先頭の DD によって a² が (2a)² になるので、入力が平方数なら残りの DQS を適用できる。適用外の 207 列について、この表は真偽の判定を与えない。</p>
+<p><strong>任意の長さに延ばす。</strong> DD を k 組挟む。k = 0 なら入力は a² のまま。k 組の後で b² なら、もう 1 組の後は 4b² = (2b)² になる。帰納法により、何組後でも平方数だ。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>4</mn><msub><mi>x</mi><mi>k</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mi>k</mi></msup><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x_0=a^2,\quad x_{k+1}=4x_k,\quad x_k=(2^k a)^2</annotation></semantics></math></p></div>
+<p>この後に DQS をつなげれば、合計 2k + 3 操作で必ず合成数になる。初めに Q を置くと 2k + 4 操作になり、入力の平方数条件を外せる。Lean では「k 組の後でも平方数」という性質を帰納法で証明した。</p>
+<pre class="roll" tabindex="0"><code>theorem invariant (t : B) (h : W t) (k : Nat) : W (fourfold t k) := by
+  induction k with
+  | zero =&gt; exact h
+  | succ k ih =&gt; exact twiceSquare (shift ih)</code></pre>
+<pre class="roll" tabindex="0"><code>theorem arbitrarilyLong (t : B) (h : W t) (k : Nat) :
+    C (S (Q (D (fourfold t k)))) :=
+  splitFactors (remember (shift (invariant t h k)))</code></pre>
+<p><a href="./#more">長い列を選ぶ</a>　・　<a href="./chains.csv">全 248 列の CSV</a></p>
+</section>
+<section id="lv50"><h2><a href="#lv50">Lv.50</a><span>未判定の行を取り出して再検証する</span></h2>
+<p>今回判定できなかった 3,090 件は、すべて階乗 F または最小公倍数 L を含み、結論は 3 種類に限られた。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">結論</th><th scope="col">件数</th><th scope="col">問いの一例</th></tr>
+</thead><tbody><tr><td>W　平方数</td><td>1,692</td><td>奇数の平方数に SFF を施すと必ず平方数か</td></tr>
+<tr><td>C　合成数</td><td>1,254</td><td>DFS の出力が合成数か</td></tr>
+<tr><td>R　素数</td><td>144</td><td>奇数の平方数に FFS を施すと必ず素数か</td></tr>
+</tbody></table></div>
+<p>例えば DFS で前提が空なら、すべての t ≥ 2 で (2t)! + 1 が合成数か、という問いになる。t = 2 なら 25、t = 3 なら 721 = 7 × 103。有限個の成立例だけでは全称命題を証明できない。未判定は今回の手法についての記録で、数学界で未解決かどうかを表さない。</p>
+<h3 id="source">検証を再現する</h3>
+<p><a href="./History.zip">全件の CSV・Lean・生成プログラム一式</a>　・　<a href="./open.csv">未判定 3,090 件</a>　・　<a href="./run.txt">検証ログ</a></p>
+<p>圧縮ファイルを展開して History フォルダを開き、Lean 4.24.0 と Node.js 20 以上が使える環境で次を実行する。ファイルは再生成されるため、変更を残したい場合はコピーで実行する。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>12 個の Lean ファイルを検査し、全候補の判定と証明の対応を照合する。最後に PASS を確認する。triples.csv の theorem 列を lean_file 列のファイル内で検索すると該当の証明を読める。</p>
+<p>成立と前提矛盾は、証明に必要な条件がその行の前提に含まれるかを調べる。反例では逆に、反例が満たす条件にその行の前提が含まれるかを調べる。前提を満たす入力の存在も確認した。</p>
+<p>因数分解や値の固定などの証明手法はあらかじめ指定した。プログラムは列挙、手法の適用、証明の組み立てを担当し、Lean は出力した定理と反例を検査する。CSV への対応付けと全件集計は JavaScript で照合しており、そのプログラム自体は Lean による証明の対象外である。</p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../compose/">← 合成編</a><a href="History.zip" download>全件 CSV と検証一式</a></nav></main></div></body></html>
