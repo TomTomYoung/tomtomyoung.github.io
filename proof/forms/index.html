@@ -1,0 +1,235 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>係数から証明を探す｜Lv.91〜100｜アルちゃんの数学教室</title><meta name="description" content="平方数のべきの和がいつも合成数になる条件を、操作列と多項式の探索から証明します。">
+<link rel="canonical" href="https://tomtomyoung.github.io/proof/forms/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="forms.js"></script>
+<style>.tabs small{display:none}.tabs{gap:12px}@media(max-width:1080px){.tabs .use{display:none}.tabs{gap:9px}}@media(max-width:836px){.tabs{gap:5px;font-size:13px}#jump{max-width:107px}}@media(max-width:710px){.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(66px,1.25fr);gap:1px 3px;padding-block:3px;font-size:13px}.tabs a{min-height:33px;justify-content:center}#jump,.tabs #jump{display:block;grid-area:2/6/3/7;max-width:100%;width:100%;min-height:32px;font-size:11px;padding-inline:0}:root{scroll-padding-top:80px}}@media(max-width:370px){.tabs{font-size:12px;gap:1px 2px}}.steps{background:#ffffff11;padding:20px;border-radius:11px;font-size:15px;line-height:1.95}.steps b{display:block;color:var(--sand);font-size:16px}
+.opts,.bar,#numbers,#knobs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.opts button,.save{font:600 14px/1.5 "Yu Gothic Medium",sans-serif;min-height:44px;padding:9px 14px;color:var(--teal);border-radius:7px}
+.opts button[aria-pressed=true],.save,.save:hover{background:var(--deep);color:white}.save{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+.slab{background:#eef6f3;padding:18px;border-radius:12px;margin:15px 0;line-height:1.75;overflow-wrap:anywhere}
+.range,.filter{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.range label,.field,#knobs label{font-size:14px;min-width:0;display:block;font-weight:700}
+.range input{width:100%;margin:0;display:block;min-height:34px}.range output{font-size:19px;color:var(--teal)}
+#numbers{justify-content:center;gap:5px 10px;margin:14px 0 10px}
+#numbers span,#knobs span{font:700 18px/1.65 ui-monospace,monospace;text-align:center;background:white;padding:3px 11px;border-radius:6px;max-width:100%}
+#numbers span:nth-of-type(even){background:var(--sand);color:#5a3b0f}
+#numbers i{font-style:normal;font-weight:700;color:#4c6963}
+.result{background:#d6eee3;border-radius:8px;padding:13px 15px;font-size:15px;margin:10px 0}
+.result.warn{background:#ffedc9;color:#673c04}
+.result b{display:block;font-size:20px;line-height:1.5;margin:4px 0}
+.bar{gap:9px 16px;font-size:14px;margin:10px 0 0}
+.note,#explain{font-size:14px;color:#405e61}.note{margin:.65em 0 0}
+.field select,.field input{display:block;max-width:100%;width:100%;padding:6px 10px;margin-top:3px;font-weight:500;font-size:16px;border:1px solid #8eaca4;border-radius:7px;background:white;height:45px}
+.field input{cursor:text;text-transform:uppercase}
+#knobs{justify-content:center;margin:0 0 13px;align-items:flex-end}
+#knobs label{display:flex;flex-direction:column;text-align:center;gap:5px}#knobs select,#knobs span{width:58px;padding:4px;height:42px;text-align:center;font-size:16px}
+.poly{background:white;color:#173e42;padding:10px;border-radius:7px;font-size:18px;text-align:center;font-weight:600}
+#matches p{margin:.3em 0}.formulaText{font:600 18px/1.6 Georgia,serif;margin:5px 0}
+#terms{background:white;margin:12px 0 0}#termsBody div{border-bottom:1px solid var(--line);padding:6px;font-size:14px}
+#termsBody .zero{background:#edf7f4;color:#0c5c55}#termsBody b{display:inline-block;min-width:56px}
+.filter{grid-template-columns:1.25fr .8fr .8fr 1.2fr;gap:10px}
+#pager span{margin-right:auto;font-weight:bold;font-size:14px}#pager button:disabled{opacity:.45;cursor:default}
+#list button{background:white;border:0;border-radius:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 12px;align-items:center;text-align:left;width:100%;font-size:14px;min-height:45px}
+#list button:hover,#list button.sel{background:var(--pale)}
+#list button:after{content:'›';color:var(--teal);font-size:20px}
+#list code,#detail code{font:600 15px/1.5 ui-monospace,monospace;color:var(--teal)}
+#detail .result{margin-bottom:0}main pre.roll{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:670px){.filter{grid-template-columns:1fr 1fr}.slab{padding:12px}#knobs select,#knobs span{width:44px}#knobs{gap:4px}.range{gap:10px}.range label,.field{font-size:13px}.bar{gap:7px 10px}.opts{gap:5px}.opts button,.save{font-size:13px;padding:7px 9px}#numbers{gap:5px}#numbers span{font-size:16px;padding:4px 8px}#list button{padding:7px 1px;font-size:13px;grid-template-columns:minmax(125px,1.2fr) 1fr 9px}#list code{font-size:14px}.result b{font-size:17px}.result{font-size:14px;padding:9px 11px}.poly,.formulaText{font-size:16px}.field select{font-size:14px}#pager span{font-size:13px}#sum p,#shape p,#review p{font-size:14px;line-height:1.75}}
+</style></head>
+<body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　係数編　Lv.91〜100</div><h1>1 ＋ 4 ＋ 16 の先にある規則</h1>
+<p>3 項なら 21 ＝ 7 × 3。5 項なら 341 ＝ 31 × 11。4 を別の平方数に変えても、積に分けられるでしょうか。</p>
+<nav><a href="#sum" class="start">項数を変える ↓</a><a href="#review" class="demo">保留した問題を探す</a><a href="#lv91" class="demo">Lv.91 から読む</a></nav></div>
+<div class="steps"><b>保留 71,221 問の再検査</b>常に合成数　10 問<br>反例あり　12,385 問<br>保留　58,826 問</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a href="/proof/rules/">規則編<small>　Lv.61〜70</small></a><a href="/proof/loops/">反復編<small>　Lv.71〜80</small></a><a href="/proof/expand/">拡張編<small>　Lv.81〜90</small></a><a aria-current="page" href="/proof/forms/">係数編<small>　Lv.91〜100</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#sum">実験　何項で合成数？</option><option value="#shape">係数　因数を見比べる</option><option value="#review">再検査　71,221 問を検索</option><option value="#lv91">Lv.91　列を正規化</option><option value="#lv92">Lv.92　式の枠を広げる</option><option value="#lv93">Lv.93　積の候補</option><option value="#lv94">Lv.94　増えた反例</option><option value="#lv95">Lv.95　長さ別の結果</option><option value="#lv96">Lv.96　式の枝分かれ</option><option value="#lv97">Lv.97　符号を選ぶ</option><option value="#lv98">Lv.98　複数の証明</option><option value="#lv99">Lv.99　規則の予想</option><option value="#lv100">Lv.100　全項数の証明</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#sum"><b>実験</b>何項で合成数？</a><a href="#shape"><b>係数</b>因数を見比べる</a><a href="#review"><b>再検査</b>71,221 問を検索</a><a href="#lv91"><b>Lv.91</b>列を正規化</a><a href="#lv92"><b>Lv.92</b>式の枠を広げる</a><a href="#lv93"><b>Lv.93</b>積の候補</a><a href="#lv94"><b>Lv.94</b>増えた反例</a><a href="#lv95"><b>Lv.95</b>長さ別の結果</a><a href="#lv96"><b>Lv.96</b>式の枝分かれ</a><a href="#lv97"><b>Lv.97</b>符号を選ぶ</a><a href="#lv98"><b>Lv.98</b>複数の証明</a><a href="#lv99"><b>Lv.99</b>規則の予想</a><a href="#lv100"><b>Lv.100</b>全項数の証明</a></nav></aside><main><section id="sum"><h2><a href="#sum">実験</a>何項足すと必ず合成数になるか</h2>
+<p>1 から始め、直前の項に x² を掛けて次の項を作ります。項数を変えると、因数の組が変わります。</p>
+<div class="opts" id="examples"><button value="2">2 項で素数</button><button value="3">3 項</button><button value="4">4 項</button><button value="5">5 項</button><button value="9">9 項</button></div>
+<div class="slab">
+<div class="range"><label>元の数 x　<output id="xout"></output><input id="base" type="range" min="2" max="12" value="2"></label><label>項数 n　<output id="nout"></output><input type="range" id="num" min="0" max="20" value="5"></label></div>
+<div id="numbers" aria-label="各項の値"></div>
+<div class="result" id="total" aria-live="polite"></div>
+<div id="explain"></div>
+<div class="bar"><a class="save" download="MyResult.lean" id="sumlean">一般定理を保存</a><a href="#lv100">証明を読む</a><a href="#install">実行方法</a></div>
+</div>
+<p class="note">画面では 0〜20 項を表示します。Lean で証明した定理はすべての自然数の項数が対象です。</p></section>
+<section id="shape"><h2><a href="#shape">係数</a>同じ式に何通りの積があるか</h2>
+<p>両端の係数は 1 に固定します。途中の数を変えると、式と因数をその場で照合します。</p>
+<div id="pick" class="opts"><button value="111">四次式</button><button value="12321">二つの証明</button><button value="1111111">十二次式</button><button value="111111111">十六次式</button></div>
+<label class="field">証明がある 95 式<select id="choose"></select></label>
+<div class="slab"><div id="knobs"></div><div class="poly" id="expr"></div><div aria-live="polite" id="matches"></div>
+<details id="terms"><summary>掛けて消える項を見る</summary><div id="termsBody"></div></details></div>
+<p class="note">記号の数字は定数項から並べた偶数次の係数です。値の例は x ＝ 2 で計算します。<a href="pairs.csv">因数の全件表</a>　<a href="Shapes.lean">全証明</a></p></section>
+<section id="review"><h2><a href="#review">再検査</a>保留した 71,221 問のその後</h2>
+<p>左から S は ＋1、D は 2 倍、Q は平方。A は 2 以上の自然数、W はそのうち平方数を入力に使います。</p>
+<div id="seeds" class="opts"><button value="W_SSSSQQS">素数 160,001</button><button value="W_QSDDSDDDDS">因数分解</button><button value="W_SSSQSQS">保留の例</button></div>
+<div class="slab" id="detail"></div>
+<div class="filter"><label class="field">結果<select id="verdict"><option value="c">反例あり</option><option value="p">常に合成数</option><option value="h">保留</option><option value="">すべて</option></select></label>
+<label class="field">入力<select id="mode"><option value="">A・W</option><option>A</option><option>W</option></select></label>
+<label class="field">操作数<select id="depth"><option value="">7〜11</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></label>
+<label class="field">含む操作<input id="q" placeholder="例　QQS" maxlength="14" autocomplete="off" spellcheck="false"></label></div>
+<div class="opts" id="pager"><span id="count" role="status"></span><button id="prev">前へ</button><button id="next">次へ</button></div>
+<div id="list"></div>
+<p class="note"><a href="Records.zip">全件表 ZIP</a>　<a href="Forms.zip">Lean 検証一式</a>　<a href="../expand/#work">Lv.90 までの判定器</a></p></section>
+<section id="lv91"><h2><a href="#lv91">Lv.91</a><span>同じ列を数え直す</span></h2>
+<p>左から S は 1 を足す、D は 2 倍、Q は平方。A は 2 以上の自然数、W はそのうち平方数に限る。問題は、許した入力のすべてで出力が合成数になるかどうかである。</p>
+<p>W で平方根を x とすれば、平方数に SSSSQQS を実行するのは x に QSSSSQQS を実行することと同じ。W の先頭に計算用の Q を補うと、71,221 問は 59,500 種類の列になる。証明は共有できても元の問題の番号は残す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">正規化後の平方回数</th><th scope="col">問題数</th></tr>
+</thead><tbody><tr><td>1</td><td>584</td></tr>
+<tr><td>2</td><td>9,211</td></tr>
+<tr><td>3</td><td>19,681</td></tr>
+<tr><td>4</td><td>19,435</td></tr>
+<tr><td>5</td><td>12,852</td></tr>
+<tr><td>6</td><td>6,330</td></tr>
+<tr><td>7</td><td>2,321</td></tr>
+<tr><td>8</td><td>653</td></tr>
+<tr><td>9</td><td>132</td></tr>
+<tr><td>10</td><td>21</td></tr>
+<tr><td>11</td><td>1</td></tr>
+</tbody></table></div>
+<p>Q が 1 回の 584 問を除き、末尾に少なくとも 2 回の平方を持つ。そこで最後から 2、3、4 個目の Q の直前で列を切り、そこまでの計算結果を新しい x とする。どの切り方でも x は 2 以上である。</p>
+</section>
+<section id="lv92"><h2><a href="#lv92">Lv.92</a><span>列に合わせて式を広げる</span></h2>
+<p>係数を定数項から順に並べる。出発点は x、すなわち (0, 1)。S は先頭の数に 1 を加え、D は全成分を 2 倍し、Q は係数どうしを掛けて次数が同じ積を足し合わせる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><msub><mi>a</mi><mi>i</mi></msub><msup><mi>x</mi><mi>i</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>P</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>+</mo><mi>j</mi><mo>=</mo><mi>k</mi></mrow></munder><msub><mi>a</mi><mi>i</mi></msub><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">P(x)=\sum_{i=0}^{d}a_i x^i,\qquad [x^k]P(x)^2=\sum_{i+j=k}a_i a_j</annotation></semantics></math></p></div>
+<p>たとえば x²＋3 を平方すると、定数項が 9、二次が 6、四次が 1 になる。さらに平方すると今度は八次まで枠が広がる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo>=</mo><mn>81</mn><mo>+</mo><mn>108</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>54</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>12</mn><msup><mi>x</mi><mn>6</mn></msup><mo>+</mo><msup><mi>x</mi><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">(x^2+3)^4=81+108x^2+54x^4+12x^6+x^8</annotation></semantics></math></p></div>
+<p>何次の項が必要かは列が決める。今回は展開を 16 次で止め、係数が一致する末尾はまとめた。各行は同じ問題の違う切り方を含むので、行どうしの件数は足せない。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">次数</th><th scope="col">異なる式</th><th scope="col">因数が見つかった式</th></tr>
+</thead><tbody><tr><td>4</td><td>1,143</td><td>5</td></tr>
+<tr><td>8</td><td>3,028</td><td>0</td></tr>
+<tr><td>16</td><td>4,275</td><td>0</td></tr>
+</tbody></table></div>
+</section>
+<section id="lv93"><h2><a href="#lv93">Lv.93</a><span>積の候補を係数から絞る</span></h2>
+<p>因数の片方を G、もう片方を各係数が絶対値の H とする。定数項と最高次の係数は両方とも正とする。この関係は探索に与えた仮定である。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><msub><mi>g</mi><mi>i</mi></msub><msup><mi>x</mi><mi>i</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><msup><mi>x</mi><mi>i</mi></msup></mrow><annotation encoding="application/x-tex">G(x)=\sum_{i=0}^d g_i x^i,\qquad H(x)=\sum_{i=0}^d |g_i|x^i</annotation></semantics></math></p></div>
+<p>目標を F とする。F の定数項と最高次の係数が平方数なら、その正の平方根が g₀ と g_d になる。途中の係数は低い方から 1 個ずつ決める。k 次の係数を左右で比べると、未知なのは g_k だけである。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>k</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>g</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>F</mi><mo>−</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>g</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>g</mi><mrow><mi>k</mi><mo>−</mo><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">g_0(g_k+|g_k|)=[x^k]F-\sum_{i=1}^{k-1}g_i|g_{k-i}|</annotation></semantics></math></p></div>
+<p>合わない候補はそこで捨てる。四次のときは中間の係数が 1 個なので平方根から直接求める。八次・十六次では中間の候補を −3、−2、−1、0、1、2、3 に限る。最後に積の全係数が一致するかを確認する。</p>
+<p>例として W の QSDDSDDDDS を取る。平方根を x とすると、Q を補った列は QQSDDSDDDDS である。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>4</mn></msup><mspace width="0.222em"></mspace><mo>↦</mo><mspace width="0.222em"></mspace><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>1</mn><mspace width="0.222em"></mspace><mo>↦</mo><mspace width="0.222em"></mspace><mn>4</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><mspace width="0.222em"></mspace><mo>↦</mo><mspace width="0.222em"></mspace><mn>4</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>5</mn><mspace width="0.222em"></mspace><mo>↦</mo><mspace width="0.222em"></mspace><mn>64</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">x^4\ \longmapsto\ x^4+1\ \longmapsto\ 4x^4+4\ \longmapsto\ 4x^4+5\ \longmapsto\ 64x^4+81</annotation></semantics></math></p></div>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>81</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">64x^4+81=(8x^2-12x+9)(8x^2+12x+9)</annotation></semantics></math></p></div>
+<p>g₀ は 9、g₂ は 8。一次の項が消えるには g₁ は 0 以下で、二次の項が消えるには g₁² ＝ 144。したがって g₁ ＝ −12。小さい方の因数も x ＝ z＋2 と置けば 8z²＋20z＋17 となる。両因数は 2 以上である。</p>
+<pre class="roll" tabindex="0"><code>theorem form_QQSDDSDDDDS (x : Nat) (hx : 2 ≤ x) : Factors (81 + 64*x^4) := by
+  obtain ⟨z,hz⟩ : ∃ z, x=z+2 := ⟨x-2,by omega⟩
+  refine ⟨(17 + 20*z + 8*z^2),(65 + 44*z + 8*z^2),by omega,by omega,?_⟩
+  rw [hz]
+  grind only</code></pre>
+<p>今回の追加証明 10 問はすべて四次式で解けた。異なる式は 5 個で、そのうち 2 個は前章にも現れていた。式の途中で以前の状態表を外れても、最後の係数を直接計算すれば同じ積に戻れる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">元の問題</th><th scope="col">小さい方の因数</th></tr>
+</thead><tbody><tr><td>W_QSDDSDDDDS</td><td>8x² − 12x ＋ 9</td></tr>
+<tr><td>W_SSSQSSDSSDS</td><td>2x² − 2x ＋ 7</td></tr>
+<tr><td>W_SSDQSSDDDDS</td><td>8x² − 4x ＋ 17</td></tr>
+<tr><td>W_SSQSDDSSSSS</td><td>2x² − 2x ＋ 5</td></tr>
+<tr><td>W_SSQDSDDDDDS</td><td>8x² − 4x ＋ 17</td></tr>
+<tr><td>W_SDSQSDSDDDS</td><td>8x² − 4x ＋ 13</td></tr>
+<tr><td>W_QSDDDSSDDDS</td><td>8x² − 12x ＋ 9</td></tr>
+<tr><td>W_QDSSDSDDDDS</td><td>8x² − 12x ＋ 9</td></tr>
+<tr><td>A_QQSDDSDDDDS</td><td>8x² − 12x ＋ 9</td></tr>
+<tr><td>W_QQSDDSDDDDS</td><td>8x² − 12x ＋ 9</td></tr>
+</tbody></table></div>
+</section>
+<section id="lv94"><h2><a href="#lv94">Lv.94</a><span>範囲を広げると見つかる反例</span></h2>
+<p>前章の W の SSSSQQS を再検査する。2、3、4 を平方根に選ぶとどうなるか。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">平方根</th><th scope="col">入力</th><th scope="col">出力</th><th scope="col">判定</th></tr>
+</thead><tbody><tr><td>2</td><td>4</td><td>4,097</td><td>17 × 241</td></tr>
+<tr><td>3</td><td>9</td><td>28,562</td><td>2 × 14,281</td></tr>
+<tr><td>4</td><td>16</td><td>160,001</td><td>素数</td></tr>
+</tbody></table></div>
+<p>前章の出力上限は 60,000 だった。今回は A の入力または W の平方根を 2〜100、出力を 16,777,215 以下に広げた。上の例では 16 を入力に選べるので全称命題を否定できる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>160001</mn></mrow><annotation encoding="application/x-tex">(16+4)^4+1=160001</annotation></semantics></math></p></div>
+<p>合成数が 4,096² より小さければ、2 から 4,095 の間に約数が少なくとも 1 個ある。そこで 1 から 4,095 の最小公倍数 L を計算しておく。Lean では、必要なすべての数が L を割り切ることを検証する。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>p</mi><mo>&lt;</mo><msup><mn>4096</mn><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>p</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is prime</mtext></mrow></mrow><annotation encoding="application/x-tex">2\le p&lt;4096^2,\quad \gcd(p,L)=1\quad\Longrightarrow\quad p\text{ is prime}</annotation></semantics></math></p></div>
+<p>この条件が十分なのは、もし小さい約数があれば p と L の公約数になってしまうからである。4,095 以下の素数自身はこの条件を満たさない。今回の新しい反例に使う 915 種類の素数にはすべて適用できた。<a href="./Wide.lean">検証した補題</a></p>
+</section>
+<section id="lv95"><h2><a href="#lv95">Lv.95</a><span>解けた問題と残った問題を分ける</span></h2>
+<p>前章の保留に対する結果を元の操作数で整理する。反例は各問題につき最初の 1 件を記録する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作数</th><th scope="col">前章の保留</th><th scope="col">常に合成数</th><th scope="col">反例あり</th><th scope="col">保留</th></tr>
+</thead><tbody><tr><td>7</td><td>385</td><td>0</td><td>124</td><td>261</td></tr>
+<tr><td>8</td><td>1,386</td><td>0</td><td>386</td><td>1,000</td></tr>
+<tr><td>9</td><td>4,754</td><td>0</td><td>1,117</td><td>3,637</td></tr>
+<tr><td>10</td><td>15,545</td><td>1</td><td>3,036</td><td>12,508</td></tr>
+<tr><td>11</td><td>49,151</td><td>9</td><td>7,722</td><td>41,420</td></tr>
+<tr><td>合計</td><td>71,221</td><td>10</td><td>12,385</td><td>58,826</td></tr>
+</tbody></table></div>
+<p>7〜11 操作の全 529,254 問では、常に合成数が 441,089 問、反例ありが 29,339 問、保留が 58,826 問となった。保留には、さらに大きな素数を反例に持つ列も、別の証明が必要な列もあり得る。</p>
+<p><a href="./#review">元の 71,221 問を検索</a>　・　<a href="./Records.zip">全件表 ZIP</a>　・　<a href="./Columns.lean">10 問の証明</a>　・　<a href="./Forms.zip">検証一式 ZIP</a></p>
+<p>次は係数を自由に組み合わせる実験を設け、次数を上げた探索で何が新しく見えるかを確かめる。</p>
+</section>
+<section id="lv96"><h2><a href="#lv96">Lv.96</a><span>同じ入力から枝を分ける</span></h2>
+<p>これまでの S、D、Q は一つの値を順に更新する。同じ x から複数のべき乗を作って最後に足し合わせれば、途中で x を使い直せる。まず両端の係数を 1 に固定し、間の偶数次の項に 0、1、2、3 のいずれかを掛ける。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>a</mi><mi>i</mi></msub><msup><mi>x</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">F(x)=1+\sum_{i=1}^{d-1}a_i x^{2i}+x^{2d},\qquad d\in\{2,4,6,8\}</annotation></semantics></math></p></div>
+<p>四次では中間が一か所なので、候補は次の 4 式で尽きる。番号は定数項から昇順に、偶数次の係数だけを並べたものである。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">番号</th><th scope="col">式</th><th scope="col">今回の探索結果</th></tr>
+</thead><tbody><tr><td>101</td><td>1 ＋ x⁴</td><td>保留。入力 2 で素数 17</td></tr>
+<tr><td>111</td><td>1 ＋ x² ＋ x⁴</td><td>(x² − x ＋ 1)(x² ＋ x ＋ 1)</td></tr>
+<tr><td>121</td><td>1 ＋ 2x² ＋ x⁴</td><td>(1 ＋ x²)²</td></tr>
+<tr><td>131</td><td>1 ＋ 3x² ＋ x⁴</td><td>保留。入力 2 で素数 29</td></tr>
+</tbody></table></div>
+<p>この表の保留は、設定した因数で積を作れなかったという印である。入力 2 の反例は、表の読み方を示すために別途計算した。</p>
+</section>
+<section id="lv97"><h2><a href="#lv97">Lv.97</a><span>符号と項数を一緒に探す</span></h2>
+<p>たとえば八次式なら、四次の因数を二つ作る。片方の係数を g、もう片方をその絶対値とし、内部の係数はそれぞれ −3 から 3 までの整数とする。各係数の符号がどこで変わるかを先に固定しない。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>g</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>g</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msub><msup><mi>x</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>x</mi><mi>d</mi></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>g</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>x</mi><mo>+</mo><mi>⋯</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>g</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><msup><mi>x</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>x</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">G(x)=1+g_1x+\cdots+g_{d-1}x^{d-1}+x^d,\quad H(x)=1+|g_1|x+\cdots+|g_{d-1}|x^{d-1}+x^d</annotation></semantics></math></p></div>
+<p>このとき候補の総数は 7 の d−1 乗。積に奇数次の項が残った時点で枝を切る。次に偶数次の係数が 0〜3 に入るかを検査し、最後に x ＝ z＋2 と置いて両因数が 2 以上になることを確かめる。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">次数</th><th scope="col">対象式</th><th scope="col">因数の候補</th><th scope="col">奇数次が消える</th><th scope="col">証明数</th><th scope="col">証明した式</th></tr>
+</thead><tbody><tr><td>4</td><td>4</td><td>7</td><td>4</td><td>2</td><td>2</td></tr>
+<tr><td>8</td><td>64</td><td>343</td><td>67</td><td>9</td><td>8</td></tr>
+<tr><td>12</td><td>1,024</td><td>16,807</td><td>1,057</td><td>23</td><td>22</td></tr>
+<tr><td>16</td><td>16,384</td><td>823,543</td><td>16,673</td><td>69</td><td>63</td></tr>
+</tbody></table></div>
+<p>全 17,476 式に対して候補は 840,700 通り。95 式に対する 103 本の積を Lean で証明した。残る 17,381 式に関して、この探索から既約性は結論できない。<a href="./#shape">係数を変えて試す</a>　・　<a href="./pairs.csv">103 本の因数表</a></p>
+</section>
+<section id="lv98"><h2><a href="#lv98">Lv.98</a><span>一つの式から複数の証明を取り出す</span></h2>
+<p>係数 12321 を例に取る。積の片方を 1 − 2x ＋ 3x² − 2x³ ＋ x⁴ とする場合と、1 ＋ x² ＋ x⁴ とする場合がある。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>6</mn></msup><mo>+</mo><msup><mi>x</mi><mn>8</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1+2x^2+3x^4+2x^6+x^8=(x^4+x^2+1)^2</annotation></semantics></math></p></div>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">=(x^4-2x^3+3x^2-2x+1)(x^4+2x^3+3x^2+2x+1)</annotation></semantics></math></p></div>
+<p>x ＝ 2 では 441 ＝ 21 × 21 ＝ 9 × 49。四次で見た 21 ＝ 3 × 7 を使い、片方に 3 を二つ、もう片方に 7 を二つ集めたのが後者である。証明の本数と式の個数に差が出る。</p>
+<pre class="roll" tabindex="0"><code>theorem shape_12321_1 (x : Nat) (hx : 2 ≤ x) : Factors (1 + 2*x^2 + 3*x^4 + 2*x^6 + x^8) := by
+  obtain ⟨z,hz⟩ : ∃ z, x=z+2 := ⟨x-2,by omega⟩
+  refine ⟨(9 + 18*z + 15*z^2 + 6*z^3 + z^4),(49 + 70*z + 39*z^2 + 10*z^3 + z^4),by omega,by omega,?_⟩
+  rw [hz]
+  grind only</code></pre>
+</section>
+<section id="lv99"><h2><a href="#lv99">Lv.99</a><span>短い係数列から次の次数を予想する</span></h2>
+<p>四次の証明ごとに、目標の偶数次の係数列と符号つき因数の全係数列について、先頭から繰り返して一致する最短の周期を探す。末尾は周期の途中で切れてもよい。周期を延ばし、八次と十二次の両方にも実際に現れた組を残す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">次数</th><th scope="col">目標の係数</th><th scope="col">符号つき因数の係数</th><th scope="col">使い方</th></tr>
+</thead><tbody><tr><td>4</td><td>111</td><td>1 −1 1</td><td>出発点</td></tr>
+<tr><td>8</td><td>11111</td><td>1 −1 1 −1 1</td><td>選別</td></tr>
+<tr><td>12</td><td>1111111</td><td>1 −1 1 −1 1 −1 1</td><td>選別</td></tr>
+<tr><td>16</td><td>111111111</td><td>1 −1 1 −1 1 −1 1 −1 1</td><td>照合</td></tr>
+</tbody></table></div>
+<p>残った一組は、目標が 1 の繰り返し、因数が 1、−1 の繰り返しである。選別に使わなかった十六次の表でも同じ形を確認できた。候補を選ぶ部分はプログラムで実行した。ここから任意の項数へ広げる証明と、偶数項の場合の補足は別に組み立てた。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>t</mi><mi>j</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>G</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G_n(t)=\sum_{j=0}^{n-1}t^j,\qquad G_0(t)=0</annotation></semantics></math></p></div>
+</section>
+<section id="lv100"><h2><a href="#lv100">Lv.100</a><span>すべての項数で成立条件を証明する</span></h2>
+<p>自然数 x は 2 以上とする。項数 n が奇数 2k＋1 で k が 1 以上なら、規則から予想した積は次の形になる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>G</mi><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>G</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_{2k+1}(x^2)=G_{2k+1}(x)\bigl(1+x(x-1)G_k(x^2)\bigr)</annotation></semantics></math></p></div>
+<p>第 2 因数は 1 − x ＋ x² − x³ ＋ … ＋ x²ᵏ を、最初の 1 に続いて 2 項ずつまとめたもの。1 に正の量を足しているので 2 以上である。第 1 因数も最初の 2 項だけで 1 ＋ x になる。</p>
+<p>等式の証明には、隣り合う項が消える関係を使う。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(t-1)G_n(t)=t^n-1</annotation></semantics></math></p></div>
+<p>積の第 1 因数に x−1 を掛けると x²ᵏ⁺¹−1、第 2 因数に x＋1 を掛けると x²ᵏ⁺¹＋1 になる。両者を掛ければ x⁴ᵏ⁺²−1。左辺に x²−1 を掛けた値と等しい。x²−1 は正なので、これを消せる。</p>
+<p>偶数項 2k で k が 2 以上なら、隣り合う 2 項を組にする。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mn>2</mn><mi>k</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>G</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_{2k}(x^2)=(1+x^2)G_k(x^4)</annotation></semantics></math></p></div>
+<p>こちらも両因数が 2 以上になる。境界では、x ＝ 2 を選べば 0 項は 0、1 項は 1、2 項は素数 5。どれも 2 以上の二数の積にならない。こうして必要十分条件が得られる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>x</mi><mo>≥</mo><mn>2</mn><mo>⇒</mo><msub><mi>G</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is composite</mtext></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo>⇔</mo><mspace width="0.222em"></mspace><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\bigl(\forall x\in\mathbb N,\ x\ge2\Rightarrow G_n(x^2)\text{ is composite}\bigr)\ \Longleftrightarrow\ n\ge3</annotation></semantics></math></p></div>
+<p>2 項のときに必ず素数になるという主張は含まない。たとえば x ＝ 3 なら 1 ＋ 9 ＝ 10 である。Lean では二つの自然数がどちらも 2 以上で積が目的の数になる、という命題を Factors と定義した。</p>
+<pre class="roll" tabindex="0"><code>theorem all_lengths (n : Nat) :
+    (∀ x : Nat, 2 ≤ x → Factors (geo (x*x) n)) ↔ 3 ≤ n := by
+  refine ⟨?_,fun h x hx =&gt; series x n hx h⟩
+  intro h
+  obtain ⟨a,b,ha,hb,e⟩ := h 2 (by decide)
+  have hab := Nat.mul_le_mul ha hb
+  have h1 := Nat.mul_le_mul_left a hb
+  have h2 := Nat.mul_le_mul_right b ha
+  by_cases hn : 3 ≤ n
+  · exact hn
+  have hn&#x27; : n=0 ∨ n=1 ∨ n=2 := by omega
+  rcases hn&#x27; with rfl|rfl|rfl &lt;;&gt; simp [geo] at e &lt;;&gt; try omega
+  have : a=2 := by omega
+  rw [this] at e
+  omega</code></pre>
+<p><a href="./Series.lean">一般定理の全証明</a>　・　<a href="./Shapes.lean">103 本の証明</a>　・　<a href="./Records.zip">全件表 ZIP</a>　・　<a href="./audit.txt">実行記録</a></p>
+<h3 id="install">証明の実行方法</h3><p><a href="./Forms.zip">検証一式 ZIP</a> を展開し、Python 3.10 以上と Lean 4.24.0 のある環境で Forms フォルダから実行する。</p>
+<pre class="roll" tabindex="0"><code>python build.py</code></pre>
+<p>個別の定理を Lean で検証し、列挙プログラムが作った問題番号と証明名を照合する。サイトから保存した MyResult.lean は同じフォルダに置き、次のコマンドで確認できる。</p>
+<pre class="roll" tabindex="0"><code>python check.py</code></pre></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../expand/">← 拡張編</a><a href="Forms.zip" download>証明と生成器</a></nav></main></div></body></html>

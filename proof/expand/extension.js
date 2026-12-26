@@ -165,7 +165,7 @@ function render(){
  const out=$('result'),invalid=!/^[SDQ]{1,64}$/.test(w);
  const res=invalid?{kind:'hold'}:solve(base,model,negative,key);
  const {kind,m,z,norm,text}=res;
- let title='保留',desc='この規則では合成数と証明できません。'+(w.length>=7&&w.length<=11?'調べた範囲に素数の反例もありません。':'この長さは反例を探索していません。');
+ let title='Lv.90 時点で保留',desc='この規則では合成数と証明できません。'+(w.length>=7&&w.length<=11?'調べた範囲に素数の反例もありません。':'この長さは反例を探索していません。');
  if(invalid){title='操作列を確認してください';desc='S、D、Q を 1〜64 個入力します。空白は無視します。'}
  if(kind==='counter'){
   title='反例あり　入力 '+number(z.input)+' で素数 '+number(z.p);
@@ -187,6 +187,9 @@ function render(){
   desc=d?'出力は '+d+' より大きく、'+d+' で割り切れます。':'終点で得られる式の形は '+s.chosen.label+'。登録済みの積の証明を使います。';
  }
  out.dataset.kind=kind;out.replaceChildren(el('strong',title),el('div',desc));
+ if(kind==='hold'&&!invalid&&w.length>=7&&w.length<=11){
+  const latest=el('a','この問題の再検査結果を見る →');latest.href='/proof/forms/?key='+key+'#review';out.append(latest)
+ }
  $('split').hidden=kind!=='mod';
  if(kind==='mod'){
   active=cuts(norm,m);const b=$('cut');

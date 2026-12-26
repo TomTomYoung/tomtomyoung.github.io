@@ -1,0 +1,48 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Kernel.lean exit 0
+Remainder.lean exit 0
+Reject.lean exit 0
+'ProofNodes.Forest.Extension.badA' depends on axioms: [propext, Quot.sound]
+'ProofNodes.Forest.Extension.badW' depends on axioms: [propext, Quot.sound]
+Wide.lean exit 0
+'ProofNodes.Forest.Extension.primeWide' depends on axioms: [propext, Quot.sound]
+Series.lean exit 0
+'ProofNodes.Series.even_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Series.odd_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Series.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofNodes.Series.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Columns.lean exit 0
+Shapes.lean exit 0
+Trials.lean exit 0
+Cases0.lean exit 0
+Cases1.lean exit 0
+Cases2.lean exit 0
+Cases3.lean exit 0
+Cases4.lean exit 0
+Cases5.lean exit 0
+Cases6.lean exit 0
+Cases7.lean exit 0
+Cases8.lean exit 0
+Cases9.lean exit 0
+Cases10.lean exit 0
+Cases11.lean exit 0
+Cases12.lean exit 0
+Inspect.lean 13417 checked #[propext, Quot.sound, Classical.choice]
+length,prior,product,counter,hold
+7,385,0,124,261
+8,1386,0,386,1000
+9,4754,0,1117,3637
+10,15545,1,3036,12508
+11,49151,9,7722,41420
+degree,forms,solved
+4,1143,5
+8,3028,0
+16,4275,0
+degree,targets,candidates,even_products,proofs,hits
+4,4,7,4,2,2
+8,64,343,67,9,8
+12,1024,16807,1057,23,22
+16,16384,823543,16673,69,63
+even_period,signed_period,degree4,degree8,degree12,degree16
+1,1 -1,shape_111_1,shape_11111_1,shape_1111111_1,shape_111111111_1
+PASS 71221 decisions = 10 products + 12385 counterexamples + 58826 held. 103 proofs for 95 of 17476 polynomial targets. Universal series theorem checked.
