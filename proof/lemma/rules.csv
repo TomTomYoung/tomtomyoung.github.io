@@ -1,0 +1,257 @@
+length,rule,mismatch
+0,true,3260
+1,i|a,1059
+1,j|a,189
+1,"gcd(i,j)=1",2046
+1,i+j<a,1455
+1,j%i!=0,2909
+1,i*j<=a,150
+1,i*j=a,29
+1,i+j|a,211
+2,i|a & j|a,85
+2,"i|a & gcd(i,j)=1",550
+2,i|a & i+j<a,746
+2,i|a & j%i!=0,837
+2,i|a & i*j<=a,134
+2,i|a & i*j=a,29
+2,i|a & i+j|a,128
+2,"j|a & gcd(i,j)=1",67
+2,j|a & i+j<a,189
+2,j|a & j%i!=0,131
+2,j|a & i*j<=a,46
+2,j|a & i*j=a,29
+2,j|a & i+j|a,51
+2,"gcd(i,j)=1 & i+j<a",899
+2,"gcd(i,j)=1 & j%i!=0",2046
+2,"gcd(i,j)=1 & i*j<=a",77
+2,"gcd(i,j)=1 & i*j=a",19
+2,"gcd(i,j)=1 & i+j|a",91
+2,i+j<a & j%i!=0,1206
+2,i+j<a & i*j<=a,150
+2,i+j<a & i*j=a,29
+2,i+j<a & i+j|a,109
+2,j%i!=0 & i*j<=a,86
+2,j%i!=0 & i*j=a,21
+2,j%i!=0 & i+j|a,135
+2,i*j<=a & i*j=a,29
+2,i*j<=a & i+j|a,74
+2,i*j=a & i+j|a,34
+3,"i|a & j|a & gcd(i,j)=1",0
+3,i|a & j|a & i+j<a,85
+3,i|a & j|a & j%i!=0,27
+3,i|a & j|a & i*j<=a,38
+3,i|a & j|a & i*j=a,29
+3,i|a & j|a & i+j|a,48
+3,"i|a & gcd(i,j)=1 & i+j<a",399
+3,"i|a & gcd(i,j)=1 & j%i!=0",550
+3,"i|a & gcd(i,j)=1 & i*j<=a",66
+3,"i|a & gcd(i,j)=1 & i*j=a",19
+3,"i|a & gcd(i,j)=1 & i+j|a",44
+3,i|a & i+j<a & j%i!=0,564
+3,i|a & i+j<a & i*j<=a,134
+3,i|a & i+j<a & i*j=a,29
+3,i|a & i+j<a & i+j|a,88
+3,i|a & j%i!=0 & i*j<=a,74
+3,i|a & j%i!=0 & i*j=a,21
+3,i|a & j%i!=0 & i+j|a,52
+3,i|a & i*j<=a & i*j=a,29
+3,i|a & i*j<=a & i+j|a,70
+3,i|a & i*j=a & i+j|a,34
+3,"j|a & gcd(i,j)=1 & i+j<a",67
+3,"j|a & gcd(i,j)=1 & j%i!=0",67
+3,"j|a & gcd(i,j)=1 & i*j<=a",7
+3,"j|a & gcd(i,j)=1 & i*j=a",19
+3,"j|a & gcd(i,j)=1 & i+j|a",32
+3,j|a & i+j<a & j%i!=0,131
+3,j|a & i+j<a & i*j<=a,46
+3,j|a & i+j<a & i*j=a,29
+3,j|a & i+j<a & i+j|a,51
+3,j|a & j%i!=0 & i*j<=a,13
+3,j|a & j%i!=0 & i*j=a,21
+3,j|a & j%i!=0 & i+j|a,35
+3,j|a & i*j<=a & i*j=a,29
+3,j|a & i*j<=a & i+j|a,45
+3,j|a & i*j=a & i+j|a,34
+3,"gcd(i,j)=1 & i+j<a & j%i!=0",899
+3,"gcd(i,j)=1 & i+j<a & i*j<=a",77
+3,"gcd(i,j)=1 & i+j<a & i*j=a",19
+3,"gcd(i,j)=1 & i+j<a & i+j|a",59
+3,"gcd(i,j)=1 & j%i!=0 & i*j<=a",77
+3,"gcd(i,j)=1 & j%i!=0 & i*j=a",19
+3,"gcd(i,j)=1 & j%i!=0 & i+j|a",91
+3,"gcd(i,j)=1 & i*j<=a & i*j=a",19
+3,"gcd(i,j)=1 & i*j<=a & i+j|a",47
+3,"gcd(i,j)=1 & i*j=a & i+j|a",33
+3,i+j<a & j%i!=0 & i*j<=a,86
+3,i+j<a & j%i!=0 & i*j=a,21
+3,i+j<a & j%i!=0 & i+j|a,73
+3,i+j<a & i*j<=a & i*j=a,29
+3,i+j<a & i*j<=a & i+j|a,74
+3,i+j<a & i*j=a & i+j|a,34
+3,j%i!=0 & i*j<=a & i*j=a,21
+3,j%i!=0 & i*j<=a & i+j|a,50
+3,j%i!=0 & i*j=a & i+j|a,33
+3,i*j<=a & i*j=a & i+j|a,34
+4,"i|a & j|a & gcd(i,j)=1 & i+j<a",0
+4,"i|a & j|a & gcd(i,j)=1 & j%i!=0",0
+4,"i|a & j|a & gcd(i,j)=1 & i*j<=a",0
+4,"i|a & j|a & gcd(i,j)=1 & i*j=a",19
+4,"i|a & j|a & gcd(i,j)=1 & i+j|a",31
+4,i|a & j|a & i+j<a & j%i!=0,27
+4,i|a & j|a & i+j<a & i*j<=a,38
+4,i|a & j|a & i+j<a & i*j=a,29
+4,i|a & j|a & i+j<a & i+j|a,48
+4,i|a & j|a & j%i!=0 & i*j<=a,5
+4,i|a & j|a & j%i!=0 & i*j=a,21
+4,i|a & j|a & j%i!=0 & i+j|a,32
+4,i|a & j|a & i*j<=a & i*j=a,29
+4,i|a & j|a & i*j<=a & i+j|a,43
+4,i|a & j|a & i*j=a & i+j|a,34
+4,"i|a & gcd(i,j)=1 & i+j<a & j%i!=0",399
+4,"i|a & gcd(i,j)=1 & i+j<a & i*j<=a",66
+4,"i|a & gcd(i,j)=1 & i+j<a & i*j=a",19
+4,"i|a & gcd(i,j)=1 & i+j<a & i+j|a",44
+4,"i|a & gcd(i,j)=1 & j%i!=0 & i*j<=a",66
+4,"i|a & gcd(i,j)=1 & j%i!=0 & i*j=a",19
+4,"i|a & gcd(i,j)=1 & j%i!=0 & i+j|a",44
+4,"i|a & gcd(i,j)=1 & i*j<=a & i*j=a",19
+4,"i|a & gcd(i,j)=1 & i*j<=a & i+j|a",44
+4,"i|a & gcd(i,j)=1 & i*j=a & i+j|a",33
+4,i|a & i+j<a & j%i!=0 & i*j<=a,74
+4,i|a & i+j<a & j%i!=0 & i*j=a,21
+4,i|a & i+j<a & j%i!=0 & i+j|a,52
+4,i|a & i+j<a & i*j<=a & i*j=a,29
+4,i|a & i+j<a & i*j<=a & i+j|a,70
+4,i|a & i+j<a & i*j=a & i+j|a,34
+4,i|a & j%i!=0 & i*j<=a & i*j=a,21
+4,i|a & j%i!=0 & i*j<=a & i+j|a,46
+4,i|a & j%i!=0 & i*j=a & i+j|a,33
+4,i|a & i*j<=a & i*j=a & i+j|a,34
+4,"j|a & gcd(i,j)=1 & i+j<a & j%i!=0",67
+4,"j|a & gcd(i,j)=1 & i+j<a & i*j<=a",7
+4,"j|a & gcd(i,j)=1 & i+j<a & i*j=a",19
+4,"j|a & gcd(i,j)=1 & i+j<a & i+j|a",32
+4,"j|a & gcd(i,j)=1 & j%i!=0 & i*j<=a",7
+4,"j|a & gcd(i,j)=1 & j%i!=0 & i*j=a",19
+4,"j|a & gcd(i,j)=1 & j%i!=0 & i+j|a",32
+4,"j|a & gcd(i,j)=1 & i*j<=a & i*j=a",19
+4,"j|a & gcd(i,j)=1 & i*j<=a & i+j|a",32
+4,"j|a & gcd(i,j)=1 & i*j=a & i+j|a",33
+4,j|a & i+j<a & j%i!=0 & i*j<=a,13
+4,j|a & i+j<a & j%i!=0 & i*j=a,21
+4,j|a & i+j<a & j%i!=0 & i+j|a,35
+4,j|a & i+j<a & i*j<=a & i*j=a,29
+4,j|a & i+j<a & i*j<=a & i+j|a,45
+4,j|a & i+j<a & i*j=a & i+j|a,34
+4,j|a & j%i!=0 & i*j<=a & i*j=a,21
+4,j|a & j%i!=0 & i*j<=a & i+j|a,34
+4,j|a & j%i!=0 & i*j=a & i+j|a,33
+4,j|a & i*j<=a & i*j=a & i+j|a,34
+4,"gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a",77
+4,"gcd(i,j)=1 & i+j<a & j%i!=0 & i*j=a",19
+4,"gcd(i,j)=1 & i+j<a & j%i!=0 & i+j|a",59
+4,"gcd(i,j)=1 & i+j<a & i*j<=a & i*j=a",19
+4,"gcd(i,j)=1 & i+j<a & i*j<=a & i+j|a",47
+4,"gcd(i,j)=1 & i+j<a & i*j=a & i+j|a",33
+4,"gcd(i,j)=1 & j%i!=0 & i*j<=a & i*j=a",19
+4,"gcd(i,j)=1 & j%i!=0 & i*j<=a & i+j|a",47
+4,"gcd(i,j)=1 & j%i!=0 & i*j=a & i+j|a",33
+4,"gcd(i,j)=1 & i*j<=a & i*j=a & i+j|a",33
+4,i+j<a & j%i!=0 & i*j<=a & i*j=a,21
+4,i+j<a & j%i!=0 & i*j<=a & i+j|a,50
+4,i+j<a & j%i!=0 & i*j=a & i+j|a,33
+4,i+j<a & i*j<=a & i*j=a & i+j|a,34
+4,j%i!=0 & i*j<=a & i*j=a & i+j|a,33
+5,"i|a & j|a & gcd(i,j)=1 & i+j<a & j%i!=0",0
+5,"i|a & j|a & gcd(i,j)=1 & i+j<a & i*j<=a",0
+5,"i|a & j|a & gcd(i,j)=1 & i+j<a & i*j=a",19
+5,"i|a & j|a & gcd(i,j)=1 & i+j<a & i+j|a",31
+5,"i|a & j|a & gcd(i,j)=1 & j%i!=0 & i*j<=a",0
+5,"i|a & j|a & gcd(i,j)=1 & j%i!=0 & i*j=a",19
+5,"i|a & j|a & gcd(i,j)=1 & j%i!=0 & i+j|a",31
+5,"i|a & j|a & gcd(i,j)=1 & i*j<=a & i*j=a",19
+5,"i|a & j|a & gcd(i,j)=1 & i*j<=a & i+j|a",31
+5,"i|a & j|a & gcd(i,j)=1 & i*j=a & i+j|a",33
+5,i|a & j|a & i+j<a & j%i!=0 & i*j<=a,5
+5,i|a & j|a & i+j<a & j%i!=0 & i*j=a,21
+5,i|a & j|a & i+j<a & j%i!=0 & i+j|a,32
+5,i|a & j|a & i+j<a & i*j<=a & i*j=a,29
+5,i|a & j|a & i+j<a & i*j<=a & i+j|a,43
+5,i|a & j|a & i+j<a & i*j=a & i+j|a,34
+5,i|a & j|a & j%i!=0 & i*j<=a & i*j=a,21
+5,i|a & j|a & j%i!=0 & i*j<=a & i+j|a,32
+5,i|a & j|a & j%i!=0 & i*j=a & i+j|a,33
+5,i|a & j|a & i*j<=a & i*j=a & i+j|a,34
+5,"i|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a",66
+5,"i|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j=a",19
+5,"i|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i+j|a",44
+5,"i|a & gcd(i,j)=1 & i+j<a & i*j<=a & i*j=a",19
+5,"i|a & gcd(i,j)=1 & i+j<a & i*j<=a & i+j|a",44
+5,"i|a & gcd(i,j)=1 & i+j<a & i*j=a & i+j|a",33
+5,"i|a & gcd(i,j)=1 & j%i!=0 & i*j<=a & i*j=a",19
+5,"i|a & gcd(i,j)=1 & j%i!=0 & i*j<=a & i+j|a",44
+5,"i|a & gcd(i,j)=1 & j%i!=0 & i*j=a & i+j|a",33
+5,"i|a & gcd(i,j)=1 & i*j<=a & i*j=a & i+j|a",33
+5,i|a & i+j<a & j%i!=0 & i*j<=a & i*j=a,21
+5,i|a & i+j<a & j%i!=0 & i*j<=a & i+j|a,46
+5,i|a & i+j<a & j%i!=0 & i*j=a & i+j|a,33
+5,i|a & i+j<a & i*j<=a & i*j=a & i+j|a,34
+5,i|a & j%i!=0 & i*j<=a & i*j=a & i+j|a,33
+5,"j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a",7
+5,"j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j=a",19
+5,"j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i+j|a",32
+5,"j|a & gcd(i,j)=1 & i+j<a & i*j<=a & i*j=a",19
+5,"j|a & gcd(i,j)=1 & i+j<a & i*j<=a & i+j|a",32
+5,"j|a & gcd(i,j)=1 & i+j<a & i*j=a & i+j|a",33
+5,"j|a & gcd(i,j)=1 & j%i!=0 & i*j<=a & i*j=a",19
+5,"j|a & gcd(i,j)=1 & j%i!=0 & i*j<=a & i+j|a",32
+5,"j|a & gcd(i,j)=1 & j%i!=0 & i*j=a & i+j|a",33
+5,"j|a & gcd(i,j)=1 & i*j<=a & i*j=a & i+j|a",33
+5,j|a & i+j<a & j%i!=0 & i*j<=a & i*j=a,21
+5,j|a & i+j<a & j%i!=0 & i*j<=a & i+j|a,34
+5,j|a & i+j<a & j%i!=0 & i*j=a & i+j|a,33
+5,j|a & i+j<a & i*j<=a & i*j=a & i+j|a,34
+5,j|a & j%i!=0 & i*j<=a & i*j=a & i+j|a,33
+5,"gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i*j=a",19
+5,"gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i+j|a",47
+5,"gcd(i,j)=1 & i+j<a & j%i!=0 & i*j=a & i+j|a",33
+5,"gcd(i,j)=1 & i+j<a & i*j<=a & i*j=a & i+j|a",33
+5,"gcd(i,j)=1 & j%i!=0 & i*j<=a & i*j=a & i+j|a",33
+5,i+j<a & j%i!=0 & i*j<=a & i*j=a & i+j|a,33
+6,"i|a & j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a",0
+6,"i|a & j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j=a",19
+6,"i|a & j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i+j|a",31
+6,"i|a & j|a & gcd(i,j)=1 & i+j<a & i*j<=a & i*j=a",19
+6,"i|a & j|a & gcd(i,j)=1 & i+j<a & i*j<=a & i+j|a",31
+6,"i|a & j|a & gcd(i,j)=1 & i+j<a & i*j=a & i+j|a",33
+6,"i|a & j|a & gcd(i,j)=1 & j%i!=0 & i*j<=a & i*j=a",19
+6,"i|a & j|a & gcd(i,j)=1 & j%i!=0 & i*j<=a & i+j|a",31
+6,"i|a & j|a & gcd(i,j)=1 & j%i!=0 & i*j=a & i+j|a",33
+6,"i|a & j|a & gcd(i,j)=1 & i*j<=a & i*j=a & i+j|a",33
+6,i|a & j|a & i+j<a & j%i!=0 & i*j<=a & i*j=a,21
+6,i|a & j|a & i+j<a & j%i!=0 & i*j<=a & i+j|a,32
+6,i|a & j|a & i+j<a & j%i!=0 & i*j=a & i+j|a,33
+6,i|a & j|a & i+j<a & i*j<=a & i*j=a & i+j|a,34
+6,i|a & j|a & j%i!=0 & i*j<=a & i*j=a & i+j|a,33
+6,"i|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i*j=a",19
+6,"i|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i+j|a",44
+6,"i|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j=a & i+j|a",33
+6,"i|a & gcd(i,j)=1 & i+j<a & i*j<=a & i*j=a & i+j|a",33
+6,"i|a & gcd(i,j)=1 & j%i!=0 & i*j<=a & i*j=a & i+j|a",33
+6,i|a & i+j<a & j%i!=0 & i*j<=a & i*j=a & i+j|a,33
+6,"j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i*j=a",19
+6,"j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i+j|a",32
+6,"j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j=a & i+j|a",33
+6,"j|a & gcd(i,j)=1 & i+j<a & i*j<=a & i*j=a & i+j|a",33
+6,"j|a & gcd(i,j)=1 & j%i!=0 & i*j<=a & i*j=a & i+j|a",33
+6,j|a & i+j<a & j%i!=0 & i*j<=a & i*j=a & i+j|a,33
+6,"gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i*j=a & i+j|a",33
+7,"i|a & j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i*j=a",19
+7,"i|a & j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i+j|a",31
+7,"i|a & j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j=a & i+j|a",33
+7,"i|a & j|a & gcd(i,j)=1 & i+j<a & i*j<=a & i*j=a & i+j|a",33
+7,"i|a & j|a & gcd(i,j)=1 & j%i!=0 & i*j<=a & i*j=a & i+j|a",33
+7,i|a & j|a & i+j<a & j%i!=0 & i*j<=a & i*j=a & i+j|a,33
+7,"i|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i*j=a & i+j|a",33
+7,"j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i*j=a & i+j|a",33
+8,"i|a & j|a & gcd(i,j)=1 & i+j<a & j%i!=0 & i*j<=a & i*j=a & i+j|a",33
