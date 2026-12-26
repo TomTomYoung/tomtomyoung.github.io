@@ -1,0 +1,14 @@
+PASS 269,500 multisets by independent evaluation at 627, 150 exact matches, no duplicates
+PASS independent counts of 323 / 353 / 2,189 routes, 380 shortest paths, stages 139 + 2 + 9
+PASS fixed first available merge missed 6 solvable cases [70, 72, 91, 93, 103, 105]
+PASS Lean accepted standalone 47
+PASS Lean accepted standalone 70
+PASS Lean accepted standalone 132
+PASS Lean accepted coefficient fallback
+PASS Lean accepted counterexample
+PASS Lean rejected missing split
+PASS Lean rejected using one factor twice
+PASS Lean rejected wrong target
+PASS Lean rejected wrong sign
+PASS Lean rejected reversed negative block
+PASS Lean rejected wrong final exponent
