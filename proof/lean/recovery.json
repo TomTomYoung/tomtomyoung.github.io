@@ -1,0 +1,88 @@
+{
+  "before": "unresolved",
+  "examined": 259,
+  "gaps": [
+    "XFS",
+    "XLS"
+  ],
+  "common": [
+    "G",
+    "E",
+    "M"
+  ],
+  "rows": [
+    {
+      "pre": "",
+      "count": 39,
+      "witness": {
+        "n": 2,
+        "t": 3,
+        "d": 2
+      },
+      "name": "candidate_empty"
+    },
+    {
+      "pre": "G",
+      "count": 18,
+      "witness": {
+        "n": 2,
+        "t": 3,
+        "d": 2
+      },
+      "name": "candidate_G"
+    },
+    {
+      "pre": "E",
+      "count": 18,
+      "witness": {
+        "n": 3,
+        "t": 2,
+        "d": 3
+      },
+      "name": "candidate_E"
+    },
+    {
+      "pre": "GE",
+      "count": 6,
+      "witness": {
+        "n": 3,
+        "t": 8,
+        "d": 3
+      },
+      "name": "candidate_GE"
+    },
+    {
+      "pre": "M",
+      "count": 0,
+      "witness": null,
+      "name": "candidate_M"
+    },
+    {
+      "pre": "GM",
+      "count": 0,
+      "witness": null,
+      "name": "candidate_GM"
+    },
+    {
+      "pre": "EM",
+      "count": 0,
+      "witness": null,
+      "name": "candidate_EM"
+    },
+    {
+      "pre": "GEM",
+      "count": 0,
+      "witness": null,
+      "name": "candidate_GEM"
+    }
+  ],
+  "learned": [
+    "S",
+    "M",
+    "X"
+  ],
+  "after": [
+    "FSP",
+    "LSP"
+  ]
+}
