@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>足りない状態と補題を自動で増やす｜Lv.81〜85｜アルちゃんの数学教室</title><meta name="description" content="保留した問題から式の形を復元し、二か所の回数をそろえる定理を発見します。">
+<title>足りない状態と補題を自動で増やす｜Lv.81〜90｜アルちゃんの数学教室</title><meta name="description" content="保留した問題から式の形を復元し、二か所の回数をそろえる定理を発見します。">
 <link rel="canonical" href="https://tomtomyoung.github.io/proof/expand/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="expand.js"></script>
 <style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
 #lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
@@ -60,13 +60,41 @@ main pre.roll{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 #table81>div{display:grid;grid-template-columns:15% 18% 45% 22%;line-height:1.6;font-size:14px;border-top:1px solid #dbe9e6;padding:5px 0;overflow-wrap:anywhere}
 #table81>div:first-child{font-weight:bold}#table81 .added81{background:#ebf7f2}
 @media(max-width:600px){.pane81{padding:11px;font-size:14px}.choices81{gap:5px}.choices81 button{font-size:13px;padding:6px 8px}.pattern81{gap:7px;font-size:16px}.pattern81 mark{padding:3px 6px}.ranges81{grid-template-columns:1fr;gap:2px}.ranges81 label{display:grid;grid-template-columns:79px 40px 1fr;align-items:center;font-size:13px}.ranges81 output{font-size:15px}#path81{font-size:14px}#answer81{min-height:120px}#answer81 strong,#fact81 strong{font-size:16px}#table81>div{font-size:12px}.field81 select{font-size:14px}}
-.tabs small{display:none}.tabs{gap:14px}@media(max-width:990px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:145px}}@media(max-width:800px){.tabs{font-size:13px;gap:6px}#jump{max-width:102px;padding-inline:1px}}@media(max-width:630px){.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(48px,1.35fr);gap:0 3px;padding-block:2px;font-size:13px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{grid-area:1/6/3/7;width:100%;min-height:32px;font-size:12px}:root{scroll-padding-top:80px}}@media(max-width:370px){.tabs{font-size:12px}}</style></head>
+.tabs small{display:none}.tabs{gap:14px}@media(max-width:990px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:145px}}@media(max-width:800px){.tabs{font-size:13px;gap:6px}#jump{max-width:102px;padding-inline:1px}}@media(max-width:630px){.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(48px,1.35fr);gap:0 3px;padding-block:2px;font-size:13px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{grid-area:1/6/3/7;width:100%;min-height:32px;font-size:12px}:root{scroll-padding-top:80px}}@media(max-width:370px){.tabs{font-size:12px}}</style><style>.input86,.filters86{display:grid;gap:12px;grid-template-columns:220px minmax(0,1fr)}
+.filters86{grid-template-columns:1.2fr .8fr .8fr 1.2fr}
+#word86,#find86{font:600 17px ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+#work .result86{padding:12px 14px;background:#d5eee4;border-radius:7px;margin:16px 0 10px;min-height:89px}
+#work .result86[data-kind=counter]{background:#ffeecb;color:#614004}
+#work .result86[data-kind=hold]{background:white;color:#47585f}
+.result86 strong{display:block;font-size:18px}
+#bar86{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+#bar86 a.save81{display:inline-flex;align-items:center;text-decoration:none;color:white}
+#work [hidden],#bar86[hidden]{display:none!important}
+#split86 h3{font-size:17px;margin:12px 0 7px}
+.pair86{background:white;border-radius:7px;padding:8px 10px;line-height:1.5;font:700 18px/1.5 ui-monospace,monospace;text-align:center;word-break:break-all}
+.pair86 b{color:#819d96}#tail86{color:#8f5308}
+#cut86{width:100%;accent-color:var(--deep);cursor:pointer;margin:0;min-height:30px;display:block}
+#split86 label{font-size:14px;font-weight:600;margin-top:7px;display:block}
+#sets86 div{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0}
+#sets86 b{font-size:14px;min-width:150px}
+#sets86 span{background:white;font:600 14px/2 ui-monospace,monospace;min-width:28px;border-radius:6px;text-align:center}
+#sets86 span.same{background:#c3e8da;color:#004d43}
+#sets86 small{font-size:14px}
+.pager86 span{font-weight:bold;font-size:15px;margin-right:auto}.pager86 button:disabled{opacity:.45;cursor:default}
+#list86 button{display:grid;grid-template-columns:1.1fr 1fr 14px;align-items:center;border:0;border-top:1px solid #d6e5e1;color:#14373b;text-align:left;padding:9px 8px;background:transparent;width:100%;min-height:45px;font-family:inherit;font-size:15px;font-weight:500;line-height:1.5;cursor:pointer}
+#list86 button:hover,#list86 button:focus-visible{background:#f1f8f4}
+#list86 code{font:600 15px/1.5 ui-monospace,monospace;color:var(--teal)}
+#list86 button:after{content:"›";color:var(--teal);font-weight:700;font-size:20px}
+@media(max-width:640px){.filters86{grid-template-columns:1fr 1fr;gap:8px}.input86{grid-template-columns:1fr;gap:6px}.result86 strong{font-size:16px}#bar86{gap:7px 10px;font-size:13px}#sets86 b{width:100%}.pager86 span{font-size:13px}#list86 button{padding:6px 1px;font-size:13px;grid-template-columns:minmax(124px,1.1fr) 1fr 12px}#list86 code{font-size:14px}.filters86 select,.filters86 input{padding-inline:4px}.pair86{font-size:16px}}
+@media(max-width:640px){#work>p:first-of-type{font-size:14px;line-height:1.7;margin:9px 0}#work>h2{margin-bottom:12px;padding-bottom:11px}#work .pane81{margin-top:8px}#work .result86{margin:10px 0 8px;padding:9px 11px;min-height:0}#quick86{margin:8px 0}}
+@media(max-width:360px){#quick86 button{padding-inline:6px;font-size:12px}#work .result86 strong{font-size:15px}#bar86 a.save81{font-size:13px;padding:7px}#word86{font-size:16px}#work .input86 select{margin-top:2px}}
+</style><script defer src="extension.js"></script></head>
 <body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
-<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　拡張編　Lv.81〜85</div><h1>証明に必要な情報を取り戻す</h1>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　拡張編　Lv.81〜90</div><h1>証明に必要な情報を取り戻す</h1>
 <p>153 は 9 × 17。後ろに 1 回だけ「＋1」を増やすと、素数 157 になります。前と後の回数をそろえると何が起こるでしょうか。</p>
-<nav><a href="#lab" class="start">回数を変える ↓</a><a href="#lv81" class="demo">Lv.81 から読む</a></nav></div>
-<div class="steps"><b>係数を残す実験</b>追加した状態　22 個<br>新しい補題　2 本<br>新たに証明　56 問</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a href="/proof/rules/">規則編<small>　Lv.61〜70</small></a><a href="/proof/loops/">反復編<small>　Lv.71〜80</small></a><a aria-current="page" href="/proof/expand/">拡張編<small>　Lv.81〜85</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　153 と 157 の違い</option><option value="#cases">証明　追加の 56 問</option><option value="#lv81">Lv.81　消えた情報</option><option value="#lv82">Lv.82　係数を記録</option><option value="#lv83">Lv.83　補題を追加</option><option value="#lv84">Lv.84　回数をそろえる</option><option value="#lv85">Lv.85　未使用の長さで試す</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
-<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>153 と 157 の違い</a><a href="#cases"><b>証明</b>追加の 56 問</a><a href="#lv81"><b>Lv.81</b>消えた情報</a><a href="#lv82"><b>Lv.82</b>係数を記録</a><a href="#lv83"><b>Lv.83</b>補題を追加</a><a href="#lv84"><b>Lv.84</b>回数をそろえる</a><a href="#lv85"><b>Lv.85</b>未使用の長さで試す</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>「＋1」の回数で何が変わるか</span></h2>
+<nav><a href="#lab" class="start">回数を変える ↓</a><a href="#work" class="demo">証明と反例を調べる</a><a href="#lv81" class="demo">Lv.81 から読む</a></nav></div>
+<div class="steps"><b>保留した 88,565 問</b>新たに証明　390 問<br>反例あり　16,954 問<br>保留　71,221 問</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a href="/proof/rules/">規則編<small>　Lv.61〜70</small></a><a href="/proof/loops/">反復編<small>　Lv.71〜80</small></a><a aria-current="page" href="/proof/expand/">拡張編<small>　Lv.81〜90</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　153 と 157 の違い</option><option value="#cases">証明　追加の 56 問</option><option value="#lv81">Lv.81　消えた情報</option><option value="#lv82">Lv.82　係数を記録</option><option value="#lv83">Lv.83　補題を追加</option><option value="#lv84">Lv.84　回数をそろえる</option><option value="#lv85">Lv.85　未使用の長さで試す</option><option value="#work">実験　自分の列を調べる</option><option value="#all86">一覧　保留した全問</option><option value="#lv86">Lv.86　約数の候補</option><option value="#lv87">Lv.87　余りの条件を逆算</option><option value="#lv88">Lv.88　出力の下界</option><option value="#lv89">Lv.89　素数の反例</option><option value="#lv90">Lv.90　長さ別の結果</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>153 と 157 の違い</a><a href="#cases"><b>証明</b>追加の 56 問</a><a href="#lv81"><b>Lv.81</b>消えた情報</a><a href="#lv82"><b>Lv.82</b>係数を記録</a><a href="#lv83"><b>Lv.83</b>補題を追加</a><a href="#lv84"><b>Lv.84</b>回数をそろえる</a><a href="#lv85"><b>Lv.85</b>未使用の長さで試す</a><a href="#work"><b>実験</b>自分の列を調べる</a><a href="#all86"><b>一覧</b>保留した全問</a><a href="#lv86"><b>Lv.86</b>約数の候補</a><a href="#lv87"><b>Lv.87</b>余りの条件を逆算</a><a href="#lv88"><b>Lv.88</b>出力の下界</a><a href="#lv89"><b>Lv.89</b>素数の反例</a><a href="#lv90"><b>Lv.90</b>長さ別の結果</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>「＋1」の回数で何が変わるか</span></h2>
 <p>最初に平方し、1 を何回か足します。もう一度平方して 1 を何回か足し、最後に 4 倍して 1 を足します。</p>
 <div id="quick81" class="choices81"><button value="2">2 回ずつ</button><button value="3">3 回ずつ</button><button value="m">後ろだけ 1 回増やす</button></div>
 <div class="pane81"><div class="pattern81"><b>Q</b><mark id="a81">S × 2</mark><b>Q</b><mark id="b81">S × 2</mark><b>D D S</b></div>
@@ -162,4 +190,145 @@ main pre.roll{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 <p><a href="./stages.csv">長さ別の数</a>　・　<a href="./newproofs.csv">56 問の全件表</a>　・　<a href="./Replay.lean">56 本の Lean 証明</a>　・　<a href="./Cells.lean">状態の証明</a>　・　<a href="./Aligned.lean">回数をそろえる定理</a></p>
 <p><a href="./Expansion.zip">検証一式</a> を展開し、Node.js 20 以上と Lean 4.24.0 のある環境で Expansion フォルダから実行する。</p>
 <pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
-<p>JavaScript が元の 529,254 問を再分類し、保留 88,565 問を pending.csv に列挙する。Lean は登録した遷移の正しさ、因数分解、個別の 56 本、一般化した式と反例を検査する。登録手順や最適性まで形式化したという意味ではない。<a href="./audit.txt">実行記録</a></p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../loops/">← 反復編</a><a href="Expansion.zip" download>証明と生成器</a></nav></main></div></body></html>
+<p>JavaScript が元の 529,254 問を再分類し、保留 88,565 問を pending.csv に列挙する。Lean は登録した遷移の正しさ、因数分解、個別の 56 本、一般化した式と反例を検査する。登録手順や最適性まで形式化したという意味ではない。<a href="./audit.txt">実行記録</a></p></section><section id="work"><h2><a href="#work">実験</a><span>どこで証明が決まるか</span></h2>
+<p>左から <b>S</b> は ＋1、<b>D</b> は 2 倍、<b>Q</b> は平方。許した入力のすべてで、答えが合成数になるかを調べます。</p>
+<div class="choices81" id="quick86" aria-label="例題">
+<button value="W_SSSQQDQQS">17 で割れる</button><button value="W_QDSQSQQSDQS">13 で割れる</button><button value="A_DQSSSSSQSSSSSDDS">回数をそろえる</button><button value="A_SSSSQQS">素数 1,297</button><button value="W_SSSSQQS">平方数に限る</button></div>
+<div class="pane81"><div class="input86">
+<label class="field81">最初の数<select id="mode86"><option value="A">A　2 以上の自然数</option><option value="W" selected>W　2 以上の平方数</option></select></label>
+<label class="field81">操作列　<span class="note81" id="len86"></span><input autocomplete="off" spellcheck="false" id="word86" value="SSSQQDQQS" placeholder="例　SSSQQDQQS"></label></div>
+<div class="result86" role="status" id="result86"></div>
+<div id="bar86"><a class="save81" download="MyResult.lean" id="save86">Lean 証明を保存</a><a id="src86" download href="Extension.zip">検証一式 ZIP</a><a href="#lv90">実行方法</a></div>
+<details id="file86"><summary>生成した Lean コード</summary><pre class="roll" id="lean86"></pre></details>
+<div id="split86"><h3>前半の出力を、後半に渡す</h3>
+<div class="pair86"><span id="pre86"></span><b>｜</b><span id="tail86"></span></div>
+<label for="cut86">区切る位置　<output id="pos86"></output></label><input type="range" min="0" id="cut86">
+<div id="sets86"></div></div>
+</div>
+<p class="note81">操作は 1〜64 個。W では平方根から計算するため、表示する列の先頭に Q を補います。反例の検索対象は 7〜11 操作です。ブラウザで証明文を生成し、Lean は手元で実行します。</p>
+</section>
+<section id="all86"><h2><a href="#all86">一覧</a><span>保留だった 88,565 問を調べる</span></h2>
+<p>証明・反例・保留の全件を収録しています。行を選ぶと、その問題を上の実験で開きます。</p>
+<div class="filters86">
+<label class="field81">分類<select id="class86"><option value="new">新しく証明</option><option value="17">17 で割れる</option><option value="13">13 で割れる</option><option value="q">因数分解</option><option value="c">反例あり</option><option value="h">保留</option><option value="">すべて</option></select></label>
+<label class="field81">操作数<select id="n86"><option value="">7〜11</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></label>
+<label class="field81">入力<select id="start86"><option value="">A・W</option><option>A</option><option>W</option></select></label>
+<label class="field81">含む操作<input id="find86" placeholder="例　QQD" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="choices81 pager86"><span id="index86" role="status"></span><button id="prev86">前へ</button><button id="next86">次へ</button></div>
+<div id="list86"></div>
+<p><a href="Results.zip" download>全件表と反例の入力値を保存（CSV 一式）</a></p>
+</section>
+<section id="lv86"><h2><a href="#lv86">Lv.86</a><span>どの数で割った余りを残すか</span></h2>
+<p>S は 1 を足す、D は 2 倍、Q は平方。左から順に実行する。A は入力が 2 以上の任意の自然数、W はそのうち平方数に限る。W なら平方根から出発して先頭に Q を付ける。この Q は問題の操作数に含めない。</p>
+<p>例に W の SSSQQDQQS を選ぶ。平方根を x とすると最初の 3 回の加算で x² ＋ 3 ができる。これを a と置く。続く QQDQQS は a に何をするか。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>↦</mo><msup><mi>a</mi><mn>2</mn></msup><mo>↦</mo><msup><mi>a</mi><mn>4</mn></msup><mo>↦</mo><mn>2</mn><msup><mi>a</mi><mn>4</mn></msup><mo>↦</mo><mn>4</mn><msup><mi>a</mi><mn>8</mn></msup><mo>↦</mo><mn>16</mn><msup><mi>a</mi><mn>16</mn></msup><mo>↦</mo><mn>16</mn><msup><mi>a</mi><mn>16</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a\longmapsto a^2\longmapsto a^4\longmapsto 2a^4\longmapsto 4a^8\longmapsto 16a^{16}\longmapsto16a^{16}+1</annotation></semantics></math></p></div>
+<p>式が大きくなるので、各段で余りだけを計算する。前章で因数分解できた 56 問を除き、残りの 88,509 問に対して、11 より大きく 31 以下の素数 6 個をすべて試した。どの入力でも余りが 0 になり、さらに出力がその素数を超える問題を数えた。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作数</th><th scope="col">対象</th><th scope="col">13</th><th scope="col">17</th><th scope="col">19</th><th scope="col">23</th><th scope="col">29</th><th scope="col">31</th></tr>
+</thead><tbody><tr><td>7</td><td>838</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>8</td><td>2396</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>9</td><td>6917</td><td>0</td><td>6</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>10</td><td>20048</td><td>0</td><td>49</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>11</td><td>58310</td><td>1</td><td>278</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>17 は 9 操作で初めて役に立った。6 問の操作列をすべて挙げる。入力条件はいずれも W である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作列</th><th scope="col">最後の 6 操作</th></tr>
+</thead><tbody><tr><td>SSSQQDQQS</td><td>QQDQQS</td></tr>
+<tr><td>SDSQQDQQS</td><td>QQDQQS</td></tr>
+<tr><td>SQSQQDQQS</td><td>QQDQQS</td></tr>
+<tr><td>QSSQQDQQS</td><td>QQDQQS</td></tr>
+<tr><td>QDSQQDQQS</td><td>QQDQQS</td></tr>
+<tr><td>QQQSQDQQS</td><td>SQDQQS</td></tr>
+</tbody></table></div>
+<p>6 問中 5 問に QQDQQS が現れる。最後の 1 問は末尾が異なるので、6 問すべてをこの形に決めつけると 1 問を落とす。</p>
+</section>
+<section id="lv87"><h2><a href="#lv87">Lv.87</a><span>途中に必要な条件を後ろから求める</span></h2>
+<p>出力の余りを 0 にしたい。末尾の QQDQQS に 0 から 16 の各余りを入れてみる。0 を入れた場合だけ最後は 1 になり、残りの 16 通りはすべて 0 になる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mo>∣</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><msup><mi>a</mi><mn>16</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mn>17</mn><mo>∤</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">17\mid (16a^{16}+1)\quad\Longleftrightarrow\quad 17\nmid a</annotation></semantics></math></p></div>
+<p>これで後半が要求する条件が確定した。今度は前半で実際に現れる余りを計算する。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">段階</th><th scope="col">17 で割った余りをすべて列挙</th></tr>
+</thead><tbody><tr><td>平方した直後</td><td>0、1、2、4、8、9、13、15、16</td></tr>
+<tr><td>さらに 3 を足す</td><td>1、2、3、4、5、7、11、12、16</td></tr>
+<tr><td>後半が受け取れる余り</td><td>1、2、3、4、5、6、7、8、9、10、11、12、13、14、15、16</td></tr>
+</tbody></table></div>
+<p>前半で出る 9 個は後半が許す 16 個にすべて含まれる。特に、平方した直後に 14 は現れないので、3 を足して 0 になることはない。この関係を任意の区切り方で確認するのが<a href="./#work">余りの実験</a>である。</p>
+<p>一般に前半を u、後半を v、割る数を m とする。余り r から開始して w を実行した最後の余りを T と書く。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>u</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>T</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>m</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mi>v</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>r</mi><mo>:</mo><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>m</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>T</mi><mi>v</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">R_u=\{T_u(r):0\le r&lt;m\},\qquad H_v=\{r:0\le r&lt;m,\ T_v(r)=0\}</annotation></semantics></math></p></div>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>u</mi></msub><mo>⊆</mo><msub><mi>H</mi><mi>v</mi></msub><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mo>∀</mo><mi>r</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>T</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_u\subseteq H_v\quad\Longleftrightarrow\quad \forall r\in\{0,\ldots,m-1\},\ T_{uv}(r)=0</annotation></semantics></math></p></div>
+<p>左から追った集合の各要素に、右側の列を作用させるだけで両方向が従う。17 の規則が証明した 333 問のうち、末尾が QQDQQS のものは 164 問。残り 169 問には列全体の余りの検査を使える。17 で割れることの必要十分条件と、合成数になることの十分条件は区別する。</p>
+<pre class="roll" tabindex="0"><code>def tail17 : List Action := [.sq,.sq,.twice,.sq,.sq,.inc]
+
+theorem tail17_iff (t : B) : 17 ∣ (run tail17 t).val ↔ ¬ 17 ∣ t.val := by
+  constructor
+  · intro divides hz
+    have h0 : OK 17 [0] t := List.mem_singleton.mpr (Nat.mod_eq_zero_of_dvd hz)
+    have h1 := land (w := tail17) (us := [1]) (by decide +kernel) h0
+    have he := List.mem_singleton.mp h1
+    rw [Nat.mod_eq_zero_of_dvd divides] at he
+    contradiction
+  · intro h
+    have ht := Nat.mod_lt t.val (by decide : 0 &lt; 17)
+    have hn : t.val % 17 ≠ 0 := fun e =&gt; h (Nat.dvd_of_mod_eq_zero e)
+    have hs : OK 17 ((List.range 16).map Nat.succ) t :=
+      List.mem_map.mpr ⟨t.val%17-1,List.mem_range.mpr (by omega),by omega⟩
+    have hout := land (w := tail17) (us := [0]) (by decide +kernel) hs
+    exact Nat.dvd_of_mod_eq_zero (List.mem_singleton.mp hout)
+
+theorem tail17_product (t : B) (h : ¬ 17 ∣ t.val) : C (run tail17 t) := by
+  have lo := floorSafe 17 2 tail17 t t.property
+  have gap : 17 &lt; floorRun 17 2 tail17 := by decide
+  exact ⟨17,by decide,Nat.lt_of_lt_of_le gap lo,(tail17_iff t).mpr h⟩</code></pre>
+</section>
+<section id="lv88"><h2><a href="#lv88">Lv.88</a><span>割り切れたとき、出力は約数より大きいか</span></h2>
+<p>17 は 17 自身を割り切るので、余りが 0 という情報だけでは合成数といえない。例題の先頭に Q を補うと 10 操作である。以前の下界は 2 ＋ 10 ＝ 12 に留まり、17 より大きいことを保証できない。</p>
+<p>そこで 2 から計算を始め、現在の下界が m ＋ 1 を超えたら m ＋ 1 に切り下げる。S、D、Q はいずれも 2 以上で単調増加する。従って、下界に操作を施してから切り下げても、実際の値を超えることはない。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>b</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo>,</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">b_0=2,\qquad b_{i+1}=\min\{m+1,f_{i+1}(b_i)\}</annotation></semantics></math></p></div>
+<p>例題では 2 → 4 → 5 → 6 → 7 → 18 となる。7 を平方した 49 を 18 で止めてよい。この先も下界は 18 なので、出力は 17 より大きい。したがって 17 は 1 と出力自身を除く約数になる。</p>
+<pre class="roll" tabindex="0"><code>def floorRun (m : Nat) : Nat → List Action → Nat
+  | a, [] =&gt; a
+  | a, o :: w =&gt; floorRun m (min (m+1) (stepN o a)) w
+
+theorem floorSafe (m : Nat) (a : Nat) (w : List Action) (t : B) (h : a ≤ t.val) :
+    floorRun m a w ≤ (run w t).val := by
+  induction w generalizing a t with
+  | nil =&gt; exact h
+  | cons o w ih =&gt;
+    apply ih (t := act o t)
+    apply Nat.le_trans (Nat.min_le_right _ _)
+    cases o with
+    | inc =&gt; exact Nat.succ_le_succ h
+    | twice =&gt; exact Nat.mul_le_mul_left 2 h
+    | sq =&gt; exact Nat.mul_le_mul h h
+
+theorem stronger (m : Nat) (w : List Action) (hm : 2 ≤ m)
+    (gap : m &lt; floorRun m 2 w) (all : fits m (List.range m) w [0] = true)
+    (t : B) : C (run w t) :=
+  finish _ _ m hm (Nat.lt_of_lt_of_le gap (floorSafe m 2 w ⟨2,by decide⟩ (Nat.le_refl 2)))
+    (land all (firstOK m (by omega) t))</code></pre>
+</section>
+<section id="lv89"><h2><a href="#lv89">Lv.89</a><span>反例も一件ずつ証明する</span></h2>
+<p>SSSSQQS は 4 を足してから二度平方し、最後に 1 を足す。A なら入力 2 を選べる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>↦</mo><mn>6</mn><mo>↦</mo><mn>36</mn><mo>↦</mo><mn>1296</mn><mo>↦</mo><mn>1297</mn></mrow><annotation encoding="application/x-tex">2\longmapsto6\longmapsto36\longmapsto1296\longmapsto1297</annotation></semantics></math></p></div>
+<p>36² ＜ 1,297 ＜ 37² で、2 から 36 までのどの自然数でも割り切れない。合成数なら平方根以下に 2 以上の約数があるため、1,297 は素数である。これで A の「すべての入力で合成数」は否定できた。W のとき入力 2 は使えない。同じ操作列でも W では保留となる。</p>
+<pre class="roll" tabindex="0"><code>theorem trial_1297 : Prime 1297 := primeCert 1297 35 (by decide) (by decide) (by decide +kernel)
+theorem counter_A_SSSSQQS : RejectA [.inc,.inc,.inc,.inc,.sq,.sq,.inc] := badA _ 0 trial_1297 rfl</code></pre>
+<p>badA の 0 は開始値 2 からの差である。探索では A の入力または W の平方根を 2 から 20 まで順に試し、出力が 60,000 以下で最初に見つかった素数を 1 問につき 1 個記録した。出力が上限を超えたら、その後は単調性により打ち切れる。</p>
+<p>16,954 問に使った素数は 701 種類。同じ素数の証明を共有し、各列がその素数を出すことと、元の全称命題の否定を Lean で確認した。反例がこの範囲にないときは保留する。</p>
+</section>
+<section id="lv90"><h2><a href="#lv90">Lv.90</a><span>新しい問題に通用した分を分ける</span></h2>
+<p>10 操作までで選んだ状態と約数を固定した段階で、11 操作では因数分解が 37 問、17 を使う証明が 278 問、計 315 問増えた。比較用に行った全候補の検査で、W の QDSQSQQSDQS が 13 で割れることも判明した。これを評価後の追加 1 問として区別した。以下はその 1 問を含めた最終結果である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">操作数</th><th scope="col">全問</th><th scope="col">Lv.80 で証明</th><th scope="col">追加証明</th><th scope="col">反例あり</th><th scope="col">保留</th></tr>
+</thead><tbody><tr><td>7</td><td>4,374</td><td>3,536</td><td>0</td><td>453</td><td>385</td></tr>
+<tr><td>8</td><td>13,122</td><td>10,725</td><td>1</td><td>1,010</td><td>1,386</td></tr>
+<tr><td>9</td><td>39,366</td><td>32,445</td><td>10</td><td>2,157</td><td>4,754</td></tr>
+<tr><td>10</td><td>118,098</td><td>98,036</td><td>63</td><td>4,454</td><td>15,545</td></tr>
+<tr><td>11</td><td>354,294</td><td>295,947</td><td>316</td><td>8,880</td><td>49,151</td></tr>
+<tr><td>合計</td><td>529,254</td><td>440,689</td><td>390</td><td>16,954</td><td>71,221</td></tr>
+</tbody></table></div>
+<p>A と W は別々に数えた。W の先頭に Q を補うと、以前の問題と同じ列になることがある。11 操作は長さを分けた評価であり、全問が数学的に新しい形とは限らない。</p>
+<p><a href="./#all86">全件を絞り込む</a>　・　<a href="./totals.csv">集計表</a>　・　<a href="./Results.zip">証明と反例の全件表 ZIP</a>　・　<a href="./modproofs.csv">追加した約数の 334 問</a></p>
+<p><a href="./Extension.zip">検証一式 ZIP</a> を展開し、Node.js 20 以上と Lean 4.24.0 のある環境で Extension フォルダから次を実行する。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>JavaScript が全 529,254 問を再分類し、final.csv に元の保留全件を出力する。Lean は共通規則と追加証明 390 本、反例 16,954 本を検査する。探索プログラムの完全性や保留の問題が解けないことまでは証明していない。<a href="./extension.txt">実行記録</a>　・　<a href="./Bound.lean">下界の証明</a>　・　<a href="./Gate.lean">17 の条件</a></p>
+<p><a href="./#work">実験</a> から保存した MyResult.lean は、上の検証後に同じフォルダへ置いて次のコマンドで確認できる。</p>
+<pre class="roll" tabindex="0"><code>node check.mjs</code></pre></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="#work">自分の列を調べる</a><a href="Extension.zip" download>検証用 ZIP</a></nav></main></div></body></html>
