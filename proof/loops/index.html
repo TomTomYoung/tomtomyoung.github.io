@@ -1,0 +1,273 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>何回でも繰り返せる証明を探す｜Lv.71〜75｜アルちゃんの数学教室</title><meta name="description" content="操作列の長さを変数にし、どこを繰り返しても証明が保たれるかを状態の変化から見つけます。">
+<link rel="canonical" href="https://tomtomyoung.github.io/proof/loops/"><link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script><script defer src="loops.js"></script>
+<style>.quick,.choices,#atoms{display:grid;gap:8px;margin:11px 0 14px}.quick{grid-template-columns:repeat(4,1fr)}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}#atoms{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+#lab h2,#routes h2{font-size:22px;padding-bottom:10px;margin-bottom:12px}.mini{font-size:14px;line-height:1.72;color:var(--gray);margin:12px 0}
+#atoms button,.quick button{font-size:15px;font-weight:bold;line-height:1.35;padding:6px 8px}#atoms button{text-align:left;min-height:43px;display:flex;align-items:center;gap:8px}
+#atoms i{font:700 15px/1.5 ui-monospace,monospace;background:#e8f3f1;border-radius:5px;color:#145952;text-align:center;flex:none;width:26px}
+#lab button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#atoms button[aria-pressed=true] i{background:#fff;color:#065e57}
+#atoms button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#lab .quick [aria-pressed=true]{color:#084a44;background:#def2ea;border-color:#087869;box-shadow:inset 0 -3px #087869}
+.row27{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:15px}.tools{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;padding:8px 0;font-size:14px}.tools a{padding:4px 0}
+.choices label{font-weight:bold;font-size:15px}.choices select{display:block;width:100%;margin-top:5px;min-width:0;font-size:16px;font-weight:normal}
+#clear{font-size:14px;padding:3px 6px;background:none;color:var(--teal);border:none;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#verdict{min-height:150px;border-radius:10px;padding:14px 18px;background:#e6f5ed;color:#124b41;border-left:5px solid #0f826b}
+#verdict[data-kind=false]{background:#fff3d8;color:#733706;border-color:#b96614}#verdict[data-kind=void]{background:#efedf7;color:#493568;border-color:#66508f}
+#tag27{font-size:13px;font-weight:bold}#assertion{font-size:18px;line-height:1.5;font-weight:bold;margin:6px 0}#reason{font-size:15px;line-height:1.65}
+#lab details,#routes details{margin:6px 0;padding:12px 14px;font-size:14px}
+#routeCaption{background:#08463f;color:#fff;font-size:15px;padding:10px 13px;border-radius:8px;min-height:67px;line-height:1.55;display:flex;align-items:center}
+#steps27{height:325px;overflow:auto;margin:12px 0;scrollbar-width:thin;border:1px solid var(--line);border-radius:8px}
+#steps27>a,#steps27>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 10em;align-items:center;color:var(--ink);font-size:14px;line-height:1.45;border-bottom:1px solid var(--line);padding:7px 12px;text-decoration:none;min-height:46px}
+#steps27>a:hover{background:#ecf6f1}#steps27 strong{font-size:13px;text-align:right;text-decoration:underline;text-underline-offset:3px}.key27{font-family:ui-monospace,monospace}
+#steps27 a.fresh{background:#fef4de}#steps27 a.fresh:hover{background:#ffeabb}#steps27 small{color:#4a656c;font-size:13px;display:block}
+.toc b{flex-basis:49px}.steps{padding:14px 22px;border-left:1px solid #649086;line-height:2;font-size:15px}.steps b{display:block;color:var(--sand);font-size:17px}
+@media(max-width:990px){.steps{display:none}.hero{grid-template-columns:1fr}.tabs{gap:12px}}
+@media(max-width:690px){.tools{gap:0 12px}.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#atoms{gap:5px}#atoms button{font-size:13px;flex-direction:column;justify-content:center;gap:3px;min-height:54px;white-space:nowrap;padding:3px 0}#atoms button[aria-pressed=true]:after{display:none}#atoms i{font-size:13px}
+#lab h2,#routes h2{font-size:20px}.choices{gap:6px}.choices label{font-size:13px}.choices select{font-size:14px;padding:4px 2px}
+#verdict{min-height:186px;padding:12px 10px}#assertion{font-size:16px}#reason{font-size:14px}#tag27{font-size:12px}.row27{font-size:14px}
+#steps27>a,#steps27>div{font-size:13px;grid-template-columns:4em minmax(0,1fr) 5.6em;padding:7px}#steps27 strong,#steps27 small{font-size:12px}
+#routeCaption{font-size:14px;min-height:90px}}
+@media(max-width:370px){#atoms button{font-size:12px}.row27 b span{display:none}#verdict{min-height:214px}.tools{font-size:13px}.choices label{font-size:12px}.choices select{font-size:13px}.mini{font-size:13px}.row27{font-size:13px}#tag27{font-size:11px}}
+@media print{#steps27{height:auto;overflow:visible}.tools,#clear{display:none}}#verdict{min-height:162px}
+@media(min-width:901px) and (max-width:1130px){
+ #atoms button[aria-pressed=true]:after{display:none}
+ #atoms button{padding:4px 6px;font-size:14px;gap:5px}
+ #verdict{min-height:174px}
+}
+@media(max-width:690px){#verdict{min-height:198px}.quick button{min-height:43px}}
+@media(max-width:370px){#verdict{min-height:222px}}
+@media(max-width:420px){.choices select{font-size:13px}.mini{line-height:1.62}}
+.box71{background:#f1f7f5;padding:18px;border-radius:10px;margin:15px 0;overflow-wrap:anywhere;line-height:1.8}
+.seq71,.buttons71,.stream71{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.seq71 b{font:700 18px/1.6 ui-monospace,monospace;color:var(--deep);padding:4px 10px}.seq71 b:nth-child(3){background:#ffe2a8;border-radius:6px}
+.buttons71 button,.lbl71 select,.lbl71 input,.btn71{min-height:44px;background:white;border:1px solid #9fbdb7;color:var(--deep);border-radius:7px;font:600 15px/1.4 inherit;padding:8px 15px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;max-width:100%}
+.buttons71 button[aria-pressed=true],.buttons71 button:hover,.btn71:hover{background:var(--deep);color:white}
+.buttons71{margin:16px 0}.stream71{align-items:stretch;gap:6px}.stream71 div{flex:1;min-width:0;background:white;border:1px solid #bad7cd;text-align:center;padding:8px 3px;border-radius:8px;font-size:13px}
+.stream71 b{display:block;color:var(--deep);font-size:19px;line-height:1.6}.stream71 div.hot{border:2px solid #1d846b;padding:7px 2px;background:#dcf1e9}
+#report71{background:#d5ede5;margin-top:14px;padding:12px 16px;border-radius:8px;min-height:110px;font-size:15px}
+#report71[data-odd=true]{background:#ffedcf;color:#673e0a}
+#report71 strong{display:block;font-size:18px}
+.lbl71{display:block;font-size:14px;font-weight:bold}.lbl71 select,.lbl71 input{display:block;width:100%;margin-top:5px;font-weight:500;font-size:16px}
+#info71 .seq71{justify-content:flex-start;margin-bottom:10px}
+#info71 strong{display:block;color:var(--deep)}
+main summary{cursor:pointer;color:var(--teal);padding:8px 0;font-weight:700}main pre.roll{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}main p.hint71{font-size:14px;color:#445c60}
+@media(max-width:640px){.box71{padding:10px;font-size:14px}.seq71,.buttons71{gap:5px}.seq71 b{font-size:15px;padding:3px 6px}.buttons71 button{padding:6px 10px;font-size:14px}.stream71 b{font-size:16px}.stream71 div{font-size:12px}.stream71{gap:4px}#report71{min-height:140px;padding:9px 12px;font-size:14px}#report71 strong{font-size:16px}}
+@media(max-width:389px){.buttons71 button{font-size:13px;padding:5px 6px}.stream71 b{font-size:14px}.seq71 b{font-size:14px;padding:3px 4px}}
+.tabs small{display:none}.tabs{gap:14px}@media(max-width:990px){.tabs{gap:10px}.tabs .use{display:none}.tabs a{flex:none}#jump{max-width:145px}}@media(max-width:720px){.tabs{font-size:13px;gap:6px}#jump{max-width:102px;padding-inline:1px}}@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(55px,1.4fr);gap:0 3px;padding-block:2px;font-size:13px}.tabs a{min-height:34px;justify-content:center}.tabs #jump{grid-area:auto;width:100%;min-height:32px;font-size:12px}:root{scroll-padding-top:80px}}@media(max-width:370px){.tabs{font-size:12px}}</style></head>
+<body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/proof/builder.html">整数の証明生成器</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　反復編　Lv.71〜75</div><h1>何回繰り返しても、成り立つか</h1>
+<p>2 倍を 1 回挟むと反例が出る。2 回ずつなら何度挟んでも成立する。この違いを、5 で割った余りから追います。</p>
+<nav><a href="#lab" class="start">回数を変える ↓</a><a href="#lv71" class="demo">Lv.71 から読む</a></nav></div>
+<div class="steps"><b>反復回数に上限なし</b>記録する状態　67 種<br>検証した遷移　201 本<br>反復の定理　67 本</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/">検証編<small>　Lv.21〜26</small></a><a href="/proof/discover/">補題編<small>　Lv.27〜34</small></a><a href="/proof/compose/">合成編<small>　Lv.35〜42</small></a><a href="/proof/history/">履歴編<small>　Lv.43〜50</small></a><a href="/proof/synthesis/">発見編<small>　Lv.51〜60</small></a><a href="/proof/rules/">規則編<small>　Lv.61〜70</small></a><a aria-current="page" href="/proof/loops/">反復編<small>　Lv.71〜75</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#lab">実験　2 倍の回数を変える</option><option value="#families">一覧　反復の定理 67 本</option><option value="#lv71">Lv.71　余りの入れ替え</option><option value="#lv72">Lv.72　式の形を追う</option><option value="#lv73">Lv.73　情報の取捨選択</option><option value="#lv74">Lv.74　帰納法で検証</option><option value="#lv75">Lv.75　反復を探す</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#lab"><b>実験</b>2 倍の回数を変える</a><a href="#families"><b>一覧</b>反復の定理 67 本</a><a href="#lv71"><b>Lv.71</b>余りの入れ替え</a><a href="#lv72"><b>Lv.72</b>式の形を追う</a><a href="#lv73"><b>Lv.73</b>情報の取捨選択</a><a href="#lv74"><b>Lv.74</b>帰納法で検証</a><a href="#lv75"><b>Lv.75</b>反復を探す</a></nav></aside><main><section id="lab"><h2><a href="#lab">実験</a><span>2 倍を何回挟めるか</span></h2>
+<p>2 以上の数を 2 回平方して 2 を足し、何回か 2 倍します。最後に平方して 1 を足すと、必ず合成数になるでしょうか。</p>
+<div class="box71"><div class="seq71"><b>QQSS</b><span>→</span><b id="times71">DD × 1</b><span>→</span><b>QS</b></div>
+<div id="controls71" class="buttons71"><button value="0">0 回</button><button value="1">1 回</button><button value="2">2 回</button><button value="3">3 回</button><button value="1000000">100 万回</button></div>
+<div class="stream71" id="path71"></div>
+<div id="report71" aria-live="polite"></div></div>
+<p class="hint71">ボタンは D の回数です。S は ＋1、D は 2 倍、Q は平方。各枠に 5 で割った余りの候補を表示します。</p>
+<details><summary>入力 2 で 1 回と 2 回を比べる</summary><p>1 回なら 18 → 36 → 1,296 → 1,297 で素数です。2 回なら 18 → 36 → 72 → 5,184 → 5,185 で、5 × 1,037 に分かれます。</p><a href="Contrast.lean">1,297 の証明</a></details>
+</section>
+<section id="families"><h2><a href="#families">一覧</a><span>67 本の反復規則を開く</span></h2>
+<label class="lbl71">戻ってくる状態を選ぶ<select id="fam71"></select></label>
+<div id="info71" class="box71"></div>
+<details id="lean71"><summary>選んだ規則の Lean 証明</summary><pre id="code71" class="roll" tabindex="0"></pre></details><p class="hint71"><a href="families.csv">全 67 本の CSV</a>　<a href="Loops.zip" download>検証用 ZIP</a></p>
+</section>
+<section id="lv71"><h2><a href="#lv71">Lv.71</a><span>長さの上限をどう外すか</span></h2>
+<p>2 以上の自然数 t を入力とする。左から S で 1 を足す、D で 2 倍にする、Q で平方する。A はすべての入力、W はそのうち平方数だけを許す。今回の問いは「同じ操作のまとまりを任意の回数だけ挟んでも、許したすべての入力で合成数になるか」。</p>
+<p>例として QQSS の後で 5 で割った余りを調べる。どんな入力も 5 で割った余りは 0、1、2、3、4 のいずれか。出発点が 5 通りなので、ここは全通り書ける。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">入力の余り</th><th scope="col">Q</th><th scope="col">QQ</th><th scope="col">QQSS</th><th scope="col">D を 1 回</th><th scope="col">D を 2 回</th><th scope="col">最後の QS</th></tr>
+</thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>2</td><td>4</td><td>3</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>3</td><td>1</td><td>2</td><td>0</td></tr>
+<tr><td>2</td><td>4</td><td>1</td><td>3</td><td>1</td><td>2</td><td>0</td></tr>
+<tr><td>3</td><td>4</td><td>1</td><td>3</td><td>1</td><td>2</td><td>0</td></tr>
+<tr><td>4</td><td>1</td><td>1</td><td>3</td><td>1</td><td>2</td><td>0</td></tr>
+</tbody></table></div>
+<p>QQSS 直後の候補は 2 と 3。続く DD は、この二つを入れ替える。個々の余りは変わっても、集合は同じなので何度繰り返してもよい。最後に平方すればどちらも余り 4、そこに 1 を足せば余り 0 になる。</p>
+<p>最短でも 6 操作ある。各操作で値が少なくとも 1 増えるので、出力は 2 ＋ 6 ＝ 8 以上。5 は自分自身より小さい約数だと分かる。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>t</mi><mo>≥</mo><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>∀</mo><mi>k</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>5</mn><mo>∣</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>4</mn><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\forall t\ge 2,\ \forall k\in\mathbb{N},\quad 5\mid \left(4^k(t^4+2)\right)^2+1</annotation></semantics></math></p></div>
+<p><strong>D を 1 個だけにするとどうか。</strong> 2 から始めて 2 → 4 → 16 → 17 → 18 → 36 → 1,296 → 1,297。1,297 は素数である。余りの保証が失われるだけでなく、この変更では実際に元の全称命題が偽になる。<a href="./Contrast.lean">反例の Lean 証明</a></p>
+</section>
+<section id="lv72"><h2><a href="#lv72">Lv.72</a><span>式の形を記録する規則を作る</span></h2>
+<p>x を 2 以上の自然数として、値 t を次の形で記録する。x は操作のたびに取り替えてよい。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msup><mn>2</mn><mi>j</mi></msup><msup><mi>x</mi><mi>e</mi></msup><mo>+</mo><mi>c</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>e</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mi>e</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>c</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">t=2^j x^e+c,\qquad e\in\{2,4\},\quad 0\le j&lt;e,\quad 0\le c\le4</annotation></semantics></math></p></div>
+<p>指数と係数と定数項は整数。候補は (2 ＋ 4) × 5 ＝ 30 種類。これに値そのものを x とする形を加え、全部で 31 種類となる。この範囲は前章の二つの因数分解を含むように選んだ。</p>
+<p>1 回操作した結果が、どの候補の形になるかを探す。次の x に入れる数を元の x、2x、x²、2x² の 4 通りに替え、全係数が一致するかを調べる。複数一致したときは e が大きいものを優先する。見つからない場合、Q なら操作前の値を使って平方数と記録し、ほかは操作後の値をそのまま次の x にする。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">現在の形</th><th scope="col">操作</th><th scope="col">計算</th><th scope="col">次の形と新しい変数</th></tr>
+</thead><tbody><tr><td>x²</td><td>D</td><td>2x²</td><td>2y²、y ＝ x</td></tr>
+<tr><td>2x²</td><td>D</td><td>4x²</td><td>y²、y ＝ 2x</td></tr>
+<tr><td>8x⁴</td><td>D</td><td>16x⁴</td><td>y⁴、y ＝ 2x</td></tr>
+<tr><td>x² ＋ 1</td><td>Q</td><td>(x² ＋ 1)²</td><td>y²、y ＝ x² ＋ 1</td></tr>
+</tbody></table></div>
+<p>どの形から合成数を言えるかも探索する。Lv.62 と同じく z ＝ x − 2 として、定数項が 2〜16、他の係数が 0〜16 の 2 次以下の式を二つ掛けて照合する。一致した形は次の 11 個。各形につき実際に採用した 1 組を示す。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">状態</th><th scope="col">値の形</th><th scope="col">第 1 因数</th><th scope="col">第 2 因数</th></tr>
+</thead><tbody><tr><td>f1</td><td>x²</td><td>2 ＋ z</td><td>2 ＋ z</td></tr>
+<tr><td>f3</td><td>2·x²</td><td>2</td><td>4 ＋ 4z ＋ z²</td></tr>
+<tr><td>f4</td><td>x⁴</td><td>4 ＋ 4z ＋ z²</td><td>4 ＋ 4z ＋ z²</td></tr>
+<tr><td>f6</td><td>2·x²+2</td><td>2</td><td>5 ＋ 4z ＋ z²</td></tr>
+<tr><td>f8</td><td>4·x⁴</td><td>4 ＋ 4z ＋ z²</td><td>16 ＋ 16z ＋ 4z²</td></tr>
+<tr><td>f10</td><td>2·x⁴</td><td>4 ＋ 4z ＋ z²</td><td>8 ＋ 8z ＋ 2z²</td></tr>
+<tr><td>f12</td><td>2·x²+4</td><td>2</td><td>6 ＋ 4z ＋ z²</td></tr>
+<tr><td>f15</td><td>4·x⁴+1</td><td>5 ＋ 6z ＋ 2z²</td><td>13 ＋ 10z ＋ 2z²</td></tr>
+<tr><td>f16</td><td>8·x⁴</td><td>8 ＋ 8z ＋ 2z²</td><td>16 ＋ 16z ＋ 4z²</td></tr>
+<tr><td>f21</td><td>8·x⁴+2</td><td>10 ＋ 12z ＋ 4z²</td><td>13 ＋ 10z ＋ 2z²</td></tr>
+<tr><td>f30</td><td>x⁴+4</td><td>2 ＋ 2z ＋ z²</td><td>10 ＋ 6z ＋ z²</td></tr>
+</tbody></table></div>
+</section>
+<section id="lv73"><h2><a href="#lv73">Lv.73</a><span>どの情報を残すか決める</span></h2>
+<p>もう一つの記録は、ある数 m で割った余りの集合。各要素に同じ操作を適用し、再び余りを取って重複を除く。出発点は 0 から m − 1 までの全集合。新しい集合が一つも増えなくなるまで、S、D、Q の行き先を調べる。</p>
+<p>式の形、2・3・5・7・11 で割った余りの計 6 系統を用意した。どれを使うか 2⁶ ＝ 64 通りをすべて比較した。判定基準は前章で証明できた 1,664 問をすべて拾い、反例のある 442 問を誤って証明しないこと。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記録</th><th scope="col">到達した状態数</th><th scope="col">単独で証明した問題数</th></tr>
+</thead><tbody><tr><td>式の形</td><td>31</td><td>1206</td></tr>
+<tr><td>余り 2</td><td>3</td><td>1292</td></tr>
+<tr><td>余り 3</td><td>7</td><td>74</td></tr>
+<tr><td>余り 5</td><td>26</td><td>8</td></tr>
+<tr><td>余り 7</td><td>64</td><td>0</td></tr>
+<tr><td>余り 11</td><td>639</td><td>0</td></tr>
+</tbody></table></div>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">採用した組から外す情報</th><th scope="col">残る証明数</th><th scope="col">失う証明数</th></tr>
+</thead><tbody><tr><td>なし</td><td>1664</td><td>0</td></tr>
+<tr><td>式の形</td><td>1347</td><td>317</td></tr>
+<tr><td>2 で割った余り</td><td>1261</td><td>403</td></tr>
+<tr><td>3 で割った余り</td><td>1627</td><td>37</td></tr>
+<tr><td>5 で割った余り</td><td>1661</td><td>3</td></tr>
+</tbody></table></div>
+<p>最少の組は 4 系統で、該当する組は一つだけだった。式の形と 2・3・5 の余りである。これに対応する状態数の合計は 31 ＋ 3 ＋ 7 ＋ 26 ＝ 67。各状態から 3 方向へ進めるので、必要な遷移は 201 本になる。</p>
+<p><a href="./ablation.csv">全 64 通り</a>　・　<a href="./states.csv">全 770 状態と各操作の行き先</a>　・　<a href="./replay.csv">前章の全 2,106 問との照合</a></p>
+</section>
+<section id="lv74"><h2><a href="#lv74">Lv.74</a><span>途中の記録が正しいことを証明する</span></h2>
+<p>状態 s に書かれた性質を、値 t が満たすことを Holds s t と書く。最初の状態はすべての入力で正しい。各操作の前に性質が正しければ、次の状態も正しい。この二つを Lean で確かめてから、操作列の長さについて帰納法を使う。</p>
+<pre class="roll" tabindex="0"><code>theorem carry (s : Tag) (w : List Action) (t : B) (h : Holds s t) :
+    Holds (walk s w) (run w t) := by
+  induction w generalizing s t with
+  | nil =&gt; exact h
+  | cons op w ih =&gt; exact ih _ _ (advance s op t h)
+
+theorem growth (w : List Action) (t : B) :
+    t.val + w.length ≤ (run w t).val := by
+  induction w generalizing t with
+  | nil =&gt; simp [run]
+  | cons op w ih =&gt;
+    have h : t.val &lt; (act op t).val := by
+      cases op with
+      | inc =&gt; exact Nat.lt_succ_self _
+      | twice =&gt; change t.val &lt; 2*t.val; have := t.property; omega
+      | sq =&gt; exact squareGt t
+    have := ih (act op t)
+    simp only [run,List.length_cons]
+    omega
+
+theorem byTag (s : Tag) (w : List Action) (hs : s ∈ start)
+    (ok : accepts s w = true) (t : B) : C (run w t) := by
+  have good : 0 &lt; rank (walk s w) ∧ rank (walk s w) &lt; 2 + w.length :=
+    of_decide_eq_true ok
+  have := growth w t
+  have := t.property
+  exact close _ _ (carry s w t (initial t s hs)) good.1 (by omega)
+
+theorem sound (w : List Action) (ok : checkWord w = true) (t : B) : C (run w t) := by
+  obtain ⟨s,hs,yes⟩ := List.any_eq_true.mp ok
+  exact byTag s w hs yes t
+
+theorem soundW (w : List Action) (ok : checkWord (.sq :: w) = true)
+    (t : B) (ht : W t) : C (run w t) := by
+  obtain ⟨a,rfl⟩ := fromSquare t ht
+  exact sound (.sq :: w) ok a
+
+theorem walkJoin (s : Tag) (u v : List Action) :
+    walk s (u ++ v) = walk (walk s u) v := by
+  induction u generalizing s with
+  | nil =&gt; rfl
+  | cons op u ih =&gt; exact ih (next s op)
+
+def copies (v : List Action) : Nat → List Action
+  | 0 =&gt; []
+  | k+1 =&gt; v ++ copies v k
+
+theorem returns (q : Tag) (v : List Action) (back : walk q v = q) (k : Nat) :
+    walk q (copies v k) = q := by
+  induction k with
+  | zero =&gt; rfl
+  | succ k ih =&gt; rw [copies,walkJoin,back,ih]
+
+theorem pump (s : Tag) (u v w : List Action) (hs : s ∈ start)
+    (back : walk (walk s u) v = walk s u)
+    (ok : accepts s (u ++ w) = true) (k : Nat) (t : B) :
+    C (run (u ++ copies v k ++ w) t) := by
+  apply byTag s _ hs
+  have h : 0 &lt; rank (walk s (u ++ w)) ∧ rank (walk s (u ++ w)) &lt; 2 + (u ++ w).length :=
+    of_decide_eq_true ok
+  rw [walkJoin,List.length_append] at h
+  unfold accepts
+  simp only [walkJoin,returns _ _ back,List.length_append,decide_eq_true_eq]
+  omega
+
+theorem anyPrefix (u w : List Action) (h : ∀ a : B, C (run w a)) (t : B) :
+    C (run (u ++ w) t) := by
+  induction u generalizing t with
+  | nil =&gt; exact h t
+  | cons op u ih =&gt; exact ih (act op t)</code></pre>
+<p>空列なら仮定 h をそのまま使う。先頭の操作があるなら advance で一歩進み、残りの列に帰納法の仮定 ih を使う。これでどれほど長い列でも記録の正しさが保たれる。</p>
+<p>最後の記録に積の証明があれば合成数。余りが 0 にそろった場合は、除数が 2 ＋ 操作数より小さいことも確認する。この下限で足りなければ判定を保留する。W の入力は 2 以上の平方根から始め、先頭に Q を 1 個付ける。</p>
+<pre class="roll" tabindex="0"><code>theorem sound (w : List Action) (ok : checkWord w = true) (t : B) : C (run w t) := by
+  obtain ⟨s,hs,yes⟩ := List.any_eq_true.mp ok
+  exact byTag s w hs yes t
+
+theorem soundW (w : List Action) (ok : checkWord (.sq :: w) = true)
+    (t : B) (ht : W t) : C (run w t) := by
+  obtain ⟨a,rfl⟩ := fromSquare t ht
+  exact sound (.sq :: w) ok a
+
+theorem walkJoin (s : Tag) (u v : List Action) :
+    walk s (u ++ v) = walk (walk s u) v := by
+  induction u generalizing s with
+  | nil =&gt; rfl
+  | cons op u ih =&gt; exact ih (next s op)
+
+def copies (v : List Action) : Nat → List Action
+  | 0 =&gt; []
+  | k+1 =&gt; v ++ copies v k
+
+theorem returns (q : Tag) (v : List Action) (back : walk q v = q) (k : Nat) :
+    walk q (copies v k) = q := by
+  induction k with
+  | zero =&gt; rfl
+  | succ k ih =&gt; rw [copies,walkJoin,back,ih]
+
+theorem pump (s : Tag) (u v w : List Action) (hs : s ∈ start)
+    (back : walk (walk s u) v = walk s u)
+    (ok : accepts s (u ++ w) = true) (k : Nat) (t : B) :
+    C (run (u ++ copies v k ++ w) t) := by
+  apply byTag s _ hs
+  have h : 0 &lt; rank (walk s (u ++ w)) ∧ rank (walk s (u ++ w)) &lt; 2 + (u ++ w).length :=
+    of_decide_eq_true ok
+  rw [walkJoin,List.length_append] at h
+  unfold accepts
+  simp only [walkJoin,returns _ _ back,List.length_append,decide_eq_true_eq]
+  omega
+
+theorem anyPrefix (u w : List Action) (h : ∀ a : B, C (run w a)) (t : B) :
+    C (run (u ++ w) t) := by
+  induction u generalizing t with
+  | nil =&gt; exact h t
+  | cons op u ih =&gt; exact ih (act op t)
+
+#print axioms carry
+#print axioms growth</code></pre>
+<p><a href="./Machine.lean">201 本の遷移と終端条件</a>　・　<a href="./Sound.lean">任意長の一般証明</a></p>
+</section>
+<section id="lv75"><h2><a href="#lv75">Lv.75</a><span>列の途中に何回でも戻れる道を探す</span></h2>
+<p>出発点から操作列 u を読んで状態 q に着く。空でない操作列 v で同じ q に戻れるとする。さらに、u に末尾 w を付けた時点で合成数を保証できるなら、間に v を何回挟んでもよい。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>q</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>u</mi><msup><mi>v</mi><mi>k</mi></msup><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>u</mi><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=\delta(s,u),\quad\delta(q,v)=q\quad\Longrightarrow\quad\delta(s,uv^kw)=\delta(s,uw)</annotation></semantics></math></p></div>
+<p>ここで δ は操作列を読んだ後の状態、v の肩の k は同じ列を k 回並べる意味である。k ＝ 0 も含む。操作数は減らないので、除数に必要な下限も保たれる。</p>
+<p>各系統の状態ごとに、そこへ至る最短の列、その状態に戻る最短の空でない列、合成数を保証できる最短の末尾を、短い順に探索した。同じ長さなら S、D、Q の順で選んだ。67 状態すべてで見つかった。以下は 5 で割った余りが 2 または 3 の状態で得た証明である。</p>
+<pre class="roll" tabindex="0"><code>theorem family_m5r17 (pre : List Action) (k : Nat) (t : B) :
+    C (run (pre ++ ([.sq,.sq,.inc,.inc] ++ copies [.twice,.twice] k ++ [.sq,.inc])) t) :=
+  anyPrefix pre _ (pump .m5r0 [.sq,.sq,.inc,.inc] [.twice,.twice] [.sq,.inc]
+    (by decide) (by decide +kernel) (by decide +kernel) k) t</code></pre>
+<p>pre は任意の有限操作列。どの操作も 2 以上の数を 2 以上に移すので、列全体の前にさらに別の操作を何個置いても成立する。<a href="./families.csv">67 本の全件表</a> では、空欄が長さ 0 の列を表す。各状態から代表を 1 本ずつ選んだもので、可能な反復の仕方はほかにもある。</p>
+<p><a href="./Families.lean">証明全 67 本</a>　・　<a href="./Loops.zip">検証用 ZIP</a>　・　<a href="./run.txt">実行記録</a></p>
+<p>ZIP を展開し、Lean 4.24.0 と Node.js 20 以上がある環境で Loops フォルダから実行する。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>Lean で証明したのは、採用した規則の正しさ、任意長への適用、反復の定理と 1,297 の反例。候補の列挙、最少の組の選択、前章との照合は JavaScript が行った。未判定の列に対し、偽という結論は出していない。</p></section><nav class="end"><a href="#top">↑ 冒頭へ</a><a href="../rules/">← 規則編</a><a href="Loops.zip" download>証明と生成器</a></nav></main></div></body></html>
