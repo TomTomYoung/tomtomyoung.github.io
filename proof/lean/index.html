@@ -1,0 +1,208 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素数の無限性を Lean で証明する｜Lv.21〜26｜アルちゃんの数学教室</title><meta name="description" content="5 行のノードから Lean で検証できる証明へ。階乗版と最小公倍数版の比較、欠けた補題の復元、反例の検査をソースとともに紹介。"><link rel="canonical" href="https://tomtomyoung.github.io/proof/lean/">
+<link rel="stylesheet" href="../reader.css"><style>#viewer h2{font-size:21px;padding-bottom:10px;margin-bottom:14px}.paths,.pick,.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.paths button{font-size:15px;font-weight:bold}.paths button[aria-pressed=true],#facts button[aria-pressed=true],#getlean{background:#08685f;color:#fff;border-color:#08685f}
+.pick{grid-template-columns:2fr 3fr}label{font-size:14px;font-weight:bold}label select{margin-top:4px;min-width:0;width:100%;display:block;font-size:16px;font-weight:400}
+#hist{background:#f1f7f6;padding:7px 12px;font-size:15px;font-weight:bold;border-left:3px solid #387973}
+.compare{grid-template-columns: minmax(250px,2fr) minmax(0,3fr);gap:16px}
+#facts{display:grid;gap:5px;align-content:start}#facts button{display:grid;align-items:center;grid-template-columns:4em 1fr 3.5em;padding:3px 10px;font-size:14px;text-align:left;min-height:42px}
+#facts button small{text-align:right}#facts button.input{background:#fff2cf;color:#65440d;border-color:#d5ad54}
+.focusbox{padding:12px 16px;background:#eef6f4;border-radius:12px;min-height:230px}.cap,.note{font-size:13px;color:#486368}
+#why{margin:10px 0;min-height:3.6em;font-size:15px;line-height:1.65}
+#singleline{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin:9px 0;font-size:14px;padding:10px 12px;min-height:65px}
+.record,.ops{display:flex;gap:5px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:14px;color:var(--teal)}
+.ops{justify-content:flex-start;margin:14px 0}.ops button{font-weight:bold;font-size:14px}
+#viewer details{margin:10px 0;font-size:14px}#viewer summary{padding:9px 0}
+#badFile{display:inline-block;font-size:14px}#errorText{min-height:220px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+#viewer .record{padding-top:10px;border-top:1px solid var(--line)}#code,#js{max-height:480px}
+nav.end{gap:12px}.intro{margin-top:0}.hero h1{font-size:clamp(25px,3vw,37px)}.hero{grid-template-columns:1fr 300px}.hero .steps{border-left:1px solid #579489;padding-left:30px;color:#d0eee7;font-size:15px}.hero .steps b{display:block;color:#ffe0a3;font-size:19px}
+@media(max-width:970px){.hero{grid-template-columns:1fr}.hero .steps{display:none}}
+@media(max-width:720px){.compare{grid-template-columns:1fr;gap:10px}.focusbox{min-height:208px;padding:11px 13px}#facts button{min-height:41px}.pick{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}.paths button{font-size:13px;padding:5px 3px;line-height:1.4}.paths,.pick{gap:6px}.pick select{padding:4px}#viewer{padding:16px 12px}.record{font-size:13px}#hist{font-size:13px;padding:5px 7px}#why{font-size:14px;min-height:48px}#singleline{font-size:13px}.ops{gap:10px}#errorText{font-size:12px;min-height:229px}}
+@media(max-width:440px){#facts button{font-size:13px}#viewer .paths button{min-height:48px}.tabs a{font-size:13px}}
+</style>
+<script src="../reader.js" defer></script><script src="prover.js" defer></script><script src="viewer.js" defer></script></head><body id="top"><header><div class="wrap"><div class="brand"><a href="/">‹ アルちゃんのホームページ</a><a href="/math50/">数学教室のプリント</a></div>
+<div class="hero"><div><div class="eyebrow">アルちゃんの数学教室　／　検証編　Lv.21〜26</div>
+<h1>素数の無限性を Lean で証明する</h1>
+<p>どんな有限リストを渡されても、そこにない素数を示せます。階乗と最小公倍数を使う 2 本の証明を、ノードから Lean に変換して検証しました。</p>
+<nav><a href="#lv21" class="start">Lv.21 から読む ↓</a><a href="ProofNodes.zip" download class="demo">再現用一式を保存</a></nav></div>
+<div class="steps"><b>Lean 4.24.0　検証済み</b>28 規則と 550 組の証明<br>補題の候補 8 通りを判定<br>意図的に壊した証明 3 件を棄却</div></div></div></header><nav class="dock" aria-label="教材の切り替え"><div class="tabs wrap"><a href="/proof/">基礎編<small>　Lv.0〜9</small></a><a href="/proof/model/">生成編<small>　Lv.10〜20</small></a><a href="/proof/lean/" aria-current="page">検証編<small>　Lv.21〜26</small></a><select aria-label="この章の目次" id="jump"><option value="#top">目次</option><option value="#viewer">実験　ノードと Lean</option><option value="#lv21">Lv.21　ノードから証明へ</option><option value="#compare">　2 経路の対応</option><option value="#mistakes">　誤った証明を試す</option><option value="#lv22">Lv.22　足りない補題</option><option value="#lv23">Lv.23　前提の全 8 候補</option><option value="#lv24">Lv.24　反例の検査</option><option value="#lv25">Lv.25　一般証明</option><option value="#lv26">Lv.26　補題の再登録</option><option value="#scope">　検証範囲</option><option value="#download">　再現手順とソース</option></select><a class="use" href="/proof/builder.html">証明生成器</a></div></nav>
+<div class="stage wrap"><aside><h2>この章の目次</h2><nav class="toc"><a href="#viewer"><b>実験</b>ノードと Lean</a><a href="#lv21"><b>Lv.21</b>ノードから証明へ</a><a href="#compare"><b></b>2 経路の対応</a><a href="#mistakes"><b></b>誤った証明を試す</a><a href="#lv22"><b>Lv.22</b>足りない補題</a><a href="#lv23"><b>Lv.23</b>前提の全 8 候補</a><a href="#lv24"><b>Lv.24</b>反例の検査</a><a href="#lv25"><b>Lv.25</b>一般証明</a><a href="#lv26"><b>Lv.26</b>補題の再登録</a><a href="#scope"><b></b>検証範囲</a><a href="#download"><b></b>再現手順とソース</a></nav></aside><main><section id="viewer">
+<h2><span>ノードと Lean の対応</span></h2>
+<div class="paths" id="shortcuts"><button value="FSP">階乗を使う　FSP</button><button value="LSP">最小公倍数を使う　LSP</button></div>
+<p id="badLink" hidden>指定された証明が見つからないため、FSP の例を開きました。</p>
+<div class="pick"><label>n を超える対象<select id="targetpick"></select></label><label>証明できた式<select id="proofpick"></select></label></div>
+<div id="hist"></div>
+<div class="compare">
+<div id="facts" aria-label="各行の規則と根拠"></div>
+<div class="focusbox"><div class="cap">選択した行の Lean コード</div><pre id="singleline"></pre><div id="why" aria-live="polite"></div><div class="cap">緑が選択行、黄が直接の根拠です。</div></div>
+</div>
+<div class="record"><b id="status" role="status"></b><span id="deps"></span></div>
+<div class="ops"><button id="getlean" hidden>Lean ファイルを保存</button><a id="genLink" href="../builder.html">日本語の証明を読む</a><a href="verification.txt">実行ログ</a></div>
+<details><summary>生成した Lean の証明を読む</summary><pre class="roll" id="code" tabindex="0"></pre></details>
+<details><summary>入力したノードを JSON で読む</summary><pre class="roll" id="js" tabindex="0"></pre></details>
+<p class="note">成功した 550 組から選べます。表示したコードを公開前に Lean で検証した記録と照合しています。ブラウザで Lean を実行する機能はありません。素数の FSP・LSP は両方を含む Prime.lean を保存します。</p>
+</section>
+<section id="lv21"><h2><a href="#lv21">Lv.21</a><span>証明が止まる行を特定する</span></h2>
+<p>まず、元の証明が何を主張しているかを固定する。n は 2 以上の自然数。F は階乗、L は 1 から n までの最小公倍数、S は 1 を足す操作、P は 2 以上で最小の正の約数を取る操作。操作列は左から読む。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>!</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mi>L</mi></msub><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>lcm</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_F=P(n!+1),\qquad p_L=P(\operatorname{lcm}(1,\ldots,n)+1)</annotation></semantics></math></p></div>
+<p>n = 5 なら、FSP は 120 → 121 → 11、LSP は 60 → 61 → 61 となる。121 は合成数でよい。素数なのは最後に選んだ 11 である。この二つの値も Audit.lean の atFive で検証した。</p>
+<h3 id="compare">5 行の証明を並べる</h3>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">規則</th><th scope="col">階乗</th><th scope="col">最小公倍数</th><th scope="col">得られる事実</th></tr>
+</thead><tbody><tr><td>01</td><td>G</td><td>G</td><td>出発点 n は n 以上</td></tr>
+<tr><td>10 / 11</td><td>MF</td><td>ML</td><td>2 から n の全整数で割り切れる</td></tr>
+<tr><td>14</td><td>XFS</td><td>XLS</td><td>1 を足した数はどれでも割り切れない</td></tr>
+<tr><td>15</td><td>HFSP</td><td>HLSP</td><td>最小の約数は n より大きい</td></tr>
+<tr><td>16</td><td>RFSP</td><td>RLSP</td><td>その約数は素数である</td></tr>
+</tbody></table></div>
+<p>最初の文字は性質、残りの文字は対象の式。例えば XFS は「階乗に 1 を足した数には、2 から n の範囲に約数がない」。二つの証明は最初の G を共有するので、異なる事実は 5 + 5 − 1 = 9 個ある。</p>
+<p><strong>二つの枝の違い。</strong> 15 は 14 の結果を必要とする。16 は入力が 2 以上であれば使える。14 を消しても「最小の約数は素数」は残るが、「それが n より大きい」は言えなくなる。</p>
+<h3>ノードを Lean の行に変える</h3>
+<p><a href="./prover.js">生成器</a>の solve('R','') が返す <a href="./nodes.json">nodes.json</a> から、階乗の経路の 3 行目を抜き出す。</p>
+<pre class="roll" tabindex="0"><code>{&quot;key&quot;: &quot;XFS&quot;, &quot;id&quot;: 14, &quot;req&quot;: [&quot;MF&quot;]}</code></pre>
+<p>key は証明する事実、id は使う規則番号、req はその入力である。変換器は FS を S (F n) に展開し、規則番号 14 を r14、入力 MF を hMF に変える。行の左側には証明したい型、右側には証明を組み立てる式が並ぶ。</p>
+<pre class="roll" tabindex="0"><code>have hXFS : X n (S (F n)) := r14 hMF</code></pre>
+<p>同じ方法で生成した 2 本の証明が次である。末尾の組は「n を超える」「素数である」の両方が、全く同じ対象について成り立つことを示す。</p>
+<pre class="roll" tabindex="0"><code>theorem cert_HR_FSP (n : B) : H n (P (S (F n))) ∧ R (P (S (F n))) := by
+  have hG : G n n := r01 n
+  have hMF : M n (F n) := r10 hG
+  have hXFS : X n (S (F n)) := r14 hMF
+  have hHFSP : H n (P (S (F n))) := r15 hXFS
+  have hRFSP : R (P (S (F n))) := r16 (S (F n))
+  exact ⟨hHFSP, hRFSP⟩</code></pre>
+<pre class="roll" tabindex="0"><code>theorem cert_HR_LSP (n : B) : H n (P (S (L n))) ∧ R (P (S (L n))) := by
+  have hG : G n n := r01 n
+  have hML : M n (L n) := r11 hG
+  have hXLS : X n (S (L n)) := r14 hML
+  have hHLSP : H n (P (S (L n))) := r15 hXLS
+  have hRLSP : R (P (S (L n))) := r16 (S (L n))
+  exact ⟨hHLSP, hRLSP⟩</code></pre>
+<h3>入力のない規則 16 が使える理由</h3>
+<p>空の req は、何を入れてもよいという意味ではない。B は値と「その値が 2 以上」という証明を組にした型である。6 操作すべてについて B を受け取って B を返すことを証明した。</p>
+<pre class="roll" tabindex="0"><code>abbrev B := { x : Nat // 2 ≤ x }
+def Prime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p</code></pre>
+<p>Prime はこの教材で定義した通常の素数条件である。2 以上の自然数には 0 という約数はない。P の計算は 2 から一つずつ割り切れるかを調べ、遅くとも入力自身で止まる。scanSpec が返す値の下限、整除性、最小性を証明する。</p>
+<p>p = P(t) の約数 d は t も割り切る。d が 1 でなければ 2 以上なので、p の最小性から p ≤ d。一方、d は正の p の約数なので d ≤ p。ゆえに d = p である。これが規則 16 の証明になる。</p>
+<h3>素数を一つ作るところから無限性へ</h3>
+<p>任意の上限 a を取る。n = max(a, 2) とすれば、a が 0 や 1 でも元のノードを使える。有限リスト xs が与えられたら、その全要素以上の数を bound xs で計算する。空リストの値は 0 とする。上限を超える素数がリストに入っていると、上限以下でもあることになって矛盾する。</p>
+<pre class="roll" tabindex="0"><code>theorem above_FSP (a : Nat) : ∃ p : Nat, a &lt; p ∧ Prime p := by
+  let n : B := ⟨max a 2, Nat.le_max_right _ _⟩
+  obtain ⟨gt, prime⟩ := cert_HR_FSP n
+  exact ⟨(P (S (F n))).val, Nat.lt_of_le_of_lt (Nat.le_max_left a 2) gt, prime⟩
+
+theorem infinite_FSP (xs : List Nat) : ∃ p : Nat, Prime p ∧ p ∉ xs := by
+  obtain ⟨p, gt, prime⟩ := above_FSP (bound xs)
+  exact ⟨p, prime, fun hp =&gt; Nat.not_le_of_lt gt (memBound hp)⟩</code></pre>
+<p>ここで初めて「どんな有限リストにも抜けている素数がある」と結論できる。5 行のノードを変換した部分が cert、上限を全自然数に広げる部分が above、リストから外れることを示す部分が infinite である。後半二つは変換器に用意した共通の証明を両経路に適用した。</p>
+<pre class="roll" tabindex="0"><code>$ lean -DwarningAsError=true Prime.lean
+ProofNodes.infinite_FSP (xs : List Nat) : ∃ p, Prime p ∧ ¬p ∈ xs
+&#x27;ProofNodes.infinite_FSP&#x27; depends on axioms: [propext, Quot.sound]
+ProofNodes.infinite_LSP (xs : List Nat) : ∃ p, Prime p ∧ ¬p ∈ xs
+&#x27;ProofNodes.infinite_LSP&#x27; depends on axioms: [propext, Quot.sound]
+exit: 0</code></pre>
+<h3 id="mistakes">同じ誤りを両方の検査器が見逃すか</h3>
+<p><a href="./Rules.lean">Rules.lean</a> の補題を固定し、入力だけを壊した。意図的な誤りを含む次の 3 ファイルは、いずれも Lean が終了コード 1 で退けた。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">ファイル</th><th scope="col">変更</th><th scope="col">Lean が止めた箇所</th></tr>
+</thead><tbody><tr><td><a href="./Reject1.lean">Reject1.lean</a></td><td>階乗の証明で最小公倍数の根拠を使う</td><td>M n (F n) が必要な位置に M n (L n) が来た</td></tr>
+<tr><td><a href="./Reject2.lean">Reject2.lean</a></td><td>素数であることを示す行を削除</td><td>最後の hRFSP が未定義</td></tr>
+<tr><td><a href="./Reject3.lean">Reject3.lean</a></td><td>JS の規則 16 を「二乗すると素数」に変更</td><td>R (Q n) が必要な位置で得られたのは R (P n)</td></tr>
+</tbody></table></div>
+<label>エラーを見る例を選ぶ<select id="mistake"><option>1　別の式の根拠を混ぜる</option><option>2　素数の根拠を消す</option><option>3　二乗が素数だと誤登録する</option></select></label><pre id="errorText" aria-live="polite"></pre><a id="badFile">入力ファイル</a><script type="application/json" id="bad">[
+  {
+    "name": "Reject1.lean",
+    "label": "crossed input",
+    "exit": 1,
+    "error": "Reject1.lean:220:35: error: Application type mismatch: The argument\n  hML\nhas type\n  M n (L n)\nbut is expected to have type\n  M n (F n)\nin the application\n  r14 hML"
+  },
+  {
+    "name": "Reject2.lean",
+    "label": "missing fact",
+    "exit": 1,
+    "error": "Reject2.lean:221:16: error(lean.unknownIdentifier): Unknown identifier `hRFSP`"
+  },
+  {
+    "name": "Reject3.lean",
+    "label": "false rule: Q implies R",
+    "exit": 1,
+    "error": "Reject3.lean:219:24: error: Type mismatch\n  r16 n\nhas type\n  R (P n)\nbut is expected to have type\n  R (Q n)"
+  }
+]
+</script>
+<p>3 件目は n = 2 だけでも 2² = 4 という反例がある。誤った規則を共有する JS の探索器と検査器は、この記録を受け入れた。Lean 側には最小約数についての証明しかないので、二乗へのすり替えが型の不一致として現れた。</p>
+</section>
+<section id="lv22"><h2><a href="#lv22">Lv.22</a><span>足りない補題を結論から逆算する</span></h2>
+<p>今度は規則 14 を、JS の規則表と Lean の補題集の両方から抜く。探索結果の記憶も空にする。全 259 式から「n より大きい素数」を作れる式は 2 件から 0 件になった。</p>
+<p>検査対象を前の 2 経路に固定して、必要な入力を逆にたどる。FSP の素数性は規則 16 で残っている。大きさを示す規則 15 が要求する XFS には出力元がない。LSP も同じ位置で XLS が足りない。</p>
+<p>F(n) と L(n) の部分を共通の変数 t に置き換える。欲しい結論は次の形にそろう。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mo>:</mo><mspace width="-0.167em"></mspace><mo>⇔</mo><mspace width="0.278em"></mspace><mo>∀</mo><mi>d</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>2</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mi>d</mi><mo>∤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X(n,t+1)\;:\!\iff\;\forall d\in\mathbb N,\quad 2\le d\le n\ \Rightarrow\ d\nmid(t+1)</annotation></semantics></math></p></div>
+<p>ここまでで分かったのは結論の形だけである。t に何を要求すればよいかは、次で探す。</p>
+</section>
+<section id="lv23"><h2><a href="#lv23">Lv.23</a><span>前提の候補を全 8 通り作る</span></h2>
+<p>残った規則を順方向に適用し、F(n) と L(n) の両方について導ける性質を調べる。9 種のうち共通して得られたのは G、E、M の三つだった。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">t に課す条件</th><th scope="col">n = 3 の例</th></tr>
+</thead><tbody><tr><td>G</td><td>t ≥ n</td><td>3、4、5、6、…</td></tr>
+<tr><td>E</td><td>t は偶数</td><td>2、4、6、8、…</td></tr>
+<tr><td>M</td><td>2 から n の全整数で t が割り切れる</td><td>6、12、18、…</td></tr>
+</tbody></table></div>
+<p>それぞれを前提に入れるかどうかで 2³ = 8 通りになる。複数あればすべて同時に要求する。空集合は B の型条件だけを使う。例えば GE は「t が n 以上かつ偶数なら、t + 1 は 2 から n のどれでも割り切れない」という候補である。</p>
+</section>
+<section id="lv24"><h2><a href="#lv24">Lv.24</a><span>反例で候補を落とす</span></h2>
+<p>n と t をそれぞれ 2 から 8 まで動かし、1 候補につき 49 組、延べ 392 組を調べた。表では、前提を満たして結論を破る組を 1 組につき 1 件と数えた。反例の d は t + 1 を割り切る数である。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">前提</th><th scope="col">反例数</th><th scope="col">最初の反例 (n, t, d)</th><th scope="col">Lean の判定</th></tr>
+</thead><tbody><tr><td>なし</td><td>39</td><td>(2, 3, 2)</td><td>否定を証明</td></tr>
+<tr><td>G</td><td>18</td><td>(2, 3, 2)</td><td>否定を証明</td></tr>
+<tr><td>E</td><td>18</td><td>(3, 2, 3)</td><td>否定を証明</td></tr>
+<tr><td>GE</td><td>6</td><td>(3, 8, 3)</td><td>否定を証明</td></tr>
+<tr><td>M</td><td>0</td><td>見つからず</td><td>命題を証明</td></tr>
+<tr><td>GM</td><td>0</td><td>見つからず</td><td>命題を証明</td></tr>
+<tr><td>EM</td><td>0</td><td>見つからず</td><td>命題を証明</td></tr>
+<tr><td>GEM</td><td>0</td><td>見つからず</td><td>命題を証明</td></tr>
+</tbody></table></div>
+<p>例えば GE では n = 3、t = 8 とすると、大きさも偶数という条件も満たす。しかし 8 + 1 = 9 は 3 で割り切れる。偶数に 1 を足せば 2 は避けられるが、3 を避ける理由はない。</p>
+<p>反例の 4 行では、候補の否定を Lean で証明した。次は GE の反例を代入し、3 が 9 を割り切ることと候補の結論が矛盾するのを確かめるコードである。</p>
+<pre class="roll" tabindex="0"><code>theorem candidate_GE : ¬ (∀ n t : B, G n t → E t → X n (S t)) := by
+  intro h
+  exact h ⟨3, by decide⟩ ⟨8, by decide⟩ (by unfold G; decide) (by unfold E; decide) 3 (by decide) (by decide) (by decide)</code></pre>
+</section>
+<section id="lv25"><h2><a href="#lv25">Lv.25</a><span>残った候補を任意の入力について証明する</span></h2>
+<p>49 組で反例が出なかっただけでは候補を登録できない。残った M、GM、EM、GEM の 4 通りに、同じ Lean の証明手順を適用した。</p>
+<pre class="roll" tabindex="0"><code>theorem candidate_M : ∀ n t : B, M n t → X n (S t) := by
+  intro n t hM
+  unfold M at hM
+  intro d hd le divides
+  change d ∣ t.val + 1 at divides
+  grind [Nat.dvd_add_right, Nat.dvd_one]</code></pre>
+<p>d は 2 から n の任意の整数。M により d は t を割り切る。仮に d が t + 1 も割り切るなら、差の 1 も割り切る。自然数で 1 を割り切るのは 1 だけなので d ≥ 2 に反する。</p>
+<div class="formula roll" tabindex="0"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∣</mo><mi>t</mi><mspace width="0.222em"></mspace><mo>∧</mo><mspace width="0.222em"></mspace><mi>d</mi><mo>∣</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>d</mi><mo>∣</mo><mn>1</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d\mid t\ \land\ d\mid(t+1)\quad\Longrightarrow\quad d\mid 1\quad\Longrightarrow\quad d=1</annotation></semantics></math></p></div>
+<p>変換器は命題を生成し、Lean の grind に整除の二つの補題を渡す。4 通りとも通った。前提の集合を包含関係で比較すると M だけが極小である。これは今回列挙した 8 候補の中での結論である。</p>
+<p><strong>必要条件とは限らない。</strong> n = 3、t = 4 なら 5 は 2 でも 3 でも割り切れない。ところが 4 は 3 の倍数ではない。したがって M を満たさなくても狙った結論は成立しうる。</p>
+</section>
+<section id="lv26"><h2><a href="#lv26">Lv.26</a><span>証明を通した補題を登録し直す</span></h2>
+<p><a href="./Candidates.lean">Candidates.lean</a> の検証と公理依存の確認が終わってから、選ばれた M を規則の入力に戻す。規則表に入るのは S、M、X の三つ組である。Lean 側でも登録する行を生成する。</p>
+<pre class="roll" tabindex="0"><code>theorem r14 {n t : B} (h : M n t) : X n (S t) := candidate_M n t h</code></pre>
+<p>別の空の探索器にこの規則を登録し、素数の目標をもう一度渡す。FSP と LSP が戻った。再生成した 2 本は <a href="./Restored.lean">Restored.lean</a> で、有限リストに含まれない素数の存在まで再検証した。</p>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">段階</th><th scope="col">候補式</th><th scope="col">成功した式</th><th scope="col">状況</th></tr>
+</thead><tbody><tr><td>元の規則</td><td>259</td><td>FSP、LSP</td><td>両方とも Lean 通過</td></tr>
+<tr><td>14 を削除</td><td>259</td><td>なし</td><td>XFS と XLS が未導出</td></tr>
+<tr><td>補題を登録</td><td>259</td><td>FSP、LSP</td><td>両方とも再検証を通過</td></tr>
+</tbody></table></div>
+<p><strong>どこを人が与えたか。</strong> 消す規則、追跡する 2 経路、共通の性質を「かつ」でつなぐ候補の形式、反例を探す範囲、Lean に渡す整除の補題と証明手順は人が指定した。プログラムが行ったのは、不足する入力の抽出、共通の性質の計算、候補の全列挙、反例の探索、証明の生成と検査、極小の前提の選択、再登録である。既知の補題を伏せた復元実験であり、未知の定理の発見能力は測っていない。</p>
+<h3 id="scope">どこまでが検証済みか</h3>
+<div class="roll gridtable" tabindex="0"><table><thead><tr><th scope="col">対象</th><th scope="col">件数</th><th scope="col">検証方法</th></tr>
+</thead><tbody><tr><td>元の規則</td><td>28</td><td>全規則を Lean の定理として証明</td></tr>
+<tr><td>設定</td><td>768</td><td>JS で目標 12 種と操作の組 64 種を探索</td></tr>
+<tr><td>証明のある設定</td><td>350</td><td>成功した式は延べ 7,200 件</td></tr>
+<tr><td>目標と式の組</td><td>550</td><td>同じ証明の重複を除いて Lean で検証</td></tr>
+<tr><td>未導出</td><td>354</td><td>規則と手数の範囲で見つからず</td></tr>
+<tr><td>条件の矛盾</td><td>64</td><td>偶数の素数が n ≥ 2 を超えないことを noEven で証明</td></tr>
+</tbody></table></div>
+<p>550 件はそれぞれ「この式が目標の条件を満たす」という全称命題である。550 個の異なる有名定理を証明したという意味ではない。生成された記録には 26 規則が出現した。選ばれなかった規則 23 と 28 も <a href="./Audit.lean">Audit.lean</a> で個別に確認している。</p>
+<p>元の 2 証明が依存する公理は propext と Quot.sound。復元後の証明では Classical.choice も使われた。いずれも Lean の標準公理であり、未完成の証明を通す sorryAx と独自の公理宣言は使っていない。型に書いた数学的定義が意図に合っているかは、定義を読んで確認する必要がある。</p>
+<h3 id="download">自分の環境で再現する</h3>
+<p><a href="./ProofNodes.zip">再現用一式</a> を展開する。素数の証明だけなら Lean 4.24.0 と標準ライブラリで足りる。展開したフォルダで次を実行すると、2 本の定理の型と依存公理が表示される。</p>
+<pre class="roll" tabindex="0"><code>lean -DwarningAsError=true Prime.lean</code></pre>
+<p>生成からやり直す場合は Node.js も用意し、同じフォルダで次を実行する。生成ファイルを作り直すので、編集した場合は別のフォルダに展開したものを使う。</p>
+<pre class="roll" tabindex="0"><code>node verify.mjs</code></pre>
+<p>3 件の故意に壊した証明のエラーを確認した後、全体が成功すると最後の行が PASS で始まる。ウェブ版が表示するのは、公開前に実行した検証記録である。</p>
+<p><a href="./nodes.json">入力ノード</a>　・　<a href="./translate.mjs">変換器</a>　・　<a href="./recover.mjs">候補生成</a>　・　<a href="./All.lean">550 件の Lean</a>　・　<a href="./verification.txt">全実行ログ</a></p>
+<p><a href="https://lean-lang.org/doc/reference/latest/Tactic-Proofs/">Lean 公式資料　証明項とタクティク</a>　・　<a href="https://lean-lang.org/doc/reference/latest/Axioms/">公理と依存関係</a></p>
+</section><nav class="end"><a href="#top">↑ 冒頭に戻る</a><a href="../model/">← 生成編</a><a href="../builder.html">証明生成器 →</a></nav></main></div></body></html>

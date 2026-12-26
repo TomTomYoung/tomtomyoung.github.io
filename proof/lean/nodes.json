@@ -1,0 +1,74 @@
+[
+  {
+    "word": "FSP",
+    "steps": [
+      {
+        "key": "G",
+        "id": 1,
+        "req": []
+      },
+      {
+        "key": "MF",
+        "id": 10,
+        "req": [
+          "G"
+        ]
+      },
+      {
+        "key": "XFS",
+        "id": 14,
+        "req": [
+          "MF"
+        ]
+      },
+      {
+        "key": "HFSP",
+        "id": 15,
+        "req": [
+          "XFS"
+        ]
+      },
+      {
+        "key": "RFSP",
+        "id": 16,
+        "req": []
+      }
+    ]
+  },
+  {
+    "word": "LSP",
+    "steps": [
+      {
+        "key": "G",
+        "id": 1,
+        "req": []
+      },
+      {
+        "key": "ML",
+        "id": 11,
+        "req": [
+          "G"
+        ]
+      },
+      {
+        "key": "XLS",
+        "id": 14,
+        "req": [
+          "ML"
+        ]
+      },
+      {
+        "key": "HLSP",
+        "id": 15,
+        "req": [
+          "XLS"
+        ]
+      },
+      {
+        "key": "RLSP",
+        "id": 16,
+        "req": []
+      }
+    ]
+  }
+]

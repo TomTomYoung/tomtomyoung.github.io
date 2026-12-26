@@ -21,9 +21,10 @@ header nav{display:flex;flex-wrap:wrap;column-gap:18px;font-size:14px}header a,f
 @media screen and (max-width:810px){.output{height:546px}}
 @media screen and (max-width:475px){.output{height:615px}.output .top{min-height:44px}#legend{min-height:63px}}
 @media screen and (max-width:360px){.output{height:650px}}
+#badge{display:inline-flex;align-items:center;text-underline-offset:3px;min-height:35px}nav{row-gap:0}@media(max-width:440px){.output .top{min-height:67px;align-content:flex-start}header nav{column-gap:10px;font-size:13px}}
 </style>
 <main>
-<header><div><h1>整数の証明を組み立てる</h1><p>アルちゃんの数学教室　／　証明生成器</p></div><nav><a href="/proof/">基礎編</a><a href="/proof/model/#lv14">素数の証明</a><a id="chapter" href="/proof/model/#lab">推論図</a><a href="/proof/model/#settings">全件表</a></nav></header>
+<header><div><h1>整数の証明を組み立てる</h1><p>アルちゃんの数学教室　／　証明生成器</p></div><nav><a href="/proof/">基礎編</a><a href="/proof/model/#lv14">素数の証明</a><a id="chapter" href="/proof/model/#lab">推論図</a><a href="/proof/model/#settings">全件表</a><a href="/proof/lean/">Lean 検証編</a></nav></header>
 <div class="col">
 <aside>
 <h2>n を超える数の条件</h2>
@@ -37,7 +38,7 @@ header nav{display:flex;flex-wrap:wrap;column-gap:18px;font-size:14px}header a,f
 <div><label id="count" for="route"></label><select id="route" aria-label="証明できた式"></select></div>
 <div class="meta">素数の例では、階乗と最小公倍数を切り替えると、公倍数の作り方が変わります。</div>
 </aside>
-<section class="output"><div class="top"><h2 id="title"></h2><span id="badge"></span></div><p class="small" id="statement"></p>
+<section class="output"><div class="top"><h2 id="title"></h2><a id="badge" href="/proof/lean/" title="検証記録と Lean のコードを開く"></a></div><p class="small" id="statement"></p>
 <div id="answer"></div><p id="legend" class="small"></p><div id="proof" tabindex="0" aria-live="polite"></div>
 <div class="foot"><span id="status" aria-live="polite"></span><div><button id="copy">証明をコピー</button><button id="save">文章を保存</button></div></div></section>
 </div>
@@ -220,6 +221,7 @@ function render(){
  $('statement').textContent='任意の整数 n ≥ 2 に対し、この条件を満たす整数を一つ示す。'
  if(!record){
   const impossible=out.status==='impossible'
+  $('badge').href=impossible?'/proof/lean/#scope':'/proof/lean/#lv22'
   $('badge').textContent=impossible?'矛盾あり':'未導出'
   $('answer').textContent=impossible?'偶数の素数は 2 だけ':'この範囲では未導出'
   $('proof').textContent=impossible?'2 より大きい偶数は、2 と 2 以上の整数の積に分けられるので合成数です。したがって偶数の素数は 2 に限られます。n は 2 以上なので 2 は n を超えません。':'許可した操作で作れる '+out.examined+' 式を調べました。登録した規則では、すべての条件を同じ式について証明できませんでした。'
@@ -237,7 +239,8 @@ function render(){
   }
   return
  }
- $('badge').textContent=record.word+'　検査済み'
+ $('badge').href='/proof/lean/?proof=H'+k+s+'_'+record.word+'#viewer'
+ $('badge').textContent=record.word+'　Lean の記録 ›'
  $('answer').textContent='x = '+formula(record.word)
  const defs=[]
  if(record.word.includes('L'))defs.push('L(t) は 1 から t までの最小公倍数。')

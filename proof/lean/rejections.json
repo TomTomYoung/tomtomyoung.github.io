@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Reject1.lean",
+    "label": "crossed input",
+    "exit": 1,
+    "error": "Reject1.lean:220:35: error: Application type mismatch: The argument\n  hML\nhas type\n  M n (L n)\nbut is expected to have type\n  M n (F n)\nin the application\n  r14 hML"
+  },
+  {
+    "name": "Reject2.lean",
+    "label": "missing fact",
+    "exit": 1,
+    "error": "Reject2.lean:221:16: error(lean.unknownIdentifier): Unknown identifier `hRFSP`"
+  },
+  {
+    "name": "Reject3.lean",
+    "label": "false rule: Q implies R",
+    "exit": 1,
+    "error": "Reject3.lean:219:24: error: Type mismatch\n  r16 n\nhas type\n  R (P n)\nbut is expected to have type\n  R (Q n)"
+  }
+]
