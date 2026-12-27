@@ -1,0 +1,89 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lv.221〜240　項数の異なる和の積｜アルちゃんの数学教室</title><style>*{box-sizing:border-box}body{margin:0;color:#14343b;background:#f4f8f7;font:16px/1.72 system-ui,"Yu Gothic",sans-serif}header{background:#073f3c;color:white;padding:22px 0 26px}main,header>div{width:min(94%,980px);margin:auto}a{color:#056459;text-underline-offset:4px}header a{color:#bcf0dd}nav,.buttons{display:flex;gap:10px 19px;flex-wrap:wrap}h1{font-size:clamp(24px,4vw,38px);line-height:1.4;margin:.6em 0 .35em}header p{color:#d5e9e5;margin:0}main{padding:22px 0 55px}h2,h3{margin:0 0 .35em}h2{font-size:1.16rem}h3{font-size:1rem}section,details{background:white;border:1px solid #c7dad6;padding:18px 22px;border-radius:12px;margin-bottom:17px;min-width:0}p{margin:.3em 0;overflow-wrap:anywhere}strong{color:#046459}small,.note{font-size:.9rem;color:#456269}button,input,select{font:inherit;font-size:16px;display:block;border:1px solid #789691;color:inherit;background:white;border-radius:7px;min-height:42px;padding:5px 9px;max-width:100%}input,select{width:100%;min-width:0}button{cursor:pointer;background:#e8f4ef;color:#064b40;font-weight:600}button:hover:not(:disabled){background:#c8e9dc}button:disabled{opacity:.53;cursor:default}summary{cursor:pointer;font-weight:650}.buttons{gap:8px;align-items:center;margin-top:.85em}.buttons button{font-size:.92rem}form{display:grid;grid-template-columns:1.55fr 1fr .8fr 1.25fr auto;gap:10px;align-items:end}label{font-weight:630;font-size:.86rem;min-width:0}label input,label select{font-weight:400}.pager{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}output{margin-right:auto;font-weight:700}article{padding:17px 0;border-top:1px solid #d3e2de;overflow-wrap:anywhere}article:last-child{padding-bottom:0}.tag{display:inline-block;padding:2px 10px;font-size:.9rem;border-radius:5px;background:#dff2e9;color:#005f46;margin-right:.7em}.bad{background:#ffeed8;color:#784108}.wait{background:#e9eef4;color:#425669}code{font-size:13px;overflow-wrap:anywhere;color:#445963}.trace{color:#123741;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.math{font-size:1.08rem;color:#054f45}.panel{border-radius:8px;padding:14px;background:#eef7f3;margin-top:12px}*:focus-visible{outline:3px solid #d9822a;outline-offset:2px}.stats{display:flex;gap:10px;margin-top:15px}.stats button{background:#15534e;border-color:#598c84;color:#e5f5ef;flex:1;font-size:.92rem;text-align:left;padding:8px 16px;line-height:1.4}.stats button:hover:not(:disabled){background:#287067}.stats b{display:block;color:white;font-size:1.5rem}
+@media(max-width:690px){form{grid-template-columns:1fr 1fr}section,details{padding:14px}nav{gap:9px}nav a{font-size:.9rem}output{width:100%}.stats{gap:5px}.stats button{padding:7px;text-align:center;font-size:13px}.stats b{font-size:1.25rem}.buttons button{font-size:.85rem}label:first-child{grid-column:1/-1}.math{font-size:1rem}.tag{margin-bottom:4px}}
+
+nav{font-size:.9rem}form{grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}#result{border-left:4px solid #20795d}#result.no{background:#fff5e8;border-color:#bd7d30}#verdict{font-size:1.08rem}.buttons{margin-top:10px}table{width:100%;border-collapse:collapse;margin:.85em 0;table-layout:fixed}th,td{padding:7px 10px;border-bottom:1px solid #c7dad6;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}th:first-child,td:first-child{width:18%;text-align:center}tr.diff{color:#914515;background:#fff5e8;font-weight:700}#equation{font-size:1.15rem;margin:9px 0;padding:10px 13px;background:#edf6f4;border-radius:8px}sup{font-size:.74em}#bound{scroll-margin-top:14px}#steps{font-variant-numeric:tabular-nums}#factors{display:grid;grid-template-columns:1.4fr 1fr .8fr;margin:.75em 0;gap:10px}#poly{font-size:1.1em;letter-spacing:.03em}footer{font-size:.91rem;padding:0 4px}button{line-height:1.4}details p{margin-top:12px}code{user-select:all}@media(max-width:630px){section,details{padding:14px}form{grid-template-columns:1fr 1fr}form label:first-child,#factors label:first-child{grid-column:1/-1}#factors{grid-template-columns:1fr 1fr}td,th{padding:6px 4px;font-size:.9rem}#equation{font-size:1rem}.buttons button{flex:1;min-width:98px;padding:5px}nav{gap:8px 14px}}
+
+form{grid-template-columns:repeat(4,1fr)}#choose{margin:10px 0}#equation{line-height:1.9;text-align:center}#result{padding:10px 15px}#split{scroll-margin-top:10px}
+@media(max-width:600px){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:auto}label{font-size:.82rem}}
+</style></head><body><header><div><nav><a href="./#lv238">← 検証一覧</a><a href="lv217.html">同じ項数の場合</a><a href="#split">分割の証明</a><a href="Recheck.zip" download>証明一式 ZIP</a></nav>
+<h1>項数が違っても、1と2で判定できるか</h1>
+<p>Lv.221〜240　Gₙ(y) は 1＋y＋…＋yⁿ⁻¹。初項が1の等比和を二つ掛け、もう一つの等比和と比べます。</p></div></header>
+<main><section><h2>二つの代入を試す</h2>
+<p>三つの項数は2以上、指数は1以上、右辺の符号はそれぞれ＋か−です。この範囲では1と2の両方で一致すると、すべての整数で一致します。</p>
+<div class="buttons"><button data-ex="6,1,2,1,3,2,1,1">6項に連結</button><button data-ex="6,1,2,1,3,3,1,1">1だけ一致</button><button data-ex="2,3,2,1,2,1,1,1">2だけ一致</button><button data-ex="2,3,2,1,3,1,1,-1">交互和</button><button data-ex="3,2,3,1,3,1,-1,1">同じ奇数項</button><button data-ex="143,4,11,4,13,44,1,1">143項</button><button data-ex="143,4,11,4,13,45,1,1">44を45に変更</button></div>
+<form onsubmit="return false"><label>左の項数 n<input type="number" id="n" min="2" max="200"></label><label>左の指数 d<input type="number" id="d" min="1" max="60"></label><label>因数①の符号 s<select id="s"><option value="1">＋</option><option value="-1">−</option></select></label><label>因数①の項数 a<input type="number" id="a" min="2" max="200"></label><label>因数①の指数 u<input type="number" id="u" min="1" max="60"></label><label>因数②の項数 b<input type="number" id="b" min="2" max="200"></label><label>因数②の指数 v<input type="number" id="v" min="1" max="60"></label><label>因数②の符号 t<select id="t"><option value="1">＋</option><option value="-1">−</option></select></label>
+</form>
+<p class="math" id="equation"></p><div role="status" class="panel" id="result"><h3 id="verdict"></h3><p id="why"></p></div>
+<table aria-label="代入結果"><thead><tr><th>X</th><th>左辺</th><th>右辺の積</th></tr></thead><tbody id="answers"></tbody></table>
+<p class="note">画面の入力は項数200、指数60まで。判定には整数の全桁を使い、100桁を超える数だけ表示を短くします。証明上の上限はありません。</p>
+<label id="choose">全98例と、2だけで一致する45例を選ぶ<select id="sample"></select></label>
+</section>
+<section><h2>1が項数を、2が指数を決める</h2>
+<p>1を入れると、正の括弧は項数そのものです。負の括弧は 1−1＋1−… となり、偶数項なら0、奇数項なら1です。両方が負なら積は1以下で、左の項数に届きません。</p>
+<p>2を入れた値から1を引くと、最初の項は ±2ᵘ、残りはすべて 2ᵘ⁺¹ の倍数です。したがって2で割り切れる回数がちょうど u になります。例えば73なら、72＝2³×9 から3と分かります。二つの指数が違えば積で小さい方を読み取れます。同じ指数ではこの方法だけで決められません。</p>
+<details><summary>なぜ三つの形に限られるか</summary>
+<p><strong>正どうし。</strong> u ≤ v として n＝ab。u＝v なら d ≥ u ですが、二つ目の指数が ua より小さいため、2での積が左辺より小さくなります。従って u &lt; v で d＝u。最初の a 項をくくって消去すると v＝ua が決まります。</p>
+<p><strong>異符号。</strong> 正の側を先に置くと n＝a で b は奇数。2を入れ、両辺に 1＋2ᵛ を掛けます。</p>
+<p class="math">Gₐ(2ᵈ)(1＋2ᵛ) ＝ Gₐ(2ᵘ)(1＋2ᵛᵇ)</p>
+<p>右の後半が大きいので u &lt; d が必要です。u &lt; v なら右辺の最初の指数 u が左辺のどちらの指数よりも小さくなり、v &lt; u なら逆になります。従って u＝v です。</p>
+<p><strong>正が2項。</strong> 1＋2ᵘ を消去すると d＝ub です。</p>
+<p><strong>正が3項以上。</strong> 両辺から 1＋2ᵘ を引くと、左辺は 2ᵈ の奇数倍、右辺は 2²ᵘ の奇数倍です。従って d＝2u。2a 項を二通りにつなぐ式から 1＋2ᵘᵃ＝1＋2ᵘᵇ となり、a＝b です。</p>
+</details></section>
+<section id="split"><h2>分割の216候補から一つを選ぶ</h2>
+<p>Gᵢ₊ⱼ(X)＝Gₚ(X)＋XᑫGᵣ(X) の p、q、r を i、j、0、1、i＋j、ij の6種類から選びます。i＝2、j＝3、X＝2 だけで207式に反例が出ます。残る9式はすべて証明できます。</p>
+<p>7式は空和を使い、1式は先頭が j 項です。先頭 i 項を取り出して残りに帰納法の仮定を使えるのは、p＝q＝i、r＝j の1式だけです。積の候補と符号の候補を含む計322件の反例は ZIP の Exclusions.lean に収録しています。</p>
+</section>
+<section><h2>全756,000通りの照合</h2><p>n は2〜36、a と b は2〜6、d と u と v は1〜6。左右の順も数えます。</p>
+<table><thead><tr><th>X＝1</th><th>X＝2 が一致</th><th>X＝2 が不一致</th></tr></thead><tbody><tr><th>一致</th><td>98</td><td>9,622</td></tr><tr><th>不一致</th><td>45</td><td>746,235</td></tr></tbody></table>
+<p>成立98例は、連結80例、正の2項と奇数項の交互和6例、同じ奇数項の異符号12例です。一般の多項式や三つ以上の因数に、この二点判定をそのまま適用することはできません。</p></section>
+<footer><a href="./#lv240">証明と保留の境界を読む</a>　<a href="../blocks/#lv238">元の教材を開く</a></footer></main>
+<script>
+const data=[[4,1,2,1,2,2,1,1],[6,1,2,1,3,2,1,1],[8,1,2,1,4,2,1,1],[10,1,2,1,5,2,1,1],[12,1,2,1,6,2,1,1],[4,1,2,2,2,1,1,1],[6,1,2,3,3,1,1,1],[8,1,2,4,4,1,1,1],[10,1,2,5,5,1,1,1],[12,1,2,6,6,1,1,1],[6,1,3,1,2,3,1,1],[9,1,3,1,3,3,1,1],[12,1,3,1,4,3,1,1],[15,1,3,1,5,3,1,1],[18,1,3,1,6,3,1,1],[6,1,3,2,2,1,1,1],[9,1,3,3,3,1,1,1],[12,1,3,4,4,1,1,1],[15,1,3,5,5,1,1,1],[18,1,3,6,6,1,1,1],[8,1,4,1,2,4,1,1],[12,1,4,1,3,4,1,1],[16,1,4,1,4,4,1,1],[20,1,4,1,5,4,1,1],[24,1,4,1,6,4,1,1],[8,1,4,2,2,1,1,1],[12,1,4,3,3,1,1,1],[16,1,4,4,4,1,1,1],[20,1,4,5,5,1,1,1],[24,1,4,6,6,1,1,1],[10,1,5,1,2,5,1,1],[15,1,5,1,3,5,1,1],[20,1,5,1,4,5,1,1],[25,1,5,1,5,5,1,1],[30,1,5,1,6,5,1,1],[10,1,5,2,2,1,1,1],[15,1,5,3,3,1,1,1],[20,1,5,4,4,1,1,1],[25,1,5,5,5,1,1,1],[30,1,5,6,6,1,1,1],[12,1,6,1,2,6,1,1],[18,1,6,1,3,6,1,1],[24,1,6,1,4,6,1,1],[30,1,6,1,5,6,1,1],[36,1,6,1,6,6,1,1],[12,1,6,2,2,1,1,1],[18,1,6,3,3,1,1,1],[24,1,6,4,4,1,1,1],[30,1,6,5,5,1,1,1],[36,1,6,6,6,1,1,1],[4,2,2,2,2,4,1,1],[6,2,2,2,3,4,1,1],[8,2,2,2,4,4,1,1],[10,2,2,2,5,4,1,1],[12,2,2,2,6,4,1,1],[4,2,2,4,2,2,1,1],[6,2,2,6,3,2,1,1],[3,2,3,1,3,1,1,-1],[3,2,3,1,3,1,-1,1],[6,2,3,2,2,6,1,1],[9,2,3,2,3,6,1,1],[12,2,3,2,4,6,1,1],[15,2,3,2,5,6,1,1],[18,2,3,2,6,6,1,1],[6,2,3,4,2,2,1,1],[9,2,3,6,3,2,1,1],[8,2,4,4,2,2,1,1],[12,2,4,6,3,2,1,1],[5,2,5,1,5,1,1,-1],[5,2,5,1,5,1,-1,1],[10,2,5,4,2,2,1,1],[15,2,5,6,3,2,1,1],[12,2,6,4,2,2,1,1],[18,2,6,6,3,2,1,1],[2,3,2,1,3,1,1,-1],[4,3,2,3,2,6,1,1],[6,3,2,3,3,6,1,1],[8,3,2,3,4,6,1,1],[10,3,2,3,5,6,1,1],[12,3,2,3,6,6,1,1],[4,3,2,6,2,3,1,1],[2,3,3,1,2,1,-1,1],[6,3,3,6,2,3,1,1],[8,3,4,6,2,3,1,1],[10,3,5,6,2,3,1,1],[12,3,6,6,2,3,1,1],[3,4,3,2,3,2,1,-1],[3,4,3,2,3,2,-1,1],[5,4,5,2,5,2,1,-1],[5,4,5,2,5,2,-1,1],[2,5,2,1,5,1,1,-1],[2,5,5,1,2,1,-1,1],[2,6,2,2,3,2,1,-1],[2,6,3,2,2,2,-1,1],[3,6,3,3,3,3,1,-1],[3,6,3,3,3,3,-1,1],[5,6,5,3,5,3,1,-1],[5,6,5,3,5,3,-1,1],[2,1,2,1,2,2,-1,-1],[3,1,2,1,2,3,-1,-1],[4,1,2,1,2,4,-1,-1],[5,1,2,1,2,5,-1,-1],[6,1,2,1,2,6,-1,-1],[2,1,2,2,2,1,-1,-1],[4,1,2,2,3,1,1,-1],[4,1,2,2,4,1,-1,-1],[6,1,2,2,6,1,-1,-1],[3,1,2,3,2,1,-1,-1],[4,1,2,4,2,1,-1,-1],[5,1,2,5,2,1,-1,-1],[6,1,2,6,2,1,-1,-1],[4,1,3,1,2,2,-1,1],[6,1,3,1,3,2,-1,1],[8,1,3,1,4,2,-1,1],[10,1,3,1,5,2,-1,1],[12,1,3,1,6,2,-1,1],[6,1,3,2,3,1,1,-1],[4,1,4,1,2,2,-1,-1],[8,1,4,1,4,2,-1,-1],[12,1,4,1,6,2,-1,-1],[8,1,4,2,3,1,1,-1],[8,1,4,2,4,1,-1,-1],[10,1,5,2,3,1,1,-1],[6,1,6,1,2,2,-1,-1],[12,1,6,2,3,1,1,-1],[12,1,6,2,4,1,-1,-1],[3,2,2,1,3,1,1,1],[2,2,2,1,4,1,-1,-1],[3,2,2,1,6,1,-1,-1],[3,2,2,2,2,3,-1,-1],[6,2,2,2,4,3,-1,-1],[9,2,2,2,6,3,-1,-1],[3,2,2,3,2,2,-1,-1],[3,2,3,1,2,1,1,1],[2,2,4,1,2,1,-1,-1],[6,2,4,3,2,2,-1,-1],[3,2,6,1,2,1,-1,-1],[9,2,6,3,2,2,-1,-1],[2,3,2,1,2,1,1,1],[2,3,2,2,2,2,-1,-1],[2,3,3,1,3,1,-1,-1],[2,5,3,1,5,1,-1,-1],[2,5,5,1,3,1,-1,-1]],$=id=>document.getElementById(id),put=(k,v)=>$(k).textContent=v
+const fmt=z=>{const a=String(z);return a.replace('-','').length<=100?z.toLocaleString('ja-JP'):a.slice(0,12)+'…'+a.slice(-12)+'（'+a.replace('-','').length+'桁）'}
+function G(y,n){return y===1n?BigInt(n):(y**BigInt(n)-1n)/(y-1n)}
+
+const ids=[...'ndaubvst']
+function reason(n,d,a,u,b,v,s,t){
+ if(s===1&&t===1){
+  if(n!==a*b)return ['','1を入れると、左の項数 '+n+' と右の項数の積 '+a*b+' が違います。']
+  if(d===u&&v===u*a)return ['連結',a+' 項ずつ '+b+' 組をつなぎます。二つ目の指数は '+u+'×'+a+'＝'+v+' です。']
+  if(d===v&&u===v*b)return ['連結（逆順）',b+' 項ずつ '+a+' 組をつなぎます。最初の指数は '+v+'×'+b+'＝'+u+' です。']
+  let [i,j,k]=u<=v?[u,a,v]:[v,b,u]
+  return ['',u===v?'正の二つの指数が等しいため、同じ次数の項が重なります。':'左の指数は '+i+'、もう一方の因数の指数は '+i+'×'+j+'＝'+i*j+' が必要です。現在は '+d+' と '+k+' です。']
+ }
+ if(s===t)return ['','両方が負なので1での積は0または1です。']
+ if(s<0){[a,u,b,v]=[b,v,a,u]}
+ if(b%2===0)return ['','負の側が偶数項なので1での積が0になります。']
+ if(n!==a)return ['','1での積は正の側の項数 '+a+' です。']
+ if(u!==v)return ['','異符号では指数が等しいことが必要です。現在は '+u+' と '+v+' です。']
+ if(a===2)return d===u*b?['交互和','正の2項と負の奇数項で途中の項が消え、指数 '+d+' の項が残ります。']:['','正の側が2項なので左の指数は '+u*b+' が必要です。']
+ if(a!==b||d!==2*u)return ['','正が3項以上の場合、項数が等しく左の指数が '+2*u+' になる必要があります。']
+ return ['同じ奇数項','公比の符号が逆で、共通の指数 '+u+' が2倍になります。']
+}
+function update(){
+ const vals=ids.map(k=>+$(k).value),[n,d,a,u,b,v,s,t]=vals
+ $('sample').value=String(data.findIndex(r=>r.every((q,i)=>q===vals[i])))
+ $('answers').replaceChildren();put('equation','');put('why','');$('result').className='panel no'
+ if(ids.some(k=>!$(k).value||!$(k).checkValidity())){put('verdict','項数は2〜200、指数は1〜60の整数を入力してください。');return}
+ const term=(n,u,s)=>'G<sub>'+n+'</sub>('+(s===-1?'−':'')+'X'+(u===1?'':'<sup>'+u+'</sup>')+')'
+ $('equation').innerHTML=term(n,d,1)+' ＝ '+term(a,u,s)+' × '+term(b,v,t)
+ const [name,why]=reason(...vals)
+ let bad=0
+ for(const x of [1n,2n]){
+  const l=G(x**BigInt(d),n),r=G(BigInt(s)*x**BigInt(u),a)*G(BigInt(t)*x**BigInt(v),b)
+  const tr=$('answers').insertRow();if(l!==r){tr.className='diff';bad=bad||Number(x)}
+  for(const z of [x,l,r])tr.insertCell().textContent=fmt(z)
+ }
+ if(!!name!==!bad){put('verdict','判定が食い違うため保留');return}
+ $('result').className=bad?'panel no':'panel'
+ put('verdict',bad?'反例　X＝'+bad+' で不一致':'全整数で成立　'+name)
+ put('why',why)
+}
+function set(vals){ids.forEach((k,i)=>$(k).value=vals[i]);update()}
+$('sample').add(new Option('手入力・例題','-1'))
+data.forEach(([n,d,a,u,b,v,s,t],i)=>$('sample').add(new Option((i<98?'成立 '+(i+1):'2だけ '+(i-97))+'　'+n+'項・指数'+d+' ／ '+(s===1?'＋':'−')+a+'項・'+u+' × '+(t===1?'＋':'−')+b+'項・'+v,''+i)))
+$('sample').onchange=e=>{if(+e.target.value>=0)set(data[+e.target.value]);else update()}
+document.querySelectorAll('[data-ex]').forEach(btn=>btn.onclick=()=>set(btn.dataset.ex.split(',')))
+document.querySelector('form').oninput=update
+set([6,1,2,1,3,2,1,1])
+</script></body></html>
