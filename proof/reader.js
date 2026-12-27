@@ -132,8 +132,8 @@
 ""
 ],
 "42": [
-"2操作165,888行で成立19,001件、反証24,359件、前提矛盾122,472件。残る56件は偶平方と奇平方の二つの主張またはその連言と同値。各行の両方向を証明した。両方の成立は全 a≥2 で (a²)!＋1 が合成数という Lv.47 の一命題と同値。t!＋1 の合成性は、それを割る素数 p が t＜p、p²≤t!＋1 を満たすことと同値。平方根60など20例を追加し、計36例を証明した。",
-"偶平方・奇平方それぞれで常に成立するか。56行の一般判定と36個の個別例を区別する。"
+"2操作の全165,888行を再現した。成立19,001行、反証24,359行、前提矛盾122,472行、保留56行。元の未判定90行のうち34行を反証した。Lv.42で確定したのは全行の検算と判定の再現。未判定を証明済みとしない元の仕様を守り、56行の真偽は独立した研究課題に移した。偶数の a に関する24行、奇数の a に関する24行、両方を要する8行について各命題との同値を証明した。全整数 a≥2 で (a²)!＋1 が合成数かは未確定。証明済みの個別例は36個。",
+""
 ],
 "43": [
 "DQS の出力は平方数入力なら常に合成数。任意入力では反例がある。",
@@ -1186,7 +1186,15 @@
   const link=document.createElement('a')
   link.href='/proof/recheck/#lv'+n;link.textContent='Lv.'+n+' の根拠を確認する →'
   link.style.cssText='display:inline-block;margin-top:5px'
-  box.append(link);if(no){const t=document.createElement('div');t.textContent='以下は再検証前の教材です。';t.style.cssText='font-size:13px;color:#5d5148';box.append(t)}head.after(box)
+  box.append(link)
+  if(['42','47','50'].includes(n)){
+   const research=document.createElement('a')
+   research.href='/proof/recheck/research42.html'
+   research.textContent='研究課題　平方数の階乗に1を足すと必ず合成数か →'
+   research.style.cssText='display:block;margin-top:6px'
+   box.append(research)
+  }
+  if(no||n==='42'){const t=document.createElement('div');t.textContent='以下は再検証前の教材です。';t.style.cssText='font-size:13px;color:#5d5148';box.append(t)}head.after(box)
  }
 })();
 (()=>{
