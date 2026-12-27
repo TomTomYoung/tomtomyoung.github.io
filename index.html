@@ -28,6 +28,8 @@
 #eraser-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;scroll-margin-top:90px}
 #eraser-games a{display:flex;align-items:center;gap:12px;border:1px solid currentColor;border-left-width:6px;background:#e5f3ff;color:#164775;box-shadow:2px 2px #c2cdcf;text-decoration:none;padding:10px 16px}
 #eraser-games a+a{background:#ffefe9;color:#842f3d}
+#eraser-games a.guide strong{white-space:normal}
+#eraser-games a.guide{grid-column:1/-1;background:#ddf4ec;color:#164c48}
 #eraser-games svg{width:68px;flex:none}
 #eraser-games strong{font-size:clamp(1rem,1.8vw,1.22rem);white-space:nowrap}
 #eraser-games small{display:block;line-height:1.5;font-size:.86rem}
@@ -100,6 +102,7 @@
     <nav id="eraser-games" aria-label="消しゴム落とし">
       <a href="/physics/keshigomu/"><svg aria-hidden="true" viewBox="0 0 78 56"><g fill="none" stroke="#1477ae" stroke-width="3" stroke-linecap="round"><path d="M4 20h12M2 28h10M6 36h7"/><path d="M26 9C35 1 55 3 64 13l-7 1m7-1-1-7"/></g><g transform="rotate(-24 44 30)" stroke="#183856" stroke-linejoin="round" stroke-width="2.4"><rect x="17" y="17" width="53" height="27" rx="4" fill="#fffdf1"/><path d="M27 17h31v27H27z" fill="#2188e7"/><path stroke="white" stroke-width="3.4" d="m32 36 10-12m1 12 10-12"/></g></svg><span><strong>消しゴム落とし 2D</strong><small>真上から狙う支点スピン</small></span><b>遊ぶ ▶</b></a>
       <a href="/physics/keshigomu-3d/"><svg aria-hidden="true" viewBox="0 0 78 56"><ellipse cx="39" cy="47" rx="27" ry="4" fill="#553245" opacity=".2"/><g stroke="#582c45" stroke-linejoin="round" stroke-width="2.3"><path fill="#d5d9e2" d="M6 22 52 7l19 11v12L26 44 6 33Z"/><path fill="#fffef4" d="M6 22 52 7l19 11-45 15Z"/><path fill="#de3d4a" d="m16 19 25-8 19 11v12l-25 7V30Z"/><path fill="#ff7e64" d="m16 19 25-8 19 11-25 8Z"/><path d="M26 33v11M35 30l25-8" fill="none"/><path stroke="#fff" d="m27 22 6-5m3 7 7-6"/></g></svg><span><strong>消しゴム落とし 3D</strong><small>坂を駆け上がって穴を越える</small></span><b>遊ぶ ▶</b></a>
+      <a class="guide" href="/physics/keshigomu/guide/"><svg aria-hidden="true" viewBox="0 0 78 56"><g fill="#fff" stroke="#164c48" stroke-width="2.6" stroke-linejoin="round"><path d="M8 11q16-6 31 2 15-8 31-2v36q-15-5-31 2-15-7-31-2z"/><path d="M39 13v36M48 19h14m-14 8h14m-14 8h9"/><path fill="#ffce55" d="m15 25 13-7 5 10-13 7z"/><path d="M15 39h17"/></g></svg><span><strong>消しゴム落とし 出撃選手名鑑</strong><small>全179選手の姿と試射記録を2D・3Dで比較。選んだ2人でそのまま対戦できます。</small></span><b>名鑑を開く ▶</b></a>
     </nav>
     <nav id="tofu-games" aria-label="豆腐ゲーム3作品">
       <a href="/physics/tofu-sumo/"><img src="/physics/tofu-sumo/title.svg" alt="ぷるぷる豆腐相撲"><span>7素材で押し合い勝負</span><b>遊ぶ ▶</b></a>
@@ -198,17 +201,17 @@
         </div>
       </form>
       <div class="works">
-<article class="work" id="repo-keshigomu" data-group="パズル・卓上" data-live data-keywords="けしごむ 消しゴム落とし 2D 文房具 物理演算 アクション チーム戦 2人対戦 打点打ち 支点スピン 片重り ふた 豆腐 スライム">
+<article class="work" id="repo-keshigomu" data-group="パズル・卓上" data-live data-keywords="出撃選手名鑑 けしごむ 消しゴム落とし 2D 文房具 物理演算 アクション チーム戦 2人対戦 打点打ち 支点スピン 片重り ふた 豆腐 スライム">
   <h3><a href="/physics/keshigomu/">消しゴム落とし 2D</a></h3>
   <div class="slug">パズル・卓上 / keshigomu</div>
   <p>打つ位置と回転を選んで、相手の駒を机から落とそう。スライムが残す跡や、砕けた豆腐も勝負に影響します。</p>
-  <div class="pair"><a class="go" href="/physics/keshigomu/" aria-label="消しゴム落とし 2Dで遊ぶ">2Dで遊ぶ ▶</a><a class="go" href="/physics/keshigomu/" download="Keshigomu.html">単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/keshigomu">遊び方とソース</a></div>
+  <div class="pair"><a class="go" href="/physics/keshigomu/" aria-label="消しゴム落とし 2Dで遊ぶ">2Dで遊ぶ ▶</a><a class="go" href="/physics/keshigomu/guide/">出撃選手名鑑</a><a class="go" href="/physics/keshigomu/" download="Keshigomu.html">単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/keshigomu">遊び方とソース</a></div>
 </article>
-<article class="work" id="repo-keshigomu-3d" data-group="パズル・卓上" data-live data-keywords="けしごむ 消しゴム落とし 3D 文房具 物理演算 アクション チーム戦 2人対戦 ジャンプ台 棒磁石 立体 斜面 重力">
+<article class="work" id="repo-keshigomu-3d" data-group="パズル・卓上" data-live data-keywords="出撃選手名鑑 けしごむ 消しゴム落とし 3D 文房具 物理演算 アクション チーム戦 2人対戦 ジャンプ台 棒磁石 立体 斜面 重力">
   <h3><a href="/physics/keshigomu-3d/">消しゴム落とし 3D</a></h3>
   <div class="slug">パズル・卓上 / keshigomu-3d</div>
   <p>角をはじいて駒を転がしたり、ジャンプ台から中央の穴を飛び越えたりできます。視点は斜め、真上、低めの3通り。</p>
-  <div class="pair"><a class="go" href="/physics/keshigomu-3d/" aria-label="消しゴム落とし 3Dで遊ぶ">3Dで遊ぶ ▶</a><a class="go" href="/physics/keshigomu-3d/" download="Keshigomu-3D.html">単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/keshigomu/tree/main/3d">遊び方とソース</a></div>
+  <div class="pair"><a class="go" href="/physics/keshigomu-3d/" aria-label="消しゴム落とし 3Dで遊ぶ">3Dで遊ぶ ▶</a><a class="go" href="/physics/keshigomu/guide/?view=3">出撃選手名鑑</a><a class="go" href="/physics/keshigomu-3d/" download="Keshigomu-3D.html">単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/keshigomu/tree/main/3d">遊び方とソース</a></div>
 </article>
 <article class="work" id="repo-tofu-sumo" data-group="アクション" data-live data-keywords="豆腐 ぷるぷる 相撲 すもう 物理演算 プリン 生卵 ふたり 2人対戦"><h3><a href="/physics/tofu-sumo/">ぷるぷる豆腐相撲</a></h3><div class="slug">アクション / tofu-sumo</div><p>絹ごし豆腐、プリン、生卵など7素材の相撲。相手を皿から押し出すか、傷みを100％にすると1本です。CPU戦と同じ端末での2人対戦に対応。</p><div class="pair"><a class="go" href="/physics/tofu-sumo/">対戦する ▶</a><a class="go" href="/physics/tofu-sumo/Tofu-Sumo.html" download>単体版HTML</a><a class="go" href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/physics/tofu-sumo">解説とソース</a></div></article>
 <article class="work" id="repo-tofu-pro-wrestling" data-group="アクション" data-live data-keywords="豆腐 とうふ プロレス レスリング リング 投げ つかみ 物理演算 プリン スライム ふたり 2人対戦">
