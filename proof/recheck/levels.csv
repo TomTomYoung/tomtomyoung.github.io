@@ -1,0 +1,292 @@
+﻿Lv,元の見出し,対象の判定,確定した範囲,不確定・不採用の範囲,根拠の例,元の教材,判定
+10,結論に出てくる一つの数を探す,確定のみ,任意の自然数 n ≥ 2 に対し、n＋1 は2以上で n より大きい。,,Link.lean / Link.successor,https://tomtomyoung.github.io/proof/model/#lv10,https://tomtomyoung.github.io/proof/recheck/#lv10
+11,二つの条件を同じ数に結び付ける,確定のみ,自然数 n ごとに、n を超える素数 p が存在する。二条件を同じ p が満たす。,,Foundation.lean / Minimal.above,https://tomtomyoung.github.io/proof/model/#lv11,https://tomtomyoung.github.io/proof/recheck/#lv11
+12,使える操作を一つずつ登録する,確定のみ,S・D・Q・F・L には素数を返さない入力がある。P は素数を返す。,,Link.lean / Link.lastStep ; Fresh.lean / Fresh.r16,https://tomtomyoung.github.io/proof/model/#lv12,https://tomtomyoung.github.io/proof/recheck/#lv12
+13,結論から一手ずつ逆算する,確定のみ,2〜n のどの数も t を割らなければ、t の2以上の最小約数 P(t) は n より大きい素数。,,Fresh.lean / Fresh.r15 ; Fresh.lean / Fresh.r16,https://tomtomyoung.github.io/proof/model/#lv13,https://tomtomyoung.github.io/proof/recheck/#lv13
+14,逆算した手順を前から証明し直す,確定のみ,階乗と最小公倍数は公倍数の条件を満たす。1 を加えると 2〜n の約数が消える。,,Fresh.lean / Fresh.r10 ; Fresh.lean / Fresh.r11 ; Fresh.lean / Fresh.r14,https://tomtomyoung.github.io/proof/model/#lv14,https://tomtomyoung.github.io/proof/recheck/#lv14
+15,すべての候補に同じ規則を使う,確定のみ,2以上の自然数で28規則を再証明。偶数は 2k、奇数は 2k＋1、L は最小の正の公倍数と定義した。,,Fresh.lean / Fresh.r01 ; Fresh.lean / Fresh.r28,https://tomtomyoung.github.io/proof/model/#lv15,https://tomtomyoung.github.io/proof/recheck/#lv15
+16,証明を組み立てる,一部確定,両経路の各段に必要な根拠がそろう。,操作を外した画面の全探索が漏れなく動くこと。,Routes.lean / Fresh.cert_HR_FSP ; Routes.lean / Fresh.cert_HR_LSP,https://tomtomyoung.github.io/proof/model/#lv16,https://tomtomyoung.github.io/proof/recheck/#lv16
+17,作った証明を出発点から検査する,確定のみ,FSP と LSP の両方から、任意の有限リストにない素数の存在が従う。,,Link.lean / Link.FSP ; Link.lean / Link.LSP,https://tomtomyoung.github.io/proof/model/#lv17,https://tomtomyoung.github.io/proof/recheck/#lv17
+18,別の問いに移して、同じ操作がどう使われるかを見る,確定のみ,二倍、加一、二乗の順に進むと、元の数を超える奇数の平方数になる。,,Routes.lean / Fresh.cert_HWO_DSQ,https://tomtomyoung.github.io/proof/model/#lv18,https://tomtomyoung.github.io/proof/recheck/#lv18
+19,証明が見つからないときの三つの判断,一部確定,3＋1 は素数でない。n ≥ 2 のとき、n を超える偶数の素数は存在しない。,85式の探索失敗を規則系全体の不可能性には広げない。,Link.lean / Link.four ; Fresh.lean / Fresh.noEven,https://tomtomyoung.github.io/proof/model/#lv19,https://tomtomyoung.github.io/proof/recheck/#lv19
+20,探索、検査、説明をつなぐ,一部確定,旧版の目標と式550組を新規則で再生した。,任意の入力に対する探索と日本語説明の正しさ。,Routes.lean / Fresh.cert_H_SSS,https://tomtomyoung.github.io/proof/model/#lv20,https://tomtomyoung.github.io/proof/recheck/#lv20
+21,証明が止まる行を特定する,一部確定,M から S の後の X を得る一行を復元できる。,他の規則による迂回がないこと。,Fresh.lean / Fresh.r14,https://tomtomyoung.github.io/proof/lean/#lv21,https://tomtomyoung.github.io/proof/recheck/#lv21
+22,足りない補題を結論から逆算する,一部確定,公倍数条件 M は十分。M→X→H と前向きに接続できる。,逆算器が常に必要条件を選ぶこと。,Fresh.lean / Fresh.r14 ; Fresh.lean / Fresh.r15,https://tomtomyoung.github.io/proof/lean/#lv22,https://tomtomyoung.github.io/proof/recheck/#lv22
+23,前提の候補を全 8 通り作る,一部確定,階乗は G・E・M を同時に満たし、どの部分集合も実現できる。,探索器が別の共通条件を見落としていないこと。,Link.lean / Link.consistent,https://tomtomyoung.github.io/proof/lean/#lv23,https://tomtomyoung.github.io/proof/recheck/#lv23
+24,反例で候補を落とす,確定のみ,"無条件と G は (2,3)、E は (3,2)、GE は (3,8) で反証。組は (n,t) を表す。",,Link.lean / Link.reject0 ; Link.lean / Link.rejectG ; Link.lean / Link.rejectE ; Link.lean / Link.rejectGE,https://tomtomyoung.github.io/proof/lean/#lv24,https://tomtomyoung.github.io/proof/recheck/#lv24
+25,残った候補を任意の入力について証明する,確定のみ,M を含む4候補は全入力で成立。有限試験からの推測を使わずに示した。,,Link.lean / Link.acceptM ; Link.lean / Link.acceptGM ; Link.lean / Link.acceptEM ; Link.lean / Link.acceptGEM,https://tomtomyoung.github.io/proof/lean/#lv25,https://tomtomyoung.github.io/proof/recheck/#lv25
+26,証明を通した補題を登録し直す,一部確定,規則14を公倍数と連続整数の性質で証明し、両経路を閉じた。,自動で再発見する手続きの完全性。,Link.lean / Link.FSP ; Link.lean / Link.LSP,https://tomtomyoung.github.io/proof/lean/#lv26,https://tomtomyoung.github.io/proof/recheck/#lv26
+27,補題の候補を一つの式にする,一部確定,"操作なしを含む7種、結論9種、前提の選び方512通りの積は32,256。",個々の行が意図した命題に対応すること。,Checks.lean / Checks.table,https://tomtomyoung.github.io/proof/discover/#lv27,https://tomtomyoung.github.io/proof/recheck/#lv27
+28,小さな反例と遅れて現れる反例を探す,確定のみ,t ≥ n を加えても n＝3、t＝8 なら 3 が 9 を割る。,,Link.lean / Link.rejectGE,https://tomtomyoung.github.io/proof/discover/#lv28,https://tomtomyoung.github.io/proof/recheck/#lv28
+29,前提そのものが成り立つかを確かめる,一部確定,一つの数が偶数かつ奇数という前提から矛盾が出る。,全前提の実現可能性の分類。,Link.lean / Link.incompatible,https://tomtomyoung.github.io/proof/discover/#lv29,https://tomtomyoung.github.io/proof/recheck/#lv29
+30,"32,256 件の根拠をたどれるようにする",一部確定,証明は前提を強めた側、反例は弱めた側へ移せる。,"32,256件すべての転用先の照合。",Link.lean / Link.strengthen ; Link.lean / Link.weaken,https://tomtomyoung.github.io/proof/discover/#lv30,https://tomtomyoung.github.io/proof/recheck/#lv30
+31,規則を二つ伏せ、復元できるか調べる,一部確定,伏せた2規則の結論を、それぞれ算術から導ける。,伏せ方によらない復元能力。,Fresh.lean / Fresh.r14 ; Fresh.lean / Fresh.r15,https://tomtomyoung.github.io/proof/discover/#lv31,https://tomtomyoung.github.io/proof/recheck/#lv31
+32,証明ノードを組み直して比較する,一部確定,組み直した2本がいずれも必要な素数を与える。,新旧の導出集合の差分と件数。,Link.lean / Link.FSP ; Link.lean / Link.LSP,https://tomtomyoung.github.io/proof/discover/#lv32,https://tomtomyoung.github.io/proof/recheck/#lv32
+33,小さい約数を持たない合成平方数を作る,一部確定,2以上の平方数は合成数。一方、4 は 6² を割るが 6 を割らず、任意の約数を平方根に移す推論は誤り。,小さい約数がないという X の条件を二乗後も保つ一般証明。,Fresh.lean / Fresh.r26 ; Support.lean / Support.firstBad,https://tomtomyoung.github.io/proof/discover/#lv33,https://tomtomyoung.github.io/proof/recheck/#lv33
+34,違う操作列が同じ答えを出す場合を確認する,一部確定,"6操作を長さ0〜4まで並べる候補数の式は1,555。",追加4列と短い列が常に同じ値を返すこと。,Checks.lean / Checks.table,https://tomtomyoung.github.io/proof/discover/#lv34,https://tomtomyoung.github.io/proof/recheck/#lv34
+35,操作を二つつなぐ,確定のみ,DS は 2t＋1 で奇数。SD は 2(t＋1) で偶数。,,Fresh.lean / Fresh.r19 ; Fresh.lean / Fresh.r17,https://tomtomyoung.github.io/proof/compose/#lv35,https://tomtomyoung.github.io/proof/recheck/#lv35
+36,同じ値と同じ性質を区別する,確定のみ,D と Q はともに入力を超えるが、3 を入れると 6 と 9 に分かれる。,,Link.lean / Link.different ; Fresh.lean / Fresh.r03 ; Fresh.lean / Fresh.r04,https://tomtomyoung.github.io/proof/compose/#lv36,https://tomtomyoung.github.io/proof/recheck/#lv36
+37,同じ推論を再現できる規則を探す,不確定のみ,,129規則からの前向き推論を部分表だけで再現する全経路。,,https://tomtomyoung.github.io/proof/compose/#lv37,https://tomtomyoung.github.io/proof/recheck/#lv37
+38,最小の規則数を確定する,不確定のみ,,44本を下限とする分離条件と、44本で十分という証明の両方。旧 LowerBound の追加公理依存が残る。,,https://tomtomyoung.github.io/proof/compose/#lv38,https://tomtomyoung.github.io/proof/recheck/#lv38
+39,44 規則から 2 操作の補題を生成する,一部確定,偶数 t に QS を施した t²＋1 は奇数。,44規則から生成した全補題への一般化。,Link.lean / Link.qs,https://tomtomyoung.github.io/proof/compose/#lv39,https://tomtomyoung.github.io/proof/recheck/#lv39
+40,途中で消える情報を取り戻す,一部確定,平方数を二度倍にすれば平方数になる。元の平方根を2倍した数が証人。,途中の9性質だけから導けないという最小性。,Link.lean / Link.dd,https://tomtomyoung.github.io/proof/compose/#lv40,https://tomtomyoung.github.io/proof/recheck/#lv40
+41,証明できない場合の扱いを分ける,確定のみ,偶数2を二度倍にして得る8は平方数でない。偶数という前提だけでは不足する。,,Link.lean / Link.not8,https://tomtomyoung.github.io/proof/compose/#lv41,https://tomtomyoung.github.io/proof/recheck/#lv41
+42,全件を検算して再現する,一部確定,前提を変更できる二方向を確認。,候補表の全行でこの方向と実現可能性を守ったか。,Link.lean / Link.strengthen ; Link.lean / Link.weaken,https://tomtomyoung.github.io/proof/compose/#lv42,https://tomtomyoung.github.io/proof/recheck/#lv42
+43,数字を二つ並べて、足りない情報を探す,確定のみ,DQS の出力は平方数入力なら常に合成数。任意入力では反例がある。,,Nodes.lean / Batch.goal_A_DQS ; Nodes.lean / Batch.goal_W_DQS,https://tomtomyoung.github.io/proof/history/#lv43,https://tomtomyoung.github.io/proof/recheck/#lv43
+44,平方根を証明の中に残す,確定のみ,2以上の平方数は 2 以上の自然数の平方として表せる。,,Fresh.lean / Fresh.root,https://tomtomyoung.github.io/proof/history/#lv44,https://tomtomyoung.github.io/proof/recheck/#lv44
+45,二つの因数を元の平方根から作る,確定のみ,a＝z＋2 のとき 4a⁴＋1 は (5＋6z＋2z²)(13＋10z＋2z²)。両因数は2以上。,,Nodes.lean / Batch.node_W_DQS_0,https://tomtomyoung.github.io/proof/history/#lv45,https://tomtomyoung.github.io/proof/recheck/#lv45
+46,ノードを Lean の証明に変える,確定のみ,平方根から二因数を作る証明を DQS の結論まで接続した。,,Nodes.lean / Batch.goal_W_DQS,https://tomtomyoung.github.io/proof/history/#lv46,https://tomtomyoung.github.io/proof/recheck/#lv46
+47,3 操作の候補をすべて列挙する,一部確定,"3操作、前提9ビット、結論9種の候補数の式は995,328。",全行の成立・反例・前提矛盾の分類。,Checks.lean / Checks.table,https://tomtomyoung.github.io/proof/history/#lv47,https://tomtomyoung.github.io/proof/recheck/#lv47
+48,追加の 320 件はどこから来たか,不確定のみ,,追加320件を、適用順の重複なく各手法へ帰属させた集計。,,https://tomtomyoung.github.io/proof/history/#lv48,https://tomtomyoung.github.io/proof/recheck/#lv48
+49,同じ仕組みで操作を何回まで延ばせるか,一部確定,平方数に DD を任意回施してから DQS を行うと合成数になる。,全248列に関する発見件数。,Span.lean / Span.repeated,https://tomtomyoung.github.io/proof/history/#lv49,https://tomtomyoung.github.io/proof/recheck/#lv49
+50,未判定の行を取り出して再検証する,不確定のみ,,"保留3,090件の成立・不成立。階乗や最小公倍数を含むだけでは判定できない。",,https://tomtomyoung.github.io/proof/history/#lv50,https://tomtomyoung.github.io/proof/recheck/#lv50
+51,どんな式が見つかれば証明になるか,確定のみ,出力が2以上の二数の積なら、一方が出力より小さい正の約数になる。,,Poly.lean / Poly.fromProduct,https://tomtomyoung.github.io/proof/synthesis/#lv51,https://tomtomyoung.github.io/proof/recheck/#lv51
+52,"9,398,280 組から候補を絞る",一部確定,見つかった因数対は実際に積を与える。,指定の係数範囲での一意性。,Nodes.lean / Batch.node_W_DQS_0,https://tomtomyoung.github.io/proof/synthesis/#lv52,https://tomtomyoung.github.io/proof/recheck/#lv52
+53,発見した式を Lean の行にする,確定のみ,係数の一致を全自然数の等式に移し、因数の下限も証明した。,,Poly.lean / Poly.sound ; Nodes.lean / Batch.node_W_DQS_0,https://tomtomyoung.github.io/proof/synthesis/#lv53,https://tomtomyoung.github.io/proof/recheck/#lv53
+54,式が大きすぎるときは途中で区切る,一部確定,最後に Q を施した出力は平方数で合成数。QQQ にも適用できる。,式を区切る探索の網羅性。,Fresh.lean / Fresh.r25 ; Fresh.lean / Fresh.r26,https://tomtomyoung.github.io/proof/synthesis/#lv54,https://tomtomyoung.github.io/proof/recheck/#lv54
+55,発見した積から次の補題を作る,一部確定,等しい二因数を得た DD では平方根を次の推論へ渡せる。,探索がそれ以外の平方数をすべて拾ったか。,Nodes.lean / Batch.sq_W_DD,https://tomtomyoung.github.io/proof/synthesis/#lv55,https://tomtomyoung.github.io/proof/recheck/#lv55
+56,積が見つからないときに余りを探す,確定のみ,QSQSS の出力は合成数。法3での計算と出力の下限を使って示した。,,Mods.lean / Batch.test_A_QSQSS,https://tomtomyoung.github.io/proof/synthesis/#lv56,https://tomtomyoung.github.io/proof/recheck/#lv56
+57,どこまで情報を捨ててよいか,一部確定,入力を法 m の代表に移した後も、元の出力との差は m の倍数。,途中に記録すべき集合の一意性。,Modular.lean / Modular.pass,https://tomtomyoung.github.io/proof/synthesis/#lv57,https://tomtomyoung.github.io/proof/recheck/#lv57
+58,必要な記録が一つとは限らない,一部確定,平方数に SQQSS を施すと合成数になる。,切断位置ごとの許容集合の総数。,Mods.lean / Batch.test_W_SQQSS,https://tomtomyoung.github.io/proof/synthesis/#lv58,https://tomtomyoung.github.io/proof/recheck/#lv58
+59,"4〜6 操作の全 2,106 問",一部確定,"長さ4〜6の2条件分で対象は2,106問。",この段階での分類と未判定の内訳は Lv.70 の再判定と区別する。,Checks.lean / Checks.table,https://tomtomyoung.github.io/proof/synthesis/#lv59,https://tomtomyoung.github.io/proof/recheck/#lv59
+60,前章の 248 列でも同じ証明を作れるか,一部確定,DD の反復を含む無限族に同じ因数分解を使える。,旧248列との完全な一致。,Span.lean / Span.repeated,https://tomtomyoung.github.io/proof/synthesis/#lv60,https://tomtomyoung.github.io/proof/recheck/#lv60
+61,同じ結果を返す短い手順を探す,確定のみ,DSS と SD、QDD と DQ は、それぞれ全入力で出力が一致する。,,Nodes.lean / Batch.short_DSS ; Nodes.lean / Batch.short_QDD,https://tomtomyoung.github.io/proof/rules/#lv61,https://tomtomyoung.github.io/proof/recheck/#lv61
+62,末尾だけで合成数を保証する,確定のみ,末尾が QQDDS または QQSSSS なら2以上のどの入力からでも合成数になる。,,Nodes.lean / Batch.split_QQDDS_0 ; Nodes.lean / Batch.split_QQSSSS_0,https://tomtomyoung.github.io/proof/rules/#lv62,https://tomtomyoung.github.io/proof/recheck/#lv62
+63,4 本のどれが効いたのか,一部確定,短縮規則を使った13問の結論を再証明した。,16通りの規則選択の効果と最小性。,Nodes.lean / Batch.mine_W_QDDS,https://tomtomyoung.github.io/proof/rules/#lv63,https://tomtomyoung.github.io/proof/recheck/#lv63
+64,発見に使わなかった長さで試す,一部確定,"長さ7の2条件分は4,374問。",新規課題全体への成功率。,Checks.lean / Checks.table,https://tomtomyoung.github.io/proof/rules/#lv64,https://tomtomyoung.github.io/proof/recheck/#lv64
+65,"65,537 が見つからなかった理由",確定のみ,"平方数4から QQQS で得る65,537は2以上の二因数に分けられない。",,Neg0.lean / Batch.test_W_QQQS ; Checks.lean / Checks.counter,https://tomtomyoung.github.io/proof/rules/#lv65,https://tomtomyoung.github.io/proof/recheck/#lv65
+66,一つの素数を保証するには,一部確定,"65,537 の合成数説を約数の範囲で反証した。",旧ルーカス判定器の一般的な健全性。,Checks.lean / Checks.counter,https://tomtomyoung.github.io/proof/rules/#lv66,https://tomtomyoung.github.io/proof/recheck/#lv66
+67,なぜこの二条件で十分か,不確定のみ,,位数の条件と鳩の巣原理をつなぐ旧 Lucas の証明。追加公理が残る。,,https://tomtomyoung.github.io/proof/rules/#lv67,https://tomtomyoung.github.io/proof/recheck/#lv67
+68,大きな指数を小さな計算に分ける,不確定のみ,,高速べき乗の全入力での剰余保存と129桁の出力に対する証明。,,https://tomtomyoung.github.io/proof/rules/#lv68,https://tomtomyoung.github.io/proof/recheck/#lv68
+69,素数の証明を反例に接続する,一部確定,追加の反例131問のうち48問を小さい約数の検査で再証明。,残り83問は大きな出力に対する旧証明に依存する。,Neg0.lean / Batch.test_W_QQQS,https://tomtomyoung.github.io/proof/rules/#lv69,https://tomtomyoung.github.io/proof/recheck/#lv69
+70,"対象の全 2,106 問を閉じる",一部確定,"全2,106問から成立1,664問と反例359問を採用。",83問の反例を保留。全問決着という記述は採用しない。,Support.lean / Support.many ; Poly.lean / Poly.reject ; Modular.lean / Modular.finish,https://tomtomyoung.github.io/proof/rules/#lv70,https://tomtomyoung.github.io/proof/recheck/#lv70
+71,長さの上限をどう外すか,確定のみ,QQSS の後に DD を任意回入れて QS とすると、出力は5で割り切れ、5より大きい。,,Span.lean / Span.begin5 ; Span.lean / Span.next5 ; Span.lean / Span.end5,https://tomtomyoung.github.io/proof/loops/#lv71,https://tomtomyoung.github.io/proof/recheck/#lv71
+72,式の形を記録する規則を作る,一部確定,DD で平方数という性質を保存する。,全ての係数状態の遷移。,Span.lean / Span.repeated,https://tomtomyoung.github.io/proof/loops/#lv72,https://tomtomyoung.github.io/proof/recheck/#lv72
+73,どの情報を残すか決める,一部確定,代表と元の入力の差が法の倍数なら、操作後の差も法の倍数。,状態770件と遷移表の対応。,Modular.lean / Modular.pass,https://tomtomyoung.github.io/proof/loops/#lv73,https://tomtomyoung.github.io/proof/recheck/#lv73
+74,途中の記録が正しいことを証明する,一部確定,初期条件と一歩の保存があれば任意回の反復でも条件が保たれる。,旧遷移201本をすべて満たすこと。,Span.lean / Span.pump,https://tomtomyoung.github.io/proof/loops/#lv74,https://tomtomyoung.github.io/proof/recheck/#lv74
+75,列の途中に何回でも戻れる道を探す,一部確定,余り2と3の間を移る DD の反復例を帰納法で証明。,登録67族の一括認定。,Span.lean / Span.begin5 ; Span.lean / Span.next5 ; Span.lean / Span.end5,https://tomtomyoung.github.io/proof/loops/#lv75,https://tomtomyoung.github.io/proof/recheck/#lv75
+76,短い問題を解けても、規則は足りているか,不確定のみ,,状態を増やさないと証明できないという範囲と未処理4列の全分類。,,https://tomtomyoung.github.io/proof/loops/#lv76,https://tomtomyoung.github.io/proof/recheck/#lv76
+77,答えの数を作らず、余りだけを進める,一部確定,法7と11でも差が法の倍数という関係はS・D・Qで保つ。,対象の4列についての状態集合全体。,Modular.lean / Modular.pass,https://tomtomyoung.github.io/proof/loops/#lv77,https://tomtomyoung.github.io/proof/recheck/#lv77
+78,同じ操作を繰り返す制約を外す,一部確定,共通条件を保つ操作は任意の順と長さで混ぜられる。,個別メニューの全構成要素が保存条件を満たすこと。,Span.lean / Span.mixed,https://tomtomyoung.github.io/proof/loops/#lv78,https://tomtomyoung.github.io/proof/recheck/#lv78
+79,混ぜてよいまとまりを全列挙する,不確定のみ,,切断45か所からの候補の全列挙と最大集合の取り出し。,,https://tomtomyoung.github.io/proof/loops/#lv79,https://tomtomyoung.github.io/proof/recheck/#lv79
+80,任意の長さで、証明できる列を数える,不確定のみ,,状態別の計数式が全長で重複と欠落を生じないこと。,,https://tomtomyoung.github.io/proof/loops/#lv80,https://tomtomyoung.github.io/proof/recheck/#lv80
+81,どの段で必要な情報が消えたか,不確定のみ,,初めて情報を失う位置の全例についての比較。,,https://tomtomyoung.github.io/proof/expand/#lv81,https://tomtomyoung.github.io/proof/recheck/#lv81
+82,三つの係数を状態にする,一部確定,非負整数係数で組んだ和と積は係数列で評価できる。,状態三係数の選択が十分な範囲。,Poly.lean / Poly.sound,https://tomtomyoung.github.io/proof/expand/#lv82,https://tomtomyoung.github.io/proof/recheck/#lv82
+83,どの状態を補題にするか,一部確定,代表的な四次式の因数対を全入力で確認。,登録候補を選ぶ基準と漏れの有無。,More.lean / More.sameCount,https://tomtomyoung.github.io/proof/expand/#lv83,https://tomtomyoung.github.io/proof/recheck/#lv83
+84,別々の回数を一つの変数にできるか,確定のみ,x ≥ 2、k ≥ 0 で 4((x²＋k)²＋k)＋1 は合成数。二か所の回数は同じ k。,,More.lean / More.sameCount,https://tomtomyoung.github.io/proof/expand/#lv84,https://tomtomyoung.github.io/proof/recheck/#lv84
+85,登録を止め、次の長さで試す,不確定のみ,,登録を止めた後の新規成功件数と、その帰属。,,https://tomtomyoung.github.io/proof/expand/#lv85,https://tomtomyoung.github.io/proof/recheck/#lv85
+86,どの数で割った余りを残すか,不確定のみ,,法17を追加したときに新しく処理できる列の全分類。,,https://tomtomyoung.github.io/proof/expand/#lv86,https://tomtomyoung.github.io/proof/recheck/#lv86
+87,途中に必要な条件を後ろから求める,一部確定,0〜16 を QQDQQS に通すと、17で割った余りは入力0だけ1で、ほかは0。,後ろ向き探索全体の完全性。,Checks.lean / Checks.r87,https://tomtomyoung.github.io/proof/expand/#lv87,https://tomtomyoung.github.io/proof/recheck/#lv87
+88,割り切れたとき、出力は約数より大きいか,確定のみ,17自身は合成数でない。割り切れることに加え出力が約数を超える証明が要る。,,Checks.lean / Checks.seventeen ; Modular.lean / Modular.finish,https://tomtomyoung.github.io/proof/expand/#lv88,https://tomtomyoung.github.io/proof/recheck/#lv88
+89,反例も一件ずつ証明する,一部確定,"入力2で SSSSQQS の出力1,297は合成数でない。",全反例表の旧判定。,More.lean / More.small89,https://tomtomyoung.github.io/proof/expand/#lv89,https://tomtomyoung.github.io/proof/recheck/#lv89
+90,新しい問題に通用した分を分ける,不確定のみ,,11操作で追加された315問すべての採用と登録方法の寄与。,,https://tomtomyoung.github.io/proof/expand/#lv90,https://tomtomyoung.github.io/proof/recheck/#lv90
+91,同じ列を数え直す,不確定のみ,,前章の全保留行との一対一対応。,,https://tomtomyoung.github.io/proof/forms/#lv91,https://tomtomyoung.github.io/proof/recheck/#lv91
+92,列に合わせて式を広げる,確定のみ,係数列の加算と畳み込みが値の和と積を与える。,,Poly.lean / Poly.vPlus ; Poly.lean / Poly.vMul,https://tomtomyoung.github.io/proof/forms/#lv92,https://tomtomyoung.github.io/proof/recheck/#lv92
+93,積の候補を係数から絞る,不確定のみ,,符号を絶対値に置き換える因数探索の完全性。選んだ形に限った探索である。,,https://tomtomyoung.github.io/proof/forms/#lv93,https://tomtomyoung.github.io/proof/recheck/#lv93
+94,範囲を広げると見つかる反例,一部確定,"平方根4、入力16の出力160,001は合成数でない。",別の915種を含む旧素数検査の一括認定。,More.lean / More.small94,https://tomtomyoung.github.io/proof/forms/#lv94,https://tomtomyoung.github.io/proof/recheck/#lv94
+95,解けた問題と残った問題を分ける,不確定のみ,,"保留71,221問の全分類。保留から既約性は言えない。",,https://tomtomyoung.github.io/proof/forms/#lv95,https://tomtomyoung.github.io/proof/recheck/#lv95
+96,同じ入力から枝を分ける,一部確定,同じ x から枝分かれする多項式にも係数比較が使える。,候補の列挙数と探索範囲の漏れ。,Poly.lean / Poly.sound,https://tomtomyoung.github.io/proof/forms/#lv96,https://tomtomyoung.github.io/proof/recheck/#lv96
+97,符号と項数を一緒に探す,不確定のみ,,係数を限定して得た因数表103本の一括採用。,,https://tomtomyoung.github.io/proof/forms/#lv97,https://tomtomyoung.github.io/proof/recheck/#lv97
+98,一つの式から複数の証明を取り出す,一部確定,x＝2 の例で441＝21×21＝9×49。,同じ係数列をもつ全候補の分類。,More.lean / More.pair98,https://tomtomyoung.github.io/proof/forms/#lv98,https://tomtomyoung.github.io/proof/recheck/#lv98
+99,短い係数列から次の次数を予想する,一部確定,予想した偶数項・奇数項の二式を全項数について証明した。,周期の予想法の正しさ。,Geo.lean / Geo.odd ; Geo.lean / Geo.even,https://tomtomyoung.github.io/proof/forms/#lv99,https://tomtomyoung.github.io/proof/recheck/#lv99
+100,すべての項数で成立条件を証明する,確定のみ,自然数 n について、全 x ≥ 2 で Gₙ(x²) が合成数になる必要十分条件は n ≥ 3。,,Geo.lean / Geo.boundary,https://tomtomyoung.github.io/proof/forms/#lv100,https://tomtomyoung.github.io/proof/recheck/#lv100
+101,証明したいことを決める,確定のみ,G₀(y)＝0、Gₙ₊₁(y)＝1＋yGₙ(y) とする。公比 x²、自然数 x ≥ 2、3項以上なら必ず二因数に分けられる。,,Geo.lean / Geo.g ; Geo.lean / Geo.boundary,https://tomtomyoung.github.io/proof/auto/#lv101,https://tomtomyoung.github.io/proof/recheck/#lv101
+102,変えるものと固定するものを分ける,確定のみ,2項を先頭に加えると、新しい和は先頭2項の和と元の和の公比の二乗倍との和。,,Span.lean / Span.concatenate,https://tomtomyoung.github.io/proof/auto/#lv102,https://tomtomyoung.github.io/proof/recheck/#lv102
+103,最初の二行を因数分解する,一部確定,3項と5項の因数対を、3以上の任意の奇数項に通じる式で与えられる。,自動で選んだ分割の全候補。,Geo.lean / Geo.odd,https://tomtomyoung.github.io/proof/auto/#lv103,https://tomtomyoung.github.io/proof/recheck/#lv103
+104,二つのつなぎ方を列挙する,確定のみ,x＝2 のとき最初の二行で積が合っても次の行で崩れる対応がある。,,More.lean / More.swapped,https://tomtomyoung.github.io/proof/auto/#lv104,https://tomtomyoung.github.io/proof/recheck/#lv104
+105,因数の更新方法を予想する,不確定のみ,,最初の二行から推定した更新式。次の行への保存条件が要る。,,https://tomtomyoung.github.io/proof/auto/#lv105,https://tomtomyoung.github.io/proof/recheck/#lv105
+106,間違った予想を落とす,確定のみ,"x＝2、公比4の7項の和は5,461。27×143 は誤りで、127×43 は一致する。",,More.lean / More.swapped ; Support.lean / Support.at3,https://tomtomyoung.github.io/proof/auto/#lv106,https://tomtomyoung.github.io/proof/recheck/#lv106
+107,積が合うという条件を次の行へ送る,一部確定,積の一致だけを仮定した更新に差が −8 の反例がある。,生成した補助式 H に関する記号計算の全行。,More.lean / More.noUpdate,https://tomtomyoung.github.io/proof/auto/#lv107,https://tomtomyoung.github.io/proof/recheck/#lv107
+108,補助式が増えなくなるところを探す,一部確定,初期条件と保存則がそろえば反復してよい。,重みが下がることと自動生成の停止性。,Span.lean / Span.pump,https://tomtomyoung.github.io/proof/auto/#lv108,https://tomtomyoung.github.io/proof/recheck/#lv108
+109,積の両側が 2 以上になることを示す,一部確定,指数2の因数には2以上の下限をつけた。,任意の推定更新式で下限を見つける方法。,Geo.lean / Geo.enough,https://tomtomyoung.github.io/proof/auto/#lv109,https://tomtomyoung.github.io/proof/recheck/#lv109
+110,すべての項数を覆う,確定のみ,3以上の奇数項と4以上の偶数項を合わせて指数2の全項数を処理できる。,,Geo.lean / Geo.boundary,https://tomtomyoung.github.io/proof/auto/#lv110,https://tomtomyoung.github.io/proof/recheck/#lv110
+111,探す範囲を決めて列挙する,不確定のみ,,"経路の列挙と候補8,780件の対応。定義した範囲外には広げない。",,https://tomtomyoung.github.io/proof/auto/#lv111,https://tomtomyoung.github.io/proof/recheck/#lv111
+112,どの条件で落ちたかを残す,不確定のみ,,最初の棄却段階ごとの帰属と全候補の検査漏れ。,,https://tomtomyoung.github.io/proof/auto/#lv112,https://tomtomyoung.github.io/proof/recheck/#lv112
+113,指数ごとの結果を比べる,不確定のみ,,指数ごとの探索成績。成功行の存在から別の経路の不成立は出ない。,,https://tomtomyoung.github.io/proof/auto/#lv113,https://tomtomyoung.github.io/proof/recheck/#lv113
+114,同じ結論に複数の証明があるとき,不確定のみ,,補助式の少なさと係数の小ささで選ぶ基準の優劣。,,https://tomtomyoung.github.io/proof/auto/#lv114,https://tomtomyoung.github.io/proof/recheck/#lv114
+115,無限に続く項数をどう確かめるか,不確定のみ,,一般の周期を使った無限の項数の被覆判定。,,https://tomtomyoung.github.io/proof/auto/#lv115,https://tomtomyoung.github.io/proof/recheck/#lv115
+116,4 乗では 3 項から,確定のみ,公比 x⁴ で、全 x ≥ 2 に対し合成数になる必要十分条件は3項以上。2項なら x＝2 が反例。,,Span.lean / Span.four ; Support.lean / Support.at2,https://tomtomyoung.github.io/proof/auto/#lv116,https://tomtomyoung.github.io/proof/recheck/#lv116
+117,6 乗ではなぜ 2 項からか,確定のみ,公比 x⁶ では2項以上が必要十分。2項も 1＋(x²)³ の因数分解で覆える。,,Span.lean / Span.six ; Span.lean / Span.cube ; Support.lean / Support.at2,https://tomtomyoung.github.io/proof/auto/#lv117,https://tomtomyoung.github.io/proof/recheck/#lv117
+118,指数の上限を外す,一部確定,正の偶数指数なら底の置換で3項以上を一括して扱える。,すべての指数に対する必要十分条件。,Span.lean / Span.evenPower,https://tomtomyoung.github.io/proof/auto/#lv118,https://tomtomyoung.github.io/proof/recheck/#lv118
+119,証明のどこが必要かを検査する,確定のみ,x＝2、T＝4、A＝B＝2 では積が一致しても次は一致しない。,,More.lean / More.noUpdate,https://tomtomyoung.github.io/proof/auto/#lv119,https://tomtomyoung.github.io/proof/recheck/#lv119
+120,自分の条件で証明を作り直す,不確定のみ,,任意の設定で生成器が正しい手順を発見し尽くすこと。,,https://tomtomyoung.github.io/proof/auto/#lv120,https://tomtomyoung.github.io/proof/recheck/#lv120
+121,どの主張が失敗したのか,確定のみ,一つの許容された底と添字で因数が足りなければ、その課題の全称命題は偽。,,Pieces.lean / Pieces.neg,https://tomtomyoung.github.io/proof/retry/#lv121,https://tomtomyoung.github.io/proof/recheck/#lv121
+122,前章の 47 条件を二つに分ける,不確定のみ,,旧47条件を探索法別に分けた件数。失敗と反証は分けて扱う。,,https://tomtomyoung.github.io/proof/retry/#lv122,https://tomtomyoung.github.io/proof/recheck/#lv122
+123,最初は合うのに次で崩れる例,確定のみ,4＋3k 項で x＝2、k＝1 の和127は二因数に分けられない。,,Cases0.lean / Revisit.s1_3_4_2,https://tomtomyoung.github.io/proof/retry/#lv123,https://tomtomyoung.github.io/proof/recheck/#lv123
+124,更新式を一つに絞れないとき,確定のみ,同じ項数でも指数2なら4＋3k ≥ 3 を使って全入力で成立。,,Yes.lean / Revisit.s2_3_4_2,https://tomtomyoung.github.io/proof/retry/#lv124,https://tomtomyoung.github.io/proof/recheck/#lv124
+125,使える証明を式から探す,不確定のみ,,候補の刻みと開始点を分け直す手続き全体の網羅性。,,https://tomtomyoung.github.io/proof/retry/#lv125,https://tomtomyoung.github.io/proof/recheck/#lv125
+126,選んだ証明をノードとしてつなぐ,一部確定,分岐例の結論は直接証明できる。,生成された全11条件の分岐経路。,Yes.lean / Revisit.s2_3_4_2,https://tomtomyoung.github.io/proof/retry/#lv126,https://tomtomyoung.github.io/proof/recheck/#lv126
+127,項数に共通の約数がある場合,確定のみ,"n＝ab、a,b ≥ 2 なら Gₙ(x)＝Gₐ(x)Gᵦ(xᵃ)。x ≥ 2 で両因数は2以上。",,Span.lean / Span.tile ; Span.lean / Span.group,https://tomtomyoung.github.io/proof/retry/#lv127,https://tomtomyoung.github.io/proof/recheck/#lv127
+128,和の二通りのまとめ方を交換する,一部確定,同じ和を a 項ずつと b 項ずつに分けた積が等しい。,そこからの一般の可除性。,Tiles.lean / Tiles.two,https://tomtomyoung.github.io/proof/retry/#lv128,https://tomtomyoung.github.io/proof/recheck/#lv128
+129,項数の最大公約数に戻す,一部確定,余り部分を先に分け、残りを等しい長さにまとめる式。,和の最大公約数が添字の最大公約数で決まる一般証明。,Span.lean / Span.concatenate ; Span.lean / Span.tile,https://tomtomyoung.github.io/proof/retry/#lv129,https://tomtomyoung.github.io/proof/recheck/#lv129
+130,この方法を選んだ全例,不確定のみ,,指数3で3の倍数を避ける各列の全称証明。,,https://tomtomyoung.github.io/proof/retry/#lv130,https://tomtomyoung.github.io/proof/recheck/#lv130
+131,共通の約数があっても使える方法,不確定のみ,,5＋4k 項を共通因数の有無で分けて全入力に適用する証明。,,https://tomtomyoung.github.io/proof/retry/#lv131,https://tomtomyoung.github.io/proof/recheck/#lv131
+132,二つの方法を最大公約数でつなぐ,不確定のみ,,最大公約数に基づく escape 補題。旧証明の追加公理依存を解消できていない。,,https://tomtomyoung.github.io/proof/retry/#lv132,https://tomtomyoung.github.io/proof/recheck/#lv132
+133,指数の約数を使って例外を減らす,一部確定,指数の積をべきのべきに置き換える等式。,置換後の任意の指数で合成数となる判定条件。,Tiles.lean / Tiles.pow,https://tomtomyoung.github.io/proof/retry/#lv133,https://tomtomyoung.github.io/proof/recheck/#lv133
+134,底を 21 まで試しても分からないこと,一部確定,底2〜21の20件について G₅(x⁵) の各因数対を確認。,この範囲から全底に拡張すること。,Retry.zip/Results.lean / AutoSum.example_2 ; Retry.zip/Results.lean / AutoSum.example_21,https://tomtomyoung.github.io/proof/retry/#lv134,https://tomtomyoung.github.io/proof/recheck/#lv134
+135,底が 22 の反例を検証する,不確定のみ,,G₅(22⁵) の素数性。大きな数に対する旧証明の依存が残る。,,https://tomtomyoung.github.io/proof/retry/#lv135,https://tomtomyoung.github.io/proof/recheck/#lv135
+136,一つの反例を六つの条件で使う,不確定のみ,,底22の一例で6条件を否定する結論。元の素数性が未採用。,,https://tomtomyoung.github.io/proof/retry/#lv136,https://tomtomyoung.github.io/proof/recheck/#lv136
+137,項数の必要十分条件を決める,一部確定,指数2・4は3項以上、指数6は2項以上が必要十分。,指数3・5を含む表全体の採用。,Geo.lean / Geo.boundary ; Span.lean / Span.four ; Span.lean / Span.six,https://tomtomyoung.github.io/proof/retry/#lv137,https://tomtomyoung.github.io/proof/recheck/#lv137
+138,指数 6 からさらに一般化する,不確定のみ,,互いに素な二約数をもつ指数一般への拡張。,,https://tomtomyoung.github.io/proof/retry/#lv138,https://tomtomyoung.github.io/proof/recheck/#lv138
+139,84 条件と探索の限界,一部確定,二因数84課題のうち43件の成立と24件の否定を再証明。,残る17件と探索器の成績。,Yes.lean / Revisit.s6_1_2_2 ; Cases0.lean / Revisit.s1_3_4_2,https://tomtomyoung.github.io/proof/retry/#lv139,https://tomtomyoung.github.io/proof/recheck/#lv139
+140,条件を変えて実行する,不確定のみ,,設定ごとに探索が必ず成功する保証。生成した個別の命題で判定する。,,https://tomtomyoung.github.io/proof/retry/#lv140,https://tomtomyoung.github.io/proof/recheck/#lv140
+141,因数の個数を目標にする,確定のみ,因数は各々2以上で、重複を許す。p の添字を h−1 とする定義では、8＝2×2×2 が三因数の具体例になる。,,Pieces.lean / Pieces.p ; Pieces.lean / Pieces.Goal ; Support.lean / Support.repeats,https://tomtomyoung.github.io/proof/design/#lv141,https://tomtomyoung.github.io/proof/recheck/#lv141
+142,因数を一つ残して止まる,確定のみ,底と項数がともに2以上なら、正の整数乗を公比とした和は一因数の下限を満たす。,,Geo.lean / Geo.grow ; Span.lean / Span.bigPow,https://tomtomyoung.github.io/proof/design/#lv142,https://tomtomyoung.github.io/proof/recheck/#lv142
+143,操作 G で項をまとめる,確定のみ,項数が2以上の二数の積なら、グループ化で二因数が得られる。,,Span.lean / Span.group,https://tomtomyoung.github.io/proof/design/#lv143,https://tomtomyoung.github.io/proof/recheck/#lv143
+144,操作 P で指数を下げる,不確定のみ,,指数を下げて商を取り出す操作 P の一般条件。,,https://tomtomyoung.github.io/proof/design/#lv144,https://tomtomyoung.github.io/proof/recheck/#lv144
+145,二つの操作をつないで三因数を得る,不確定のみ,,項のグループ化と指数の引き下げを続けて三因数を作る全称証明。,,https://tomtomyoung.github.io/proof/design/#lv145,https://tomtomyoung.github.io/proof/recheck/#lv145
+146,列挙する手順の範囲を決める,不確定のみ,,許した操作のもとでの手順の全列挙と重複の扱い。,,https://tomtomyoung.github.io/proof/design/#lv146,https://tomtomyoung.github.io/proof/recheck/#lv146
+147,6 乗で三因数を作る全 18 候補,不確定のみ,,6乗で三因数を得る18候補の適用条件と残った16候補の対応。,,https://tomtomyoung.github.io/proof/design/#lv147,https://tomtomyoung.github.io/proof/recheck/#lv147
+148,無限個の項数を有限個の条件にまとめる,不確定のみ,,周期を用いた代表値への置換が全探索条件を保つこと。,,https://tomtomyoung.github.io/proof/design/#lv148,https://tomtomyoung.github.io/proof/recheck/#lv148
+149,分岐の順番を探索する,不確定のみ,,被覆に必要な分岐の最小化と同点処理。,,https://tomtomyoung.github.io/proof/design/#lv149,https://tomtomyoung.github.io/proof/recheck/#lv149
+150,生成された一つ目の証明,不確定のみ,,全項数で三因数を構成できるという生成木、及び2判定が最少という結論。,,https://tomtomyoung.github.io/proof/design/#lv150,https://tomtomyoung.github.io/proof/recheck/#lv150
+151,三つの因数を作る手順は何通りか,不確定のみ,,異なる手順数12の完全性。分解結果の種類数とは区別する。,,https://tomtomyoung.github.io/proof/design/#lv151,https://tomtomyoung.github.io/proof/recheck/#lv151
+152,同じ数を違う積に分ける,確定のみ,"公比 2⁶、5項の和は 31×151×3,641 と 31×11×49,981 のどちらにも等しい。",,More.lean / More.example162 ; Support.lean / Support.grouped,https://tomtomyoung.github.io/proof/design/#lv152,https://tomtomyoung.github.io/proof/recheck/#lv152
+153,操作を一つずつ使えなくする,不確定のみ,,操作を外したときの成功数の差と、個々の操作が必要だという結論。,,https://tomtomyoung.github.io/proof/design/#lv153,https://tomtomyoung.github.io/proof/recheck/#lv153
+154,三つには分けられないと証明する,確定のみ,x＝2 の2項の和65は2以上の三因数の積にはならない。,,Cases1.lean / Revisit.s6_1_2_3,https://tomtomyoung.github.io/proof/design/#lv154,https://tomtomyoung.github.io/proof/recheck/#lv154
+155,保留と反例の境界,一部確定,有限検査 test が真を返すなら、指定個数の因数には分解できない。,未処理例の成否。,Pieces.lean / Pieces.valid,https://tomtomyoung.github.io/proof/design/#lv155,https://tomtomyoung.github.io/proof/recheck/#lv155
+156,30 乗で四因数を得る,不確定のみ,,30乗の全入力で四因数を作る場合分け。二つの商の証明に依存する。,,https://tomtomyoung.github.io/proof/design/#lv156,https://tomtomyoung.github.io/proof/recheck/#lv156
+157,繰り返す操作を見つける,不確定のみ,,指数を倍にするたびに因数を追加できる一般則。数例だけでは保証できない。,,https://tomtomyoung.github.io/proof/design/#lv157,https://tomtomyoung.github.io/proof/recheck/#lv157
+158,因数の数を変数にした定理,不確定のみ,,指数 pᵘ の和を u＋1 個に分ける定理。指数を下げる一般補題からの再構成が必要。,,https://tomtomyoung.github.io/proof/design/#lv158,https://tomtomyoung.github.io/proof/recheck/#lv158
+159,何を何件検証したか,一部確定,旧表は336項目で、成立と記された154件と否定と記された182件に分かれる。,ラベル全件の数学的正しさ。,Reverse.zip/Register.lean / AutoSum.coverage ; Reverse.zip/Register.lean / AutoSum.counts,https://tomtomyoung.github.io/proof/design/#lv159,https://tomtomyoung.github.io/proof/recheck/#lv159
+160,別の手順を指定して再検査する,不確定のみ,,利用者指定の任意の手順の妥当性。選択前に登録された証明と分けて扱う。,,https://tomtomyoung.github.io/proof/design/#lv160,https://tomtomyoung.github.io/proof/recheck/#lv160
+161,二つの別解を並べる,一部確定,"17,043,521 に対する四因数の分解を確認。",同じ構造が全底・全項数で成立すること。,More.lean / More.example162,https://tomtomyoung.github.io/proof/lemma/#lv161,https://tomtomyoung.github.io/proof/recheck/#lv161
+162,重複を見抜く,確定のみ,G₅(2⁶) の例では11と151を同じ積に入れても等式が成立し、最後に331が残る。,,More.lean / More.example162,https://tomtomyoung.github.io/proof/lemma/#lv162,https://tomtomyoung.github.io/proof/recheck/#lv162
+163,探す補題を式にする,不確定のみ,,二つの商を同時に取り出せる一般の条件。,,https://tomtomyoung.github.io/proof/lemma/#lv163,https://tomtomyoung.github.io/proof/recheck/#lv163
+164,有限の範囲を決めて全列挙する,不確定のみ,,選んだ指数・添字の範囲内での全候補の対応。,,https://tomtomyoung.github.io/proof/lemma/#lv164,https://tomtomyoung.github.io/proof/recheck/#lv164
+165,小さい例で候補を落とす,一部確定,3は5を、7は73を割らない。割り切れると仮定する候補には反例がある。,全候補の棄却理由。,More.lean / More.failed173,https://tomtomyoung.github.io/proof/lemma/#lv165,https://tomtomyoung.github.io/proof/recheck/#lv165
+166,余分な条件を外す,不確定のみ,,小さい c へ変更したときの条件の十分性と最小性。,,https://tomtomyoung.github.io/proof/lemma/#lv166,https://tomtomyoung.github.io/proof/recheck/#lv166
+167,規則の候補も列挙する,不確定のみ,,"3,293組の観測から選んだ規則が範囲外でも成立すること。",,https://tomtomyoung.github.io/proof/lemma/#lv167,https://tomtomyoung.github.io/proof/recheck/#lv167
+168,商が整数になる理由,不確定のみ,,任意の許容添字で二つの商が整数になること。和の最大公約数の補題が未採用。,,https://tomtomyoung.github.io/proof/lemma/#lv168,https://tomtomyoung.github.io/proof/recheck/#lv168
+169,二つの商を同時に取り出す,不確定のみ,,商の互いに素なことと、積が目標を割り切ることの一般証明。,,https://tomtomyoung.github.io/proof/lemma/#lv169,https://tomtomyoung.github.io/proof/recheck/#lv169
+170,最後の因数が 1 より大きい理由,不確定のみ,,末項との比較から最後の商が1より大きいとする一般評価。,,https://tomtomyoung.github.io/proof/lemma/#lv170,https://tomtomyoung.github.io/proof/recheck/#lv170
+171,候補を一つの命題にまとめる,不確定のみ,,公比・添字・補助条件を一括した四因数補題の全称命題。,,https://tomtomyoung.github.io/proof/lemma/#lv171,https://tomtomyoung.github.io/proof/recheck/#lv171
+172,すべての底と項数をどう検査するか,不確定のみ,,探索した条件族の成功・不成功の分類定理。標本での一致だけでは採用しない。,,https://tomtomyoung.github.io/proof/lemma/#lv172,https://tomtomyoung.github.io/proof/recheck/#lv172
+173,条件を一つ外すとどこで壊れるか,一部確定,n＝2 の 5÷3、n＝3 の 73÷7 はともに整数でない。,全83通りの否定。,More.lean / More.failed173,https://tomtomyoung.github.io/proof/lemma/#lv173,https://tomtomyoung.github.io/proof/recheck/#lv173
+174,最後の商だけが失敗する例,確定のみ,G₅(2³⁰) は 31×11×151 では割り切れない。最後の商を整数とみなせない。,,More.lean / More.failed174,https://tomtomyoung.github.io/proof/lemma/#lv174,https://tomtomyoung.github.io/proof/recheck/#lv174
+175,底の置き換えで同じ補題を使う,不確定のみ,,底を 2⁵ に置き換えて得た分解の一般化。別の組に対する反例は引き継がない。,,https://tomtomyoung.github.io/proof/lemma/#lv175,https://tomtomyoung.github.io/proof/recheck/#lv175
+176,30 乗なら 2 項から常に四つに分かれる,不確定のみ,,全 x ≥ 2、全 n ≥ 2 での Gₙ(x³⁰) の四因数分解。,,https://tomtomyoung.github.io/proof/lemma/#lv176,https://tomtomyoung.github.io/proof/recheck/#lv176
+177,補題の効果を切り分ける,不確定のみ,,保留33件についての補題の有無と探索範囲の寄与。,,https://tomtomyoung.github.io/proof/lemma/#lv177,https://tomtomyoung.github.io/proof/recheck/#lv177
+178,反例で決まった課題と残った課題,確定のみ,"x＝2、指数8、4項の和16,843,009は三因数にも四因数にも分けられない。",,Cases3.lean / Revisit.s8_1_4_3 ; Cases3.lean / Revisit.s8_1_4_4,https://tomtomyoung.github.io/proof/lemma/#lv178,https://tomtomyoung.github.io/proof/recheck/#lv178
+179,列挙していない指数で試す,不確定のみ,,探索範囲外の五つの指数への四因数補題の適用。,,https://tomtomyoung.github.io/proof/lemma/#lv179,https://tomtomyoung.github.io/proof/recheck/#lv179
+180,発見した範囲と検証した範囲,不確定のみ,,候補を選んだ手続きの一般性と、残る全課題の結論。,,https://tomtomyoung.github.io/proof/lemma/#lv180,https://tomtomyoung.github.io/proof/recheck/#lv180
+181,何を証明しようとしていたか,一部確定,目標の定義を展開すると、特定の x ≥ 2 と k ≥ 0 で、項数 r＋mk の和について因数分解を取り出せる。,その前提となる各目標の成立。,Pieces.lean / Pieces.Goal ; Support.lean / Support.each,https://tomtomyoung.github.io/proof/reverse/#lv181,https://tomtomyoung.github.io/proof/recheck/#lv181
+182,四つの課題に共通する一行,不確定のみ,,4課題共通の3項の反例。二因数の積という事実だけでは三因数の不存在を示せない。,,https://tomtomyoung.github.io/proof/reverse/#lv182,https://tomtomyoung.github.io/proof/recheck/#lv182
+183,3 項以外を先に片付ける,不確定のみ,,4項以上を三場合に分ける手順が全底で三因数を作ること。,,https://tomtomyoung.github.io/proof/reverse/#lv183,https://tomtomyoung.github.io/proof/recheck/#lv183
+184,必要な命題を逆算する,確定のみ,一つの k と x で必要な因数の個数を下回れば、対応する全称命題は偽。,,Pieces.lean / Pieces.neg,https://tomtomyoung.github.io/proof/reverse/#lv184,https://tomtomyoung.github.io/proof/recheck/#lv184
+185,使える項数をノードに記録する,不確定のみ,,各ノードに付けた適用範囲がその手順の真の適用範囲と一致すること。,,https://tomtomyoung.github.io/proof/reverse/#lv185,https://tomtomyoung.github.io/proof/recheck/#lv185
+186,無限の項数をどこまで調べるか,不確定のみ,,無限の添字を有限な周期に切り詰める根拠の全件検査。,,https://tomtomyoung.github.io/proof/reverse/#lv186,https://tomtomyoung.github.io/proof/recheck/#lv186
+187,どの手順でも扱えない部分を取り出す,不確定のみ,,手順の和集合から除いた残りが過不足なく元の未処理集合を表すこと。,,https://tomtomyoung.github.io/proof/reverse/#lv187,https://tomtomyoung.github.io/proof/recheck/#lv187
+188,残った部分が無限になる二例,不確定のみ,,未処理の項数が無限に続く二例。未処理は偽を意味しない。,,https://tomtomyoung.github.io/proof/reverse/#lv188,https://tomtomyoung.github.io/proof/recheck/#lv188
+189,全 13 件を対応付ける,不確定のみ,,旧13課題と14本の反例接続。根になる反例をすべて再証明できていない。,,https://tomtomyoung.github.io/proof/reverse/#lv189,https://tomtomyoung.github.io/proof/recheck/#lv189
+190,証明を探すか、反例を探すか,一部確定,指数6の3項の一般的な因数分解は全整数で成立。,各因数の素数性。,Identities.lean / Study.geom_6_3,https://tomtomyoung.github.io/proof/reverse/#lv190,https://tomtomyoung.github.io/proof/recheck/#lv190
+191,底 240 で初めて壊れる,一部確定,底240で 191102989824001 × 191102962176001 という積になる。,この二数の素数性と三因数分解の不可能性。,Before.lean / Revisit.at240,https://tomtomyoung.github.io/proof/reverse/#lv191,https://tomtomyoung.github.io/proof/recheck/#lv191
+192,240 より小さい例をどう確かめたか,一部確定,2 ≤ x < 240 の全238整数で三因数を構成した。,240自身の否定が未採用なので、240が最小の反例とは確定しない。,Before.lean / Revisit.below240,https://tomtomyoung.github.io/proof/reverse/#lv192,https://tomtomyoung.github.io/proof/recheck/#lv192
+193,素数性を数値で検証する,不確定のみ,,大きな候補すべてに対する位数を使う素数判定の証明。,,https://tomtomyoung.github.io/proof/reverse/#lv193,https://tomtomyoung.github.io/proof/recheck/#lv193
+194,因数の数に上限を付ける,一部確定,2個以上に分かれるなら小さい因数を一つ取り出せる。これを再帰的な否定検査に使った。,旧版の一般の素因数個数上界。,Pieces.lean / Pieces.small ; Pieces.lean / Pieces.valid,https://tomtomyoung.github.io/proof/reverse/#lv194,https://tomtomyoung.github.io/proof/recheck/#lv194
+195,調べた九つの式を列挙する,一部確定,指数6、3項の等式を係数で再検査。,9例それぞれで指定因数がすべて素数という主張。,Identities.lean / Study.geom_6_3,https://tomtomyoung.github.io/proof/reverse/#lv195,https://tomtomyoung.github.io/proof/recheck/#lv195
+196,九つの反例と検査記録,不確定のみ,,9例の大きな素数を用いた否定命題。検査記録だけを根拠にしない。,,https://tomtomyoung.github.io/proof/reverse/#lv196,https://tomtomyoung.github.io/proof/recheck/#lv196
+197,一つの反例を複数の課題に戻す,一部確定,反例を元の課題に戻す一般的な含意。,旧13課題すべての反証。,Pieces.lean / Pieces.neg,https://tomtomyoung.github.io/proof/reverse/#lv197,https://tomtomyoung.github.io/proof/recheck/#lv197
+198,最低何個の反例が要るか,不確定のみ,,9例から選ぶ最小8例という結論。被覆対象の反例が全件確定していない。,,https://tomtomyoung.github.io/proof/reverse/#lv198,https://tomtomyoung.github.io/proof/recheck/#lv198
+199,336 件の判定を一つの定理にする,一部確定,336件中43件を証明し154件を反証。証明のある計197件を採用。,139件は保留。旧表の成立154件と今回反証した154件は別の集合。,Support.lean / Support.many ; Yes.lean / Revisit.s6_1_2_2 ; Cases3.lean / Revisit.s8_1_4_3,https://tomtomyoung.github.io/proof/reverse/#lv199,https://tomtomyoung.github.io/proof/recheck/#lv199
+200,検証を再現する,一部確定,再検査した個別命題と底2〜239の証人列は再現可能。,旧生成器と旧判定全体の完全性。,Pieces.lean / Pieces.valid ; Pieces.lean / Pieces.range,https://tomtomyoung.github.io/proof/reverse/#lv200,https://tomtomyoung.github.io/proof/recheck/#lv200
+201,消えるはずの項を追う,確定のみ,二つの三項式の積は全整数 X で 1＋X⁶＋X¹² になる。,,Identities.lean / Study.geom_6_3,https://tomtomyoung.github.io/proof/identity/#lv201,https://tomtomyoung.github.io/proof/recheck/#lv201
+202,生成器に何を渡すか,確定のみ,入力した係数列の積が公比 Xᵈ の和の係数と一致すれば全整数で等しい。,,Identities.lean / Study.matchPoly,https://tomtomyoung.github.io/proof/identity/#lv202,https://tomtomyoung.github.io/proof/recheck/#lv202
+203,指数から候補の番号を作る,不確定のみ,,約数から候補番号を作る手続きが任意の指数で必要な因数を尽くすこと。,,https://tomtomyoung.github.io/proof/identity/#lv203,https://tomtomyoung.github.io/proof/recheck/#lv203
+204,18 の約数から 6 の約数を取り除く,確定のみ,番号9・18の因数を掛けた式は指数6、3項の和に一致する。,,Identities.lean / Study.geom_6_3,https://tomtomyoung.github.io/proof/identity/#lv204,https://tomtomyoung.github.io/proof/recheck/#lv204
+205,前章の9例を解答なしで作り直す,一部確定,旧9例を含む掲載の積の等式を係数で確認。,解答を見ずに生成したという来歴と素数性。,Identities.lean / Study.geom_6_3 ; Identities.lean / Study.geom_18_3,https://tomtomyoung.github.io/proof/identity/#lv205,https://tomtomyoung.github.io/proof/recheck/#lv205
+206,17項ある商も最後まで展開する,確定のみ,指数5、7項の商を含む積が元の和に一致する。,,Identities.lean / Study.geom_5_7,https://tomtomyoung.github.io/proof/identity/#lv206,https://tomtomyoung.github.io/proof/recheck/#lv206
+207,係数が −2 になる例,確定のみ,番号105の負の係数も含め、指数35、3項の積を確認。,,Identities.lean / Study.geom_35_3,https://tomtomyoung.github.io/proof/identity/#lv207,https://tomtomyoung.github.io/proof/recheck/#lv207
+208,負の係数があっても下限を証明する,不確定のみ,,負の係数を含む各因数が全 X ≥ 2 で3以上になること。積の一致から下限は従わない。,,https://tomtomyoung.github.io/proof/identity/#lv208,https://tomtomyoung.github.io/proof/recheck/#lv208
+209,ノードをLeanの定理につなぐ,一部確定,因数ごとの係数列にもとづく評価から積の値へ接続できる。,旧ノード変換器の全入力保証。,Identities.lean / Study.fromPoly ; Identities.lean / Study.matchPoly,https://tomtomyoung.github.io/proof/identity/#lv209,https://tomtomyoung.github.io/proof/recheck/#lv209
+210,150例をどこまで分けられたか,一部確定,掲載の多項式150例はすべて全整数で等しい。,因数それぞれの下限と分け方の完全性。,Identities.lean / Study.matchPoly,https://tomtomyoung.github.io/proof/identity/#lv210,https://tomtomyoung.github.io/proof/recheck/#lv210
+211,二つの括弧に何を許すか,一部確定,同項数の奇数項で公比の符号が逆なら、積を公比の二乗の和にまとめられる。,許した文法の中での必要条件。,Tiles.lean / Tiles.odd,https://tomtomyoung.github.io/proof/identity/#lv211,https://tomtomyoung.github.io/proof/recheck/#lv211
+212,順番を区別して全候補を試す,一部確定,"符号と順序を区別した掲載7,564行を個別検査。成立66行、否定7,498行。",範囲外の全指数への拡張。,Support.lean / Support.many ; Signed0.lean / Study.yes_signed_6 ; Signed0.lean / Study.no_signed_1,https://tomtomyoung.github.io/proof/identity/#lv212,https://tomtomyoung.github.io/proof/recheck/#lv212
+213,どの条件を残せばよいか,不確定のみ,,有限表から選んだ三条件が任意の入力で必要であり、かつ最少という主張。,,https://tomtomyoung.github.io/proof/identity/#lv213,https://tomtomyoung.github.io/proof/recheck/#lv213
+214,X ＝ 1 で項数と符号を決める,不確定のみ,,X＝1 の値から項数と符号を逆算する一般定理。個別の代入結果とは別に残す。,,https://tomtomyoung.github.io/proof/identity/#lv214,https://tomtomyoung.github.io/proof/recheck/#lv214
+215,X ＝ 2 で指数の差を見抜く,不確定のみ,,X＝2 で常に指数差を見抜けるという一般の必要性。,,https://tomtomyoung.github.io/proof/identity/#lv215,https://tomtomyoung.github.io/proof/recheck/#lv215
+216,残った三条件があれば必ず成立する,確定のみ,任意の整数 Y、n＝2k＋1 で Gₙ(Y)Gₙ(−Y)＝Gₙ(Y²)。,,Tiles.lean / Tiles.odd,https://tomtomyoung.github.io/proof/identity/#lv216,https://tomtomyoung.github.io/proof/recheck/#lv216
+217,二点で判定できる理由,一部確定,奇数項・指数一致・異符号の三条件から全整数での恒等式が従う。,1と2の一致だけで全入力に十分とする逆向き。,Tiles.lean / Tiles.odd,https://tomtomyoung.github.io/proof/identity/#lv217,https://tomtomyoung.github.io/proof/recheck/#lv217
+218,証明を出すか、反例を出すか,一部確定,係数一致で肯定し、一点での不一致で否定できる。,旧 route がすべての許容式で正しい判定を選ぶこと。,Foundation.lean / Series.agreesSound ; Foundation.lean / Series.counterexample,https://tomtomyoung.github.io/proof/identity/#lv218,https://tomtomyoung.github.io/proof/recheck/#lv218
+219,同じ因数を何通りにまとめられるか,一部確定,指数12、3項の三因数の積が一致する。,まとめ方の個数と全分割の列挙。,Identities.lean / Study.geom_12_3,https://tomtomyoung.github.io/proof/identity/#lv219,https://tomtomyoung.github.io/proof/recheck/#lv219
+220,何が自動で、何を人が与えたか,一部確定,人が指定した係数と生成された係数のどちらにも同じ検査が適用できる。,生成過程の自律性や独創性。,Identities.lean / Study.matchPoly,https://tomtomyoung.github.io/proof/identity/#lv220,https://tomtomyoung.github.io/proof/recheck/#lv220
+221,6項を2項ずつ取り出す,確定のみ,G₂(X)G₃(X²)＝G₆(X) を全整数で確認。,,Blocks.lean / Study.yes_matches2,https://tomtomyoung.github.io/proof/blocks/#lv221,https://tomtomyoung.github.io/proof/recheck/#lv221
+222,なぜ一つも重ならないか,一部確定,"任意の自然数 i,j で、i 項の組を j 回つないだ積の等式が成立する。",旧版の商・余りの一意性の証明経路。,Tiles.lean / Tiles.tile,https://tomtomyoung.github.io/proof/blocks/#lv222,https://tomtomyoung.github.io/proof/recheck/#lv222
+223,積の候補を100通り作る,不確定のみ,,100候補の生成範囲と、通過した形の探索上の一意性。,,https://tomtomyoung.github.io/proof/blocks/#lv223,https://tomtomyoung.github.io/proof/recheck/#lv223
+224,帰納法が止まった場所,一部確定,組数についての帰納法で、0組も含めて証明できる。,旧生成器が記録した停止理由。,Tiles.lean / Tiles.tile,https://tomtomyoung.github.io/proof/blocks/#lv224,https://tomtomyoung.github.io/proof/recheck/#lv224
+225,目標にない式を取り出す,一部確定,先頭と残りに分ける式は任意の二つの項数で成り立つ。,この補題を自動で選ぶ能力。,Tiles.lean / Tiles.splice,https://tomtomyoung.github.io/proof/blocks/#lv225,https://tomtomyoung.github.io/proof/recheck/#lv225
+226,216通りから一つに絞る,不確定のみ,,216通りからの唯一の選択。候補文法や枝刈りを変えた場合は含めない。,,https://tomtomyoung.github.io/proof/blocks/#lv226,https://tomtomyoung.github.io/proof/recheck/#lv226
+227,選んだ補題を証明する,確定のみ,全整数 X で Gᵢ₊ⱼ(X)＝Gᵢ(X)＋XⁱGⱼ(X)。空和も含む。,,Tiles.lean / Tiles.splice,https://tomtomyoung.github.io/proof/blocks/#lv227,https://tomtomyoung.github.io/proof/recheck/#lv227
+228,元の証明を再開する,確定のみ,分割補題を使って Gᵢⱼ(X)＝Gᵢ(X)Gⱼ(Xⁱ) まで帰納法を閉じた。,,Tiles.lean / Tiles.tile,https://tomtomyoung.github.io/proof/blocks/#lv228,https://tomtomyoung.github.io/proof/recheck/#lv228
+229,符号を変えると別の補題が要る,確定のみ,b が奇数なら (1＋X)Gᵦ(−X)＝1＋Xᵇ。負の整数も許す。,,Tiles.lean / Tiles.alt2,https://tomtomyoung.github.io/proof/blocks/#lv229,https://tomtomyoung.github.io/proof/recheck/#lv229
+230,何を自動で作れたか,一部確定,分割・連結・交互和の3補題を新しい証明で採用。,各補題の発見が自動だったという評価。,Tiles.lean / Tiles.splice ; Tiles.lean / Tiles.tile ; Tiles.lean / Tiles.alt2,https://tomtomyoung.github.io/proof/blocks/#lv230,https://tomtomyoung.github.io/proof/recheck/#lv230
+231,成立する形をすべて並べる,一部確定,連結・同じ奇数項・2項と奇数項の三形の十分性。,列挙した形以外に解がないという必要性。,Tiles.lean / Tiles.tile ; Tiles.lean / Tiles.odd ; Tiles.lean / Tiles.alt2,https://tomtomyoung.github.io/proof/blocks/#lv231,https://tomtomyoung.github.io/proof/recheck/#lv231
+232,1 を代入して項数を決める,不確定のみ,,X＝1 の代入から全符号配置について項数を決定する命題。旧 forcedLength の依存が残る。,,https://tomtomyoung.github.io/proof/blocks/#lv232,https://tomtomyoung.github.io/proof/recheck/#lv232
+233,2 を入れた値から最初の指数を読む,不確定のみ,,2を代入した値から先頭指数を一意に逆算する一般証明。,,https://tomtomyoung.github.io/proof/blocks/#lv233,https://tomtomyoung.github.io/proof/recheck/#lv233
+234,両方が正なら小さい指数から決まる,一部確定,正符号同士で連結条件を満たす積は成立。,全解がこの形に限られるという主張。,Tiles.lean / Tiles.tile,https://tomtomyoung.github.io/proof/blocks/#lv234,https://tomtomyoung.github.io/proof/recheck/#lv234
+235,異符号なら指数がそろう,一部確定,逆符号で奇数項の交互和を掛けると途中項を消せる。,等式の成立から両指数の一致を逆算する証明。,Tiles.lean / Tiles.alt2,https://tomtomyoung.github.io/proof/blocks/#lv235,https://tomtomyoung.github.io/proof/recheck/#lv235
+236,正の括弧が2項なら全部消える,確定のみ,正の側が2項で両指数が u、負の側が奇数 b 項なら積は 1＋Xᵘᵇ。,,Tiles.lean / Tiles.alt2 ; Tiles.lean / Tiles.pow,https://tomtomyoung.github.io/proof/blocks/#lv236,https://tomtomyoung.github.io/proof/recheck/#lv236
+237,両方が3項以上なら二次が残る,一部確定,同じ奇数項で異符号の場合に積を構成できる。,両方3項以上ならこの形だけが残るという証明。,Tiles.lean / Tiles.odd,https://tomtomyoung.github.io/proof/blocks/#lv237,https://tomtomyoung.github.io/proof/recheck/#lv237
+238,二点のどちらを省いても誤る,一部確定,1だけ、2だけでは誤る反例がそれぞれ存在する。,制限した文法で二点がそろえば十分という一般証明。,Checks.lean / Checks.mismatch ; Checks.lean / Checks.mismatch2,https://tomtomyoung.github.io/proof/blocks/#lv238,https://tomtomyoung.github.io/proof/recheck/#lv238
+239,"75万6,000通りを全列挙する",一部確定,"範囲の大きさは756,000。表中の98式の成立と、旧表で別掲された45式の X＝1 での不一致を確認。",残りの全入力を漏れなく排除したという証明。,Checks.lean / Checks.table ; Blocks.zip/Census.lean / Series.census ; Blocks.lean / Study.yes_matches2 ; Blocks.lean / Study.no_coincidences45,https://tomtomyoung.github.io/proof/blocks/#lv239,https://tomtomyoung.github.io/proof/recheck/#lv239
+240,ノードから証明または反例を出す,一部確定,証明または反例に到達した行では個別の結論を確認できる。,全入力に必ず判定を返す保証。,Foundation.lean / Series.agreesSound ; Foundation.lean / Series.counterexample,https://tomtomyoung.github.io/proof/blocks/#lv240,https://tomtomyoung.github.io/proof/recheck/#lv240
+241,同じ四つの和から始める,確定のみ,例70の四因数の積は全整数で G₄(X³) になる。,,Matches.lean / Study.yes_matches_70,https://tomtomyoung.github.io/proof/order/#lv241,https://tomtomyoung.github.io/proof/recheck/#lv241
+242,左から掛けると何が起きるか,一部確定,最初の二因数の積は G₄(X)。,そこから分割なしでは行き止まりになるという全手順の否定。,Tiles.lean / Tiles.tile,https://tomtomyoung.github.io/proof/order/#lv242,https://tomtomyoung.github.io/proof/recheck/#lv242
+243,先に打ち消すと3手で終わる,確定のみ,一次と二次をそれぞれ打ち消し、残った二つを連結する等式が成立。,,Tiles.lean / Tiles.alt2 ; Tiles.lean / Tiles.tile,https://tomtomyoung.github.io/proof/order/#lv243,https://tomtomyoung.github.io/proof/recheck/#lv243
+244,最初の6組をすべて判定する,不確定のみ,,最初の6組の可否とその先の全経路。ある経路の成功だけでは別の経路を否定できない。,,https://tomtomyoung.github.io/proof/order/#lv244,https://tomtomyoung.github.io/proof/recheck/#lv244
+245,ノードには何を記録するか,不確定のみ,,記録したノード番号・入力・分割予算が全経路で実際の操作と一致すること。,,https://tomtomyoung.github.io/proof/order/#lv245,https://tomtomyoung.github.io/proof/recheck/#lv245
+246,前章から使う三つの合成,確定のみ,三種類の合成の数学的な等式を証明した。,,Tiles.lean / Tiles.tile ; Tiles.lean / Tiles.odd ; Tiles.lean / Tiles.alt2,https://tomtomyoung.github.io/proof/order/#lv246,https://tomtomyoung.github.io/proof/recheck/#lv246
+247,行き止まりから一手戻る,不確定のみ,,行き止まりの検出、巻き戻し、別経路の網羅性。,,https://tomtomyoung.github.io/proof/order/#lv247,https://tomtomyoung.github.io/proof/recheck/#lv247
+248,順序を区別すると何通りか,不確定のみ,,順序を区別した全手順数。入力等式の証明からは経路の総数は出ない。,,https://tomtomyoung.github.io/proof/order/#lv248,https://tomtomyoung.github.io/proof/recheck/#lv248
+249,合成できない三因数を分け直す,確定のみ,例47の積は G₄(X³)。G₄(X) の分割も等式を保つ。,,Matches.lean / Study.yes_matches_47 ; Tiles.lean / Tiles.tile,https://tomtomyoung.github.io/proof/order/#lv249,https://tomtomyoung.github.io/proof/recheck/#lv249
+250,4手より短くできない理由,一部確定,因数の増減に関する仮定から操作数の式が従う。例47の4手は旧判定関数を通る。,3手以下の全経路がないという下限。,Support.lean / Support.steps ; Order.zip/Minimum.lean / Series.fourWorks,https://tomtomyoung.github.io/proof/order/#lv250,https://tomtomyoung.github.io/proof/recheck/#lv250
+251,途中の答えを負の公比にする,確定のみ,例132の四因数の積は G₁₅(X²)。,,Matches.lean / Study.yes_matches_132,https://tomtomyoung.github.io/proof/order/#lv251,https://tomtomyoung.github.io/proof/recheck/#lv251
+252,違う幅から同じ項数へ到達する,確定のみ,正負で異なる幅にまとめても同じ奇数項に着けば、二乗の公比の和にまとめられる。,,Tiles.lean / Tiles.tile ; Tiles.lean / Tiles.odd,https://tomtomyoung.github.io/proof/order/#lv252,https://tomtomyoung.github.io/proof/recheck/#lv252
+253,分割が1回では足りない例,一部確定,G₈(X) と三つの交互和の積は G₈(X³)。,分割1回の上限で経路が尽きること。,Checks.lean / Checks.perm,https://tomtomyoung.github.io/proof/order/#lv253,https://tomtomyoung.github.io/proof/recheck/#lv253
+254,因数がいくつあっても同じ操作を繰り返せる,一部確定,各段で使う奇数項の打ち消しは任意の奇数で成立。,全段数をまとめた旧経路の帰納法。,Tiles.lean / Tiles.alt2,https://tomtomyoung.github.io/proof/order/#lv254,https://tomtomyoung.github.io/proof/recheck/#lv254
+255,"26万9,500組の数え方",不確定のみ,,"269,500組と列挙器の各添字が過不足なく対応すること。",,https://tomtomyoung.github.io/proof/order/#lv255,https://tomtomyoung.github.io/proof/recheck/#lv255
+256,失敗した入力も含めて数える,一部確定,成立表の三・四因数150式を全整数で証明。,不成立を含む全探索の完全性。,Matches.lean / Study.yes_matches_1 ; Matches.lean / Study.yes_matches_150,https://tomtomyoung.github.io/proof/order/#lv256,https://tomtomyoung.github.io/proof/recheck/#lv256
+257,どの規則を加えたときに解けたか,不確定のみ,,各規則の追加順に帰属させた成功件数と他経路の有無。,,https://tomtomyoung.github.io/proof/order/#lv257,https://tomtomyoung.github.io/proof/recheck/#lv257
+258,証明ノードの接続をLeanで検査する,一部確定,経路の両端の積は一致する。,"旧2,189本すべての途中操作と費用の厳格な認定。",Matches.lean / Study.yes_matches_70,https://tomtomyoung.github.io/proof/order/#lv258,https://tomtomyoung.github.io/proof/recheck/#lv258
+259,手順が見つからない式の判定法,確定のみ,探索が止まっても係数一致か具体的反例があれば別経路で判定できる。,,Foundation.lean / Series.agreesSound ; Foundation.lean / Series.counterexample,https://tomtomyoung.github.io/proof/order/#lv259,https://tomtomyoung.github.io/proof/recheck/#lv259
+260,再現と次の課題,一部確定,再検証用一式の三・四因数150式は全整数で成立。,旧探索の速度と候補生成の完全性。,Matches.lean / Study.yes_matches_1,https://tomtomyoung.github.io/proof/order/#lv260,https://tomtomyoung.github.io/proof/recheck/#lv260
+261,五つの和を、二つの補題でまとめる,一部確定,H001 の五因数の積は G₂₄(X)。,2回が最少という手順評価。,Heldout.lean / Study.yes_heldout_H001,https://tomtomyoung.github.io/proof/reuse/#lv261,https://tomtomyoung.github.io/proof/recheck/#lv261
+262,どこからどこまでを一手とするか,不確定のみ,,補題の呼び出し回数と展開操作数の旧記録が全経路で一致すること。,,https://tomtomyoung.github.io/proof/reuse/#lv262,https://tomtomyoung.github.io/proof/recheck/#lv262
+263,式が同じでも、ノードは別にする,一部確定,同じ記号でも出現が別なら異なる番号を持ち得る。,旧履歴全体で自己参照や重複がないこと。,Foundation.lean / Ground.occurrence,https://tomtomyoung.github.io/proof/reuse/#lv263,https://tomtomyoung.github.io/proof/recheck/#lv263
+264,途中に別の計算が入っていても拾う,不確定のみ,,別の操作が間に入る場合の依存先と抽出漏れ。,,https://tomtomyoung.github.io/proof/reuse/#lv264,https://tomtomyoung.github.io/proof/recheck/#lv264
+265,2操作と4操作を調べれば尽くせる理由,一部確定,合成で1個減り分割で1個増えるなら、三因数を一つにする手数は分割0回で2、1回で4。,抽出器が全組を拾ったこと。,Support.lean / Support.steps,https://tomtomyoung.github.io/proof/reuse/#lv265,https://tomtomyoung.github.io/proof/recheck/#lv265
+266,指数の倍率を取り除く,一部確定,指数の倍率を共通の底の置換として扱える。,倍率を外して同一視した全件の照合。,Tiles.lean / Tiles.pow,https://tomtomyoung.github.io/proof/reuse/#lv266,https://tomtomyoung.github.io/proof/recheck/#lv266
+267,110回出てきても、出典は何問か,不確定のみ,,出現回数と出典数を区別した集計。重複を取り除く過程まで未認定。,,https://tomtomyoung.github.io/proof/reuse/#lv267,https://tomtomyoung.github.io/proof/recheck/#lv267
+268,証明が付いたものだけを登録する,一部確定,候補126件の等式を全整数で確認。登録71件はその部分集合。,出典の選定と登録基準の最適性。,Candidates.lean / Study.yes_candidates_L001 ; Candidates.lean / Study.yes_candidates_L126,https://tomtomyoung.github.io/proof/reuse/#lv268,https://tomtomyoung.github.io/proof/recheck/#lv268
+269,倍率が変わっても、なぜ使えるか,確定のみ,任意の整数の恒等式に Xᵈ を代入できる。指数 u は du になる。,,More.lean / More.subst ; Tiles.lean / Tiles.pow,https://tomtomyoung.github.io/proof/reuse/#lv269,https://tomtomyoung.github.io/proof/recheck/#lv269
+270,補題の中にある分割も数える,不確定のみ,,補題内部の分割を予算に含めた全経路の検査器の健全性。,,https://tomtomyoung.github.io/proof/reuse/#lv270,https://tomtomyoung.github.io/proof/recheck/#lv270
+271,五つの因数を漏れなく選ぶ,一部確定,五因数の掲載82式を証明。,未掲載の成立式がないという網羅性。,Heldout.lean / Study.yes_heldout_H001 ; Heldout.lean / Study.yes_heldout_H082,https://tomtomyoung.github.io/proof/reuse/#lv271,https://tomtomyoung.github.io/proof/recheck/#lv271
+272,答えの候補は一つに決まる,不確定のみ,,X＝1 と次数で求めた値が全入力で唯一の候補であること。,,https://tomtomyoung.github.io/proof/reuse/#lv272,https://tomtomyoung.github.io/proof/recheck/#lv272
+273,一つの整数を代入して全件を照合する,不確定のみ,,大きな整数一点で全係数の不一致を必ず発見できるという境界の一般証明。,,https://tomtomyoung.github.io/proof/reuse/#lv273,https://tomtomyoung.github.io/proof/recheck/#lv273
+274,最短の呼び出し列を探す,不確定のみ,,幅優先探索で保持する状態と枝刈りから最短性が従うこと。,,https://tomtomyoung.github.io/proof/reuse/#lv274,https://tomtomyoung.github.io/proof/recheck/#lv274
+275,どの問題で何回減ったか,一部確定,掲載した五因数82問の費用表では、登録0件で352回、71件で180回。,経路生成の網羅性、実行時間や新しい問題での効果。,Costs.lean / Costs.frequency0 ; Costs.lean / Costs.frequency71,https://tomtomyoung.github.io/proof/reuse/#lv275,https://tomtomyoung.github.io/proof/recheck/#lv275
+276,H021 は、なぜ2回で6操作になるか,一部確定,H021 の積は G₂₄(X)。,2回呼び出し・6操作が最適という結論。,Heldout.lean / Study.yes_heldout_H021,https://tomtomyoung.github.io/proof/reuse/#lv276,https://tomtomyoung.github.io/proof/recheck/#lv276
+277,H021 を分割せずに解き直す,一部確定,H021 で使う分割なしの連結と打ち消しが等式を保つ。,旧探索器の分割数管理。,Tiles.lean / Tiles.tile ; Tiles.lean / Tiles.odd ; Heldout.lean / Study.yes_heldout_H021,https://tomtomyoung.github.io/proof/reuse/#lv277,https://tomtomyoung.github.io/proof/recheck/#lv277
+278,分割なしを先に探す,不確定のみ,,分割なしを優先する方針の全入力での手数と探索費用。,,https://tomtomyoung.github.io/proof/reuse/#lv278,https://tomtomyoung.github.io/proof/recheck/#lv278
+279,指数を7倍して使えるか,一部確定,成立した全整数の等式は指数を7倍しても成立。,倍率可変による手数の改善件数。,More.lean / More.subst ; Tiles.lean / Tiles.pow,https://tomtomyoung.github.io/proof/reuse/#lv279,https://tomtomyoung.github.io/proof/recheck/#lv279
+280,証明の正しさと、探索の検算を分ける,一部確定,掲載82式は全整数で成立。費用表では71件の登録時に合計180回。,表にない経路を含む最短性。,Heldout.lean / Study.yes_heldout_H001 ; Heldout.lean / Study.yes_heldout_H082 ; Costs.lean / Costs.frequency71,https://tomtomyoung.github.io/proof/reuse/#lv280,https://tomtomyoung.github.io/proof/recheck/#lv280
+281,使った回数と、必要だった回数,不確定のみ,,使用回数の順位を補題の必要性に置き換えること。別解を数える必要がある。,,https://tomtomyoung.github.io/proof/select/#lv281,https://tomtomyoung.github.io/proof/recheck/#lv281
+282,同じ問題で別の組を使う,一部確定,H001 の結論はどちらの補題集合でも同じ等式。,二つの経路の必要集合の完全な分類。,Heldout.lean / Study.yes_heldout_H001,https://tomtomyoung.github.io/proof/select/#lv282,https://tomtomyoung.github.io/proof/recheck/#lv282
+283,費用を定義する,一部確定,登録を増やして以前の経路も使えるなら、最小呼び出し数は増えない。,呼び出し数から実時間を推定すること。,Support.lean / Support.monotone ; Select.zip/Selection.lean / Series.enlarge,https://tomtomyoung.github.io/proof/select/#lv283,https://tomtomyoung.github.io/proof/recheck/#lv283
+284,補題の価値を三つの数字で見る,不確定のみ,,頻度・除去損失・単独効果から未知の課題への価値を推定すること。,,https://tomtomyoung.github.io/proof/select/#lv284,https://tomtomyoung.github.io/proof/recheck/#lv284
+285,必要な補題を証明ごとに記録する,一部確定,登録集合を広げれば以前の実行可能な手順は引き続き使える。,各経路が必要とする集合を抽出するプログラム。,Select.zip/Selection.lean / Series.enlarge,https://tomtomyoung.github.io/proof/select/#lv285,https://tomtomyoung.github.io/proof/recheck/#lv285
+286,どの経路を省いてよいか,一部確定,必要集合が部分集合なら、元の経路が使える登録表で小さい側も使える。,状態を捨てても先の最短経路が必ず残ること。,More.lean / More.dominate,https://tomtomyoung.github.io/proof/select/#lv286,https://tomtomyoung.github.io/proof/recheck/#lv286
+287,登録できる数を決め、四つの選び方を試す,不確定のみ,,登録枠と4種類の選択法による成績の一般化。,,https://tomtomyoung.github.io/proof/select/#lv287,https://tomtomyoung.github.io/proof/recheck/#lv287
+288,4件だけ残す実験,一部確定,五因数82問の表で4件を残すと、使用順301回、損失順288回、追加順279回、削除順285回。,この4通りの比較だけから全組で最適とは言えない。,Costs.lean / Costs.frequency4 ; Costs.lean / Costs.loss4 ; Costs.lean / Costs.add4 ; Costs.lean / Costs.prune4,https://tomtomyoung.github.io/proof/select/#lv288,https://tomtomyoung.github.io/proof/recheck/#lv288
+289,4件までの全組を実際に調べる,不確定のみ,,"4件以下の全1,031,347組の列挙・採点・同点数の完全な証明。",,https://tomtomyoung.github.io/proof/select/#lv289,https://tomtomyoung.github.io/proof/recheck/#lv289
+290,選び方を固定し、新しい問題へ,不確定のみ,,方針の固定時点と評価データの独立性。後から求めた最小集合は含めない。,,https://tomtomyoung.github.io/proof/select/#lv290,https://tomtomyoung.github.io/proof/recheck/#lv290
+291,六因数の問題を全列挙する,一部確定,六因数の掲載69式を全整数で証明。,"全22,957,480組に対する列挙の網羅性。",Six.lean / Study.yes_six_T001 ; Six.lean / Study.yes_six_T069,https://tomtomyoung.github.io/proof/select/#lv291,https://tomtomyoung.github.io/proof/recheck/#lv291
+292,前にうまくいった選び方は、次でも通用するか,一部確定,掲載の4件を使うと、追加順と削除順の費用は五因数で279対285、六因数で299対293。順位が逆転する。,次の未知入力での順位。,Costs.lean / Costs.add4 ; Costs.lean / Costs.prune4,https://tomtomyoung.github.io/proof/select/#lv292,https://tomtomyoung.github.io/proof/recheck/#lv292
+293,覚えられる件数でも順位が変わる,一部確定,掲載の六因数69問では追加順と削除順が、4件で299対293、24件で225対229。登録数で順位が変わる。,表以外での順位と、選択手続きの正しさ。,Costs.lean / Costs.add4 ; Costs.lean / Costs.prune4 ; Costs.lean / Costs.add24 ; Costs.lean / Costs.prune24,https://tomtomyoung.github.io/proof/select/#lv293,https://tomtomyoung.github.io/proof/recheck/#lv293
+294,最短を保つための条件に書き直す,一部確定,掲載の五因数82問の最短経路から取り出した条件式では、必要な登録数の最小は46。,全経路の列挙漏れがないことと最小集合の個数。,Minimum.lean / Selection.boundFit ; Minimum.lean / Selection.sharpFit,https://tomtomyoung.github.io/proof/select/#lv294,https://tomtomyoung.github.io/proof/recheck/#lv294
+295,あと1件が効く問題 T052,一部確定,T052 の積は G₃₀(X²)。掲載経路から作った最小呼び出し数の条件では L053 に加え L101 か L111 が必要。,表にない別経路の不存在。,Six.lean / Study.yes_six_T052 ; Minimum.lean / Selection.allowJoint,https://tomtomyoung.github.io/proof/select/#lv295,https://tomtomyoung.github.io/proof/recheck/#lv295
+296,なぜ47件より少なくできないか,一部確定,掲載151問の呼び出し最小条件をすべて満たすには、少なくとも47件が必要。,条件式の外の手順への拡張。,Minimum.lean / Selection.boundJoint,https://tomtomyoung.github.io/proof/select/#lv296,https://tomtomyoung.github.io/proof/recheck/#lv296
+297,三つの条件で3件を要求する理由,確定のみ,H061・H065・H073 を場合分けすると該当する5番号中少なくとも3件を要する。,,Minimum.lean / Selection.boundJoint,https://tomtomyoung.github.io/proof/select/#lv297,https://tomtomyoung.github.io/proof/recheck/#lv297
+298,47件で足りることを確かめる,一部確定,条件を満たす47件の具体例と47件の下限が一致。掲載条件式で最小47件。,条件式に含まれない探索の最適性。,Minimum.lean / Selection.sharpJoint ; Minimum.lean / Selection.boundJoint ; Costs.lean / Costs.use47,https://tomtomyoung.github.io/proof/select/#lv298,https://tomtomyoung.github.io/proof/recheck/#lv298
+299,48件目の L012 は何を変えるか,一部確定,展開数も保つ条件式では H029 が L012 を要求し、最小は48件。,任意の経路表でも48件になるという一般化。,Costs.lean / Costs.use48 ; Minimum.lean / Selection.sharpBoth ; Minimum.lean / Selection.boundBoth ; Heldout.lean / Study.yes_heldout_H029,https://tomtomyoung.github.io/proof/select/#lv299,https://tomtomyoung.github.io/proof/recheck/#lv299
+300,検証した範囲と次の問い,一部確定,掲載151式は全整数で成立。掲載条件では、各問の最小呼び出し数を保つ最少登録数は47件。展開数も保つなら48件。実例の合計は順に393回・711手と393回・709手。,"旧1,849経路の生成・費用記録の完全性、未知の入力での有効性、証明法を自動発明する能力。",Minimum.lean / Selection.boundJoint ; Minimum.lean / Selection.sharpJoint ; Minimum.lean / Selection.boundBoth ; Minimum.lean / Selection.sharpBoth ; Costs.lean / Costs.use47 ; Costs.lean / Costs.use48,https://tomtomyoung.github.io/proof/select/#lv300,https://tomtomyoung.github.io/proof/recheck/#lv300
