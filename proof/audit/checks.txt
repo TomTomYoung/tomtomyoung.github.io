@@ -1,0 +1,4 @@
+Independent A, B and C enumerations: 60, 255, 436 exact matches.
+Checked 1694 distinct certificate links. No false proof on 315 mutated inputs.
+Lean rejection tests: 7/7 including whole-goal shortcut. One positive control. Zero budget stays unresolved.
+Checked 2764 B and C extension outcomes and all successful proof links.

@@ -1,0 +1,619 @@
+import Std
+namespace Series
+abbrev Poly := List Int
+
+def val (x : Int) : Poly → Int
+  | [] => 0
+  | a::t => a+x*val x t
+
+def plus : Poly → Poly → Poly
+  | [],b => b
+  | a,[] => a
+  | a::as', b::bs => (a+b)::plus as' bs
+
+def mul : Poly → Poly → Poly
+  | [],_ => []
+  | a::t, b => plus (b.map (fun z => a*z)) (0 :: mul t b)
+
+def product : List Poly → Poly
+  | [] => [1]
+  | a::t => mul a (product t)
+
+def G (x : Int) : Nat → Int
+  | 0 => 0
+  | n+1 => 1+x*G x n
+
+def coeff (d : Nat) : Nat → Poly
+  | 0 => []
+  | 1 => [1]
+  | n+2 => 1 :: (List.replicate (d-1) 0 ++ coeff d (n+1))
+
+theorem val_plus (x : Int) (a b : Poly) :
+    val x (plus a b) = val x a + val x b := by
+  induction a generalizing b with
+  | nil => simp [val,plus]
+  | cons h t ih =>
+    cases b with
+    | nil => simp [val,plus]
+    | cons v w => rw [plus, val, val, val, ih, Int.mul_add]; omega
+
+theorem val_scale (x k : Int) (b : Poly) :
+    val x (b.map fun v => k*v) = k*val x b := by
+  induction b with
+  | nil => simp [val]
+  | cons a t ih =>
+    rw [List.map_cons,val,val,ih,Int.mul_add,Int.mul_left_comm x k]
+
+theorem val_mul (x : Int) (a b : Poly) :
+    val x (mul a b) = val x a * val x b := by
+  induction a with
+  | nil => simp [mul,val]
+  | cons u t ih =>
+    rw [mul,val_plus,val_scale,val,Int.zero_add,ih,val,Int.add_mul,Int.mul_assoc]
+
+def values : List Int → Int
+  | [] => 1
+  | a::t => a*values t
+
+theorem val_many (x : Int) (ps : List Poly) :
+    val x (product ps) = values (ps.map (val x)) := by
+  induction ps with
+  | nil => simp [product,val,values]
+  | cons a t ih => rw [product,val_mul,ih,List.map_cons,values]
+
+theorem pad (x : Int) (p : Poly) (n : Nat) :
+    val x (List.replicate n 0 ++ p) = x^n * val x p := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.replicate_succ,List.cons_append,val,Int.zero_add,ih,
+        Int.pow_succ,Int.mul_comm (x^n) x,Int.mul_assoc]
+
+theorem readG (x : Int) (d n : Nat) (hd : 0 < d) :
+    val x (coeff d n) = G (x^d) n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    cases n with
+    | zero => simp [coeff,val,G]
+    | succ n =>
+      rw [coeff,val,pad,ih,← Int.mul_assoc,
+          Int.mul_comm x (x^(d-1)),← Int.pow_succ,show d-1+1=d by omega]
+      rfl
+
+def safe : Poly → Bool
+  | [] => true
+  | a::t => decide (0 ≤ val 2 (a::t)) && safe t
+
+def good (p : Poly) : Bool := safe p && decide (3 ≤ val 2 p)
+
+theorem bound (x : Int) (hx : 2 ≤ x) (p : Poly) (hp : safe p = true) :
+    0 ≤ val 2 p ∧ val 2 p ≤ val x p := by
+  induction p with
+  | nil => simp [val]
+  | cons a t ih =>
+    rw [safe,Bool.and_eq_true,decide_eq_true_eq] at hp
+    have prev := ih hp.2
+    have left := Int.mul_le_mul_of_nonneg_right hx prev.1
+    have right := Int.mul_le_mul_of_nonneg_left prev.2 (show 0 ≤ x by omega)
+    refine ⟨hp.1,?_⟩
+    rw [val,val]
+    omega
+
+theorem lower (x : Int) (hx : 2 ≤ x) (p : Poly) (hp : good p = true) :
+    3 ≤ val x p := by
+  rw [good,Bool.and_eq_true,decide_eq_true_eq] at hp
+  exact Int.le_trans hp.2 (bound x hx p hp.1).2
+
+def Decomposition (d n : Nat) (ps : List Poly) : Prop :=
+  (∀ x : Int, G (x^d) n = values (ps.map (val x))) ∧
+  (∀ x : Int, 2 ≤ x → ∀ p ∈ ps, 3 ≤ val x p)
+
+theorem certify (d n : Nat) (ps : List Poly) (hd : 0 < d)
+    (expand : product ps = coeff d n) (ok : ps.all good = true) :
+    Decomposition d n ps := by
+  constructor
+  · intro x
+    rw [← val_many,expand,readG x d n hd]
+  · intro x hx p mem
+    exact lower x hx p (List.all_eq_true.mp ok p mem)
+end Series
+
+namespace Series
+
+theorem pow_times (x y : Int) (m : Nat) : (x*y)^m = x^m*y^m := by
+  induction m with
+  | zero => simp
+  | succ m ih => rw [Int.pow_succ,ih,Int.pow_succ x,Int.pow_succ y]; ac_rfl
+
+theorem delta (x : Int) (n : Nat) : (1-x)*G x n = 1-x^n := by
+  induction n with
+  | zero => simp [G]
+  | succ k ih =>
+    rw [G,Int.pow_succ]
+    calc
+      _ = (1-x) + x*((1-x)*G x k) := by grind
+      _ = _ := by rw [ih]; grind
+
+theorem oddPower (x : Int) (k : Nat) : (-x)^(2*k+1) = -(x^(2*k+1)) := by
+  induction k with
+  | zero => simp [Int.pow_succ]
+  | succ k ih =>
+    rw [show 2*(k+1)+1 = (2*k+1)+1+1 by omega,
+        Int.pow_succ,Int.pow_succ,ih,Int.pow_succ x,Int.pow_succ x]
+    grind
+
+theorem altEven (k : Nat) : G (-1) (2*k) = 0 := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [show 2*(k+1) = 2*k+1+1 by omega,G,G,ih];decide
+
+theorem altOdd (k : Nat) : G (-1) (2*k+1) = 1 := by
+  rw [G,altEven];decide
+
+theorem atOne (n : Nat) : G 1 n = (n:Int) := by
+  induction n with
+  | zero => rfl
+  | succ k ih => rw [G,ih,Int.one_mul];omega
+
+theorem oddProduct (x : Int) (k : Nat) :
+    G (x*x) (2*k+1) = G x (2*k+1)*G (-x) (2*k+1) := by
+  by_cases z : (1-x)*(1-(-x)) = 0
+  · rcases Int.mul_eq_zero.mp z with h|h
+    · rw [show x = 1 by omega]
+      simp [altOdd]
+    · rw [show x = -1 by omega]
+      simp [altOdd]
+  apply Int.eq_of_mul_eq_mul_left z
+  have power := oddPower x k
+  calc
+    _ = (1-x*x)*G (x*x) (2*k+1) := by grind
+    _ = 1 - x^(2*k+1)*x^(2*k+1) := by rw [delta,pow_times]
+    _ = (1-x^(2*k+1))*(1-(-x)^(2*k+1)) := by rw [power];grind
+    _ = _ := by rw [← delta,← delta]; ac_rfl
+
+def Sign (s : Int) : Prop := s = 1 ∨ s = -1
+
+def At (n u v : Nat) (s t x : Int) : Prop :=
+  G (x^(u+v)) n = G (s*x^u) n * G (t*x^v) n
+
+def Match (n u v : Nat) (s t : Int) : Prop :=
+  ∀ x : Int, At n u v s t x
+
+theorem swapAt {n u v : Nat} {s t x : Int} (eq : At n u v s t x) :
+    At n v u t s x := by
+  unfold At at *
+  rw [Nat.add_comm,eq,Int.mul_comm (G _ n)]
+
+-- Comparing the smallest nonconstant powers at x = 2.
+theorem highStep (p w : Int) (k : Nat) :
+    ∃ z : Int, G (p*(2*w)) (k+1) = 1+p*(2*z) := by
+  refine ⟨w*G (p*(2*w)) k,?_⟩
+  rw [G];grind
+
+theorem lowStep (p s : Int) (even : ∃ u : Int, p = 2*u) (hs : Sign s) (k : Nat) :
+    ∃ z : Int, G (s*p) (k+2) = 1+p*(1+2*z) := by
+  obtain ⟨u,rfl⟩ := even
+  rcases hs with rfl|rfl
+  · refine ⟨u * G (1*(2*u)) k,?_⟩
+    rw [G,G];grind
+  · refine ⟨u * G (-1*(2*u)) k - 1,?_⟩
+    rw [G,G];grind
+
+theorem gap {n u v : Nat} {s t : Int} (hn : 2 ≤ n) (hu : 1 ≤ u)
+    (h : u < v) (hs : Sign s) (eq : At n u v s t 2) : False := by
+  obtain ⟨k,hk⟩ : ∃ k, n = (k+1)+1 := ⟨n-2,by omega⟩
+  subst n
+  have step (z : Nat) (hz : u < z) (a : Int) :
+      ∃ b : Int, G (a*2^z) (k+1+1) = 1+2^u*(2*b) := by
+    obtain ⟨b,hb⟩ := highStep (2^u) (a*2^(z-u-1)) (k+1)
+    refine ⟨b,?_⟩
+    have e : (2:Int)^z = 2^u * (2^(z-u-1)*2) := by
+      conv => lhs; rw [show z=u+(z-u-1+1) by omega,Int.pow_add,Int.pow_succ]
+    have e' : a*(2:Int)^z = 2^u*(2*(a*2^(z-u-1))) := by rw [e];ac_rfl
+    rwa [e']
+  obtain ⟨b,hb⟩ := step v h t
+  obtain ⟨c,hc⟩ := step (u+v) (by omega) 1
+  rw [Int.one_mul] at hc
+  have ev : ∃ y : Int, (2:Int)^u = 2*y := by
+    refine ⟨2^(u-1),?_⟩
+    rw [Int.mul_comm,← Int.pow_succ,show u-1+1 = u by omega]
+  obtain ⟨a,ha⟩ := lowStep (2^u) s ev hs k
+  have e := eq
+  unfold At at e
+  rw [hc,ha,hb] at e
+  have odd : 2*c = 1+2*(a+b+2^u*b*(1+2*a)) := by
+    apply Int.eq_of_mul_eq_mul_left (Int.ne_of_gt (Int.pow_pos (m:=u) (show (0:Int)<2 by decide)))
+    grind
+  omega
+
+theorem sizeSigns {n : Nat} {s t : Int} (hn : 2 ≤ n) (hs : Sign s) (ht : Sign t)
+    (e : (n:Int) = G s n * G t n) : n % 2 = 1 ∧ s = -t := by
+  have big : (n:Int) < n*n := by
+    have := Int.mul_le_mul_of_nonneg_right (show (2:Int) ≤ (n:Int) by omega)
+      (show 0 ≤ (n:Int) by omega)
+    omega
+  by_cases odd : n%2 = 1
+  · have h : G (-1) n = 1 := by
+      rw [show n=2*(n/2)+1 by omega];exact altOdd _
+    rcases hs with rfl|rfl <;> rcases ht with rfl|rfl <;>
+      simp only [atOne,h,Int.one_mul,Int.mul_one] at e <;> omega
+  · have h : G (-1) n = 0 := by
+      rw [show n=2*(n/2) by omega];exact altEven _
+    rcases hs with rfl|rfl <;> rcases ht with rfl|rfl <;>
+      simp only [atOne,h,Int.zero_mul,Int.mul_zero] at e <;> omega
+
+theorem necessary (n u v : Nat) (s t : Int) (hn : 2 ≤ n) (hu : 1 ≤ u) (hv : 1 ≤ v)
+    (hs : Sign s) (ht : Sign t) (e : At n u v s t 1) (eq : At n u v s t 2) :
+    n % 2 = 1 ∧ u = v ∧ s = -t := by
+  simp only [At,Int.one_pow,Int.mul_one,atOne] at e
+  have signs := sizeSigns hn hs ht e
+  refine ⟨signs.1,?_,signs.2⟩
+  by_cases h : u < v
+  · exact False.elim (gap hn hu h hs eq)
+  by_cases g : v < u
+  · exact False.elim (gap hn hv g ht (swapAt eq))
+  omega
+
+theorem sufficient (n u v : Nat) (s t : Int) (hs : Sign s)
+    (h : n % 2 = 1 ∧ u = v ∧ s = -t) : Match n u v s t := by
+  intro x
+  unfold At
+  rcases h with ⟨odd,rfl,op⟩
+  rw [show n=2*(n/2)+1 by omega,Int.pow_add,oddProduct]
+  rcases hs with rfl|rfl
+  · rw [show t = -1 by omega,Int.one_mul,Int.neg_one_mul]
+  · rw [show t = 1 by omega,Int.one_mul,Int.neg_one_mul,Int.mul_comm (G _ _)]
+
+theorem twoTests (n u v : Nat) (s t : Int) (hn : 2 ≤ n) (hu : 1 ≤ u) (hv : 1 ≤ v)
+    (hs : Sign s) (ht : Sign t) :
+    Match n u v s t ↔ At n u v s t 1 ∧ At n u v s t 2 := by
+  constructor
+  · exact fun h => ⟨h 1,h 2⟩
+  · exact fun h => sufficient n u v s t hs (necessary n u v s t hn hu hv hs ht h.1 h.2)
+end Series
+
+namespace Series
+set_option maxHeartbeats 1000000
+
+theorem splice (x : Int) (i j : Nat) :
+    G x (i+j) = G x i + x^(i) * G x j := by
+  induction i with
+  | zero => simp [G]
+  | succ i ih =>
+    rw [Nat.succ_add,G,ih,show G x (i+1) = 1 + x * G x i by rfl,Int.pow_succ]
+    grind
+
+theorem tile (x : Int) (i j : Nat) : G x (i*j) = G x i * G (x^i) j := by
+  induction j with
+  | zero => simp [G]
+  | succ j ih =>
+    rw [Nat.mul_succ,Nat.add_comm (i*j) i,splice,show G (x^i) (j+1) = 1 + x^i * G (x^i) j by rfl,ih]
+    grind
+
+theorem alternate (x : Int) (k : Nat) :
+    G (x^(2*k+1)) 2 = G x 2 * G (-x) (2*k+1) := by
+  have h := delta (-x) (2*k+1)
+  rw [oddPower] at h
+  have two (z : Int) : G z 2 = 1+z := by simp [G]
+  rw [two,two]
+  grind
+end Series
+
+namespace Series
+set_option maxHeartbeats 1600000
+
+def Lead (u : Nat) (w : Int) : Prop := ∃ k : Int, w = 1+2^u*(1+2*k)
+
+theorem pow_comp (x : Int) (u a : Nat) : x^(u*a) = (x^u)^a := by
+  induction a with
+  | zero => simp
+  | succ a ih => rw [Nat.mul_succ,Int.pow_add,ih,Int.pow_succ]
+
+theorem evenPow {u : Nat} (h : 1 ≤ u) : ∃ k : Int, (2 : Int)^u = 2*k := by
+  refine ⟨2^(u-1),?_⟩
+  rw [Int.mul_comm,← Int.pow_succ,show u-1+1 = u by omega]
+
+theorem upper {u v : Nat} (h : u < v) {w : Int} (p : Lead v w) :
+    ∃ k : Int, w = 1+2^u*(2*k) := by
+  obtain ⟨a,ha⟩ := p
+  obtain ⟨b,hb⟩ := evenPow (show 1 ≤ v-u by omega)
+  refine ⟨b*(1+2*a),?_⟩
+  rw [ha,show v=u+(v-u) by omega,Int.pow_add,hb]
+  ac_rfl
+
+theorem apart {u v : Nat} (h : u < v) {w : Int} (p : Lead u w) (q : Lead v w) : False := by
+  obtain ⟨a,ha⟩ := p
+  obtain ⟨b,hb⟩ := upper h q
+  have he := Int.eq_of_mul_eq_mul_left (Int.ne_of_gt (Int.pow_pos (m:=u) (show (0:Int)<2 by decide)))
+    (show (2:Int)^u*(1+2*a) = 2^u*(2*b) by omega)
+  omega
+
+theorem uniqueLead {u v : Nat} {w : Int} (p : Lead u w) (q : Lead v w) : u = v := by
+  by_cases lt : u < v
+  · exact False.elim (apart lt p q)
+  by_cases gt : v < u
+  · exact False.elim (apart gt q p)
+  omega
+
+theorem stepLead {u n : Nat} {s : Int} (hu : 1 ≤ u) (hn : 2 ≤ n) (hs : Sign s) :
+    Lead u (G (s*2^u) n) := by
+  rw [show n = n-2+2 by omega]
+  exact lowStep _ _ (evenPow hu) hs _
+
+theorem posLead {u n : Nat} (hu : 1 ≤ u) (hn : 2 ≤ n) : Lead u (G (2^u) n) := by
+  simpa only [Int.one_mul] using stepLead hu hn (Or.inl rfl : Sign 1)
+
+theorem negLead {u n : Nat} (hu : 1 ≤ u) (hn : 2 ≤ n) : Lead u (G (-(2^u)) n) := by
+  simpa only [Int.neg_one_mul] using stepLead hu hn (Or.inr rfl : Sign (-1))
+
+theorem combine {u v : Nat} {w z : Int} (huv : u < v) (p : Lead u w) (q : Lead v z) :
+    Lead u (w*z) := by
+  obtain ⟨a,ha⟩ := p
+  obtain ⟨b,hb⟩ := upper huv q
+  refine ⟨a+b*w,?_⟩
+  rw [ha,hb];grind
+
+theorem bigPow {y : Int} (hy : 1 < y) {a : Nat} (ha : 1 ≤ a) : 1 < y^a := by
+  have t := Int.pow_lt_pow_of_lt hy (show 0 < a by omega)
+  simpa using t
+
+theorem twoBig {u : Nat} (hu : 1 ≤ u) : (1:Int) < 2^u := bigPow (by decide) hu
+
+theorem sumPos {y : Int} (hy : 1 < y) {a : Nat} (ha : 1 ≤ a) : 0 < G y a := by
+  have e := delta y a
+  have p := bigPow hy ha
+  apply Classical.byContradiction; intro hh
+  have g := Int.mul_nonneg_of_nonpos_of_nonpos (show 1-y ≤ 0 by omega) (show G y a ≤ 0 by omega)
+  omega
+
+theorem sumStrict {y z : Int} (hy : 1 < y) (h : y < z) {a : Nat} (ha : 2 ≤ a) :
+    G y a < G z a := by
+  induction a with
+  | zero => omega
+  | succ n ih =>
+    by_cases H : n = 1
+    · subst n; simp [G];omega
+    have lt := ih (by omega)
+    have p := sumPos hy (show 1 ≤ n by omega)
+    have e := Int.mul_lt_mul_of_pos_right h p
+    have f := Int.mul_lt_mul_of_pos_left lt (show 0 < z by omega)
+    simp only [G];omega
+
+theorem powInject {y : Int} (hy : 1 < y) {u v : Nat} (e : y^u=y^v) : u = v := by
+  by_cases lt : u < v
+  · have := Int.pow_lt_pow_of_lt hy lt;omega
+  by_cases gt : v < u
+  · have := Int.pow_lt_pow_of_lt hy gt;omega
+  omega
+end Series
+
+namespace Series
+set_option maxHeartbeats 1500000
+
+inductive Atom where
+  | P (n d : Nat)
+  | M (n d : Nat)
+  deriving DecidableEq, Repr
+
+open Atom
+
+def read (x : Int) : Atom → Int
+  | P n d => G (x^d) n
+  | M n d => G (-(x^d)) n
+
+def total (x : Int) (xs : List Atom) := values (xs.map (read x))
+
+theorem appendTotal (x : Int) (xs ys : List Atom) :
+    total x (xs ++ ys) = total x xs * total x ys := by
+  unfold total
+  induction xs with
+  | nil => simp [values]
+  | cons a t ih => rw [List.cons_append,List.map_cons,values,ih,List.map_cons,values,Int.mul_assoc]
+
+theorem permTotal {xs ys : List Atom} (x : Int) (p : xs.Perm ys) :
+    total x xs = total x ys := by
+  induction p with
+  | nil => rfl
+  | cons a h ih => unfold total at *;simp only [List.map_cons,values];rw [ih]
+  | swap a b t => simp only [total,List.map_cons,values];ac_rfl
+  | trans h g e f => exact e.trans f
+
+theorem negativeTile (y : Int) (i j : Nat) :
+    G (-y) ((2*i+1)*j) = G (-y) (2*i+1) * G (-(y^(2*i+1))) j := by
+  rw [tile,oddPower]
+
+inductive Move where
+  | block (a b d : Nat)
+  | split (a b d : Nat)
+  | alt (k d : Nat)
+  | twin (k d : Nat)
+  | neg (i j d : Nat)
+  deriving Repr
+
+def lhs : Move → List Atom
+  | .block a b d => [P a d,P b (d*a)]
+  | .split a b d => [P (a*b) d]
+  | .alt k d => [P 2 d,M (2*k+1) d]
+  | .twin k d => [P (2*k+1) d,M (2*k+1) d]
+  | .neg i j d => [M (2*i+1) d,M (2*j+1) (d*(2*i+1))]
+
+def rhs : Move → List Atom
+  | .block a b d => [P (a*b) d]
+  | .split a b d => [P a d,P b (d*a)]
+  | .alt k d => [P 2 (d*(2*k+1))]
+  | .twin k d => [P (2*k+1) (d+d)]
+  | .neg i j d => [M ((2*i+1)*(2*j+1)) d]
+
+theorem moveSound (x : Int) (r : Move) : total x (lhs r) = total x (rhs r) := by
+  cases r <;> simp only [lhs,rhs,total,List.map_cons,List.map_nil,values,read,Int.mul_one]
+  · rw [tile,pow_comp]
+  · rw [tile,pow_comp]
+  · rw [pow_comp,alternate]
+  · rw [Int.pow_add,oddProduct]
+  · rw [negativeTile,pow_comp]
+
+def extra : Move → Nat
+  | .split .. => 1
+  | _ => 0
+
+def splits : List Move → Nat
+  | [] => 0
+  | r::rs => extra r + splits rs
+
+def rest (xs : List Atom) (r : Move) := (lhs r).foldl (fun u a => u.erase a) xs
+def checkPlan (goal : Atom) (xs : List Atom) : List Move → Bool
+  | [] => decide (xs = [goal])
+  | r::rs =>
+      xs.isPerm (lhs r ++ rest xs r) &&
+      checkPlan goal (rhs r ++ rest xs r) rs
+
+theorem planSound (goal : Atom) (xs : List Atom) (path : List Move)
+    (ok : checkPlan goal xs path = true) :
+    (∀ x : Int, total x xs = read x goal) ∧ path.length + 1 = xs.length + 2 * splits path := by
+  induction path generalizing xs with
+  | nil =>
+    rw [checkPlan,decide_eq_true_eq] at ok
+    subst xs
+    simp [total,values,splits]
+  | cons r rs ih =>
+    rw [checkPlan,Bool.and_eq_true,List.isPerm_iff] at ok
+    obtain ⟨eq,size⟩ := ih _ ok.2
+    constructor
+    · intro x
+      rw [permTotal x ok.1,appendTotal,moveSound,← appendTotal,eq]
+    · have l := ok.1.length_eq
+      rw [List.length_append] at l size
+      have rel : (rhs r).length + 1 = (lhs r).length + 2 * extra r := by
+        cases r <;> simp [lhs,rhs,extra]
+      rw [List.length_cons,splits]
+      omega
+
+def Checked (goal : Atom) (xs : List Atom) (ps : List (List Move)) : Prop :=
+  ∀ path ∈ ps, (∀ x : Int, total x xs = read x goal) ∧
+    path.length + 1 = xs.length + 2 * splits path
+
+theorem certifyBatch (goal : Atom) (xs : List Atom) (ps : List (List Move))
+    (ok : ps.all (checkPlan goal xs) = true) : Checked goal xs ps := by
+  exact fun p h => planSound goal xs p (List.all_eq_true.mp ok p h)
+
+end Series
+
+namespace Series
+open Atom
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 8192
+
+-- Independent verifier for a signed sum. The base exponent must be positive.
+def signedCoeffs (s : Int) (d : Nat) : Nat → Poly
+  | 0 => []
+  | 1 => [1]
+  | n+2 => 1 :: (List.replicate (d-1) 0 ++ (signedCoeffs s d (n+1)).map (fun v => s*v))
+
+theorem signedCorrect (x s : Int) (d n : Nat) (hd : 0 < d) :
+    val x (signedCoeffs s d n) = G (s*x^d) n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    cases n with
+    | zero => simp [signedCoeffs, val, G]
+    | succ n =>
+      rw [signedCoeffs,val,pad,val_scale,ih,← Int.mul_assoc,Int.mul_comm x (x^(d-1)),
+          ← Int.pow_succ,show d-1+1=d by omega, show G (s*x^d) (n+1+1) = 1+(s*x^d)*G (s*x^d) (n+1) by rfl]
+      congr 1
+      ac_rfl
+
+def enc : Atom → Poly
+  | P n d => signedCoeffs 1 d n
+  | M n d => signedCoeffs (-1) d n
+
+def proper : Atom → Bool
+  | P n d | M n d => decide (n ≥ 2 ∧ d ≥ 1)
+
+theorem encCorrect (x : Int) (a : Atom) (h : proper a = true) :
+    val x (enc a) = read x a := by
+  cases a with
+  | P n d =>
+    simp [proper] at h
+    simp only [enc, signedCorrect _ _ _ _ h.2, Int.one_mul,read]
+  | M n d =>
+    simp [proper] at h
+    simp only [enc, signedCorrect _ _ _ _ h.2, Int.neg_one_mul,read]
+
+theorem encList (x : Int) (as : List Atom) (ok : as.all proper = true) :
+    val x (product (as.map enc)) = total x as := by
+  induction as with
+  | nil => simp [total,product,values,val]
+  | cons a as ih =>
+    simp only [List.all_cons,Bool.and_eq_true] at ok
+    rw [List.map_cons,product,val_mul,encCorrect x a ok.1,ih ok.2]
+    rfl
+
+def agrees (a b : List Atom) : Bool :=
+  a.all proper && b.all proper && decide (product (a.map enc) = product (b.map enc))
+
+theorem agreesSound (a b : List Atom) (h : agrees a b = true) :
+    ∀ x : Int, total x a = total x b := by
+  simp only [agrees,Bool.and_eq_true,decide_eq_true_eq] at h
+  intro x
+  rw [← encList x a h.1.1,← encList x b h.1.2,h.2]
+
+-- A node carries its own equality. Neither goal nor other unproved nodes are premises.
+structure Rewrite where
+  src : List Atom
+  dst : List Atom
+  needsContext : Bool
+  charge : Nat
+  sound : ∀ x : Int, total x src = total x dst
+
+def old (m : Move) : Rewrite := ⟨lhs m,rhs m,false,extra m,fun x => moveSound x m⟩
+def proved (a b : List Atom) (h : agrees a b = true) : Rewrite :=
+  ⟨a,b,true,0,agreesSound a b h⟩
+def other (xs : List Atom) (r : Rewrite) := r.src.foldl (fun t a => t.erase a) xs
+def legal (xs : List Atom) (r : Rewrite) :=
+  xs.isPerm (r.src ++ other xs r) &&
+    (!r.needsContext || decide (0 < (other xs r).length))
+def run (xs goal : List Atom) : List Rewrite → Bool
+  | [] => xs.isPerm goal
+  | r::p => legal xs r && run (r.dst ++ other xs r) goal p
+
+theorem runSound (xs goal : List Atom) (p : List Rewrite) (ok : run xs goal p = true) :
+    ∀ x : Int, total x xs = total x goal := by
+  induction p generalizing xs with
+  | nil =>
+    simp only [run, List.isPerm_iff] at ok
+    exact fun x => permTotal x ok
+  | cons r p ih =>
+    simp only [run,legal,Bool.and_eq_true,List.isPerm_iff] at ok
+    intro x
+    rw [permTotal x ok.1.1,appendTotal,r.sound,← appendTotal,ih _ ok.2]
+
+def paid (p : List Rewrite) := (p.map Rewrite.charge).sum
+def acceptedPair (l r mid : List Atom) (p q : List Rewrite) (n : Nat) :=
+  run l mid p && run r mid q && decide (paid p + paid q = n)
+
+theorem meet (l r mid : List Atom) (p q : List Rewrite) (n : Nat)
+    (h : acceptedPair l r mid p q n = true) :
+    ∀ x : Int, total x l = total x r := by
+  simp only [acceptedPair,Bool.and_eq_true] at h
+  intro x
+  exact (runSound _ _ _ h.1.1 x).trans (runSound _ _ _ h.1.2 x).symm
+
+theorem counterexample (l r : List Atom) (x : Int)
+    (h : total x l ≠ total x r) : ¬ (∀ y : Int, total y l = total y r) :=
+  fun H => h (H x)
+end Series
+
+namespace Series
+open Atom
+set_option maxRecDepth 65536
+set_option maxHeartbeats 16000000
+
+theorem myProof : ∀ x : Int, total x [M 2 1, P 2 1, P 5 2] = total x [M 2 5, P 2 5] := by
+  exact meet [M 2 1, P 2 1, P 5 2] [M 2 5, P 2 5] [M 2 5, P 2 5]
+    [proved [M 2 1, P 5 2] [M 2 5, M 5 1] (by decide +kernel), old (.alt 2 1)]
+    [] 0 (by decide +kernel)
+end Series
+
+#print axioms Series.myProof
