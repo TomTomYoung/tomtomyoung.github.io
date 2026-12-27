@@ -4,11 +4,11 @@
 <body><header><div><nav><a href="./#lv86">← 再検証一覧へ</a><a href="lv85.html">四次式の比較</a><a href="lv98.html">因数対を調べる</a><a href="Recheck.zip" download>証明一式</a></nav>
 <h1>保留88,565問のその後</h1><p>Lv.86〜95　7〜11操作の529,254問から、従来の6系統で証明できなかった問題を取り出しました。数字を押すと判定別に絞り込めます。</p>
 <div class="stats"><button data-set="yes"><b>400</b>成立</button><button data-set="no"><b>64,775</b>反証</button><button data-set="u"><b>23,390</b>保留</button></div></div></header>
-<main><section><h2>同じ列でも、最初の数で結論が変わる</h2>
+<main><section><h2><a href="research95.html">独立研究課題　7〜11操作の23,390問</a></h2><p>Lv.95の分類は確定しました。保留中の命題は独立研究課題として残し、後続の証明には採用していません。</p><p><a href="research95.html#N7">7操作の65問</a>　<a href="research95.html#paired">入力を変換すると同じになる3,905組</a>　<a href="./#lv95">分類と根拠</a></p></section><section><h2>同じ列でも、最初の数で結論が変わる</h2>
 <p>A は2以上の自然数、W はそのうち平方数から始めます。左から S は1を足す、D は2倍、Q は二乗です。命題は「許されたすべての入力で、出力が合成数になるか」です。</p>
 <p><strong>SQQSQQS</strong> に2を入れると素数45,212,177が出るため、A では反証です。W には2を入れられません。W での結論は保留です。</p>
 <p><strong>今回の例</strong>　SSQQQQS に42を入れると、44を4回二乗して1を足した 197352587024076973231046657 が得られます。この数が素数であることを検査しました。</p><div class="buttons"><button data-key="SSQQQQS">42を入れた反例</button><button data-key="SSSQQQS">729からの反例</button><button data-key="SQQSQQS">この2問を比較</button><button data-key="SSSSQQS">1,297と160,001の例</button><button data-key="SSSQQDQQS">法17の例</button><button data-key="DSDSDSQQQSS">20桁の反例</button></div></section>
-<section><h2>問題と根拠を検索する</h2>
+<section id="results"><h2>問題と根拠を検索する</h2>
 <form><label>判定と検査段階<select id="sel"><option value="all">全判定</option><option value="r" selected>今回の反証 3,662問</option><option value="z">前回の反証 5,588問</option><option value="e">追加反証 26,186問</option><option value="yes">成立すべて</option><option value="no">反証すべて</option><option value="u">保留</option><option value="q">四次式の登録表</option><option value="m">法17</option><option value="h">法13</option><option value="c">Lv.90 の反証</option><option value="n">Lv.95 の反証</option><option value="f">係数比較で成立</option></select></label>
 <label>入力条件<select id="domain"><option value="">両方</option><option value="A">A　任意</option><option value="W">W　平方数</option></select></label>
 <label>操作数<select id="len"><option value="">全部</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></label>
@@ -88600,7 +88600,7 @@ function show(){
   let add=(name,cls,str)=>{let p=document.createElement(name);p.className=cls;p.textContent=str;el.append(p);return p};
   let h=add('h3','',k+'　'+w.length+'操作'),badge=document.createElement('span');
   badge.className='tag '+(a==='yes'?'':a==='no'?'bad':'wait');badge.textContent=a==='yes'?'確定・成立':a==='no'?'確定・反証':'不確定';h.prepend(badge);
-  if(c==='u'){add('p','note','保留　この条件で必ず合成数になるかは未確定です。');box.append(el);continue}
+  if(c==='u'){add('p','note','保留　この条件で必ず合成数になるかは未確定です。');const l=add('a','','独立研究課題でこの問題を見る');l.href='research95.html#'+k;box.append(el);continue}
   if(a==='no'){
    add('p','',notes[c]+'　入力 '+f(BigInt(t))+(k[0]==='W'?' ＝ '+Math.sqrt(+t)+'²':'')+' で、出力は素数 '+f(BigInt(z))+'。');
    add('p','trace',trace(t,w));
@@ -88626,5 +88626,13 @@ for(let id of ['domain','len','sel'])get(id).onchange=filter;
 get('query').oninput=()=>{exact=false;filter()};document.querySelector('form').onsubmit=e=>e.preventDefault();get('reset').onclick=()=>choose();
 for(const b of document.querySelectorAll('[data-set],[data-key]'))b.onclick=()=>choose(b.dataset.set,b.dataset.key);
 get('prev').onclick=()=>{pos-=15;show()};get('next').onclick=()=>{pos+=15;show()};
-choose(location.hash==='#pending'?'u':location.hash==='#mod17'?'m':'r')
+function readLink(){
+ const key=location.hash.slice(1)
+ if(/^[AW]_[SDQ]{7,11}$/.test(key)){
+  choose('all',key.slice(2))
+  get('results').scrollIntoView()
+ }else choose(key==='pending'?'u':key==='mod17'?'m':'r')
+}
+readLink()
+window.addEventListener('hashchange',readLink)
 </script></body></html>

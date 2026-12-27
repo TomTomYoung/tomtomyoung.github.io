@@ -344,8 +344,8 @@
 ""
 ],
 "95": [
-"旧保留58,826問から26,186問、5,588問、今回3,662問の計35,436問を反証。今回の素数出力は721種類。A_SSQQQQS では42を入れると 44¹⁶＋1 が素数になる。",
-"残り23,390問。A が8,606問、W が14,784問。入力または平方根が2〜2,048、出力が2の96乗未満という探索範囲から全入力での成立は導けない。"
+"7〜11操作の検証対象88,565問を、成立400問、反証64,775問、保留23,390問に分類した。旧保留58,826問のうち、探索範囲を広げて35,436問を反証した。Lv.95で確定した範囲は判定の照合と分類。未判定23,390問は独立研究課題として保留し、後続の証明には採用しない。素数性を検証する共通の仕組みと、Lv.96以降の判定は変わらない。",
+""
 ],
 "96": [
 "同じ x から枝分かれした式にも係数比較が使える。目標は4・8・12・16次。両端1、奇数次0、残る偶数次の係数0〜3で、各4・64・1,024・16,384式、計17,476式を全列挙した。",
@@ -1201,7 +1201,14 @@
    work.style.cssText='display:block;margin-top:6px'
    box.append(work)
   }
-  if(no||n==='42'||n==='47'||n==='50'){const t=document.createElement('div');t.textContent='以下は再検証前の教材です。';t.style.cssText='font-size:13px;color:#5d5148';box.append(t)}head.after(box)
+  if(n==='95'){
+   const research=document.createElement('a')
+   research.href='/proof/recheck/research95.html'
+   research.textContent='独立研究課題　7〜11操作の未判定23,390問を見る →'
+   research.style.cssText='display:block;margin-top:6px'
+   box.append(research)
+  }
+  if(no||n==='42'||n==='47'||n==='50'||n==='95'){const t=document.createElement('div');t.textContent='以下は再検証前の教材です。';t.style.cssText='font-size:13px;color:#5d5148';box.append(t)}head.after(box)
  }
 })();
 (()=>{
