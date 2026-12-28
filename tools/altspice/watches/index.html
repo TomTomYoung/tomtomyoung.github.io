@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#132f39">
+<meta name="description" content="腕輪時計からスマートウォッチまでの全12章。AltSpiceの3Dモデル、図面、条件を変えられる数値実験とブランド史を収録。"><title>腕時計の歴史｜AltSpice</title>
+<link rel="stylesheet" href="watches.css"></head><body>
+<header><div class="top"><a href="../" style="text-decoration:none"><strong><span class="icon">◷</span> AltSpice</strong></a><small>MECHANICAL COLLECTION　/　02</small><nav><a href="../clocks/">時計の歴史</a><a href="brands/">ブランド史</a><a href="https://tomtomyoung.github.io/AltSpice/#cad">製図室</a></nav></div></header>
+<main>
+<section class="head"><h1>腕時計の歴史</h1><div>王妃の腕輪から、動きを読み取るセンサーへ。<br>手首という小さな場所で変わった、12の仕組み。</div></section>
+<div class="layout">
+<aside><div class="label">年代から選ぶ　/　全12章</div><nav id="list" aria-label="章を選択"></nav></aside>
+<article>
+<div class="paging"><button id="prev" aria-label="前の章">←</button><select id="jump" aria-label="章を選択"></select><button id="next" aria-label="次の章">→</button></div>
+<div class="stage">
+<div class="viewer">
+<div class="tabs" id="tabs"><button data-mode="0">外観</button><button data-mode="1">3D・分解</button><button data-mode="2">図面</button></div>
+<div id="art"></div><canvas hidden id="view" aria-label="立体図。ドラッグまたは矢印キーで回転" tabindex="0"></canvas><div id="cad" hidden></div>
+<div id="tools"><span id="tag"></span><button id="detail">文字盤の下を見る</button></div>
+<div class="panel" id="space" hidden><label>分解 <input type="range" aria-label="分解量" id="split" min="0" max="100" value="35"></label><button id="home">向きを戻す</button><button id="isolate">内部</button></div>
+<div id="sheettools" class="panel" hidden><button id="wide">拡大する</button><button id="svg">SVG保存</button></div>
+</div>
+<div class="story">
+<div class="chapter"><b id="chapter"></b><span id="year"></span></div>
+<h2 id="title"></h2><p id="lead"></p>
+<p id="history"></p><p id="more"></p><div id="sources"></div><div id="related"></div>
+</div></div>
+<div class="under"><b id="part"></b><span id="dims"></span></div>
+<section class="lab">
+<div class="labtop"><div><div class="label">実験室　/　仮定を置いた計算</div><h3 id="labtitle"></h3></div><button id="reset">初期値に戻す</button></div>
+<div class="sim">
+<div><div id="controls"></div><div class="result"><span id="outname"></span><strong id="outval" aria-live="polite"></strong></div><div id="extra"></div></div>
+<div><div id="plot"></div><div id="animation" hidden><button id="run">再生</button><input id="frame" type="range" min="0" max="5000" step="1" value="0" aria-label="回転錘の時刻"><span id="stamp"></span></div></div>
+</div>
+<div class="math"><b id="equation"></b><p id="assumptions"></p></div>
+</section>
+<section class="files"><h3>この章の設計データ</h3><p>図面と立体は機構を説明するための独自設計です。寸法は初期条件に固定し、実験の設定はグラフとCSVに反映します。ベルトは一部のみを描き、外観の装飾や文字は表示用に加えています。</p>
+<div id="downloads"><a class="kit" download href="Wristwatch-History.zip">全12章の設計一式（ZIP）</a><button data-f="cad.json">AltSpice 図面</button><button data-f="dxf">DXF</button><button data-f="3d.json">AltSpice 3D</button><button data-f="glb">GLB</button><button data-f="csv">実験 CSV</button></div></section>
+<a id="following" href="#w02"></a>
+</article></div>
+<footer>AltSpice　／　腕時計の歴史　　資料の年は注文・製造・発売などの出来事を示します。複数の技術が並行して発達しました。</footer>
+</main>
+<script src="../clocks/alt.js"></script>
+<script src="models.js"></script>
+<script src="watch.js"></script>
+</body></html>
