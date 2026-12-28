@@ -1,6 +1,6 @@
 'use strict'
 const $=x=>document.getElementById(x), T=THREE, can=$('view'),ctx=$('plot').getContext('2d'),TAU=2*Math.PI
-let series,params,cur=0,iter=0,running=false,stamp,style=meta.n===2?'cut':'all',zoom=1,yaw=meta.ang[0],pitch=meta.ang[1],drag,channel=config.plot||0,focus=false
+let series,params,cur=0,iter=0,running=false,stamp,style=[2,7].includes(meta.n)?'cut':'all',zoom=1,yaw=meta.ang[0],pitch=meta.ang[1],drag,channel=config.plot||0,focus=false
 const rows=AltSolid.build(assembly),root=new T.Group(),scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.01,1200)
 let renderer
 try{renderer=new T.WebGLRenderer({canvas:can,antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true}catch(e){$('fail').hidden=false;can.hidden=true}
@@ -72,7 +72,7 @@ function jump(t){pause();seek(t)}
 $('scrub').max=config.duration;$('scrub').oninput=e=>jump(+e.target.value)
 function button(where,name,fn){let b=document.createElement('button');b.textContent=name;b.onclick=fn;$(where).append(b);return b}
 config.events.forEach(([t,n])=>button('marks',n,()=>jump(t)))
-for(let [s,n] of [['all','組立'],['inside','機構のみ'],['parts','分解'],...(meta.n===2?[[ 'cut','断面']]:[])])button('modes',n,()=>{style=s;resetView()}).dataset.style=s
+for(let [s,n] of [['all','組立'],['inside','機構のみ'],['parts','分解'],...([2,7].includes(meta.n)?[[ 'cut','断面']]:[])])button('modes',n,()=>{style=s;resetView()}).dataset.style=s
 function resetView(){yaw=meta.ang[0];pitch=meta.ang[1];zoom=1;$('lens').textContent=focus?'全体を見る':'部分拡大';document.querySelectorAll('[data-style]').forEach(e=>e.ariaPressed=e.dataset.style===style);render()}
 $('lens').onclick=()=>{focus=!focus;resetView()};$('plus').onclick=()=>{zoom=clip(zoom*1.3,.36,6);render()};$('minus').onclick=()=>{zoom=clip(zoom/1.3,.36,6);render()}
 can.onpointerdown=e=>{drag=[e.clientX,e.clientY];can.setPointerCapture(e.pointerId)}
@@ -108,3 +108,11 @@ $('verify').textContent='基準条件　'+report(solve(config.cases[0][1]))+'。
 $('xlab').textContent=(config.origin?'地方視太陽時':'経過時間')+' / '+config.unit
 $('verify').textContent=(config.checkNote||'')+' 基準条件　'+report(solve(config.cases[0][1]))+'。比較値と再計算結果は「比較結果 JSON」に収録。'
 $('reading').textContent=meta.note
+const chapterNames=['','日時計','水時計','棒テンプ','振り子時計','ひげぜんまい','クオーツ','原子時計']
+for(const n of [meta.n-1,meta.n+1]){
+ if(!chapterNames[n])continue
+ const a=document.createElement('a')
+ a.href='../h0'+n+'/index.html'
+ a.textContent=(n<meta.n?'← ':'')+'H0'+n+'　'+chapterNames[n]+(n>meta.n?' →':'')
+ document.querySelector('.entry')[n<meta.n?'prepend':'append'](a)
+}

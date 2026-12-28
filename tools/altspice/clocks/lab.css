@@ -12,3 +12,4 @@ label{display:block;font-size:14px;margin:6px 0;font-weight:600}output{float:rig
 #stage{height:clamp(350px,33vw,445px);background-color:#0d2231;background-image:radial-gradient(ellipse at 52% 45%,#274858,transparent 78%),linear-gradient(#9fdede0c 1px,transparent 1px),linear-gradient(90deg,#9fdede0c 1px,transparent 1px)}
 .card img{aspect-ratio:1.92;object-fit:cover;background:#0d2231}.hero{padding:28px 0 16px}.hero h1{font-size:clamp(35px,4vw,54px)}.list{gap:23px}.blurb h2{font-size:23px}.eyebrow,.year{letter-spacing:.08em}.entry{gap:20px}.bar small{color:#4f676a}.tags span{white-space:nowrap}#reading{font-size:13px;margin-top:9px;color:#475965}#stage .caption{max-width:40%}#plot{height:128px}
 @media(max-width:620px){#stage{height:310px}.card img{aspect-ratio:1.6}.entry{gap:10px;font-size:13px}#values b{font-size:15px}#stage .caption{font-size:10px}}
+.card img{aspect-ratio:1.79;object-fit:contain;background:#0e2433}.entry{flex-wrap:wrap}
