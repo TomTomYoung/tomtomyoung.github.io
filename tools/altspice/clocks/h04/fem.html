@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLK-H04B｜振り子の歯と爪の接触応力｜AltSpice</title>
+<meta name="description" content="AltSpiceの振り子。冠歯と爪を実際の図面寸法で四面体に分割し、運転中の接触面圧とミーゼス応力を比較します。">
+<link rel="stylesheet" href="../fem/stage.css">
+</head>
+<body>
+<header><nav><a href="../">時計の歴史</a><a href="./">H04 機構の再生</a><a href="/AltSpice/dynamics.html?clock=4">周期解析</a><a href="/library/clock-dynamics/">論文解説</a></nav></header>
+<main>
+<div class="sub">CLK-H04B　／　振り子　／　3D接触FEM</div>
+<h1>歯と爪が受ける力は、どこに集中するか</h1>
+<p>振り子には重力による復元トルクが働きます。歯が離れる直前には爪の端の近くで荷重を受けます。　冠歯1と爪Aを図面のまま立体要素に分け、四つの運転姿勢で接触を解きました。衝突時の圧縮は別条件で示します。</p>
+<div class="options" aria-label="計算した状態">
+<button data-case="catch">受け直後</button><button data-case="inner">内周側の滑り</button><button data-case="center">中立位置付近</button><button data-case="high" aria-pressed="true">高荷重時</button><button data-case="impact">衝突の参考計算</button>
+</div>
+<div class="layout"><div>
+<div class="stage">
+<div class="row"><button id="full">全体</button><button id="focus">歯先</button><button id="detail">接触点</button><button id="less" aria-label="縮小">−</button><button id="more" aria-label="拡大">＋</button></div>
+<div id="plot" aria-label="計算した四面体の表面をミーゼス応力で着色した立体図"></div>
+<div class="legend">ミーゼス応力 (MPa)　対数目盛　／　白点は接触節点<div class="key"></div><div id="scale"></div></div>
+</div>
+<div class="row"><label><input type="checkbox" id="tooth" checked>冠歯</label><label><input type="checkbox" id="pallet" checked>爪 A</label><label><input type="checkbox" id="wire">メッシュ</label><label><input type="checkbox" id="marks" checked>接触点</label></div>
+<p id="pick" role="status">最細分割の表面を読み込み中…</p>
+</div>
+<aside><h2 id="label">高荷重時の定常運転荷重</h2><div id="facts" aria-live="polite"></div>
+<p id="pose"></p><p id="dens"></p>
+<p>色は変形前の形状に重ねた要素応力です。周辺応力は接触位置を中心に、一定半径に重心が入る要素のミーゼス応力を体積で重み付けした二乗平均平方根です。白点は裏面も表示します。色の範囲は状態ごとに変わり、範囲外は両端の色になります。</p>
+<p class="warn"><strong>角のピークは設計許容値に使えません。</strong> 歯先の丸みが図面にないため、分割を細かくすると局所値が大きく変わります。高荷重時の爪の最大相当弾性ひずみは約65%です。微小変形の仮定が局所で破綻しており、角の応力値は実物の予測に使えません。</p>
+</aside></div>
+<article><h2>姿勢による違い</h2>
+<p>運転中の4姿勢で歯の周辺応力が最大だったのは「中立位置付近」、爪は「高荷重時」でした。高荷重時の初期接触位置は爪の端から長手方向に約0.030 mmしか離れていません。接触域が端を回り込む可能性があり、爪の側面への乗り移りを含まない本計算では注意が必要です。</p>
+<div class="scroll"><table><thead><tr><th>計算した状態</th><th>法線力 (N)</th><th>歯の周辺 (MPa)</th><th>爪の周辺 (MPa)</th><th>接近量 (µm)</th></tr></thead><tbody id="loadRows"></tbody></table></div>
+<p>「受け直後」は非弾性衝突が終わり、滑り始めた直後の力です。「高荷重時」は、定常半周期のうち爪の平面が歯先を受けている区間で、離脱・反転・辺切替を除いた積分標本から法線力の最大値を選びました。衝突と四つの静的な釣り合いを分けて読んでください。</p></article>
+<article><h2>メッシュを6段階に変える</h2><p id="msg"></p>
+<div class="scroll"><table><thead><tr><th>目標寸法 (µm)</th><th>四面体数</th><th>法線力 (N)</th><th>接触点数</th><th>歯の周辺 (MPa)</th><th>爪の周辺 (MPa)</th><th>最大面圧 (MPa)</th></tr></thead><tbody id="cases"></tbody></table></div>
+<p id="local"></p><p id="balance"></p>
+<small>目標寸法は接触点付近の指定値です。最大面圧は節点の法線力を、その節点に配分した歯の投影面積で割った値の最大です。周辺応力とも要素応力とも別の量です。</small></article>
+<details><summary>接触節点と圧力を表示する</summary><p>歯先の接触位置を原点に、爪の長手、歯幅、接触法線の順で座標を示します。座標は変形前です。</p><div class="scroll"><table><thead><tr><th>長手 (mm)</th><th>歯幅 (mm)</th><th>法線 (mm)</th><th>面圧 (MPa)</th><th>法線力 (N)</th></tr></thead><tbody id="nodal"></tbody></table></div></details>
+<article>
+<h2>どう計算したか</h2>
+<p><b>形状と支持条件</b>　<a href="CLK-H04B.3d.json">元の立体設計</a>から部品11と27を取り出し、押し出し形状の全頂点をAltSpiceの三角形データと照合しました。歯の高さ 7.6 mm、歯幅 2.4 mm、爪の長さ 4.56 mm、厚さ 0.96 mm。歯の輪側の底面と爪の軸側の端面を固定し、両部品の全体を一次四面体で分割しました。反対側の爪と残り14枚の歯は対称・同寸法としています。</p>
+<p><b>運転荷重</b>　定常周期 1.061015 秒の2軸運動から、角加速度、駆動トルク、慣性、抵抗と接触拘束を使って法線力を求めます。各姿勢でこの法線力を満たすように相対接近量を調整します。歯の表面節点を爪の面三角形に投影し、三角形の重みで力を受け渡します。開いている節点は力を受けず、閉じた節点の圧縮力は非負です。接線力は剛体計算の滑り方向と反対に法線力の0.10倍としました。局所の固着は解いていません。</p>
+<p><b>衝突の参考計算</b>　接触直前の法線速度と、二つの回転慣性から接触位置に換算した等価質量を使います。摩擦を外し、接触初期の姿勢を保って法線方向に押し込み、両部品の弾性ひずみエネルギーの和が法線運動エネルギーに等しくなる荷重を探索しました。応力波、塑性、減衰を含む過渡FEMは行っていません。この値から実機の衝撃ピークや寿命は決められません。</p>
+<p><b>材料の仮定</b>　設計の真鍮を弾性率110 GPa・ポアソン比0.34、樹脂をポリアセタール相当の3.0 GPa・0.35とした等方線形弾性モデルです。銘柄とポアソン比は仮定です。表面粗さ、摩耗、潤滑、樹脂の時間依存性、支持部のたわみは含みません。</p>
+<p><b>数値検査</b>　立体の体積、均一ひずみを与えたときの表面力、固定面の反力、釣り合い残差、片側接触条件を各分割で照合しました。面圧の最大値にはメッシュ依存性が残ります。角に実測した曲率を与え、材料の非線形特性を含めて再検証する必要があります。</p>
+<p class="reference">参考資料　<a href="https://amesweb.info/Materials/Modulus-of-Elasticity-Metals.aspx">C26000 の弾性率</a>　<a href="https://mdc.delrin.com/products/1272/delde20199-nc010">樹脂の弾性率の例</a>　<a href="https://www.comsol.com/blogs/singularities-in-finite-element-models-dealing-with-red-spots/">角部の特異性とメッシュ依存性</a></p>
+</article>
+<article><h2>数値と再計算</h2><div class="row"><a href="fem-pressure.csv" download>節点面圧 CSV</a><a href="fem-results.json">全条件の結果 JSON</a><a href="loads.json">姿勢と荷重 JSON</a><a href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/tools/altspice/clocks/fem">FEMソースと再現手順</a></div>
+<p>3D表示は計算済みの最細メッシュを読み込みます。再計算スクリプトからは、全節点の変位と全四面体の応力テンソルも出力できます。</p></article>
+</main><footer><a href="./">← H04 の動力学</a><a href="../">時計の歴史</a><a href="/library/clock-dynamics/">論文を読む →</a></footer>
+<script src="../alt.js"></script><script src="../fem/stage.js"></script>
+</body></html>
