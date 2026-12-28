@@ -27,7 +27,7 @@
 <aside><h2 id="label">高荷重時の定常運転荷重</h2><div id="facts" aria-live="polite"></div>
 <p id="pose"></p><p id="dens"></p>
 <p>色は変形前の形状に重ねた要素応力です。周辺応力は接触位置を中心に、一定半径に重心が入る要素のミーゼス応力を体積で重み付けした二乗平均平方根です。白点は裏面も表示します。色の範囲は状態ごとに変わり、範囲外は両端の色になります。</p>
-<p class="warn"><strong>角のピークは設計許容値に使えません。</strong> 歯先の丸みが図面にないため、分割を細かくすると局所値が大きく変わります。局所で線形弾性の範囲を外れるおそれもあります。</p>
+<p class="warn"><strong>角のピークは設計許容値に使えません。</strong> 歯先の丸みが図面にないため、分割を細かくすると局所値が大きく変わります。高荷重時の爪の最大相当弾性ひずみは約14%です。先端では微小変形の仮定に無理があり、応力分布は線形モデルでの参考値です。</p>
 </aside></div>
 <article><h2>姿勢による違い</h2>
 <p>運転中の4姿勢で歯の周辺応力が最大だったのは「中立位置付近」、爪は「高荷重時」でした。力の大きさに加えて、歯先のどちら側を、どの向きに押すかが影響します。</p>
@@ -49,6 +49,6 @@
 </article>
 <article><h2>数値と再計算</h2><div class="row"><a href="fem-pressure.csv" download>節点面圧 CSV</a><a href="fem-results.json">全条件の結果 JSON</a><a href="loads.json">姿勢と荷重 JSON</a><a href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/tools/altspice/clocks/fem">FEMソースと再現手順</a></div>
 <p>3D表示は計算済みの最細メッシュを読み込みます。再計算スクリプトからは、全節点の変位と全四面体の応力テンソルも出力できます。</p></article>
-</main><footer><a href="./">← H03 の動力学</a><a href="../">時計の歴史</a><a href="/library/clock-dynamics/">論文を読む →</a></footer>
+</main><footer><a href="../h04/fem.html">H04 の接触FEM</a><a href="../h05/fem.html">H05 の接触FEM</a><a href="./">← H03 の動力学</a><a href="../">時計の歴史</a><a href="/library/clock-dynamics/">論文を読む →</a></footer>
 <script src="../alt.js"></script><script src="../fem/stage.js"></script>
 </body></html>
