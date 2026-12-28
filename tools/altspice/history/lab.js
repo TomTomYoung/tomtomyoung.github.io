@@ -102,3 +102,14 @@ new ResizeObserver(resize).observe($('stage'))
 $('glb').onclick=()=>{const link=document.createElement('a'),u=URL.createObjectURL(new Blob([AltSolid.glb(rows)],{type:'model/gltf-binary'}));link.href=u;link.download=meta.id+'.glb';link.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('explain').textContent=config.comparison
 $('verify').textContent='基準条件　'+report(solve(config.cases[0][1]))+'。時間刻み '+config.dt+' ms と '+config.dt/2+' ms の計算結果は「比較結果 JSON」に収録。'
+// The public and complete offline editions provide the same chapter order.
+{
+ const chapters=['球弁','転写球','クリップ','ばね爪','回転カム','毛細管','ゲルインキ']
+ const links=document.querySelector('.entry')
+ for (let n of [meta.n-1,meta.n+1]){
+  if(n<1||n>7)continue
+  const a=document.createElement('a')
+  a.href='../h0'+n+'/index.html';a.textContent=(n<meta.n?'← ':'')+'H0'+n+'　'+chapters[n-1]+(n>meta.n?' →':'')
+  if(n<meta.n)links.prepend(a);else links.append(a)
+ }
+}
