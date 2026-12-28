@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>時計はなぜ同じ周期に戻るのか｜脱進機の論文を読む｜アルちゃんの資料室</title>
+<meta name="description" content="ポアンカレ写像から摩擦、脱進機誤差、接触力、有限要素法まで。6本の時計研究とAltSpiceの3機種の計算を比べます。">
+<link rel="canonical" href="https://tomtomyoung.github.io/library/clock-dynamics/">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header><nav><a href="/"><img alt="" src="/altchan-pages/assets/cat.png" width="38" height="38">Altchan</a><a href="/library/#tech">資料室・技術室</a><a href="/dictionary/">アルゴリズム辞典</a></nav></header>
+<main>
+<div class="hero">
+<div class="lead"><div class="series">時計の歴史　／　論文を読む</div>
+<h1>時計はなぜ<br>同じ周期に戻るのか</h1>
+<p>時計の振れを、ほんの少し速くしてみます。棒テンプは3周期、振り子は83周期。どちらも元の振れに戻りますが、時刻の正しさは別の問題です。</p>
+<a class="go" href="/AltSpice/dynamics.html?clock=4">AltSpice で実験する →</a>
+</div>
+<figure class="cover"><img src="/tools/altspice/clocks/h04/rev-b.webp" alt="振り玉を長い竿で爪軸につないだ冠歯車式の振り子時計"><figcaption>CLK-H04B　振り子と冠歯車　／　<a href="/tools/altspice/clocks/h04/">歯と爪を拡大する</a></figcaption></figure>
+</div>
+<nav class="toc" aria-label="目次"><a href="#map">周期を測る</a><a href="#compare">3機種を比較</a><a href="#accuracy">時計の進みと遅れ</a><a href="#contact">衝突を解く</a><a href="#audit">検算と資料</a></nav>
+<div class="content">
+<section id="map">
+<span class="marker">01　周期を測る</span><h2>針を見ずに、歯が離れる瞬間を見る</h2>
+<p>冠歯車はおもりの力で回ろうとします。爪 A が歯を受けている間、歯車は爪の軸を押します。やがて歯が逃げ、反対側の爪 B が別の歯を受けます。B からも歯が逃げると、再び A の番です。これを交互に繰り返す機構が脱進機です。</p>
+<figure class="diagram"><svg role="img" aria-label="爪Aの離脱で角速度xを測定し、爪Bの受けと離脱、爪Aの受けを経て再び爪Aが離脱したときにP(x)を測定する" viewBox="0 0 660 174">
+<path d="M52 82H610" stroke="#6e868b" stroke-width="3"/><path d="M52 44v78M608 44v78" stroke="#026a6a" stroke-width="2" stroke-dasharray="5 6"/>
+<g fill="#006e6b"><circle cx="52" cy="82" r="10"/><circle cx="608" cy="82" r="10"/></g>
+<g fill="#bf572e"><circle cx="184" cy="82" r="7"/><circle cx="330" cy="82" r="7"/><circle cx="474" cy="82" r="7"/></g>
+<g font-size="21" text-anchor="middle" fill="#1d3a43"><text x="52" y="32">A 離脱</text><text x="184" y="60">B 受け</text><text x="330" y="60">B 離脱</text><text x="474" y="60">A 受け</text><text x="608" y="32">A 離脱</text>
+<text x="52" y="150" fill="#006e6b" font-size="28">x</text><text x="330" y="136">歯車が 1 歯分進む　→</text><text x="608" y="150" fill="#006e6b" font-size="28">P(x)</text></g></svg>
+<figcaption>同じ爪が同じ向きに離脱するまでを一周期とします。15枚の等しい歯を使う設計では、歯車が正味24°進みます。図の横幅は時間の比を表しません。</figcaption></figure>
+<h3>Roup ら（2003）　衝突がある時計のリミットサイクル</h3>
+<p>滑らかに回る区間では運動方程式を解き、歯が当たる瞬間には力積で速度を更新します。Roup らはこの二つを組み合わせた衝撃微分方程式で棒テンプ式の時計を表し、周期運動が存在する条件と、慣性や反発係数が振幅・周期に与える影響を調べました。</p>
+<p>その研究から借りた発想が<strong>ポアンカレ写像</strong>です。振り子が右へ動いている途中と、左へ戻る途中の速度を比べても、乱れの大きさは分かりません。毎回同じ局面まで待ち、そこで測った値を順に並べます。</p>
+<div class="formula">x<sub>n+1</sub> = P(x<sub>n</sub>)　　P(x<sub>*</sub>) = x<sub>*</sub></div>
+<p>今回の x は爪 A の離脱時の爪軸角速度です。歯と爪が対称な改訂Bでは離脱角が決まり、離れる直前には歯車と爪の速度比も決まります。そこで、動き出しに必要な情報を一つの数にまとめました。この縮約は今回のモデルに固有です。歯ごとの寸法差や弾性振動を含めれば、同じ x から別の結果が出る可能性があります。</p>
+<div class="example"><b>棒テンプで一度だけ計算する</b>
+<p>定常値 2.19850 rad/s を5%増やすと 2.30843 rad/s。ここから一往復させると 2.21470 rad/s です。ずれは 5% → 0.737% → 0.108% → 0.016% と縮みます。2周期目ではまだ 0.1% をわずかに超えています。</p></div>
+<p>定常値のすぐ近くで、ずれが一周ごとに何倍になるかを表すのが写像の傾き λ です。微分できる一変数写像なら、|λ| が1より小さいと十分小さなずれは縮み、1より大きいと広がります。ちょうど1ならこの判定だけでは決まりません。</p>
+<div class="formula">λ = P′(x<sub>*</sub>) ≈ <span class="fraction"><span>P(x<sub>*</sub> + h) − P(x<sub>*</sub> − h)</span><span>2h</span></span></div>
+<p>例えば λ が 0.95 なら、一往復後も小さなずれの約95%が残ります。5%の乱れを与えた試験は、毎回 P を計算して追跡しました。下の回復周期を λ の累乗から予測したわけではありません。</p>
+<p class="ref"><a href="https://doi.org/10.1080/00207170310001632412">Roup ほか『Limit cycle analysis of the verge and foliot clock escapement using impulsive differential equations and Poincaré maps』</a>　<a href="https://websites.umich.edu/dsbaero/library/VergeandFoliotClockIJC2003.pdf">大学公開PDF</a></p>
+</section>
+<section id="compare">
+<span class="marker">02　3機種を比較</span><h2>5%速くしたあと、何周期で戻るか</h2>
+<p>ここからの数値は AltSpice の改訂Bで計算したものです。摩擦係数 0.10、各機種の基準トルクで静止から始動させ、周期が落ち着いてから離脱速度を5%増やしました。回復は、速度のずれが初めて ±0.1% 以内に入った時点です。</p>
+<div class="panel">
+<div class="toggle"><button data-mu="0.1" aria-pressed="true">μ = 0.10</button><button data-mu="0.35" aria-pressed="false">μ = 0.35</button></div>
+<figure id="chart"><figcaption>下表の回復周期を比較できます。</figcaption></figure>
+<table><caption id="caption">基準条件　μ = 0.10</caption><thead><tr><th>実験へ</th><th>定常周期</th><th>傾き λ</th><th>回復</th></tr></thead>
+<tbody id="values">
+<tr><th><a href="/AltSpice/dynamics.html?clock=3">H03</a></th><td>3.689149 秒</td><td>0.14673</td><td>3 周期</td></tr>
+<tr><th><a href="/AltSpice/dynamics.html?clock=4">H04</a></th><td>1.061015 秒</td><td>0.95376</td><td>83 周期</td></tr>
+<tr><th><a href="/AltSpice/dynamics.html?clock=5">H05</a></th><td>0.382242 秒</td><td>0.87747</td><td>31 周期</td></tr>
+</tbody></table>
+<p id="readout" aria-live="polite">H04 の速度のずれは82周期目で 0.10374%、83周期目で 0.09894% です。</p>
+<small>実験画面は各機種の基準条件で開きます。摩擦を増やす場合は「摩擦 μ = 0.35」を選びます。</small>
+</div>
+<h3>Blumenthal と Nosonovsky（2020）　振り子で何が変わったか</h3>
+<p>H03 の棒テンプには、単体で中心に引き戻すばねがありません。どのくらいの時間で向きを変えるかは歯車から受ける力や摩擦に左右されます。H04 の振り子には重力による復元力があり、小振幅なら長さと重力加速度から固有周期を見積もれます。</p>
+<p>著者らは、歴史的な振り子の導入による精度改善の規模を、摩擦係数 μ に対して約 π/μ と見積もりました。μ が0.1なら約30倍です。これは論文の仮定に基づく尺度の議論です。上の回復周期 83 と 3 を割っても、この精度比にはなりません。</p>
+<p>実際に摩擦のボタンを切り替えると、H04 の定常周期は 1.061015 秒から 0.990166 秒に縮まり、回復は83周期から96周期に延びます。目標の1秒に近づく一方で、乱れは長く残ります。</p>
+<p class="ref"><a href="https://www.mdpi.com/2673-3161/1/2/111">Blumenthal &amp; Nosonovsky『Friction and Dynamics of Verge and Foliot』</a></p>
+</section>
+<section id="accuracy">
+<span class="marker">03　時計の進みと遅れ</span><h2>落ち着いた先の周期が長すぎたら</h2>
+<p>目標の1秒ごとに目盛りを一つ進めるはずの時計が、1.061015秒で一つ進むとします。1,000回進んだとき、外の時計は約1,061秒を示します。動きが安定したまま、表示は約61秒遅れます。</p>
+<h3>Airy　どの位置で振り子を押すか</h3>
+<p>Airy は、小さな外力による周期と振幅の変化を分けて調べました。振り子が真ん中を通るときに進行方向へ押せば主にエネルギーを足せます。折り返し付近では、同じ力積でも次の折り返しの時刻を変えやすくなります。微小な外力の議論を、強い衝突のある大振幅の時計にそのまま当てはめることはできません。</p>
+<p class="ref"><a href="https://members.loria.fr/Roegel/loc/airy1827annotated.pdf">G. B. Airy『On the Disturbances of Pendulums and Balances, and on the Theory of Escapements』注釈付き復刻</a></p>
+<h3>大島康次郎（1955）　同じ振幅で比べる</h3>
+<p>振幅が違えば脱進機以外の理由でも周期は変わります。大島はテンプの振幅と周期を光学的に記録し、脱進機を働かせた場合と外した場合を<strong>同じ振幅で</strong>比較しました。この実験の発想を使い、計算でも運転時の片振幅をそろえて自由周期を求めます。</p>
+<table><caption>基準条件での比較　単位は秒</caption><thead><tr><th>機種</th><th>設計目標</th><th>理想自由周期</th><th>運転周期</th></tr></thead><tbody>
+<tr><th>H04</th><td>1.000</td><td>1.093886</td><td>1.061015</td></tr>
+<tr><th>H05</th><td>0.400</td><td>0.399992</td><td>0.382242</td></tr>
+</tbody></table>
+<p>H04 は片振幅約67.35°です。大きく振れるほど自由周期が長くなるので、非線形振り子の式を使いました。H05 は線形のひげぜんまいです。理想自由周期では減衰も外すため、運転周期との差には駆動、摩擦、衝突の効果が混ざります。この差から脱進機だけの誤差を取り出すことはできません。</p>
+<details><summary>自由周期の計算式</summary>
+<p>爪軸側の慣性を I、復元トルクを −G sin θ、片振幅を A とすると、振り子の周期は次式です。AGM は算術幾何平均で、二つの数を算術平均と幾何平均に置き換える操作を繰り返します。</p>
+<div class="formula">T = 2π √(I/G) / AGM(1, cos(A/2))</div>
+<p>ひげぜんまいでは復元トルクを −kθ と置き、T = 2π √(I/k) です。H03 はどちらの復元項も持たず、自由振動周期を定義できません。</p></details>
+<p class="ref"><a href="https://doi.org/10.2493/jjspe1933.21.102">大島康次郎『テンプ時計の脱進機誤差について（第3報）』精密機械 21巻</a></p>
+<h3>内山博紀・新輪隆（2011）　始動直後をどう扱うか</h3>
+<p>両氏はひげぜんまい付きテンプの運動方程式を軸に、時計の各部から受けるトルクを加えて振り角と日差を予測し、実測値と比較しました。始動から定常状態に至る過渡応答を追うと、短時間の平均が何を表しているかを判断できます。</p>
+<p><a href="/tools/altspice/clocks/h04/">従来の H04 の3D接触実験</a>では、始動から96秒のうち最初の12秒の推定周期が 0.93683 秒、最後の12秒は 1.05835 秒でした。今回は離脱速度の変化が十分小さくなるまで反復し、定常周期を 1.061015 秒と推定しています。前者は有限区間の接触時刻からの平均で、計算法も異なります。</p>
+<p class="ref"><a href="https://doi.org/10.20805/micromechatronics.55.204_39">内山博紀・新輪隆『機械式時計の過渡応答解析手法の開発』マイクロメカトロニクス 55巻</a></p>
+</section>
+<section id="contact">
+<span class="marker">04　衝突を解く</span><h2>歯が爪に当たったあとをどう計算するか</h2>
+<h3>Rolland ら（2017）　接触のどこでエネルギーが失われるか</h3>
+<p>スイスレバー脱進機を高速カメラで観察し、有限要素モデルと組み合わせた研究です。接触圧力や滑り速度を追い、格子の細かさと接触の解き方による違いを調べています。摩擦による損失の大きな局面として、ロックが外れるときと力を伝えるときが挙げられています。</p>
+<p>今回の時計は冠歯車式です。剛体として離脱時刻を計算できても、歯先のどこにどの圧力がかかるかを知るには、実際の材料、歯面の曲率、弾性変形、接触域の分割が必要です。そこで、接触を解く手順を三つの小さな実験に分けました。</p>
+<p class="ref"><a href="https://doi.org/10.1016/j.triboint.2017.03.012">Rolland, Walter-Le Berre, Saulot &amp; Berthier『Instrumentation of a contact with the Finite Element Method and experimental coupling』</a></p>
+<h3>① すきまを測り、衝突時刻を絞り込む</h3>
+<p>凸部品 A と B の任意の点の差を集めた図形を考えます。この図形に原点が入ると両者は接触または交差しています。GJK は各方向で最も遠い頂点を問い合わせ、原点に近い単体を探します。交差時には EPA が原点を囲む多面体を広げ、部品を離すための最短移動量を近似します。</p>
+<p>高速で通り抜ける歯を見逃さないためには、時刻の間も調べます。連続衝突判定（CCD）では、すきまの下限を接近速度の上限で割り、それより先まで飛ばさずに近づきます。回転による速度の上限には角速度と回転半径の積を足します。これは保守的前進法の簡略版です。</p>
+<p class="try"><a href="/AltSpice/index.html#solid-clock4">3D設計の「接触」を開く →</a>　冠歯1を X 方向に 10 mm/s で動かしてみましょう。初期すきまは約 1.726 mm、初接触は約 0.280 秒です。最短距離の向きと移動方向が違うため、すきまを10で割った時刻とは一致しません。凸包では穴と凹みが埋まるので、歯は個別の部品として扱います。</p>
+<p class="ref"><a href="https://doi.org/10.1109/56.2083">Gilbert・Johnson・Keerthi（1988）</a> ／ <a href="https://graphics.stanford.edu/courses/cs468-01-fall/Papers/van-den-bergen.pdf">van den Bergen の貫入量計算</a> ／ <a href="https://wwwx.cs.unc.edu/~geom/papers/documents/articles/2009/tang09.pdf">Tang・Kim・Manocha の C2A</a></p>
+<h3>② 接触、滑り、固着を判定する</h3>
+<p>圧縮方向の力積を p、更新後の法線速度にすきまを時間刻みで割った値を足したものを u とします。反発を無視したとき、次の条件を同時に満たす解を探せます。</p>
+<div class="formula">p ≥ 0　　 u ≥ 0　　 p u = 0</div>
+<p>離れていくなら押し返す必要はなく、押し返すなら接触条件を満たします。この関係を相補性と呼びます。接線方向には摩擦力積の大きさが μp 以下という条件を加えます。両側から動きを拘束する等式を併せて扱うのが混合線形相補性問題（MLCP）です。</p>
+<p>Stewart と Trinkle の研究を参考に、実験では離隔、固着、正負の滑りの候補を列挙します。1接触につき接線1方向、最大5接触用の小規模な解法です。時計では衝突瞬間にこの力積計算を使い、接触が続く区間は別途、拘束に沿って運動方程式を積分します。</p>
+<p class="try"><a href="/AltSpice/dynamics.html#impulse">棒を二点で受ける実験 →</a>　床の摩擦を 0.2 から 0.4 に上げると、衝突後の横方向の滑りが止まります。横拘束も加えて力積の分配を比べられます。</p>
+<p class="ref"><a href="https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0207%2819960815%2939%3A15%3C2673%3A%3AAID-NME972%3E3.0.CO%3B2-I">Stewart &amp; Trinkle（1996）非弾性衝突とクーロン摩擦の陰的時間積分</a></p>
+<h3>③ 衝突による弾性変形を求める</h3>
+<p>剛体球が棒の端に押し込まれる量を δ とします。Hertz の弾性接触では、力は δ の 3/2 乗に比例します。さらに押し込み速度によって力が変わる Hunt–Crossley 型の減衰を加え、離れる球を引っ張らないように下限を0とします。</p>
+<div class="formula">F = K max(δ, 0)<sup>3/2</sup> max(0, 1 + c δ̇)</div>
+<p>棒を短い要素に分けると、各要素の軸方向剛性はヤング率 × 断面積 ÷ 要素長です。要素の質量を両端の節点に分け、節点の運動を解いて、衝撃が棒を伝わり固定端から反射する過程を計算します。</p>
+<p class="try"><a href="/AltSpice/dynamics.html#impact">剛体球と弾性棒の実験 →</a>　基準条件での最大接触力は16要素で 41.049 N、32要素で 41.036 N です。要素を細かくして結果が変わりにくくなることと、材料モデルが実物と合うことは別々に確かめる必要があります。</p>
+<p class="ref"><a href="https://doi.org/10.1115/1.3423596">Hunt &amp; Crossley（1975）『Coefficient of Restitution Interpreted as Damping in Vibroimpact』</a></p>
+</section>
+<section id="audit">
+<span class="marker">05　検算と資料</span><h2>同じ歯と爪を、別の方法で解いて比べる</h2>
+<p>周期解析では歯と爪の寸法から接触角を計算し、接触開始、反転、接触する辺の切り替え、離脱の時刻を二分法で絞ります。従来の3D計算では、同じ設計の頂点、面、辺を使い、分離軸定理（SAT）で歯と爪の30組の候補を調べます。</p>
+<details><summary>離脱角を図面から求める式</summary>
+<p>爪の長さを L、厚みの半分を a、爪軸から歯先の高さまでの距離を h、爪の中立時の取り付け角と回転角の和を α とします。歯先に接している爪の端がちょうど抜けるとき、その縦方向の長さが h に等しくなります。</p>
+<div class="formula">L cos α + a sin α = h</div>
+<p>H04 で L = 4.56 mm、a = 0.48 mm、h = 2.80 mm です。離脱側の解から取り付け角52°を引くと爪軸の離脱角になります。接触の途中で反力が負になる場合などは、この離脱条件の適用範囲を外れます。</p>
+</details>
+<p>3機種 × 摩擦係数2通り × 離脱速度3通りを照合しました。定常速度の95%、100%、105%から次の同方向の離脱までを追った18条件で、<strong>一周期の差は最大約0.247ミリ秒、次の速度の差は相対値で0.037%未満</strong>でした。</p>
+<details><summary>18条件の差と検算方法を開く</summary>
+<p>3D側の刻みは H03 が 0.20 ms、H04 が 0.05 ms、H05 が 0.02 ms。初期干渉を避けるため離脱角の直前に爪軸を 10⁻⁸ rad、接触位置から歯車を 10⁻⁶ rad だけ戻し、次に角度を越えた最初のフレームで読みます。速度差の分母は周期解析側の次の速度です。</p>
+<table><thead><tr><th>機種</th><th>μ</th><th>初速比</th><th>差 (ms)</th><th>差 (%)</th></tr></thead><tbody id="diff"></tbody></table>
+<p><a href="verification.json">計算結果 JSON</a>　<a href="https://github.com/TomTomYoung/tomtomyoung.github.io/blob/master/library/clock-dynamics/verify.cjs">照合スクリプト</a>　<a href="https://github.com/TomTomYoung/AltSpice/tree/182a1d886d33406f669be1c2d30cde01afa599fb">計算時の AltSpice</a></p>
+<p>両リポジトリを取得し、解説のディレクトリで <code>node verify.cjs /path/to/AltSpice</code> を実行すると、保存した周期・傾き・回復周期との一致も確認します。</p></details>
+<p>この照合で調べたのは一往復の運動です。数百周期後の実物の精度、製造公差、注油、摩耗、温度変化まで保証するものではありません。弱い駆動での始動停止や想定を外れる接触では、実験画面は安定判定を出しません。</p>
+<div class="bottom"><a class="go" href="/AltSpice/dynamics.html">自分の条件で再計算 →</a><a href="/tools/altspice/clocks/">時計の歴史に戻る →</a></div>
+</section>
+</div>
+</main>
+<footer><a href="/library/#tech">← 技術室</a><a href="/dictionary/">アルゴリズム辞典</a><a href="#">上へ ↑</a></footer>
+<script src="compare.js"></script>
+</body>
+</html>
