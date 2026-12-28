@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有限要素法（FEM）の発展史とアルゴリズム｜アルちゃんの技術室</title>
+<meta name="description" content="リッツ法から航空機の剛性法、現代の接触解析まで。棒の剛性行列を手計算し、片持ちはりの三角形要素をブラウザで解き、時計とボールペンの接触面圧を読み解きます。">
+<link rel="canonical" href="https://tomtomyoung.github.io/library/fem/">
+<link rel="icon" href="/altchan-pages/assets/cat.png">
+<link rel="stylesheet" href="study.css">
+<script defer src="solver.js"></script><script defer src="lab.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" alt="" width="36" height="36">Altchan</a><a href="/library/#tech">資料室・技術室</a><a href="/dictionary/">アルゴリズム辞典</a></nav></header>
+<main>
+<div class="hero">
+<div class="lead">
+<p class="eyebrow">計算力学　／　技術史と数値実験</p>
+<h1>有限要素法<span>FEM</span></h1>
+<h2>発展の歴史とアルゴリズム</h2>
+<p>片持ちはりの右端に力をかけると、先端が大きく動きます。では、材料が最も強く引っ張られる場所はどこでしょう。</p>
+<p>有限要素法（Finite Element Method）では、領域を小さな「要素」に分けます。ここでは、隣り合う要素が共有する点「節点」の変位を求めます。まず荷重を変えて、変位と応力を見比べてください。</p>
+</div>
+<div class="lab" id="beam">
+<div class="topline"><b>片持ちはりの曲げ</b><button id="reset">初期値に戻す</button></div>
+<svg viewBox="0 0 660 284" id="plot" role="img" aria-label="左端を固定し、右端に下向きの分布荷重を受ける薄いはり。三角形ごとの応力または変位を色で示す"></svg>
+<div class="legend"><span id="min"></span><i id="ramp"></i><span id="max"></span></div>
+<div class="tools"><label>下向き荷重 <output id="forceText" for="force">20 N</output><input id="force" type="range" min="0" max="40" value="20" step="1"></label>
+<label>三角形の数<select id="mesh"><option value="2">32</option><option value="4">128</option><option value="8" selected>512</option><option value="16">2,048</option></select></label>
+<label>色で見る量<select id="quantity"><option value="sx">軸方向応力</option><option value="vm">ミーゼス応力</option><option value="uy">下向き変位</option></select></label></div>
+<div class="stats" aria-live="polite"><div>先端中央の沈み<b id="tip">—</b></div><div>最大ミーゼス応力<b id="peak">—</b></div><div>固定端の上向き反力<b id="reaction">—</b></div></div>
+<p class="fine" id="probe">三角形を選ぶと、その要素の値が表示されます。</p>
+<p class="fine">破線は無荷重の形。変形だけを250倍に拡大。図の寸法は長さ80、高さ20、厚さ4 mm。色の範囲は表示量ごとに固定し、範囲を超えた値は両端の色で表します。</p>
+<noscript>数値実験には JavaScript が必要です。本文では初期値の計算も追えます。</noscript>
+</div></div>
+<nav class="toc" aria-label="章の目次"><a href="#history">01　発展史</a><a href="#bar">02　棒の手計算</a><a href="#triangle">03　三角形の計算</a><a href="#solve">04　解法と検算</a><a href="#contact">05　接触解析</a><a href="#sources">論文とコード</a></nav>
+
+<article>
+<section id="history">
+<div class="kicker">01　／　HISTORY</div><h2>小さな領域をつなぐまで</h2>
+<p>数学では、場所ごとに値の違う関数を、有限個の係数でどう近似するかが問題でした。航空機の設計では、翼の外板や骨組みをつないだときに荷重がどこへ流れるかを知る必要がありました。この二つの研究の流れを、いまの計算手順と対応させてみます。<a class="cite" href="#r1">[1]</a></p>
+<ol class="timeline">
+<li><time>1908</time><div><h3>リッツ　未知の関数を、未知の係数に移す</h3><p>境界条件を満たす関数をいくつか選び、その重み付き和で解を表します。弾性体なら、全ポテンシャルエネルギーが最小になるように係数を決めます。どんな形の関数を用意すれば複雑な境界に沿えるかが課題です。<a class="cite" href="#r2">[2]</a></p><a href="#energy">全ポテンシャルエネルギーを式で見る →</a></div></li>
+<li><time>1915</time><div><h3>ガラーキン　方程式の残りをどう測るか</h3><p>近似解を代入したときに残るずれを残差と呼びます。いくつかの試験関数で残差に重みを付け、積分をゼロにする条件から係数を決めます。いまの標準的な変位型FEMでは、近似関数と試験関数を同じ基底から作ります。<a class="cite" href="#r3">[3]</a></p></div></li>
+<li><time>1941–43</time><div><h3>骨組みに置き換える方法と、三角形ごとに近似する方法</h3><p>Hrennikoff は膜や板の挙動を格子状の骨組みで近似しました。一方、Courant は1941年の講演と1943年の論文で、ねじり問題の断面を三角形に分け、各三角形の上で一次関数を使いました。頂点の値を決めると、隣の三角形との共通辺でも値がつながります。<a class="cite" href="#r4">[4]</a></p><a href="#triangle">共通辺で変位がつながる理由 →</a></div></li>
+<li><time>1950年代</time><div><h3>航空機の構造解析　部品の剛性を足し合わせる</h3><p>Argyris らのエネルギー法と行列による構造解析が発展しました。1956年の Turner、Clough、Martin、Topp の論文は、三角形の板要素を含む複雑な構造の剛性と変位を扱いました。部品ごとの力と変位の関係を作り、同じ節点に集まる力を足せば、翼全体を一つの連立方程式として扱えます。<a class="cite" href="#r5">[5]</a></p><a href="#assemble">数値で組み立てる →</a></div></li>
+<li><time>1960</time><div><h3>Clough が「有限要素法」という名を使う</h3><p>平面応力を扱った発表の題名に <i>The Finite Element Method in Plane Stress Analysis</i> が登場します。ここは名称の節目です。それ以前から続いた変分法、領域分割、剛性行列の研究が背景にあります。中国でも1960年代に馮康が変分原理に基づく離散化を独立に研究しました。<a class="cite" href="#r1">[1]</a></p></div></li>
+<li><time>1965–68</time><div><h3>構造から熱へ、直線の辺から曲線の辺へ</h3><p>Zienkiewicz と Cheung は1965年に場の問題への応用を論じ、1967年に体系的な教科書を刊行しました。1968年には Ergatoudis、Irons、Zienkiewicz が曲辺を持つ四辺形要素を発表。基準となる要素から現物の形への写像に、変位の補間と同じ形状関数を使います。<a class="cite" href="#r6">[6]</a></p><a href="#isoparametric">座標変換と数値積分 →</a></div></li>
+<li><time>1968</time><div><h3>材料が元に戻らない場合へ</h3><p>山田らは、塑性域の応力とひずみの増分を結ぶ行列を用いた弾塑性解析を発表しました。荷重を少しずつ加え、どの要素が降伏したかを追うことで、除荷後に変形が残る問題も扱えるようになります。<a class="cite" href="#r7">[7]</a></p></div></li>
+<li><time>1970</time><div><h3>NASAの汎用プログラム NASTRAN が一般利用へ</h3><p>NASAが開発した構造解析プログラムは1970年11月に一般利用者へ公開されました。構造ごとに要素、材料、荷重、支持条件をデータとして与え、静解析や動解析の計算手順を多くの設計で共用する流れです。<a class="cite" href="#r8">[8]</a></p></div></li>
+<li><time>1978</time><div><h3>計算後の誤差から、次に分割する場所を決める</h3><p>Babuška と Rheinboldt は、計算した解を使う事後誤差評価と、メッシュを適応的に細かくする戦略を論じました。例えば、隣の要素との境で表面力がどれほど食い違うかを誤差の手掛かりにできます。<a class="cite" href="#r9">[9]</a></p><a href="#refine">4種類の分割で結果を比べる →</a></div></li>
+<li><time>現在</time><div><h3>大規模計算　必要な積だけを計算する</h3><p>高次要素では、要素内に保持する自由度が増えます。MFEM などでは、要素への値の取り出し、積分点での補間と材料計算、節点への加算を順に適用し、反復解法に必要な行列とベクトルの積を得ます。全体行列の保存量やメモリー転送を減らし、GPUでも処理できます。<a class="cite" href="#r10">[10]</a></p></div></li>
+</ol>
+</section>
+<section id="bar">
+<div class="kicker">02　／　ONE DIMENSION</div><h2>棒2本で、剛性行列を手計算する</h2>
+<p>断面積だけが異なる2本の棒をつなぎます。左端の節点0を固定し、節点2を右向きに引きます。各棒の長さは50 mm、ヤング率 <i>E</i> は70,000 N/mm²。右向きを正とします。棒の自重は無視します。</p>
+<div class="experiment"><svg id="bars" viewBox="0 0 660 155" role="img" aria-label="節点0から1の左の棒と節点1から2の右の棒。左端を固定し右端に引張力を加える"></svg>
+<div class="pair"><label>右の棒の断面積 <output id="areaVal" for="area">5 mm²</output><input id="area" type="range" min="2" max="20" step="1" value="5"></label><label>引張力 <output id="pullVal" for="pull">140 N</output><input id="pull" type="range" min="0" max="280" step="10" value="140"></label></div>
+<div class="stats" id="barStats" aria-live="polite"></div><p class="fine">図の高さで断面積の比を表します。長さは変形前。下の行列と計算結果も連動します。</p></div>
+<h3>① 節点の間をどう埋めるか</h3>
+<p>1本の棒の左端からの距離を <i>x</i>、長さを <i>ℓ</i>、両端の変位を <i>uᵢ</i> と <i>uⱼ</i> とします。両端の値を直線で結ぶと、内部の変位とひずみが決まります。</p>
+<div class="eq"><math display="block"><msub><mi>u</mi><mi>h</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munder><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mi>x</mi><mi>ℓ</mi></mfrac><mo>)</mo></mrow><msub><mi>N</mi><mi>i</mi></msub></munder><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><munder><mfrac><mi>x</mi><mi>ℓ</mi></mfrac><msub><mi>N</mi><mi>j</mi></msub></munder><msub><mi>u</mi><mi>j</mi></msub></math>
+<span>ε = duₕ/dx = (uⱼ − uᵢ) / ℓ　　 σ = E ε</span></div>
+<p><i>Nᵢ</i> と <i>Nⱼ</i> が形状関数です。左端では重みが1と0、右端では0と1になり、中央ではどちらも半分です。両端が同じだけ動いても、差がゼロなら棒は伸びず、応力も生じません。</p>
+<h3 id="energy">② 変位から力に変換する</h3>
+<p>断面積を <i>A</i> とすると、棒の軸力は <i>Aσ</i> です。左右の端で向きが反対になるので、変位を保つために必要な節点力は次の形になります。</p>
+<div class="eq"><span class="matrow"><span class="matrix col">fᵢ<br>fⱼ</span> = <span class="frac">EA / ℓ</span> <span class="matrix two"><span>1</span><span>−1</span><span>−1</span><span>1</span></span><span class="matrix col">uᵢ<br>uⱼ</span></span></div>
+<p>変位に掛ける2行2列の行列が要素剛性行列です。同じ式は、弾性エネルギー <i>EA(uⱼ−uᵢ)²/(2ℓ)</i> を各節点変位で微分しても得られます。全ての棒について足し、外力の仕事を引くとリッツ法で使う全ポテンシャルエネルギーになります。</p>
+<div class="eq">Π(<b>u</b>) = ½ <b>u</b>ᵀ <b>K u</b> − <b>u</b>ᵀ <b>f</b><br>∂Π/∂<b>u</b> = <b>K u</b> − <b>f</b> = <b>0</b>　（自由な成分）</div>
+<h3 id="assemble">③ 共通の節点1で足す</h3>
+<p>左の棒の剛性を <i>k₁</i>、右を <i>k₂</i> とします。左の2行2列を全体の0・1行と列へ、右を1・2行と列へ加えます。両方に属する中央の成分は <i>k₁ + k₂</i> です。</p>
+<div class="experiment" id="assembly"><div class="topline"><b>全体剛性行列 K　［N/mm］</b><button id="barReset">初期値に戻す</button></div>
+<div class="seg" id="stages"><button data-stage="0">左だけ</button><button data-stage="1">右だけ</button><button data-stage="2" aria-pressed="true">足し合わせる</button></div>
+<div id="matrix" class="matrow"></div><p id="center" class="fine"></p><p id="solution"></p></div>
+<h3>④ 固定して解き、元の行で検算する</h3>
+<p>固定前の行列の各行の和はゼロです。棒全体を平行移動できるため、変位は一意に決まりません。<i>u₀ = 0</i> を入れて、残りの2行を解きます。下の式は初期値です。</p>
+<div class="eq">21,000 u₁ − 7,000 u₂ = 0<br>−7,000 u₁ + 7,000 u₂ = 140<br>u₁ = 0.010 mm　　 u₂ = 0.030 mm</div>
+<p>左は0.010 mm、右は0.020 mm伸びます。軸力はどちらも140 N、応力は左14 MPa、右28 MPa。除いた0行へ変位を戻すと、固定端の反力は −140 N です。外力との和がゼロになります。</p>
+<details><summary>同じ方程式をガラーキン法で導く</summary>
+<p>軸方向の分布荷重を <i>q</i>、右端の力を <i>P</i>、全長を <i>L</i> とします。つり合い式 −(EAu′)′ = q に、固定端でゼロになる任意の試験関数 <i>v</i> を掛けて積分します。部分積分し、右端の条件 EAu′(L) = P を使うと、次の弱形式を得ます。</p>
+<div class="eq">∫₀ᴸ v′ EA u′ dx = ∫₀ᴸ v q dx + v(L) P</div>
+<p>二階の微分を試験関数と未知関数に一階ずつ分けました。節点で傾きが変わる折れ線も、区間ごとに一階微分を積分すれば使えます。<i>u</i> を形状関数の和で近似し、<i>v</i> に各形状関数を順に入れると、<i>Kᵢⱼ = ∫ Nᵢ′ EA Nⱼ′ dx</i>。一様な棒なら先ほどの行列と一致します。</p></details>
+</section>
+<section id="triangle">
+<div class="kicker">03　／　PLANE STRESS</div><h2>三角形の6自由度から応力を出す</h2>
+<p>冒頭のはりは厚さ方向の応力をゼロとする平面応力モデルです。頂点が3個あり、各点が横と縦に動くので、要素の変位は6成分になります。面内の2方向の伸びと、直角の変化を表す工学せん断ひずみを計算します。<a class="cite" href="#r11">[11]</a></p>
+<div class="experiment"><div class="topline"><b>一つの三角形で補間する</b><button id="centroid">重心へ</button></div>
+<div class="trirow"><svg viewBox="0 0 330 220" id="triangleDemo" role="img" aria-label="三角形内部の点を選ぶと三頂点の形状関数が変わります"></svg>
+<div><p>図の中を押すか、下の座標を動かしてください。頂点の横変位を順に 0、12、6 µm と仮定します。</p>
+<label>x <output id="xval"></output><input type="range" id="xp" min="0" max="6" step=".01" value="2"></label>
+<label>y <output id="yval"></output><input type="range" id="yp" min="0" max="4" step=".01" value="1.33"></label></div></div>
+<div id="weight" class="live"></div></div>
+<p>頂点は (0,0)、(6,0)、(0,4) mm。重みは N₁ = 1 − x/6 − y/4、N₂ = x/6、N₃ = y/4 です。どの点でも合計は1。辺上では向かいの頂点の重みがゼロになり、残り2点の値で補間します。隣り合う三角形が同じ節点変位を使うため、共通辺の変位は一致します。一方、辺を横切る方向の傾きは違ってもよく、応力は要素ごとに変わります。</p>
+<h3>形状関数を微分し、材料の性質を掛ける</h3>
+<p>三つの形状関数について aᵢ = ∂Nᵢ/∂x、bᵢ = ∂Nᵢ/∂y と置きます。例えば上の三角形の a は (−1/6, 1/6, 0)、b は (−1/4, 0, 1/4) です。長さの単位は mm なので、微分の単位は mm⁻¹ です。</p>
+<div class="eq">uₑ = [u₁, v₁, u₂, v₂, u₃, v₃]ᵀ<div class="matrow">B = <span class="matrix six"><span>a₁</span><span>0</span><span>a₂</span><span>0</span><span>a₃</span><span>0</span><span>0</span><span>b₁</span><span>0</span><span>b₂</span><span>0</span><span>b₃</span><span>b₁</span><span>a₁</span><span>b₂</span><span>a₂</span><span>b₃</span><span>a₃</span></span></div>ε = [εₓ, εᵧ, γₓᵧ]ᵀ = B uₑ</div>
+<p>一次三角形では B が一定なので要素内のひずみも一定です。このため定ひずみ三角形、英語の頭文字で CST と呼ばれます。等方線形弾性の場合、平面応力の材料行列 D はヤング率 E とポアソン比 ν で決まります。</p>
+<div class="eq"><div class="matrow">D = <math><mfrac><mi>E</mi><mrow><mn>1</mn><mo>−</mo><msup><mi>ν</mi><mn>2</mn></msup></mrow></mfrac></math><span class="matrix three"><span>1</span><span>ν</span><span>0</span><span>ν</span><span>1</span><span>0</span><span>0</span><span>0</span><span>(1−ν)/2</span></span></div>σ = [σₓ, σᵧ, τₓᵧ]ᵀ = D ε</div>
+<p>厚さ <i>t</i> と材料が一定で、三角形の面積が <i>Aₑ</i> なら、要素剛性行列は次の式です。ひずみエネルギー ½∫ εᵀDε dV に ε = B uₑ を代入すると得られます。</p>
+<div class="eq">Kₑ = ∫<sub>Vₑ</sub> Bᵀ D B dV = t Aₑ Bᵀ D B</div>
+<p>変位を解いた後に、再び B と D を掛けると各要素の応力が得られます。軸方向応力の正は引張り、負は圧縮です。平面応力でのミーゼス相当応力は次の非負の量です。符号を見たいときは軸方向応力の表示に戻します。</p>
+<div class="eq">σ<sub>vm</sub> = √(σₓ² − σₓ σᵧ + σᵧ² + 3τₓᵧ²)</div>
+<h3 id="isoparametric">四辺形や六面体を積分するとき</h3>
+<p>四角い基準要素の座標 (ξ, η) から、実際の節点座標を使って位置を x = Σ Nᵢ xᵢ と写します。同じ Nᵢ で変位も補間するのがアイソパラメトリック要素です。座標変換の微分行列を J = ∂x/∂ξ とすると、勾配は J⁻ᵀ で変換し、積分には面積や体積の倍率 det J を掛けます。ここでは正の向きに節点を並べます。</p>
+<div class="eq">Kₑ ≈ Σ<sub>q</sub> w<sub>q</sub> B<sub>q</sub>ᵀ D<sub>q</sub> B<sub>q</sub> det J<sub>q</sub>　（3次元）</div>
+<p>例えば8節点六面体の標準的な2×2×2ガウス積分では、各軸に ±1/√3 を取り、計8点で評価します。各点の重みは1です。積分点で det J ≤ 0 なら計算を止めて節点順や要素のつぶれを確認します。点の検査だけで要素内部の全域が健全と証明できるわけではありません。</p>
+</section>
+<section id="solve">
+<div class="kicker">04　／　SOLVER</div><h2>全体を解き、答えを確かめる</h2>
+<p>冒頭の実験に戻ります。ν = 0.30、E = 70,000 N/mm²。左辺の全節点で横・縦の変位をゼロにし、右辺には下向きに均等な表面力を与えます。右辺を <i>m</i> 等分すると、内側の各節点に合計荷重の 1/m、両端にはそれぞれ 1/(2m) を配ります。</p>
+<ol class="steps">
+<li><b>節点に番号を振る</b><p>左の列から順に下から上へ数えます。節点 i の横の自由度を 2i、縦を 2i+1 とします。近い節点に近い番号を振ると、この例では行列の非ゼロ成分が対角付近に集まります。</p></li>
+<li><b>要素ごとに計算して足し込む</b><p>頂点番号が (i,j,k) の三角形は、6個の自由度番号を持ちます。局所の行と列をこの番号に読み替え、Kₑ の各成分を全体行列に加えます。共有節点の成分は繰り返し加算します。</p></li>
+<li><b>変位を指定した行と列を扱う</b><p>自由な成分を f、指定した成分を c と表すと、K<sub>ff</sub> u<sub>f</sub> = f<sub>f</sub> − K<sub>fc</sub> u<sub>c</sub>。今回は u<sub>c</sub> = 0 です。実装では指定行と列の結合を省き、対角を1、右辺を0にします。</p></li>
+<li><b>コレスキー分解で変位を解く</b><p>必要な拘束が入り、対称正定値になった行列を L Lᵀ に分けます。L y = f、Lᵀ u = y の順に解きます。ここでは帯の中の下三角部分だけを保持します。接触のラグランジュ乗数を含む不定値の連立系にはそのまま使えません。</p></li>
+<li><b>要素に戻して反力と残差を調べる</b><p>元の要素の内力 Kₑ uₑ を再び全節点に足し、外力を引きます。固定した成分に残る値が反力です。自由な成分には丸め誤差を除いて力が残らないはずです。</p></li>
+</ol>
+<div class="experiment" id="refine"><div class="topline"><b>分割を変えて同じ問題を解く</b><a href="#beam">はりの図へ ↑</a></div>
+<label>下向き荷重 <output id="checkLoad" for="force2">20 N</output><input type="range" id="force2" min="0" max="40" value="20"></label>
+<div class="scroll"><table><thead><tr><th>三角形</th><th>全自由度</th><th>沈み µm</th><th>前段との差</th><th>最大 MPa</th></tr></thead><tbody id="cases"></tbody></table></div>
+<div id="audit"></div><p class="fine">沈みは右端中央で測定。「前段との差」は粗い側の沈みを分母にした変化率で、最大値はミーゼス応力です。三角形の数を押すと、検算とCSVの対象が切り替わり、上の図の分割も変わります。</p>
+<span id="files"><button id="nodes">節点のCSV</button> <button id="elements">要素のCSV</button></span></div>
+<h3>先端が大きく動くのに、どこが最も引っ張られるか</h3>
+<p>下向きに力をかけたとき、軸方向の引張応力が最も大きくなるのは、図の<b>固定端に近い上縁</b>です。下縁には圧縮が生じます。右端の力が同じでも、切断面から力の作用線までの距離が長いほど、曲げモーメントが大きくなるためです。20 Nなら、はりの中央で800 N·mm、固定端で1,600 N·mmになります。</p>
+<h3>力が釣り合えば、沈みも正しいか</h3>
+<p>20 Nをかけると、32要素でも2,048要素でも反力の合計はほぼ20 Nです。一方で、先端の沈みは12.04から18.88 µmに変わります。各メッシュの連立方程式を精密に解けても、粗い三角形では曲げによるひずみの変化を十分に表せないためです。</p>
+<p>独立な目安として、せん断変形を省くオイラー・ベルヌーイのはり理論では、先端荷重 P に対して δ = PL³/(3EI)、I = tH³/12。初期条件では18.29 µmになります。ここで解いた二次元問題はせん断変形や端部の拘束も含みます。18.29 µmとの差をそのままFEMの誤差とは見なせません。</p>
+<details><summary>1978年の事後誤差評価から、次のメッシュを作るには</summary>
+<p>この実験では全体を一様に細かくしました。適応法では、解いた後で各要素の誤差の目安を計算し、寄与の大きな要素を選んで分割し直します。例えば、二つの三角形が共有する辺で、それぞれの外向き単位法線を <i>n₁</i>、<i>n₂</i> とします。辺上に外力がなければ、厳密な解では両側の表面力の和 <i>σ₁ n₁ + σ₂ n₂</i> はゼロです。近似解での食い違いを、要素内部のつり合い残差や境界の誤差と合わせて使います。<a class="cite" href="#r9">[9]</a></p>
+<p>要素の寸法を小さくするのが <i>h</i> 法、補間多項式の次数を上げるのが <i>p</i> 法です。局所的に両者を選ぶ <i>hp</i> 法もあります。何をどの程度正確に求めたいかを最初に決めておくと、計算の打ち切りを判断できます。</p></details>
+<details><summary>時間変化、塑性、摩擦を加える場合</summary>
+<p>慣性と粘性減衰を含めると M ü + C u̇ + f<sub>int</sub>(u) = f<sub>ext</sub>(t) です。M は質量行列、C は減衰行列です。変位が小さく材料が線形なら f<sub>int</sub> = K u。動解析では、例えばニューマーク法で時刻を進めます。</p>
+<p>塑性や接触では、荷重の増分ごとに残差 r = f<sub>ext</sub> − f<sub>int</sub> を取り、静的なニュートン法なら接線剛性 K<sub>T</sub> を使って K<sub>T</sub> Δu = r を解きます。変位と材料状態を更新し、力の残差と変位増分が十分小さくなるまで繰り返します。摩擦を扱うときは、接線力の大きさが摩擦係数と圧縮力の積以内か、限界に達して滑っているかも判定します。</p>
+<p>上のはりの実験は静的な線形弾性の範囲に限っています。運動では時間刻みの検証も別に必要です。</p></details>
+</section>
+
+<section id="contact">
+<div class="kicker">05　／　CONTACT</div><h2>時計の歯と、ボールペンのカムに戻る</h2>
+<p>時計の歯と爪が離れている間、接触力はゼロです。当たった後、どの範囲がどれだけ押し返すのかは、両方の変形によって変わります。接触する節点の集合そのものを未知とするのが、先ほどのはりとの違いです。<a class="cite" href="#r12">[12]</a></p>
+<div class="photos"><a href="/tools/altspice/clocks/h04/fem.html"><img loading="lazy" src="/tools/altspice/clocks/h04/rev-b.webp" alt="振り子時計の冠歯車と爪"><b>CLK–H04B　時計の接触FEM →</b></a><a href="/tools/altspice/pen/"><img loading="lazy" src="/tools/altspice/pen/preview.webp" alt="回転カムの突起と固定筒"><b>BP–01C　ペンの剛体運動 →</b></a></div>
+<h3>すきまと力を同時に決める</h3>
+<p>接触候補 i のすきまを gᵢ、押し返す法線力の大きさを pᵢ とします。接着も摩擦もない場合の片側接触条件は、次の三つです。</p>
+<div class="eq">gᵢ ≥ 0　　 pᵢ ≥ 0　　 gᵢ pᵢ = 0</div>
+<p>すきまが正なら力はゼロ。力が正ならすきまはゼロ。ちょうど触れた瞬間には両方ゼロも許します。候補を仮に接触させて解き、引張りになる点を外し、食い込む点を加えて解き直す方法をアクティブセット法と呼びます。</p>
+<div class="experiment"><div class="topline"><b>2本の弾性棒と、遅れて当たる面</b><button id="stopReset">初期値に戻す</button></div>
+<p>傾かない剛体板を押し下げます。下にある2本の棒はそれぞれ 1 N/µm の軸剛性を持ち、右の棒には初期すきまを設定できます。各棒を1要素とする片側接触の例です。</p>
+<svg id="stopplot" viewBox="0 0 600 212" role="img" aria-label="上の剛体板が左右の棒を押し、すきまが閉じると右も荷重を受ける"></svg>
+<div class="pair"><label>上から押す力 <output id="loadVal"></output><input type="range" id="load" min="0" max="12" step=".5" value="6"></label>
+<label>右の初期すきま <output id="gapVal"></output><input type="range" id="gap" min="0" max="10" step=".5" value="4"></label></div>
+<div id="contactOut" class="live" aria-live="polite"></div>
+<p class="fine">変形とすきまは拡大表示。板の下降量を d、初期すきまを h とすると、左の力は kd、右は k max(d−h, 0)。合力が荷重に一致する d を求めています。実際のカムとは剛性も自由度も異なります。</p></div>
+<h3>BP–01C　3本の突起に3.64 Nがどう分かれるか</h3>
+<p>ペンの芯を出した状態では、ばねの予圧0.50 Nに、ばね定数0.38 N/mmと圧縮量3 mmの積が加わります。さらに筆圧2 Nを加えると、固定筒が受ける軸力は3.64 Nです。固定爪と回転子をPOMと仮定し、ヤング率2,700 MPa、ポアソン比0.35の局所モデルで試算しました。</p>
+<div class="experiment"><b>1か所が先に当たり、ほかの2か所が同じだけ低い場合</b>
+<div id="shares"></div><p class="fine">橙色の部分が先に当たる1か所。青緑の部分がほかの2か所です。8節点六面体、接触域の半径方向8分割、摩擦なしの静解析。側壁の位相を保ち、共通の軸移動と回転を解いた保存結果です。</p></div>
+<p>高さ差5 µmで、先に当たる1か所が約89%を受けます。等分担なら1か所あたり1.21 Nですが、この条件では3.25 Nです。実物の負担を見積もるには、寸法図にある公称値に加えて、3か所の高さ差や組立時の傾きを測る必要があります。</p>
+<details><summary>ペンの三次元FEMでは、どの行列を解くか</summary>
+<p>回転子と固定爪の根元を基準にした弾性変位を <i>u</i>、根元の相対的な軸移動と回転角をまとめて <i>d</i> とします。根元を拘束した剛性行列を <i>K</i>、弾性変位を接触面の法線方向の接近量に変換する行列を <i>G</i>、根元の運動について同じ変換をする行列を <i>H</i> とします。コードの <code>fem.py</code> では、この <i>G</i> を局所変数 <code>B</code> と呼びます。</p>
+<div class="eq">K u = −Gᵀ p　　 g = g₀ − G u − H d<br>C = G K⁻¹ Gᵀ　　 g = g₀ + C p − H d<br>Hᵀ p = F</div>
+<p><i>g₀</i> は初期すきま、<i>F</i> は軸力と軸まわりのモーメントです。逆行列を直接作らず、<i>K W = Gᵀ</i> をまとめて解いて <i>C = G W</i> を作ります。接触中と仮定した節点で <i>g = 0</i>、残りで <i>p = 0</i> として力と運動を解き、すきまと力が非負になるまで接触の組合せを更新します。3か所の比較では各突起に同じ <i>d</i> を与え、全突起の力とモーメントを合計して釣り合わせます。</p></details>
+<h3>最大面圧が上がり続けたら</h3>
+<div class="scroll"><table><caption>BP–01C　公称形状・筆記保持時の係止斜面</caption><thead><tr><th>半径方向の分割</th><th>接近量 µm</th><th>平均 MPa</th><th>最大 MPa</th></tr></thead><tbody id="pressure"></tbody></table></div>
+<p>8分割から10分割で、接近量は約2.3%増え、平均面圧はほとんど変わりません。一方、節点法線力を分担面積で割った最大面圧は約21%増えました。角の丸みを省いたモデルでは、分割を細かくするほど狭い領域に高い応力が現れることがあります。最大値の収束は確認できていません。<a class="cite" href="#r12">[12]</a></p>
+<p>時計の公開解析では、冠歯と爪を一次四面体で分割し、最大面圧と周辺のミーゼス応力を分けています。周辺の値は一定範囲の要素の体積で重み付けした二乗平均平方根です。ペンの表の平均面圧は斜面の法線力の合計を斜面積で割った量で、両者の意味は異なります。</p>
+<p class="callout"><b>設計で使う前の確認</b>　どこで当たるか、力とモーメントが釣り合うか、目的の値が分割を変えても安定するかを順に調べます。歯先の強度を判定するには、丸み、材料の塑性や時間依存性、摩耗と実測荷重も必要です。</p>
+<div class="next"><a href="/library/clock-dynamics/#clock-fem">時計3機種の解析を比較 →</a><a href="pen-data.csv" download>ペンの計算値をCSVで保存</a></div>
+</section>
+<section id="sources">
+<div class="kicker">06　／　SOURCES</div><h2>論文・解説と実装</h2>
+<p>数学の側から読む場合は [2]〜[4]、構造解析の側から読む場合は [5]〜[7]、計算を実装する場合は [10]〜[12] が入口です。年表は代表的な研究を選んでいます。</p>
+<ol class="refs">
+<li id="r1"><a href="https://doi.org/10.1007/s11831-022-09740-9">Eighty Years of the Finite Element Method: Birth, Evolution, and Future</a>　開発史の総説。<a href="https://csml.berkeley.edu/Notes/ME280A.pdf">UC Berkeley の講義資料</a>も航空機と Clough の研究を解説。</li>
+<li id="r2">W. Ritz（1908）<a href="https://geodesic.mathdoc.fr/item/NGWGMP_1908__1908_58716/">境界値問題の解法に関する原論文</a>。<a href="https://doi.org/10.1137/100804036">Gander &amp; Wanner による変分法の歴史</a>。</li>
+<li id="r3"><a href="https://doi.org/10.1515/cmam-2017-0013">One Hundred Years of the Galerkin Method</a>　1915年の定式化と試験関数の役割。</li>
+<li id="r4"><a href="https://doi.org/10.1115/1.4009129">Hrennikoff（1941）骨組みによる弾性問題の解法</a>。<a href="https://doi.org/10.1090/S0002-9904-1943-07818-4">Courant（1943）平衡と振動の変分法</a>。</li>
+<li id="r5">Turner, Clough, Martin &amp; Topp（1956）<a href="https://doi.org/10.2514/8.3664">Stiffness and Deflection Analysis of Complex Structures</a>。</li>
+<li id="r6"><a href="https://streaming.swansea.ac.uk/science-and-engineering/research/zienkiewicz-institute-for-modelling-data-ai/about/history/">Swansea University の研究史と文献</a>。<a href="https://ethz.ch/content/dam/ethz/special-interest/baug/ibk/structural-mechanics-dam/education/femI/Lecture_1_EC_2018.pdf">ETH Zürich の講義資料</a>。<a href="https://doi.org/10.1016/0020-7683(68)90031-0">Ergatoudis ら（1968）曲辺四辺形要素</a>。</li>
+<li id="r7"><a href="https://doi.org/10.1016/0020-7403(68)90001-5">Yamada, Yoshimura &amp; Sakurai（1968）弾塑性解析のための応力・ひずみ行列</a>。</li>
+<li id="r8"><a href="https://ntrs.nasa.gov/api/citations/19760012945/downloads/19760012945.pdf#page=11">NASA Technical Reports Server　NASTRAN の開発と公開</a>。</li>
+<li id="r9">Babuška &amp; Rheinboldt（1978）<a href="https://doi.org/10.1137/0715049">Error Estimates for Adaptive Finite Element Computations</a>。</li>
+<li id="r10">MFEM　<a href="https://mfem.org/performance/">高次要素の実装と性能</a>、<a href="https://mfem.org/howto/assembly_levels/">部分組み立てと行列を保存しない計算法</a>。</li>
+<li id="r11">A. F. Bower『Applied Mechanics of Solids』<a href="https://solidmechanics.org/text/Chapter8_1/Chapter8_1.htm">静的線形弾性</a>・<a href="https://solidmechanics.org/Text/Chapter8_2/Chapter8_2.php">動的線形弾性</a>。University of Alberta の<a href="https://engcourses-uofa.ca/books/introduction-to-solid-mechanics/finite-element-analysis/two-dimensional-solid-elements/triangular-elements/">三角形要素</a>と<a href="https://engcourses-uofa.ca/books/introduction-to-solid-mechanics/finite-element-analysis/one-and-two-dimensional-isoparametric-elements-and-gauss-integration/gauss-integration/">ガウス積分</a>。</li>
+<li id="r12"><a href="https://comet-fenics.readthedocs.io/en/latest/demo/contact/penalty.html">FEniCS の片側接触条件とペナルティ法の例</a>。<a href="https://www.comsol.com/blogs/singularities-in-finite-element-models-dealing-with-red-spots">COMSOL の応力特異性の解説</a>。</li>
+</ol>
+<h3>このページの計算を追う</h3>
+<p>片持ちはりと棒はブラウザ上で計算します。はりは各分割で1 Nの解を保存し、荷重に比例する変位と応力を求めます。接触面が変わる問題では、この比例関係は一般に成り立ちません。ペンの三次元解析は保存値です。計算用の Python は NumPy と SciPy を使います。モデルと単位、検算方法は再現手順にまとめました。</p>
+<div class="next"><a href="solver.js">はりと棒の計算コード</a><a href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/library/fem">再現手順と検算コード</a><a href="fem.py" download>ペンの接触FEM</a><a href="sharing.py" download>3か所の荷重分担</a></div>
+</section></article>
+</main>
+<footer><a href="/library/#tech">← 技術室へ</a><a href="#beam">片持ちはりをもう一度試す ↑</a></footer>
+</body></html>
