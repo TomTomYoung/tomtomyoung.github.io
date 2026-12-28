@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AltSpice 制作物｜光る傘と緋縅の鎧武者｜Altchan</title>
-  <meta name="description" content="光る傘と緋縅の鎧武者の3Dモデルをブラウザで回して観察。LEDの取付図、点滅回路、甲冑の三面図と立体化に使った輪郭をA3のPDFで読めます。">
+  <title>AltSpice 制作物｜ノック式ボールペン・光る傘・緋縅の鎧武者｜Altchan</title>
+  <meta name="description" content="ノック式ボールペン・光る傘・緋縅の鎧武者の3Dモデルをブラウザで回して観察。カムの固定と解除をシミュレーションし、図面や計算結果を確認できます。">
   <link rel="canonical" href="https://tomtomyoung.github.io/tools/altspice/">
-  <meta property="og:title" content="光る傘と緋縅の鎧武者｜AltSpice 制作物">
+  <meta property="og:title" content="ノック式ボールペン・光る傘・緋縅の鎧武者｜AltSpice 制作物">
   <meta property="og:url" content="https://tomtomyoung.github.io/tools/altspice/">
   <meta property="og:image" content="https://tomtomyoung.github.io/tools/altspice/samurai/preview.webp">
   <link rel="icon" href="/altchan-pages/assets/cat.png">
   <link rel="stylesheet" href="/altchan-pages/assets/site.css">
   <link rel="stylesheet" href="/altchan-pages/assets/retro.css">
   <link rel="stylesheet" href="/altchan.css">
-  <link rel="stylesheet" href="./works.css">
+  <link rel="stylesheet" href="./works.css?v=bp01c">
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -34,9 +34,17 @@
 <main id="main" class="wrap cad-museum">
   <div class="crumb"><a href="/">Altchan</a>　/　<a href="/tools/">創作ツール</a>　/　AltSpice</div>
   <h1>AltSpice 制作物</h1>
-  <p>図面から立体にした2作品。画像を選ぶと、ブラウザで回したり拡大したりできます。</p>
+  <p>画像を選ぶと、図面から立体にした3作品をブラウザで動かしたり、回したりできます。</p>
 <section class="cad-works" id="altspice-works" aria-label="3Dモデルと図面">
 
+  <div class="bp-feature">
+    <a class="bp-open" href="/tools/altspice/pen/">
+      <img src="/tools/altspice/pen/preview.webp" alt="噛み合う橙色の回転子と赤いノック棒" width="1100" height="540" loading="lazy">
+      <span class="bp-desc"><small>BP–01C　／　動力学</small><strong>ノック式ボールペン</strong><span>指を離した後、ばねの力でカムが回り、芯が止まるまでを追います。摩擦を変えて旧版と比較できます。</span></span>
+      <b>3Dで動かす ▶</b>
+    </a>
+    <div class="bp-files"><a href="/tools/altspice/pen/BP01C-Design.pdf">変更図と検証結果（PDF）</a><a href="/tools/altspice/pen/BP01C-Sleeve.step" download>固定カム筒（STEP）</a><a href="/tools/altspice/pen/BP01C-Verification.zip" download>組立・計算一式（ZIP）</a></div>
+  </div>
   <div class="cad-pair">
     <div class="cad-entry">
       <a class="cad-open" href="/tools/altspice/umbrella/">
@@ -56,6 +64,11 @@
     </div>
   </div>
 </section>
+  <section class="bp-experiment">
+    <h2>同じ摩擦で、なぜ片方だけ止まる？</h2>
+    <p>「試験条件」で旧形状Bと改訂Cを切り替え、「1回目 解放」から再生します。静止・動摩擦係数をともに0.35にすると、Bは22°で止まります。Cでは固定筒の最初の斜面を14.45°から31.01°に変更し、押し込みを5.50 mmに広げました。指を離した後も回転子が60°まで進み、芯が2 mm出た位置で止まります。</p>
+    <p>押す力の上限6 N、筆圧2 Nで20回連続ノックし、10組とも固定と収納に成功した数値試験です。実機での動作と耐久性は未確認です。</p>
+  </section>
   <div class="cad-notes">
     <section>
       <h2>傘の先はどう光る？</h2>
@@ -68,7 +81,7 @@
       <p>足裏から鍬形の先まで1,980 mm。図面の3枚目には、胴の曲面を作るために高さを変えて測った10組の幅と奥行を載せています。</p>
     </section>
   </div>
-  <p class="cad-end">どちらも外観や構造を検討するためのモデルです。3DにはWebGL 2を使用します。図面はA3横のPDFで開けます。</p>
+  <p class="cad-end">3D表示にはWebGL 2を使います。図面はボールペンがA4横、傘と鎧武者がA3横のPDFです。</p>
   <div class="pair"><a href="/AltSpice/#cad">AltSpiceで製図する</a><a href="/tools/circuits/">定番回路図鑑を開く</a></div>
 </main>
 <footer class="foot">
