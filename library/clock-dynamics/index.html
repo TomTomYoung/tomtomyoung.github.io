@@ -92,6 +92,7 @@
 <p>スイスレバー脱進機を高速カメラで観察し、有限要素モデルと組み合わせた研究です。接触圧力や滑り速度を追い、格子の細かさと接触の解き方による違いを調べています。摩擦による損失の大きな局面として、ロックが外れるときと力を伝えるときが挙げられています。</p>
 <p>今回の時計は冠歯車式です。剛体として離脱時刻を計算できても、歯先のどこにどの圧力がかかるかを知るには、実際の材料、歯面の曲率、弾性変形、接触域の分割が必要です。そこで、接触を解く手順を三つの小さな実験に分けました。</p>
 <p class="ref"><a href="https://doi.org/10.1016/j.triboint.2017.03.012">Rolland, Walter-Le Berre, Saulot &amp; Berthier『Instrumentation of a contact with the Finite Element Method and experimental coupling』</a></p>
+<div class="try" id="clock-drive"><b>錘が床に着いた後も、振り子だけは揺れ続けるか</b><p>改訂Cでは錘と索、または主ぜんまいから輪列へ動力を伝えます。H04で「短い行程」を選ぶと、約5秒で前の歯を受け直す瞬間に移動します。その後の再接触回数は計算の刻みによって変わります。</p><a href="/tools/altspice/clocks/rev-c/?clock=3">H03 棒テンプ</a>　<a href="/tools/altspice/clocks/rev-c/?clock=4">H04 振り子時計</a>　<a href="/tools/altspice/clocks/rev-c/?clock=5">H05 ひげぜんまい</a></div>
 <div class="try" id="clock-fem"><b>冠歯車と爪を実際の形状で解く</b><p>同じ設計の歯と爪を一次四面体で分割し、剛体計算の4姿勢から受け渡した荷重に対する接触面圧とミーゼス応力を調べました。衝突エネルギーを使った弾性圧縮の参考計算も別に掲載しています。下の弾性棒実験と区別して比較できます。</p><a href="/tools/altspice/clocks/h03/fem.html">H03 棒テンプ</a>　<a href="/tools/altspice/clocks/h04/fem.html">H04 振り子</a>　<a href="/tools/altspice/clocks/h05/fem.html">H05 ひげぜんまい</a>　<table><caption>各機種の高荷重時　法線力は N、周辺のミーゼス応力は MPa</caption>
 <thead><tr><th>機種</th><th>法線力</th><th>冠歯</th><th>爪</th></tr></thead><tbody>
 <tr><th>H03</th><td>0.9253</td><td>18.66</td><td>1.146</td></tr>
