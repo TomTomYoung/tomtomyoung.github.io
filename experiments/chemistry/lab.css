@@ -105,3 +105,8 @@ nav button svg{width:25px;height:25px}.asideEnd{display:flex;justify-content:spa
 @media(max-width:400px){.stageTag{bottom:2px;left:6px;font-size:.73rem}.titleline h1{font-size:1.14rem}.num{font-size:.8rem;gap:2px}.fieldline label{font-size:.84rem}.switch button{min-width:45px}.bigLabel strong{font-size:1.55rem}}
 
 footer a{color:#2358b2} .formula hr{border:0;border-top:1px solid #b6cbea;margin:10px 0}.formula{overflow-wrap:anywhere}
+.sitenav{display:flex;gap:clamp(16px,2.3vw,40px);margin-left:clamp(10px,2.2vw,46px);height:100%;align-items:stretch}
+.sitenav a{position:relative;display:flex;align-items:center;font-weight:650;color:#4c617e;text-decoration:none;font-size:.97rem;white-space:nowrap}
+.sitenav a[aria-current],.sitenav a:hover{color:#1b57d4}.sitenav a[aria-current]:after{content:"";position:absolute;inset:auto 0 0;height:3px;border-radius:5px;background:#2563ed}
+@media(max-width:940px){.sitenav{gap:16px;margin-left:4px}.sitenav a{font-size:.88rem}}
+@media(max-width:790px){header{display:flex;flex-wrap:wrap;height:auto;row-gap:0;padding-top:9px}.sitenav{flex:1 1 100%;order:4;margin:0;justify-content:space-around;height:43px;gap:7px}.sitenav a{font-size:.9rem}}
