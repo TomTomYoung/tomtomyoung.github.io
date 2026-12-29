@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f8fc">
+<meta name="description" content="中学・高校・大学の化学実験を各12題、計36題。実在物質を使った計算モデルを動かして、アルゴリズムと数式を学べます。">
+<title>電脳実験室 ｜ 化学</title>
+<link rel="stylesheet" href="lab.css">
+<script defer src="model.js"></script><script defer src="catalog.js"></script><script defer src="sources.js"></script><script defer src="diagrams.js"></script><script defer src="views.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<button id="menu" class="iconBtn" aria-label="実験を選ぶ" data-ico="menu"></button>
+<div class="brand"><svg width="38" height="40" viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M13 4H27M16 5v10L5 32q-3 6 4 6h22q7 0 4-6L24 15V5" stroke="#205ee9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 24Q16 21 20 24T28 25L34 35H6Z" fill="#2368f3"/><path d="M10 30Q17 27 22 30T32 32L34 36H7Z" fill="#18bcda"/><circle cx="17" cy="28" r="1.6" fill="#fff"/><circle cx="31" cy="14" r="2.4" fill="#1ab8db"/><circle cx="35" cy="7" r="1.65" fill="#2869f3"/></svg>電脳実験室</div>
+<span class="topic">化学</span>
+<div class="topright"><button class="safety" id="safety" data-ico="shield">安全・コンプラ</button><button class="button notebook" id="notebook" data-ico="note"><span>実験ノート</span><b id="count">0</b></button></div>
+</header>
+<div class="wrap">
+<div id="mask" hidden></div>
+<aside id="rail">
+<div class="nav-title"><span data-ico="grid">実験一覧　36題</span><button class="iconBtn" data-ico="close" id="closemenu" aria-label="閉じる"></button></div>
+<div class="levels" id="levels"></div><nav id="nav" aria-label="実験一覧"></nav>
+<div class="asideEnd"><button id="allList" data-ico="grid">全36題</button><button id="help" data-ico="help">使い方</button></div>
+</aside>
+<main id="main">
+<div class="heading">
+<div><div class="titleline"><h1 id="title"></h1><span id="grade"></span></div><p id="question"></p><p id="sample"></p></div>
+<button class="button theory" id="theory" data-ico="book">原理と計算式</button>
+</div>
+<div class="workspace">
+<section class="stage" id="stage" aria-label="仮想実験の観察">
+<div class="stagetop"><div class="switch" id="switch"><button id="normal">外観</button><button id="detail">粒子</button></div>
+<button id="expand" class="iconBtn" data-ico="expand" aria-label="観察図を拡大"></button></div>
+<div id="scene"></div>
+<span class="stageTag" id="stageTag"></span>
+</section>
+<section class="panel controls" id="controls">
+<div class="subhead"><h2 data-ico="controls">実験条件</h2><button class="link" id="reset" data-ico="reset">リセット</button></div>
+<div id="sliders"></div><div id="actions"></div>
+<div id="readout" aria-live="polite"></div>
+<button class="button primary" id="record" data-ico="plusnote">ノートに記録</button>
+</section>
+<section class="panel chartPanel">
+<div class="subhead"><h2 id="chartHeading"></h2><span class="legend" id="legend"></span></div>
+<div id="chart" role="group" aria-label="グラフ"></div>
+<div class="chartFoot" id="chartFoot"></div>
+</section>
+<section class="panel study" id="study"></section>
+</div>
+<footer data-ico="shield"><span>実在物質の学習用モデルです。実験手順・安全判定・製造条件は扱いません。<button id="terms">安全方針を読む</button>　<a href="https://tomtomyoung.github.io/experiments/" rel="noreferrer">アルちゃんの実験室</a></span></footer>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle"></h2><button id="close" data-ico="close" class="iconBtn" aria-label="閉じる"></button></div><div id="body"></div></dialog>
+<div role="status" id="toast"></div>
+<noscript>この実験室を操作するには JavaScript を有効にしてください。</noscript>
+</body></html>
