@@ -56,8 +56,8 @@ const sources={
   "https://onlinecalc.sdsu.edu/enghydro/engineering_hydrology_appendix.html"
  ],
  "ice2_4": [
-  "Open University・食用色素の分離",
-  "https://www.open.edu/openlearncreate/53/ec/53eca8b7f4856f5da8a5c9ddc531adc04b9bd419?Expires=1794228600&Key-Pair-Id=K19YM1UI0NPZI1&Signature=A34BZ2iAWFynO9WJis-to79MXEqfwqa6mEPIo81fB-kge2pf1j5l9Q-6sO-RpAKY5Ycq~0KsTnmLaVVzy32sui0eP1PffRos22ZQcRbEXepJAjoSCh6Dti1FWFwFiGoy5YB9Fwq7EQUIsDJYHxj4IPVsWgZFYjHYQOIvCLNj-k1LWPpNoxpGUVoMRs5RuhQbcfjJPYmBU0BE9pOZghZAAelx8wwhK53gbggq7B5fZ5HVp4TZG4wpaR2~nCOM4SYZB5GfLDi6MA3f9CDxsP4HsNZvHsyy8sRjxXh8MV4rS7T19sRo0Cfx6GX5-UjIVVEhwOtHJ2qWhjKSXs-T~NuyyA__&response-content-disposition=inline%3Bfilename%3D%22CHE_Pack_5.pdf%22&response-content-type=application%2Fpdf#page=4"
+  "IUPAC Gold Book・平面クロマトグラフィーの移動率 Rf",
+  "https://goldbook.iupac.org/terms/view/R05353/html"
  ],
  "weather_0": [
   "WMO・湿度測定（米国気象局掲載）",
