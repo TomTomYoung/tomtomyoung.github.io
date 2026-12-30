@@ -137,13 +137,13 @@
 <h2>光線の途中にある色と密度を積む</h2>
 <p>ミルデンホールらの NeRF は、複数の視点の画像から、空間の位置に対する密度と視線方向に応じた色をニューラルネットワークで表します。新しい視点の画像は、各画素に向かう光線上でネットワークを何度も評価して作ります。</p><p>ここで試すのは色と密度から画像を合成する部分です。光線を長さ Δ の小区間に分け、密度 σ から区間の不透明度 α を求めます。手前からそこまでの透過率 T を掛けて色を加え、残った光だけを次へ通します。</p><div class="eq">αᵢ = 1 − exp(−σᵢ Δ)　　C = Σ Tᵢ αᵢ cᵢ + T終 C背景</div>
 <p>最初の区間で σΔ = ln 2 なら α = 0.5 です。次の区間にも同じ密度があると、透過率は 1 → 0.5 → 0.25 となり、2区間目の色の寄与は 0.25 です。</p><p><a href="./#volume">実験を開く　6点で積分 と 標本数を変更 →</a><br>輪の奥側と中央の球を見てください。標本が少ないと、密度の高い場所を飛び越えます。</p>
-<p class="limit"><strong>実験の範囲</strong>輪と球の密度を数式で与え、色も位置だけで決めています。写真からの学習、視線方向による色の変化、階層的な標本抽出は含みません。</p>
+<p><a href="train/" data-google-vignette="false">写真から学習する →</a>　<a href="train/#nerfText" data-google-vignette="false">学習の計算式と実装</a></p><p class="limit"><strong>実験の範囲</strong>この比較では輪と球の密度を数式で与えます。写真の学習実験では、位置と視線を入力して色と密度を予測し、写真との誤差から格子とニューラルネットワークを更新します。</p>
 <div class="refs"><a href="https://arxiv.org/abs/2003.08934">B. Mildenhall ほか, 2020｜NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a></div></article>
 <article id="splat"><div class="eyebrow">第20章　2023年　 /　3Dガウシアン</div>
 <h2>立体の点に広がりを持たせる</h2>
 <p>ケルブルらの 3D Gaussian Splatting は、空間に向きと広がりをもつガウス分布を置き、観測画像に合うように調整します。画面に映った各分布がどの画素にどれだけ寄与するかを計算すれば、新しい視点の画像を合成できます。</p><p>ポットの標本点ごとに、接線・もう一つの接線・法線の3方向に異なる長さを与えます。カメラ座標での広がりを共分散 Σ として、透視投影の局所的な変化率 J で画面に移します。楕円の中心から離れるほど不透明度を下げ、奥から順に重ねます。</p><div class="eq">Σ画面 ≈ J Σ Jᵀ　　α = α₀ exp(−½ Δxᵀ Σ画面⁻¹ Δx)</div>
 <p>楕円の長軸に沿って標準偏差1個分だけ離れると、中心に対する重みは exp(−0.5) ≈ 0.607。2個分なら約 0.135 です。短軸側では同じ重みになる距離が短くなります。</p><p><a href="./#splat">実験を開く　点の中心 と 楕円を合成 →</a><br>広がりを変え、点と点の隙間が埋まるところと、輪郭がぼけ始めるところを探してください。</p>
-<p class="limit"><strong>実験の範囲</strong>独自モデルから点と固定色を作り、点の中心の深度で全体を整列します。写真からの最適化、球面調和関数による色、タイル単位のGPU処理は含みません。</p>
+<p><a href="train/" data-google-vignette="false">写真から学習する →</a>　<a href="train/#gsText" data-google-vignette="false">学習の計算式と実装</a></p><p class="limit"><strong>実験の範囲</strong>この比較では独自モデルの点を描画します。写真の学習実験では、複数の写真から初期位置を求め、中心・広がり・色・不透明度を更新し、誤差に応じて点を分割します。</p>
 <div class="refs"><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">B. Kerbl ほか, 2023｜3D Gaussian Splatting for Real-Time Radiance Field Rendering</a><a href="https://cseweb.ucsd.edu/~viscomp/classes/cse163/sp17/readings/p253-porter.pdf">T. Porter &amp; T. Duff, 1984｜Compositing Digital Images</a></div></article>
 <a href="#">目次へ戻る ↑</a>
 <nav class="site-trail" aria-label="本文を読んだ後の移動先">

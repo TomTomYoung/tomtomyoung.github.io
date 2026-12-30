@@ -148,3 +148,8 @@ footer .wrap{flex-wrap:wrap}
 #stage[aria-busy=true] canvas{visibility:hidden}
 #stage[aria-busy=true] #waiting{top:48%;bottom:auto}
 #source pre{white-space:pre}
+
+#trainLink{display:flex;justify-content:space-between;gap:5px 16px;flex-wrap:wrap;padding:10px 14px;background:var(--pale);font-size:14px;font-weight:700;margin-bottom:12px;border-left:3px solid var(--teal)}
+#trainLink a{text-decoration:none}
+#trainLink a:hover{text-decoration:underline}
+@media(max-width:580px){.bar nav a[href="#papers"]{display:none}#trainLink{font-size:13px}.bar nav{gap:10px}}

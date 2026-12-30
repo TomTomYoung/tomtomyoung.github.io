@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写真から3Dを学習する｜NeRF と 3D Gaussian Splatting｜アルちゃんの技術室</title>
+<meta name="description" content="手元の多視点写真でNeRFと3D Gaussian Splattingを学習。1枚を検証に残して比較し、体積描画とガウス分布の勾配、Adamの更新式まで読み解きます。">
+<link rel="canonical" href="https://tomtomyoung.github.io/library/3dcg/train/">
+<link rel="icon" href="/altchan-pages/assets/cat.png">
+<link rel="stylesheet" href="../study.css"><link rel="stylesheet" href="train.css">
+<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="/assets/site-navigation.css?v=20261230">
+</head><body>
+<header><div class="wrap bar">
+<a class="logo" href="/"><img alt="" src="/altchan-pages/assets/cat.png" width="30" height="30">Altchan</a>
+<nav><a href="../">3DCGの歴史</a><a href="#setup">撮影方法</a><a href="#math">計算式</a></nav>
+</div></header>
+<nav class="site-trail" aria-label="現在位置">
+  <ol>
+    <li><a href="/" data-google-vignette="false">ホーム</a></li>
+    <li><a href="/library/" data-google-vignette="false">資料室</a></li>
+    <li><a href="/library/3dcg/" data-google-vignette="false">3DCGの比較実験</a></li>
+    <li><span aria-current="page">写真から3Dを学習する</span></li>
+  </ol>
+  <a class="site-trail-map" href="/sitemap/" data-google-vignette="false">サイトマップ</a>
+</nav>
+<main class="wrap">
+<div class="mast"><div><div class="eyebrow"><i></i> 3DCG　 /　19 + 20</div><h1>写真から3Dを学習する</h1></div>
+<p>同じ被写体を異なる角度から撮った写真を使います。<br>1枚を学習から外し、その視点の画像を再現できるか試します。</p></div>
+<noscript>写真の読み込みと学習にはJavaScriptが必要です。計算式は下で読めます。</noscript>
+<section id="lab" aria-label="写真を学習する実験">
+<div class="filebar">
+ <div><strong id="dataset">灯台の見本を準備中</strong><span id="context"></span></div>
+ <div class="actions"><button id="demo">見本に戻す</button><button id="open">学習結果を開く</button><button class="solid" id="choose">写真を選ぶ</button></div>
+ <input type="file" hidden multiple id="photos" accept=".jpg,.jpeg,.png,.webp,.json,.txt">
+ <input type="file" hidden id="restore" accept=".cgtrain">
+ <input type="file" hidden multiple id="metadata" accept=".json,.txt">
+</div>
+<p id="message" role="alert" hidden></p>
+<div id="settings" hidden>
+ <div class="actions"><strong id="camtype"></strong><button id="addpose">カメラ情報を追加</button><a href="#setup">撮影条件を確認</a></div>
+ <div id="orbit">
+  <p>被写体が中央に写り、写真名の番号順に等間隔で移動したと仮定します。撮影条件に合わせて調整してください。</p>
+  <div class="actions">
+  <label>撮影範囲 <input id="arc" type="number" min="5" max="360" step="1" value="120"> °</label>
+  <label>見下ろす角度 <input id="elev" type="number" min="-75" max="75" value="12"> °</label>
+  <label>正方形の画角 <input id="fov" type="number" min="12" max="100" value="45"> °</label>
+  <label><input id="reverse" type="checkbox"> 逆回り</label></div>
+ </div>
+</div>
+<div class="bench">
+ <div class="work">
+  <div id="views">
+   <figure><figcaption><b id="refType">検証画像</b><span id="refN"></span></figcaption><div><canvas id="target" aria-label="入力写真"></canvas><small id="noRef">この位置の写真はありません</small></div><p id="name">選択した視点</p></figure>
+   <figure><figcaption><b>NeRF</b><span id="nerfN"></span></figcaption><div><canvas id="nerf" aria-label="NeRFの推定画像"></canvas><small id="nerfEmpty">学習すると表示されます</small></div><p id="nerfMetric">未学習</p></figure>
+   <figure><figcaption><b>3DGS</b><span id="gsN"></span></figcaption><div><canvas id="gs" aria-label="3D Gaussian Splattingの推定画像"></canvas><small id="gsEmpty">学習すると表示されます</small></div><p id="gsMetric">未学習</p></figure>
+  </div>
+  <div class="viewbar actions"><label for="view">見る位置</label><input id="view" type="range" min="0" max="10" step=".05" value="5"><output id="camera"></output><button id="home">検証に戻る</button></div>
+  <div id="strip" aria-label="撮影順の画像"></div>
+  <p id="hint">橙色の枠は学習から外した視点です。スライダーで撮影位置の間も描けます。</p>
+ </div>
+ <section class="control" aria-label="学習設定">
+  <h2>学習の設定</h2>
+  <label>検証用に残す1枚<select id="hold"></select></label>
+  <label>画素数と更新回数<select id="budget"><option value="40">40 × 40　短時間</option><option value="56" selected>56 × 56　標準</option><option value="80">80 × 80　高精細</option></select></label>
+  <label>学習する方式<select id="mode"><option value="both">両方を順に学習</option><option value="nerf">NeRF のみ</option><option value="gs">3DGS のみ</option></select></label>
+  <p id="plan"></p>
+  <button class="solid" id="run">最初から学習する</button>
+  <div class="actions" id="running" hidden><button id="pause">一時停止</button><button id="stop">ここで終了</button></div>
+  <progress id="progress" value="0" max="1" aria-label="学習の進行"></progress>
+  <p id="status" role="status">初期化しています</p>
+  <button id="save" disabled>写真と学習結果を保存</button>
+ </section>
+</div>
+<p class="privacy">写真は端末内で処理します。サーバーへの送信はありません。保存ファイルには縮小した写真・カメラ情報・学習済みの値が入ります。</p>
+</section>
+<section class="results">
+ <div><h2>検証画像との一致度</h2><p>PSNR は値が大きいほど、検証画像と画素の色が近いことを示します。横軸は各方式の予定更新回数に対する進み具合です。</p>
+ <div class="stat"><b>NeRF</b><span id="nerfStat">未学習</span></div>
+ <div class="stat"><b>3DGS</b><span id="gsStat">未学習</span></div></div>
+ <div><canvas id="graph" aria-label="更新に伴う検証PSNRの推移"></canvas></div>
+</section>
+<section id="setup" class="text">
+ <div class="eyebrow"><i></i> INPUT</div><h2>手持ちの写真で試す</h2>
+ <p>同じ被写体が動かないようにし、ズームや照明を固定します。左右の写真に同じ場所が十分写るよう、少しずつ移動して撮影してください。まずは約10°刻みで11枚、中央の1枚を検証に残すと試しやすくなります。被写体の背後や底など、どの写真にも写っていない部分の形は確かめられません。</p>
+ <h3>写真だけで始める場合</h3>
+ <p>被写体を中心に同じ半径・高さの円弧を移動し、レンズを常に中心に向けます。カメラを右に移した順に 01.jpg、02.jpg と番号を付けます。左へ回った場合は「逆回り」を選びます。「写真を選ぶ」で JPEG、PNG、WebP を4〜48枚まとめて開いてください。</p>
+ <p>撮影範囲は最初から最後までの中心角です。11枚を10°刻みで撮ったら100°を指定します。一周のときは360°を選び、最初と同じ位置の写真を末尾に重ねません。画角は写真中央を正方形に切り出した後の値です。写真だけから任意のカメラ位置を自動推定する機能はありません。</p>
+ <h3>カメラ情報がある場合</h3>
+ <p>写真と一緒に <code>transforms.json</code> を選ぶか、COLMAP のテキスト出力 <code>cameras.txt</code> と <code>images.txt</code> を選びます。写真を先に開き「カメラ情報を追加」でも設定できます。写真名はフォルダーと拡張子を除いて照合します。すでに位置が分かる画像群の一部だけでも使えます。</p>
+ <p>JSON は OpenGL 方式のカメラから世界への <code>transform_matrix</code> と、焦点距離 <code>fl_x</code> またはラジアン単位の <code>camera_angle_x</code> を使います。COLMAP では世界からカメラへの回転 R と並進 t を読み、カメラ中心を −Rᵀt で復元します。SIMPLE_PINHOLE、PINHOLE、SIMPLE_RADIAL、RADIAL、OPENCV に対応します。魚眼は事前に歪みを補正してください。</p>
+ <p>入力の中央を正方形に切り出します。半径方向と接線方向の歪み係数があれば補正し、学習カメラの光軸に最も近い点を原点、撮影距離の中央値を3とします。対象を囲む撮影向けの設定です。平行移動だけで遠景を撮った写真や、被写体が画面の外へ動く写真には適しません。</p>
+ <p>学習後に「見る位置」で写真の間を選ぶと、両隣のカメラ位置と向きから新しいカメラを作ります。枚数の順が空間での並びと違うと視点が飛ぶことがあります。写真・撮影条件・検証画像・解像度を変えると学習結果をリセットします。必要な結果は変更前に保存してください。</p>
+ <a href="#lab">写真の選択に戻る ↑</a>
+</section>
+<article class="text" id="math">
+ <div class="eyebrow"><i></i> OPTIMIZATION</div>
+ <h2>描いた結果から、立体のどこを直すか</h2>
+ <p>赤い屋根が写真より暗いとします。屋根の色を明るくすればよいのか、手前にある暗いものを薄くすればよいのか。写真を1枚見ただけでは区別できません。別の角度からも同じ立体を描き、複数の写真を同時に説明できるように値を変えます。</p>
+ <p>まず検証用の1枚を除外します。学習画像の画素 (u, v) から出る光線を、カメラの中心 o、右・下・前向きの単位軸 R、D、F、焦点距離 f、主点 c から作ります。画素座標と焦点距離、主点は正方形の一辺で割ってそろえます。</p>
+ <div class="eq">d = normalize(F + R (u − cₓ)/fₓ + D (v − cᵧ)/fᵧ)<br>p(t) = o + td</div>
+ <p>どちらの方式でも、予測色を Ĉ、写真の色を C として平均二乗誤差 L を小さくします。B は一度に比較する画素数、k は赤・緑・青の成分です。この教材は表示用 RGB を 0〜1 に変換して比較します。</p>
+ <div class="eq">L = Σ<sub>i,k</sub> (Ĉ<sub>ik</sub> − C<sub>ik</sub>)² / (3B)<br>∂L/∂Ĉ<sub>ik</sub> = 2(Ĉ<sub>ik</sub> − C<sub>ik</sub>) / (3B)</div>
+ <p>1画素の赤だけが 0.6、正解は 0.9、残りの色は正しいなら L = 0.03、赤への微分は −0.2。予測した赤を増やす向きに進めば誤差は下がります。この微分を逆向きに伝えると、色と位置のどちらをどれだけ直すかが分かります。</p>
+ <section id="nerfText">
+ <div class="eyebrow"><i></i> 19　 /　NEURAL RADIANCE FIELDS</div>
+ <h2>NeRF　光線上の色と密度を学習する</h2>
+ <h3>1．位置をニューラルネットワークに渡す</h3>
+ <p>学習写真から1回につき48本の光線を無作為に選びます。各光線が一辺3.3の立方体を通る区間を24分割し、各区間内から1点ずつ無作為に採ります。表示時には各区間の中点を使います。</p>
+ <p>位置 p の周りに 8³、16³、32³ の三段の格子を用意します。各格子点は学習できる4個の値を持ちます。各段で近傍8点を三線形補間し、得た12個の特徴量を z とします。例えばセルの中央なら8点を等しく 1/8 ずつ使います。</p>
+ <div class="eq">h = max(0, W₁ z + b₁)　　q = W₂ h + b₂<br>σ = ln(1 + exp(q₀))<br>c<sub>k</sub> = sigmoid(b<sub>k</sub>(p) + 0.22 a<sub>k</sub>(p) · d)</div>
+ <p>隠れ層 h は16要素。出力 q の13要素を密度用の1個と、各色の基本値 b および方向係数 a の計12個に分けます。密度 σ は位置だけで決まり、色 c は視線方向でも変わります。sigmoid(x) = 1/(1 + exp(−x)) です。</p>
+ <h3>2．光を積み、誤差を奥へ戻す</h3>
+ <p>標本間隔 Δ、区間の不透明度 α、そこへ届く光の割合 T を使います。背景を含む残りの色を B とすると、手前から見た色は次の再帰式で書けます。</p>
+ <div class="eq">αᵢ = 1 − exp(−σᵢ Δ)　　Tᵢ = ∏<sub>j&lt;i</sub> (1 − αⱼ)<br>Bᵢ = αᵢ cᵢ + (1 − αᵢ) Bᵢ₊₁　　Ĉ = B₁</div>
+ <p>色を少し変えた影響は Tᵢ αᵢ 倍です。密度を増すとその点の色が強まり、奥の色は弱くなります。色の成分ごとに下式を使い、密度への寄与は3色分を足します。</p>
+ <div class="eq">∂Ĉ/∂cᵢ = Tᵢ αᵢ<br>∂Ĉ/∂σᵢ = Tᵢ (cᵢ − Bᵢ₊₁) Δ (1 − αᵢ)</div>
+ <p>T = 0.8、α = 0.5、Δ = 0.1、その点の赤が 0.9、奥の赤が 0.3 なら、密度の微分は 0.024。先ほどの −0.2 を掛けると −0.0048 となり、密度を上げる向きに働きます。続いて活性化関数、重み行列、補間の重みへと微分を伝えます。</p>
+ <p class="limit"><strong>原論文との違い</strong>2020年の NeRF は座標の周波数符号化と粗密2段の標本抽出を使います。ここではブラウザ向けに、多解像度の学習格子と小さなネットワークに置き換えました。ハッシュ衝突のない密な格子を使い、光線上の標本抽出は1段です。</p>
+ <details><summary>NeRF の実装を読む</summary><div id="nerfSource"></div></details>
+ <p><a href="../#volume">第19章の体積描画を試す</a>　<a href="https://arxiv.org/abs/2003.08934">NeRF 原論文</a>　<a href="https://arxiv.org/abs/2201.05989">多解像度符号化の研究</a></p>
+ </section>
+ <section id="gsText">
+ <div class="eyebrow"><i></i> 20　 /　3D GAUSSIAN SPLATTING</div>
+ <h2>3DGS　点の位置と広がりを学習する</h2>
+ <h3>1．複数の写真で位置の候補を比べる</h3>
+ <p>ある画素が写したものは、その光線のどこかにあります。光線に沿って22か所を試し、それぞれを別の学習写真に投影します。元の色とのずれが小さく、複数の視点に写る候補を優先します。これが初期の中心 μ です。何もない一色の壁では同じ色が続くので、奥行きが決まりにくくなります。</p>
+ <p>各点は中心3個、広がりを決める6個、不透明度1個、RGBの3個、合計13個の学習値を持ちます。形は正の対角成分を持つ下三角行列 L から共分散 Σ = LLᵀ を作って表します。これで傾いた細長い分布も作れます。</p>
+ <h3>2．投影した楕円を描く</h3>
+ <p>カメラ座標 (X,Y,Z) から画素位置 m への変換を中心の近くで一次近似します。f、c はここでは画素単位です。カメラの3軸を行に並べた回転を R<sub>c</sub> とすると、変化率 J は次の2行です。</p>
+ <div class="eq">m = (fₓ X/Z + cₓ, fᵧ Y/Z + cᵧ)<br>J₁ = (fₓ/Z, 0, −fₓ X/Z²) R<sub>c</sub><br>J₂ = (0, fᵧ/Z, −fᵧ Y/Z²) R<sub>c</sub><br>S = J Σ Jᵀ + 0.27 I</div>
+ <p>S は画面上の広がりです。対角に 0.27 画素² を足して極端に細い楕円を安定させます。点固有の不透明度を o とし、画素 x での寄与 α を求め、手前から NeRF と同じ透過率で合成します。</p>
+ <div class="eq">r = x − m　　v = S⁻¹r<br>α = o exp(−½ rᵀv)</div>
+ <h3>3．ずれた楕円を動かす</h3>
+ <p>α についての損失の微分を使って中心と形を更新します。画面上の中心 m と共分散 S についての微分は次の通りです。さらに J の奥行き依存も含めて3次元の中心と L に微分を戻します。</p>
+ <div class="eq">∂α/∂m = α v　　∂α/∂S = ½ α vvᵀ</div>
+ <p>例えば S が単位行列で、中心から右に1画素の位置なら v = (1, 0)。不透明度 o が 0.8 なら α ≈ 0.485 で、中心を右に動かすとその画素での寄与が増えます。26回更新するごとに、寄与の変化に敏感な点を選んで二つに分け、透明になった点を取り除きます。分割は260回目までです。</p>
+ <p class="limit"><strong>原論文との違い</strong>本教材は各点のRGBを視点によらず一定にし、写真から奥行きを探索して初期化します。球面調和関数、SfMの点群、タイル単位のGPU描画、原論文のL1とD-SSIMを混ぜた損失は使いません。各回で学習写真1枚を描きます。点の順序と楕円の描画範囲は微分中に固定します。</p>
+ <details><summary>3DGS の実装を読む</summary><div id="gsSource"></div></details>
+ <p><a href="../#splat">第20章の投影を試す</a>　<a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3DGS 原論文と研究ページ</a>　<a href="https://docs.gsplat.studio/versions/1.5.3/apis/rasterization.html">投影と描画の式</a></p>
+ </section>
+ <h2>更新と検証を分ける</h2>
+ <p>両方式とも Adam で値を更新します。勾配 g の移動平均 m と、勾配の二乗の移動平均 v を持ち、最初の数回の偏りを補正します。η は更新幅です。格子は触れた頂点だけ更新し、それぞれの回数を数えます。</p>
+ <div class="eq">m ← 0.9m + 0.1g　　v ← 0.999v + 0.001g²<br>m̂ = m/(1−0.9ᵗ)　　v̂ = v/(1−0.999ᵗ)<br>θ ← θ − η m̂ / (√v̂ + 10⁻⁸)</div>
+ <p>検証時には学習から外したカメラから1枚を描き、全画素の平均二乗誤差を測ります。RGB の最大値を1としたとき、PSNR = −10 log₁₀(MSE) です。誤差が 0.01 なら20 dB、0.001 なら30 dB です。検証画像の色は、初期位置の探索にも重みの更新にも使いません。</p>
+ <p>学習写真に近い視点の点数が高くても、反対側や形状自体が正確とは限りません。どちらの方式も、入力の少なさやカメラのずれで輪郭が二重になったり、点が空中に浮いたりします。更新回数あたりの計算量も異なります。</p>
+ <p><a href="https://arxiv.org/abs/1412.6980">Adam 原論文</a>　<a href="https://docs.nerf.studio/quickstart/data_conventions.html">カメラ座標の規約</a>　<a href="https://colmap.github.io/format.html">COLMAP の出力形式</a>　<a href="https://github.com/TomTomYoung/tomtomyoung.github.io/tree/master/library/3dcg/train">実装とテスト一式</a></p>
+</article>
+</main><footer><div class="wrap"><a href="#lab">学習画面に戻る ↑</a><a href="../">3DCGの歴史</a><a href="/library/#tech">技術室</a></div></footer>
+</body></html>

@@ -153,6 +153,8 @@ function jump(i,write=true,scroll=true){
     $('advance').textContent=i===20?'序章へ戻る ↺':chapters[i+1].short+' →';
     $('left').textContent=c.pair[0];$('right').textContent=c.pair[1];
     $('tip').textContent=c.tip;
+    $('trainLink').hidden=!c.train;
+    $('trainFormula').href='train/#'+(c.train||'math');
     $('rotate').hidden=c.yaw===undefined||c.id==='depth';
     $('play').hidden=c.id!=='motion';
     const [label,min,max,step]=c.control;
