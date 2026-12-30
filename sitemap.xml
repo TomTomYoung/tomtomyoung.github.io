@@ -1,77 +1,208 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tomtomyoung.github.io/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/games/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/gamepack/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/dots_wars/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/blockbreaker/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/circuits/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/circuits/calculation/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/AltSpice/</loc></url>
   <url><loc>https://tomtomyoung.github.io/AIMusic/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/AIPaint/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/shoot/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/GeoMaster/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/p5geometry/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/calendar/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/multimodal/</loc></url>
   <url><loc>https://tomtomyoung.github.io/AIMusic/nodes.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/AIPaint/</loc></url>
   <url><loc>https://tomtomyoung.github.io/AIPaint/modeler.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/AltSpice/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/D3/</loc></url>
   <url><loc>https://tomtomyoung.github.io/DotEditor/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/DotEditor/gallery.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/DotEditor/animation.html</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/vector/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/vector/compare.html</loc></url>
-  <url><loc>https://tomtomyoung.github.io/library/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/world/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/dictionary/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/notes/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/experiments/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/bbs/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/DotEditor/gallery.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/GAMEBOOK/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/GeoMaster/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/MBR/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/Mahjong6/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/Minesweeper/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/PenLab/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/PenLab/brush.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/PenLab/pen.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/PenLab/undo_redo.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/Pinball/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/Pinball6/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/SimpleDotEditor/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/SimplePaint/</loc></url>
   <url><loc>https://tomtomyoung.github.io/about/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/privacy.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/adv/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/ability-event-api-theory.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/addition.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/akatsuna.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/books.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/border.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/camera.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/charge-theory-v2.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/city.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/damage.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-penlab-01.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-penlab-02.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-penlab-03.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-penlab-04.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-penlab-05.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-penlab-06.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-penlab-07.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-penlab-08.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-penlab-09.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-pinball-01.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-pinball-02.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-pinball-03.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-pinball-04.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-shoot-01.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-shoot-02.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-shoot-03.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-shoot-04.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-01.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-02.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-03.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-04.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-05.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-06.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-07.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-08.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-09.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-10.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-11.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-12.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-13.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-14.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-15.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-16.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-17.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-18.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-19.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-20.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-21.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-22.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-23.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-24.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/dynamics.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/errand.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/flipper.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/gate.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/geometry.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/impact.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/kingdom-atlas.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/kingdom-guide.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/kingdom.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/layers.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/mahjong.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/maze.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/mines.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/party.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/patrol.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/pinball.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/pixels.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/scarf.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/selection.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/stg.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/sudoku.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/synthesis.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/ui-api-composition-theory.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/undercity.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/water.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/altchan-pages/word-sets.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/bbs/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/bleach/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/blockbreaker/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/calendar/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/dice/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/dictionary/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/dictionary/animals/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/dictionary/tofu/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/dots_wars/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/experiments/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/experiments/chemistry/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/experiments/chemistry/books.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/experiments/chemistry/elements.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/experiments/chemistry/formula.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/experiments/chemistry/reactions.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/gamepack/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/games/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/kingdom/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/library/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/library/3dcg/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/library/3dcg/reader.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/library/clock-dynamics/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/library/fem/</loc></url>
   <url><loc>https://tomtomyoung.github.io/math50/</loc></url>
   <url><loc>https://tomtomyoung.github.io/math50/proofs/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/physics/tofu/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/dictionary/tofu/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/physics/tofu/source.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/multimodal/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/notes/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/p5geometry/</loc></url>
   <url><loc>https://tomtomyoung.github.io/physics/animals/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/dictionary/animals/</loc></url>
   <url><loc>https://tomtomyoung.github.io/physics/animals/source.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/physics/keshigomu-3d/</loc></url>
   <url><loc>https://tomtomyoung.github.io/physics/keshigomu/</loc></url>
   <url><loc>https://tomtomyoung.github.io/physics/keshigomu/guide/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/physics/keshigomu-3d/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/physics/tofu-sumo/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/physics/tofu-pro-wrestling/</loc></url>
   <url><loc>https://tomtomyoung.github.io/physics/tofu-chinchiro/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/pen/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/umbrella/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/samurai/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/physics/tofu-chinchiro/Tofu-Chinchiro.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/physics/tofu-pro-wrestling/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/physics/tofu-pro-wrestling/Tofu-Pro-Wrestling.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/physics/tofu-sumo/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/physics/tofu-sumo/Tofu-Sumo.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/physics/tofu/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/physics/tofu/source.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/privacy.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/proof/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/model/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/audit/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/auto/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/blocks/</loc></url>
   <url><loc>https://tomtomyoung.github.io/proof/builder.html</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/lean/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/discover/</loc></url>
   <url><loc>https://tomtomyoung.github.io/proof/compose/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/history/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/synthesis/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/rules/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/loops/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/design/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/discover/</loc></url>
   <url><loc>https://tomtomyoung.github.io/proof/expand/</loc></url>
   <url><loc>https://tomtomyoung.github.io/proof/forms/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/auto/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/retry/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/proof/design/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/history/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/identity/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/lean/</loc></url>
   <url><loc>https://tomtomyoung.github.io/proof/lemma/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/loops/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/model/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/order/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv139.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv199.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv217.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv238.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv300.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv50.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv70.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv85.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv95.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/lv98.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/remaining.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/research42.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/research95.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/recheck/scope.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/retry/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/reuse/</loc></url>
   <url><loc>https://tomtomyoung.github.io/proof/reverse/</loc></url>
-<url><loc>https://tomtomyoung.github.io/proof/identity/</loc></url>
-<url><loc>https://tomtomyoung.github.io/proof/blocks/</loc></url>
-<url><loc>https://tomtomyoung.github.io/proof/order/</loc></url>
-<url><loc>https://tomtomyoung.github.io/proof/reuse/</loc></url>
-<url><loc>https://tomtomyoung.github.io/proof/select/</loc></url>
-<url><loc>https://tomtomyoung.github.io/proof/audit/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/rules/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/select/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/proof/synthesis/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/roadonden/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/saw/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/shoot/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/sitemap/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/suudoku/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h01/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h02/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h03/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h03/fem.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h03/original.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h04/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h04/fem.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h04/original.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h05/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h05/fem.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h05/original.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h06/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h07/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/rev-c/</loc></url>
   <url><loc>https://tomtomyoung.github.io/tools/altspice/history/</loc></url>
   <url><loc>https://tomtomyoung.github.io/tools/altspice/history/h01/</loc></url>
   <url><loc>https://tomtomyoung.github.io/tools/altspice/history/h02/</loc></url>
@@ -80,19 +211,17 @@
   <url><loc>https://tomtomyoung.github.io/tools/altspice/history/h05/</loc></url>
   <url><loc>https://tomtomyoung.github.io/tools/altspice/history/h06/</loc></url>
   <url><loc>https://tomtomyoung.github.io/tools/altspice/history/h07/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h01/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h02/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h03/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h04/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h05/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h06/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h07/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/library/clock-dynamics/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/library/3dcg/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/library/3dcg/reader.html</loc></url>
-  <url><loc>https://tomtomyoung.github.io/library/fem/</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h03/fem.html</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h04/fem.html</loc></url>
-  <url><loc>https://tomtomyoung.github.io/tools/altspice/clocks/h05/fem.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/pen/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/samurai/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/umbrella/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/watches/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/watches/brands/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/altspice/watches/brands/mechanisms/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/circuits/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/circuits/calculation/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/vector/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/tools/vector/compare.html</loc></url>
+  <url><loc>https://tomtomyoung.github.io/vector/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/wordSerial/</loc></url>
+  <url><loc>https://tomtomyoung.github.io/world/</loc></url>
 </urlset>

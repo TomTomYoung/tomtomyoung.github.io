@@ -55,6 +55,7 @@
 #arcade-games span { order:2; width:100%; margin:0 }
 #arcade-games b { white-space:nowrap }
 </style>
+  <link rel="stylesheet" href="/assets/site-navigation.css?v=20261230">
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -68,6 +69,7 @@
       <a href="/notes/" data-google-vignette="false">制作ノート</a>
       <a href="/experiments/" data-google-vignette="false">実験室</a>
       <a href="/bbs/" data-google-vignette="false">掲示板</a>
+          <a href="/sitemap/" data-google-vignette="false">サイトマップ</a>
     </nav>
     <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
@@ -77,11 +79,19 @@
     <div class="wrap hero-inner">
       <h1>遊ぶ、描く、つくる。</h1>
       <p>Altchan の自作ゲームと創作ツール。<br>遊び方からゲームの数式、物語の舞台裏まで。</p>
-      <a href="#works" class="button">全作品を見る <svg class="icon down" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#down"></use></svg></a>
+      <a href="#guide" class="button">目的から探す <svg class="icon down" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#down"></use></svg></a>
+      <div class="site-hero-links"><a href="/sitemap/" data-google-vignette="false">サイトマップ</a><a href="#works">全作品を見る</a></div>
     </div>
     <img class="hero-alchan" src="/assets/alchan-pixel-v2.webp" width="1024" height="1536" alt="青いボブと青緑の瞳、グレーのハイネック姿で手を振るドット絵のアルちゃん" decoding="async" fetchpriority="high">
   </div>
-  <div class="retro-strip">
+  <!-- NAVIGATION:GUIDE -->
+<section class="wrap site-guide" id="guide" aria-labelledby="site-guide-title">
+  <div class="site-guide-heading"><h2 id="site-guide-title">目的から探す</h2><p><a href="/sitemap/" data-google-vignette="false">サイト全体のつながりを見る →</a></p></div>
+  <div class="site-purpose-grid"><a class="site-purpose" href="/games/" data-google-vignette="false"><span class="site-purpose-number">01</span><span><strong>遊ぶ</strong><small>ゲーム本体・遊び方・攻略の入口</small></span><span class="site-purpose-arrow" aria-hidden="true">→</span></a><a class="site-purpose" href="/tools/" data-google-vignette="false"><span class="site-purpose-number">02</span><span><strong>つくる</strong><small>絵・音・文章・立体・回路の道具</small></span><span class="site-purpose-arrow" aria-hidden="true">→</span></a><a class="site-purpose" href="/library/" data-google-vignette="false"><span class="site-purpose-number">03</span><span><strong>学ぶ・調べる</strong><small>教科書・歴史・数式・アルゴリズム</small></span><span class="site-purpose-arrow" aria-hidden="true">→</span></a><a class="site-purpose" href="/experiments/" data-google-vignette="false"><span class="site-purpose-number">04</span><span><strong>動かして試す</strong><small>化学・物理・3DCGの比較実験</small></span><span class="site-purpose-arrow" aria-hidden="true">→</span></a><a class="site-purpose" href="/notes/" data-google-vignette="false"><span class="site-purpose-number">05</span><span><strong>制作と物語を読む</strong><small>制作ノートと、作品の舞台裏</small></span><span class="site-purpose-arrow" aria-hidden="true">→</span></a><a class="site-purpose" href="/world/" data-google-vignette="false"><span class="site-purpose-number">06</span><span><strong>設定や人物を調べる</strong><small>灯帰りの迷宮の土地・人物・物語</small></span><span class="site-purpose-arrow" aria-hidden="true">→</span></a></div>
+  <p class="site-guide-foot"><a href="/sitemap/#pages" data-google-vignette="false">ページ名・キーワードで探す</a><a href="#works">全作品の一覧</a><a href="/sitemap/#routes" data-google-vignette="false">読む・試す・つくるの道案内</a></p>
+</section>
+<!-- /NAVIGATION:GUIDE -->
+<div class="retro-strip">
     <div class="welcome">
       <div class="tally" id="visitor-line" aria-live="polite" hidden><span>あなたは</span><span id="visitor-number">-------</span><span>番目のお客様です</span></div>
       <small id="visitor-message">キリ番を踏んだらご報告を♪</small>
@@ -96,11 +106,7 @@
     <a href="https://www.pixiv.net/users/51081934" class="out-pixiv" rel="me noopener noreferrer" target="_blank">pixiv</a>
     <a href="https://buymeacoffee.com/altchan" class="out-coffee" rel="me noopener noreferrer" target="_blank">Buy Me a Coffee</a>
   </nav>
-  <div class="wrap banner-row" id="guide">
-    <a class="banner" href="/games/" data-google-vignette="false"><img class="pixel" src="/altchan-pages/assets/electric.png" width="54" height="54" alt=""><span>ゲーム<small>遊び方と攻略のヒント</small></span><em aria-hidden="true">▶</em></a>
-    <a class="banner" href="/tools/" data-google-vignette="false"><img class="pixel" src="/altchan-pages/assets/palm.png" width="54" height="54" alt=""><span>創作ツール<small>絵・音・文章・作図</small></span><em aria-hidden="true">▶</em></a>
-    <a class="banner" href="/world/" data-google-vignette="false"><img class="pixel" src="/altchan-pages/assets/book.png" width="54" height="54" alt=""><span>設定資料室<small>灯帰りの迷宮</small></span><em aria-hidden="true">▶</em></a>
-  </div>
+
   <div class="wrap">
     <a id="gamepack" class="shelf-banner theme-penlab" href="/gamepack/" data-google-vignette="false"><img src="/gamepack/icon.svg" width="42" height="42" alt=""><strong>ゲームパック</strong><span>フリーセル、YACHT、豆腐将棋など全24本</span><b>遊ぶ ▶</b></a>
     <div class="physics-launch"><div><a class="main-lab" href="/gamepack/#lab" data-google-vignette="false"><img width="70" height="60" src="/physics/tofu/silk.webp" alt=""><strong>豆腐の物理演算</strong><b>遊ぶ ▶</b></a><div><a href="/dictionary/tofu/" data-google-vignette="false">辞典 27項目</a><a href="/physics/tofu/source.html" data-google-vignette="false">ソース全文</a></div></div>
@@ -675,6 +681,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
+      <a href="/sitemap/" data-google-vignette="false">サイトマップ</a>
       <a href="/" data-google-vignette="false">ホーム</a>
       <a href="/#works" data-google-vignette="false">作品一覧</a>
       <a href="/dictionary/" data-google-vignette="false">辞典</a>

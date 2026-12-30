@@ -5,8 +5,17 @@
 <meta name="description" content="3DCGの歴史とアルゴリズムを年代順に読むテキスト版。各章から比較実験へ移動できます。">
 <link rel="canonical" href="https://tomtomyoung.github.io/library/3dcg/reader.html">
 <link rel="icon" href="/altchan-pages/assets/cat.png"><link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="/assets/site-navigation.css?v=20261230">
 </head><body><main class="reader wrap">
-<a href="./">← 比較実験に戻る</a>　<a href="/library/#tech">技術室</a>
+<nav class="site-trail" aria-label="現在位置">
+  <ol>
+    <li><a href="/" data-google-vignette="false">ホーム</a></li>
+    <li><a href="/library/" data-google-vignette="false">資料室</a></li>
+    <li><a href="/library/3dcg/" data-google-vignette="false">3DCGの比較実験</a></li>
+    <li><span aria-current="page">全20章を通して読む</span></li>
+  </ol>
+  <a class="site-trail-map" href="/sitemap/" data-google-vignette="false">サイトマップ</a>
+</nav>
 <h1>3DCGの歴史</h1>
 <p>平面に立体を描くには、形を作り、視点を決め、手前の面を探し、その色を求めます。この四つの仕事に、研究者や制作者がどんな方法を持ち込んできたのか、順に見ていきましょう。各章の「実験を開く」から左右の違いを確かめられます。</p>
 <ol><li><a href="#projection">1963年　透視投影</a></li><li><a href="#curve">1966年　ベジェ曲線</a></li><li><a href="#shadow">1968年　光線と影</a></li><li><a href="#gouraud">1971年　グーロー補間</a></li><li><a href="#motion">1972年　動きの補間</a></li><li><a href="#depth">1974年　Zバッファ</a></li><li><a href="#uv">1974年　テクスチャ</a></li><li><a href="#phong">1975年　フォンシェーディング</a></li><li><a href="#subdivision">1978年　細分割曲面</a></li><li><a href="#bump">1978年　バンプマッピング</a></li><li><a href="#reflect">1980年　再帰レイトレーシング</a></li><li><a href="#mip">1983年　ミップマップ</a></li><li><a href="#alpha">1984年　アルファ合成</a></li><li><a href="#path">1986年　パストレーシング</a></li><li><a href="#edge">1988年　三角形の塗りつぶし</a></li><li><a href="#qem">1997年　ポリゴン削減</a></li><li><a href="#shader">2001年　頂点シェーダー</a></li><li><a href="#ggx">2007年　物理ベースの反射</a></li><li><a href="#volume">2020年　NeRFと体積描画</a></li><li><a href="#splat">2023年　3Dガウシアン</a></li></ol>
@@ -136,5 +145,14 @@
 <p>楕円の長軸に沿って標準偏差1個分だけ離れると、中心に対する重みは exp(−0.5) ≈ 0.607。2個分なら約 0.135 です。短軸側では同じ重みになる距離が短くなります。</p><p><a href="./#splat">実験を開く　点の中心 と 楕円を合成 →</a><br>広がりを変え、点と点の隙間が埋まるところと、輪郭がぼけ始めるところを探してください。</p>
 <p class="limit"><strong>実験の範囲</strong>独自モデルから点と固定色を作り、点の中心の深度で全体を整列します。写真からの最適化、球面調和関数による色、タイル単位のGPU処理は含みません。</p>
 <div class="refs"><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">B. Kerbl ほか, 2023｜3D Gaussian Splatting for Real-Time Radiance Field Rendering</a><a href="https://cseweb.ucsd.edu/~viscomp/classes/cse163/sp17/readings/p253-porter.pdf">T. Porter &amp; T. Duff, 1984｜Compositing Digital Images</a></div></article>
-<a href="#">目次へ戻る ↑</a>　<a href="./">実験へ戻る</a>
+<a href="#">目次へ戻る ↑</a>
+<nav class="site-trail" aria-label="本文を読んだ後の移動先">
+  <ol>
+    <li><a href="/" data-google-vignette="false">ホーム</a></li>
+    <li><a href="/library/" data-google-vignette="false">資料室</a></li>
+    <li><a href="/library/3dcg/" data-google-vignette="false">3DCGの比較実験</a></li>
+    <li><span aria-current="page">全20章を通して読む</span></li>
+  </ol>
+  <a class="site-trail-map" href="/sitemap/" data-google-vignette="false">サイトマップ</a>
+</nav>
 </main></body></html>
