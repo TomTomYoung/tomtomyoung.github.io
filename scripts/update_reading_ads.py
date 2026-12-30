@@ -10,15 +10,18 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-STYLE = '<link rel="stylesheet" href="/assets/reading-ads.css?v=20261230-1">'
-STYLE_BLOCK = '<!-- READING-AD:STYLE -->'+STYLE+'<!-- /READING-AD:STYLE -->'
+STYLE = '<link rel="stylesheet" href="/assets/reading-ads.css?v=20261230-2">'
+# AdSense supports responsive unit dimensions in the page itself; external
+# stylesheets are used only for the surrounding layout and print treatment.
+SIZE_STYLE = '<style data-reading-ad-size>body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{display:block;width:100%;height:100px}@media(min-width:800px){body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{height:90px}}</style>'
+STYLE_BLOCK = '<!-- READING-AD:STYLE -->'+STYLE+SIZE_STYLE+'<!-- /READING-AD:STYLE -->'
 BLOCK = '''<!-- READING-AD:START -->
 <aside class="reading-ad" data-reading-ad hidden aria-label="広告">
   <p class="reading-ad__label">広告</p>
   <ins class="adsbygoogle reading-ad__unit"></ins>
 </aside>
-<script defer src="/assets/reading-ads-config.js?v=20261230-1"></script>
-<script defer src="/assets/reading-ads.js?v=20261230-1"></script>
+<script defer src="/assets/reading-ads-config.js?v=20261230-2"></script>
+<script defer src="/assets/reading-ads.js?v=20261230-2"></script>
 <!-- READING-AD:END -->'''
 LOADER = re.compile(r'[ \t]*<script\b[^>]*\bsrc=[\"\']https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-3158661764333175[\"\'][^>]*>\s*</script>[ \t]*(?:\r?\n)?', re.I)
 
@@ -27,7 +30,8 @@ def install(source: str) -> str:
         raise ValueError('Review CSP before adding an ad; it must not be removed by this tool')
     source = LOADER.sub('', source)
     source = re.sub(r'\s*<!-- READING-AD:START -->[\s\S]*?<!-- READING-AD:END -->', '', source)
-    source = source.replace(STYLE_BLOCK, '').replace(STYLE+'\n', '').replace(STYLE, '')
+    source = re.sub(r'<!-- READING-AD:STYLE -->[\s\S]*?<!-- /READING-AD:STYLE -->', '', source)
+    source = re.sub(r'<link rel="stylesheet" href="/assets/reading-ads\.css(?:\?[^\"]*)?">\n?', '', source)
     if re.search(r'</head\s*>', source, re.I):
         source = re.sub(r'</head\s*>', STYLE_BLOCK+'</head>', source, count=1, flags=re.I)
     else:

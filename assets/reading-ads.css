@@ -42,22 +42,13 @@ body aside.reading-ad[data-reading-ad] > .reading-ad__label {
 
 body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit {
   box-sizing: content-box;
-  display: block;
   position: static;
   float: none;
-  width: 100%;
-  height: 100px;
   margin: 0;
   padding: 0;
   border: 0;
   background: transparent;
   text-decoration: none;
-}
-
-@media (min-width: 800px) {
-  body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit {
-    height: 90px;
-  }
 }
 
 @media print {
