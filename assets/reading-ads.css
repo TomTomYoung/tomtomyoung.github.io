@@ -1,0 +1,58 @@
+/* A single, bounded advertising area after the reading material. */
+body aside.reading-ad[data-reading-ad] {
+  all: initial;
+  box-sizing: border-box;
+  display: block;
+  position: static;
+  grid-column: 1 / -1;
+  float: none;
+  clear: both;
+  width: calc(100% - 32px);
+  max-width: 728px;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  margin: 48px auto 40px;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid #ccd5cf;
+  overflow: visible;
+  color: #53625f;
+  background: transparent;
+  font: 12px/1.5 sans-serif;
+  text-align: center;
+}
+
+body aside.reading-ad[data-reading-ad][hidden] {
+  display: none !important;
+}
+
+body aside.reading-ad[data-reading-ad] > .reading-ad__label {
+  display: block;
+  position: static;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit {
+  box-sizing: content-box;
+  position: static;
+  float: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+}
+
+@media print {
+  body aside.reading-ad[data-reading-ad] {
+    display: none !important;
+  }
+}

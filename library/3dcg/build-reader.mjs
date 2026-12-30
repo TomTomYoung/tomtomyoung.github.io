@@ -8,7 +8,7 @@ const doc=`<!doctype html>
 <link rel="canonical" href="https://tomtomyoung.github.io/library/3dcg/reader.html">
 <link rel="icon" href="/altchan-pages/assets/cat.png"><link rel="stylesheet" href="study.css">
 <link rel="stylesheet" href="/assets/site-navigation.css?v=20261230">
-</head><body><main class="reader wrap">
+<!-- READING-AD:STYLE --><link rel="stylesheet" href="/assets/reading-ads.css?v=20261230-2"><style data-reading-ad-size>body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{display:block;width:100%;height:100px}@media(min-width:800px){body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{height:90px}}</style><!-- /READING-AD:STYLE --></head><body><main class="reader wrap">
 <nav class="site-trail" aria-label="現在位置">
   <ol>
     <li><a href="/" data-google-vignette="false">ホーム</a></li>
@@ -37,5 +37,13 @@ ${c.train?'<p><a href="train/" data-google-vignette="false">写真から学習�
   </ol>
   <a class="site-trail-map" href="/sitemap/" data-google-vignette="false">サイトマップ</a>
 </nav>
-</main></body></html>`;
+</main>
+<!-- READING-AD:START -->
+<aside class="reading-ad" data-reading-ad hidden aria-label="広告">
+  <p class="reading-ad__label">広告</p>
+  <ins class="adsbygoogle reading-ad__unit"></ins>
+</aside>
+<script defer src="/assets/reading-ads-config.js?v=20261230-2"></script>
+<script defer src="/assets/reading-ads.js?v=20261230-2"></script>
+<!-- READING-AD:END --></body></html>`;
 writeFileSync(new URL('./reader.html',import.meta.url),doc+'\n');
