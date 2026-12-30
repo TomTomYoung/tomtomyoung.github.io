@@ -47,6 +47,10 @@ ENTRY_PARENTS = {
     **{f'/tools/altspice/clocks/h0{i}/original.html':f'/tools/altspice/clocks/h0{i}/' for i in (3,4,5)},
 }
 LEGACY_GAME_PAGES = {'/physics/tofu/', '/physics/tofu-sumo/', '/physics/tofu-pro-wrestling/', '/physics/tofu-chinchiro/'}
+MOVED_ENGINEERING_PAGES = {
+    f'/AltSpice/{name}.html': f'/library/engineering/{name}.html'
+    for name in ('locks', 'elements', 'spring', 'drive', 'dynamics')
+}
 
 def compact(value: str) -> str:
     return ' '.join(value.split()).strip()
@@ -134,6 +138,11 @@ def classify(url: str, title: str) -> tuple[str, str, str, str]:
     if url == '/library/3dcg/train/': return 'try','3DCG','写真から学習','/library/3dcg/'
     if url.startswith('/library/3dcg/'):
         return ('learn','3DCG','解説','/library/3dcg/') if url.endswith('reader.html') else ('try','3DCG','比較実験','/library/')
+    if url == '/library/engineering/':
+        return 'learn', '入口・一覧', '教室', '/library/'
+    if url.startswith('/library/engineering/'):
+        topic = '洋裁と服飾' if url.endswith('fashion.html') else '機械の歴史' if url.endswith('locks.html') else '機械を動かす実験'
+        return 'learn', topic, '教材・実験', '/library/engineering/'
     if url.startswith('/tools/altspice/'):
         if url == '/tools/altspice/': return 'make','回路とAltSpice','一覧','/tools/'
         if url == '/tools/altspice/samurai/': return 'make','絵・ドット絵・立体','3D模型','/tools/altspice/'
@@ -214,16 +223,6 @@ def catalog() -> list[dict]:
         entries.append({'url':url,'title':clean_title(work['title']),'description':compact(work['description'])[:180],'purpose':purpose,'topic':topic,'kind':'ゲーム' if purpose == 'play' else 'ツール','parentUrl':PURPOSES[purpose][1],'links':links[1:],'keywords':compact(work['keywords']),'sourceRepo':'catalog','sourcePath':'index.html'})
         for target in links[1:]:
             child = urlsplit(target).path
-            if child == '/AltSpice/elements.html' and child not in seen_children:
-                seen_children.add(child)
-                entries.append({
-                    'url':child, 'title':'ねじ・ボルト・ナット・歯車',
-                    'description':'寸法や荷重を変えて、ねじの送りや歯車の応力を計算します。日米の規格、製造公差、公開試験に基づく疲労寿命、規格適合判定を学べます。',
-                    'purpose':'try', 'topic':'機械を動かす実験', 'kind':'実験',
-                    'parentUrl':'/tools/altspice/', 'links':[url],
-                    'keywords':'AltSpice 機械要素 実験室 小ねじ 平歯車 歴史 強度区分 材質 実測 JIS ASME M4 M5 M6',
-                    'sourceRepo':'catalog', 'sourcePath':'index.html'
-                })
             if child in child_titles and child not in seen_children:
                 seen_children.add(child)
                 entries.append({'url':child,'title':child_titles[child],'description':clean_title(work['title'])+'の専用ページ。作品一覧からも開けます。','purpose':'make','topic':topic,'kind':'ツール','parentUrl':url,'links':[url],'keywords':'アニメ編集' if child == '/DotEditor/animation.html' else '', 'sourceRepo':'catalog','sourcePath':'index.html'})
@@ -253,7 +252,7 @@ def update_home_guide() -> None:
 <section class="wrap site-guide" id="guide" aria-labelledby="site-guide-title">
   <div class="site-guide-heading"><h2 id="site-guide-title">目的から探す</h2><p><a href="/sitemap/" data-google-vignette="false">サイト全体のつながりを見る →</a></p></div>
   '''+purpose_grid()+'''
-  <p class="site-guide-foot"><a href="/sitemap/#pages" data-google-vignette="false">ページ名・キーワードで探す</a><a href="#works">全作品の一覧</a><a href="/sitemap/#routes" data-google-vignette="false">読む・試す・つくるの道案内</a></p>
+  <p class="site-guide-foot"><a href="/sitemap/#pages" data-google-vignette="false">ページ名・キーワードで探す</a><a href="/library/engineering/" data-google-vignette="false">機械とものづくりの教室</a><a href="#works">全作品の一覧</a><a href="/sitemap/#routes" data-google-vignette="false">読む・試す・つくるの道案内</a></p>
 </section>
 '''
     before, rest = text.split(start)
@@ -263,11 +262,11 @@ def update_home_guide() -> None:
 ROUTES = [
     ('化学を学んで、条件を変えてみる','教科書で考え方を読み、実験や図鑑で確かめます。', [('教科書','読む','/experiments/chemistry/books.html'),('化学実験','試す','/experiments/chemistry/'),('元素周期表','調べる','/experiments/chemistry/elements.html')]),
     ('3DCGの描き方を比べる','同じ立体を見比べ、歴史と計算を読み、制作ツールへ進めます。', [('比較実験','試す','/library/3dcg/'),('20章の通読版','読む','/library/3dcg/reader.html'),('写真から3D','学習','/library/3dcg/train/'),('絵と立体の道具','つくる','/tools/#draw')]),
-    ('ねじ・ボルト・ナット・歯車を調べる','寸法や荷重を変えて、どこまで寸法のずれを許せるか、何回の繰り返しに耐えるかを調べます。', [('機械要素実験室','開く','/AltSpice/elements.html'),('製造公差','比べる','/AltSpice/elements.html#tolerance'),('疲労寿命','試す','/AltSpice/elements.html#fatigue'),('規格適合判定','確かめる','/AltSpice/elements.html#inspection')]),
-    ('鍵と歯車の動きを調べる','鍵が動く条件や、時計の歯車に力が伝わる仕組みを見ます。', [('鍵と錠の歴史','調べる','/AltSpice/locks.html'),('ぜんまい','巻く','/AltSpice/spring.html'),('輪列と脱進機','つなぐ','/AltSpice/drive.html'),('時計の動力学','測る','/AltSpice/dynamics.html')]),
+    ('ねじ・ボルト・ナット・歯車を調べる','寸法や荷重を変えて、どこまで寸法のずれを許せるか、何回の繰り返しに耐えるかを調べます。', [('機械要素実験室','開く','/library/engineering/elements.html'),('製造公差','比べる','/library/engineering/elements.html#tolerance'),('疲労寿命','試す','/library/engineering/elements.html#fatigue'),('規格適合判定','確かめる','/library/engineering/elements.html#inspection')]),
+    ('鍵と歯車の動きを調べる','鍵が動く条件や、時計の歯車に力が伝わる仕組みを見ます。', [('鍵と錠の歴史','調べる','/library/engineering/locks.html'),('ぜんまい','巻く','/library/engineering/spring.html'),('輪列と脱進機','つなぐ','/library/engineering/drive.html'),('時計の動力学','測る','/library/engineering/dynamics.html')]),
     ('ゲームや音を直接選ぶ','遊びたいゲームや試したい音を、ジャンルから探せます。', [('PIXELION','建築する','/pixelion/'),('ゲームパック','遊ぶ','/games/#pack'),('音の試聴室','聴く','/tools/#audio')]),
-    ('時計やペンの仕組みを追う','制作物の一覧から歴史・模型へ。計算の考え方もつながります。', [('AltSpice制作物','入口','/tools/altspice/'),('時計の歴史','読む・動かす','/tools/altspice/clocks/'),('時計の論文解説','深く読む','/library/clock-dynamics/')]),
-    ('服の形と動きを比べる','服飾の歴史をたどり、平らな型紙が立体になる様子を調べます。', [('服飾史18着','見る','/AltSpice/#dress-walk'),('洋裁・型紙','作図する','/AltSpice/#sewing'),('3D試着','着せる','/AltSpice/#fitting'),('立体試着室','歩かせる','/AltSpice/#couture')]),
+    ('時計やペンの仕組みを追う','教室から歴史や模型へ。計算の考え方もつながります。', [('機械とものづくりの教室','入口','/library/engineering/'),('時計の歴史','読む・動かす','/tools/altspice/clocks/'),('時計の論文解説','深く読む','/library/clock-dynamics/')]),
+    ('服の形と動きを比べる','服飾の歴史をたどり、平らな型紙が立体になる様子を調べます。', [('服飾史18着','見る','/library/engineering/fashion.html'),('洋裁・型紙','作図する','/AltSpice/#sewing'),('3D試着','着せる','/AltSpice/#fitting'),('立体試着室','歩かせる','/AltSpice/#couture')]),
     ('消しゴム落としで打点を試す','名鑑で選んだ駒の滑り方を、平面と立体で比べます。', [('出撃選手名鑑','選ぶ','/keshigomu/guide/'),('2D対戦','真上から','/keshigomu/'),('3D対戦','立体で','/keshigomu/3d/')]),
     ('ゲームから、遊び方と仕組みへ','作品を選び、操作を覚え、作られ方を辞典で読み解きます。', [('ゲーム一覧','遊ぶ','/games/'),('最初の一手','遊び方','/games/#guide'),('アルゴリズム辞典','調べる','/dictionary/')]),
     ('描いた絵を、動きや演出へ','ドット絵の道具・作例・戦闘演出の入口をたどれます。', [('創作ツール','入口','/tools/'),('DotEditor','描く','/DotEditor/'),('アニメーション編集','動かす','/DotEditor/animation.html'),('戦闘演出スタジオ','組み合わせる','/DotEditor/battle.html')]),
@@ -448,6 +447,8 @@ def main():
     urls = {e.text for e in old.findall('.//s:loc',ns) if e.text}
     # Old bundled games now redirect to the live project.
     urls -= {ORIGIN + old_path for old_path in ('/physics/keshigomu/', '/physics/keshigomu-3d/', '/physics/keshigomu/guide/')}
+    # These lessons now live in the learning library; AltSpice itself remains a tool.
+    urls -= {ORIGIN + old_path for old_path in MOVED_ENGINEERING_PAGES}
     for entry in pages:
         u = urlsplit(entry['url']);urls.add(ORIGIN + u.path)
     text = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+escape(u)+'</loc></url>\n' for u in sorted(urls))+'</urlset>\n'

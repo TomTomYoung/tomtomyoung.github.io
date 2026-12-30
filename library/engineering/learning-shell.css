@@ -1,0 +1,44 @@
+/* Shared site navigation stays outside each lesson's original controls. */
+body > nav.learning-nav {
+  box-sizing: border-box;
+  display: flex;
+  position: static;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 12px max(18px, calc((100% - 1160px) / 2));
+  border: 0;
+  border-bottom: 1px solid #d0dcd5;
+  background: #edf3ed;
+  color: #29443c;
+  font: 13px/1.6 system-ui, "Yu Gothic", sans-serif;
+}
+body > nav.learning-nav a {
+  display: inline;
+  color: #155b4b;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: normal;
+}
+body > nav.learning-nav a:hover { text-decoration: underline; }
+body > nav.learning-nav .learning-current { color: #173e34; }
+body > .learning-return {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin: 28px 16px 0;
+  padding: 20px 0 28px;
+  border-top: 1px solid #d0dcd5;
+  font: 13px/1.6 system-ui, "Yu Gothic", sans-serif;
+}
+body > .learning-return a { color: #155b4b; text-underline-offset: 4px; }
+@media print {
+  body > nav.learning-nav, body > .learning-return { display: none; }
+}

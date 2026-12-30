@@ -48,6 +48,14 @@ python3 scripts/build_navigation.py --shared-root ../shared
 
 生成時は各グループの掲載先とサイトマップに直通リンクがあることを検査します。外部プロジェクトの公開状況と画面の起動は別途確認してください。
 
+## 機械とものづくりの教室
+
+学習用の本文と実験は `/library/engineering/` から開きます。鍵と錠、機械要素、ぜんまい、輪列と脱進機、時計の動力学、服飾史の6教材です。トップの目的別案内と作品一覧、資料室、ツール一覧、AltSpice制作物、実験室から直接案内しています。
+
+以前の `/AltSpice/locks.html`、`elements.html`、`spring.html`、`drive.html`、`dynamics.html` への学習リンクは、同じファイル名の `/library/engineering/` 配下へ移しました。服飾史は `/library/engineering/fashion.html` です。実際の回路図編集、CAD、洋裁、3D試着は従来のAltSpiceへ案内します。既存の `/tools/altspice/` 配下の時計・ペン・腕時計などは複製せず、同じ公開URLで関連教材として参照します。
+
+教材の分類は `classify()`、教材への直通リンクは `scripts/collections.json`、読む順序の案内は `ROUTES` で維持します。検索エンジン用XMLには移設先を掲載し、旧5記事のパスは `MOVED_ENGINEERING_PAGES` で除外します。AltSpice本体のURLは制作ツールの入口として残します。
+
 ## 消しゴム落としの更新
 
 2Dは `/keshigomu/`、3Dは `/keshigomu/3d/`、選手名鑑は `/keshigomu/guide/` を使います。`/physics/` 配下の旧URLでは、選手や対戦相手の指定とページ内の位置を引き継いで移動します。ホームとゲーム一覧の単体版HTMLは、保存時に `assets/eraser-download.js` が公開版と同じスクリプト、スタイル、画像をまとめて生成します。ゲームの読み込み方法や素材を変更した際は、2Dと3Dの両方で保存後にオフラインで起動できることを確認します。
