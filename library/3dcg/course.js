@@ -1,0 +1,250 @@
+// Chapter order follows the dates of the cited milestones, not claims of priority.
+export const books={
+  bell:['Computer History Museum｜Technology + Art, Bell Labs','https://computerhistory.org/exhibits/technology-art/'],
+  rm:['Pixar｜The Evolution of RenderMan','https://renderman.pixar.com/the-evolution-of-renderman'],
+  v96:['Computer History Museum｜1996 · 3dfx begins selling Voodoo Graphics chips','https://www.computerhistory.org/timeline/1996/'],
+  rt:['NVIDIA, 2018｜Turing Architecture In-Depth','https://developer.nvidia.com/blog/?p=11872'],
+  utah:['University of Utah｜The Utah Teapot','https://graphics.cs.utah.edu/teapot/'],
+  johnson:['T. E. Johnson, 1963｜Sketchpad III, Three Dimensional Graphical Communication with a Digital Computer','https://dspace.mit.edu/entities/publication/35d8a7b6-15f3-4bf5-bade-44141f98403d'],
+  bezier:['Encyclopedia of Mathematics｜Bézier curve','https://encyclopediaofmath.org/index.php?title=B%C3%A9zier_curve'],
+  casteljau:['Computer Aided Geometric Design｜A tour d’horizon of de Casteljau’s work','https://www.sciencedirect.com/science/article/pii/S0167839624001006'],
+  appel:['A. Appel, 1968｜Some Techniques for Shading Machine Renderings of Solids','https://research.ibm.com/publications/some-techniques-for-shading-machine-renderings-of-solids'],
+  gouraud:['H. Gouraud, 1971｜Continuous Shading of Curved Surfaces','https://doi.org/10.1109/T-C.1971.223313'],
+  hand:['Library of Congress｜A Computer Animated Hand（1972年の作品について）','https://www.loc.gov/static/programs/national-film-preservation-board/documents/computer_hand2.pdf'],
+  film:['E. Catmull, 1972｜A System for Computer Generated Movies','https://www.chilton-computing.org.uk/ChiltonCatalog/www.content-animation.org.uk/htmls/catmull.htm'],
+  cat:['E. Catmull, 1974｜A Subdivision Algorithm for Computer Display of Curved Surfaces','https://ohiostate.pressbooks.pub/app/uploads/sites/45/2017/09/catmull_thesis.pdf'],
+  z:['Universität des Saarlandes｜History of Computer Graphics, p.18','https://graphics.cg.uni-saarland.de/courses/cg1-2019/slides/CG01-History_Applications.pdf#page=18'],
+  uv:['P. S. Heckbert & H. P. Moreton｜Interpolation for Polygon Texture Mapping and Shading','https://publications.ri.cmu.edu/storage/publications/pub_files/pub1/heckbert_paul_1991_1/heckbert_paul_1991_1.pdf'],
+  phong:['B. T. Phong, 1975｜Illumination for Computer Generated Pictures','https://doi.org/10.1145/360825.360839'],
+  sub:['E. Catmull & J. Clark, 1978｜Recursively Generated B-spline Surfaces on Arbitrary Topological Meshes','https://doi.org/10.1016/0010-4485(78)90110-0'],
+  bump:['J. F. Blinn, 1978｜Simulation of Wrinkled Surfaces','https://www.microsoft.com/en-us/research/publication/simulation-of-wrinkled-surfaces/'],
+  whitted:['T. Whitted, 1980｜An Improved Illumination Model for Shaded Display','https://doi.org/10.1145/358876.358882'],
+  mip:['L. Williams, 1983｜Pyramidal Parametrics','https://doi.org/10.1145/964967.801126'],
+  alpha:['T. Porter & T. Duff, 1984｜Compositing Digital Images','https://cseweb.ucsd.edu/~viscomp/classes/cse163/sp17/readings/p253-porter.pdf'],
+  kajiya:['J. T. Kajiya, 1986｜The Rendering Equation','https://www.cs.princeton.edu/courses/archive/fall03/cs526/papers/kajiya86.pdf'],
+  pbrt:['Pharr, Jakob & Humphreys｜Physically Based Rendering 第4版・Path Tracing','https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/Path_Tracing'],
+  reyes:['R. L. Cook, L. Carpenter & E. Catmull, 1987｜The Reyes Image Rendering Architecture','https://graphics.pixar.com/library/Reyes/paper.pdf'],
+  pineda:['J. Pineda, 1988｜A Parallel Algorithm for Polygon Rasterization','https://doi.org/10.1145/54852.378457'],
+  pixar:['Pixar Animation Studios｜Our Story','https://www.pixar.com/our-story'],
+  qem:['M. Garland & P. S. Heckbert, 1997｜Surface Simplification Using Quadric Error Metrics','https://www.cs.cmu.edu/~garland/quadrics/'],
+  gpu:['NVIDIA Research, 2001｜A User-Programmable Vertex Engine','https://research.nvidia.com/publication/2001-08_user-programmable-vertex-engine'],
+  gl:['Khronos｜History of Programmability','https://wikis.khronos.org/opengl/History_of_Programmability'],
+  cook:['R. L. Cook & K. E. Torrance, 1982｜A Reflectance Model for Computer Graphics','https://doi.org/10.1145/357290.357293'],
+  ggx:['B. Walter ほか, 2007｜Microfacet Models for Refraction through Rough Surfaces','https://www.cs.cornell.edu/~srm/publications/EGSR07-btdf.html'],
+  disney:['B. Burley, 2012｜Physically-Based Shading at Disney','https://static1.squarespace.com/static/58586fa5ebbd1a60e7d76d3e/t/593a3b5820099e5c3eb1c2ce/1496988541159/s2012_pbs_disney_brdf_notes_v2.pdf'],
+  nerf:['B. Mildenhall ほか, 2020｜NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis','https://arxiv.org/abs/2003.08934'],
+  gs:['B. Kerbl ほか, 2023｜3D Gaussian Splatting for Real-Time Radiance Field Rendering','https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/']
+};
+export const chapters=[
+{
+ id:'intro',year:'序',short:'まずは見比べる',title:'線画が陶器に見えるまで',
+ pair:['ワイヤーフレーム','模様と光沢'],control:['光の方向',-80,80,1,32,'°'],yaw:-14,
+ tip:'中央の白い線を左右に動かして、胴の丸みと取っ手の奥行きを見比べてください。',
+ story:'なぜ、ティーポットなのでしょう。胴はなだらかに丸く、取っ手には穴があり、注ぎ口の先には細い縁があります。形の違いも、手前と奥を取り違えた場所もよく分かります。ユタ大学のマーティン・ニューウェルがモデル化したティーポットは、こうした描画の比較に長く使われてきました。',
+ how:'この教材では比較用のポットを独自に設計しました。胴とふたは断面の輪郭を一回転させ、取っ手と注ぎ口は曲線に沿って円を並べます。隣り合う点を面で結び、面を三角形に分けて画面へ写します。右の窓の映り込みは、反射方向に合わせた模様です。',
+ eq:'(x, y, z) = (r cos θ, h, r sin θ)',
+ example:'半径 r が 1、高さ h が 0.5 の断面では、角度 θ が 0° の点は (1, 0.5, 0)、90° の点は (0, 0.5, 1) です。高さごとに半径を変えると胴が膨らみます。',
+ limit:'左は線を読みやすくするために分割数を減らし、裏側の線を薄く表示しています。全20章の年代は、各技術の節目となった発表や作品の年です。実験には後年の方法も使い、当時の実機との差を各章に記しました。',
+ refs:['utah'],code:['revolve','teapot','enamel']
+},
+{
+ id:'projection',year:'1963',short:'透視投影',title:'遠くにあるものを小さく描く',
+ pair:['平行投影','透視投影'],control:['カメラの距離',3.4,12,.1,4,''],yaw:34,
+ tip:'距離を縮め、手前の取っ手と奥の注ぎ口の大きさを比べてください。',
+ story:'1963年、MITのティモシー・ジョンソンは Sketchpad III で立体を対話的に作図する仕組みを研究しました。同じ部品でも、寸法を読みたい図と、手前に飛び出す様子を見たい図では、適した投影が違います。同じ年、ベル研究所のエドワード・ザジャックは、人工衛星の姿勢を線画の動画で表しました。立体を計算機の中に持つと、設計図を描くことと、時間を進めて運動を見ることがつながります。',
+ how:'視点から物体の点に向かう直線と画面の交点を求めます。視点から画面までの距離を f、点までの前後方向の距離を d とすると、相似な三角形の辺の比は f/d です。平行投影ではこの倍率を全点で一定にします。',
+ eq:'X = f x / d　　Y = f y / d',
+ example:'焦点距離 f を 300 画素、横の長さを 1 とすると、奥行き 3 では 100 画素、奥行き 6 では 50 画素になります。',
+ limit:'実験ではポットの中心で倍率が一致するように焦点距離も変えています。線が重なったときに何を消すかは、第6章で扱います。',refs:['johnson','bell'],code:['view','project']
+},
+{
+ id:'curve',year:'1966',short:'ベジェ曲線',title:'数点の指定で、滑らかな輪郭を作る',
+ pair:['制御点を直結','3次ベジェ曲線'],control:['胴の張り出し',1,1.64,.01,1.36,''],yaw:-8,
+ tip:'胴を膨らませてください。右の輪郭は途中の制御点を通らずに曲がります。',
+ story:'自動車のボディーを設計するとき、断面の点を少し動かすだけで滑らかな曲線が得られると便利です。シトロエンのド・カステリョとルノーのベジェはこの問題に取り組みました。ここではベジェが成果を公表し始めた1960年代半ばを取り上げます。',
+ how:'断面に制御点を4つ置きます。隣同士を同じ比率 t で内分して3点にし、さらに2点、最後に1点になるまで繰り返します。これがド・カステリョの評価法です。得た断面を鉛直軸の周りに回し、立体にします。',
+ eq:'Pᵢ⁽ᵏ⁺¹⁾ = (1 − t) Pᵢ⁽ᵏ⁾ + t Pᵢ₊₁⁽ᵏ⁾',
+ example:'t = 0.5 なら毎回中点を取ります。4点の半径が 0.53、1.36、1.36、0.62 のとき、中央の半径は (0.53 + 3×1.36 + 3×1.36 + 0.62) / 8 ≈ 1.164 です。',
+ limit:'左の角を読みやすくするために面ごとに着色しています。右も有限個の点をつないでいるため、近づけば多角形です。',refs:['bezier','casteljau'],code:['profile','bezier','revolve']
+},
+{
+ id:'shadow',year:'1968',short:'光線と影',title:'光源の方を見て、影を判定する',
+ pair:['遮蔽を無視','影の光線あり'],control:['光の方位',-85,85,1,-57,'°'],
+ tip:'光を左右に振ってください。床にできる影と、球の表面にできる影を探します。',
+ story:'IBMのアーサー・アッペルは1968年、立体の配置を読み取りやすくする陰影や投影影の計算を論じました。面の向きだけから明るさを求めると、光の道を別の物体がふさいでも床が光ってしまいます。',
+ how:'視点 O から画素を通る単位方向 D に光線を送り、球の中心 C と半径 r を使って交点を探します。最も近い正の解の位置から、平行光源へもう一本の光線を出します。何かに当たれば、その光源からの直接光をゼロにします。',
+ eq:'‖O + tD − C‖² = r²　　t > 0',
+ example:'原点から前方 5 の位置に半径 1 の球があり、中心を狙った光線なら、交点は t = 4 と 6。最初の表面は 4 です。光源に向かう光線は表面から少し離して出し、自分自身への再衝突を防ぎます。',
+ limit:'実験は球と床に限定し、影の外でも内でも一定の環境光を加えます。幅のある光源が作る半影は含みません。',refs:['appel'],code:['hit','direct']
+},
+{
+ id:'gouraud',year:'1971',short:'グーロー補間',title:'多角形の境目から、明暗の段差を消す',
+ pair:['面ごとに着色','頂点の色を補間'],control:['胴の円周分割数',6,32,2,10,''],yaw:-12,
+ tip:'分割数を6まで減らし、胴の内部と外周を別々に見てください。',
+ story:'アンリ・グーローは1971年、少数の多角形で近似した曲面に連続的な明暗を与える方法を発表しました。平らな三角形を大量に増やすと、座標の保存にも描画にも費用がかかります。',
+ how:'面に垂直な単位ベクトルを法線と呼びます。左では面の法線で一度だけ照明を計算します。右では曲面上の各頂点の法線で先に色を求め、三角形を画素の位置で三つに分けた面積比から重みを計算します。ここでは第7章の遠近補正を加えてから色を混ぜます。隣の面と辺の上の色がそろいます。',
+ eq:'C = w₀ C₀ + w₁ C₁ + w₂ C₂　　Σwᵢ = 1',
+ example:'頂点の明るさが 0.2、0.6、1.0 で、重みが 0.5、0.25、0.25 なら、画素の明るさは 0.5 です。色なら赤・緑・青で同じ計算をします。',
+ limit:'輪郭は元の多角形のままです。頂点の間にだけ現れる細い光沢は、頂点の色から復元できません。第8章では照明を計算する順番を変えます。',refs:['gouraud'],code:['bary','perspective','raster']
+},
+{
+ id:'motion',year:'1972',short:'動きの補間',title:'二つの姿勢の間を埋める',
+ pair:['近い方の姿勢','角度を補間'],control:['動作の進み具合',0,100,1,45,'%'],yaw:-8,
+ tip:'進み具合を50%の前後で往復させてください。左だけ姿勢が跳びます。',
+ story:'ユタ大学でエド・キャットマルとフレッド・パークが制作した1972年の短編『A Computer Animated Hand』には、手を多角形で記録して動かす試みが登場します。一枚の画像を作る問題に、時間とともに形や姿勢をどう変えるかという問題が加わります。',
+ how:'ポットの直立と傾けた姿勢をキーフレームにします。二つの時刻の間で回転角を線形補間し、その角度の回転行列をすべての頂点と法線に掛けます。回転軸はポットの中心を通り、画面の奥行き方向に伸びます。最後に視点に合わせて向きを変えます。',
+ eq:'θ(t) = (1 − t) θ₀ + t θ₁　　x′ = x cos θ − y sin θ',
+ example:'開始を 0°、終了を時計回りに約 42.4° とすると、中間の姿勢は約 21.2°。両端の頂点位置を直線で結ぶと回転中に中心からの距離が縮みますが、角度で補間すれば距離を保てます。',
+ limit:'短編の制作手法全体を再現する代わりに、1軸の剛体回転に絞りました。指の曲げや皮膚の変形には関節ごとの座標変換や頂点の重みが必要です。',refs:['hand','film'],code:['tilt','view']
+},
+{
+ id:'depth',year:'1974',short:'Zバッファ',title:'画素ごとに、一番手前の面を残す',
+ pair:['描いた順に上書き','奥行きを比較'],control:['回転角',-150,150,1,-65,'°'],yaw:0,
+ tip:'取っ手が胴の裏に回る向きにしてください。左では奥の面が手前に出てしまいます。',
+ story:'面の前後関係が場所によって変わると、物体を遠い順に並べるだけでは正しく描けません。1974年のヴォルフガング・シュトラッサーとエド・キャットマルの研究は、画素単位で奥行きを記録する手法の歴史上の節目です。',
+ how:'各画素に色と最も近い面の深度を保存します。ここでは視点からの正の奥行き d の逆数 q を使います。新しい面の q が、保存した q 以上なら色と深度を更新します。逆数を使うと三角形の画面上で線形に補間できます。',
+ eq:'q = Σ λᵢ / dᵢ　　q ≥ Z[x,y] なら更新',
+ example:'奥行き 5、2、4 の順で到着すると、逆深度は 0.2、0.5、0.25。初期値 0 から2回更新し、最後は棄却します。実験の棄却数には、後から近い面で覆われる描画は含みません。',
+ limit:'同じ深度では後の面が勝ちます。半透明の面を正しく重ねるには、手前の1枚だけを残す方法では情報が足りません。',refs:['z','cat'],code:['project','perspective','raster']
+},
+{
+ id:'uv',year:'1974',short:'テクスチャ',title:'床に貼った市松模様をまっすぐ保つ',
+ pair:['画面上で線形補間','遠近を補正'],control:['奥と手前の距離比',1,9,.5,4,' 倍'],
+ tip:'橙色の線は二つの三角形の境目です。奥行き比を大きくして、線をまたぐ格子を追ってください。',
+ story:'キャットマルの1974年の博士論文には、曲面に模様を対応させる仕事が含まれます。模様の位置を指定する二つの座標を u、v と呼びます。透視投影すると、画面での中点は、元の面の中点と一致しません。',
+ how:'各頂点で u と v を奥行き d で割り、1/d と一緒に画面上で補間します。最後に補間済みの 1/d で割り戻すと、奥の格子ほど自然に縮みます。実験は後年に整理された三角形用の透視補正を組み合わせています。',
+ eq:'u = (Σ λᵢ uᵢ / dᵢ) / (Σ λᵢ / dᵢ)',
+ example:'両端の u が 0 と 1、奥行きが 1 と 4 の辺の画面上の中点では、u = (0.5 / 4) / (0.5 + 0.5 / 4) = 0.2。単純な補間の 0.5 とは大きくずれます。',
+ limit:'比を 1 にすると補正の差は消えます。格子が画素より細かくなると、座標が正しくても偽の模様が生じます。第12章で縮小を扱います。',refs:['cat','uv'],code:['bary','perspective','floorLab']
+},
+{
+ id:'phong',year:'1975',short:'フォンシェーディング',title:'頂点の間にある、光の点を拾う',
+ pair:['色を補間','法線を補間'],control:['光沢の指数',4,180,2,78,''],yaw:-15,
+ tip:'指数を上げてください。右の胴には頂点の間でも小さな白い光が残ります。',
+ story:'ブイ・トゥオン・フォンは1975年、滑らかな面に光沢を描く方法を論じました。光の反射が鋭い面では、全頂点が暗くても、三角形の真ん中だけが強く光ることがあります。',
+ how:'左は頂点で照明を計算してから色を混ぜます。右では先に法線 N を補間して長さを1に戻し、各画素で照明を計算します。光源方向 L を使って反射方向 R を求め、視点方向 V と近いほど強く光らせます。両側に同じ反射モデルを使い、計算順だけを変えました。',
+ eq:'R = 2(N · L)N − L　　光沢 ∝ max(0, R · V)ˢ',
+ example:'内積が 0.95 の場所では、指数 s が 4 なら約 0.815、80 なら約 0.017。指数を上げるほど、反射方向に近い小さな範囲だけが光ります。',
+ limit:'法線を画素ごとに補間する技法と、光沢をべき乗で表す反射モデルは別々に選べます。鏡の中に別の物体を描くには第11章のような処理が要ります。',refs:['phong','gouraud'],code:['phong','raster']
+},
+{
+ id:'subdivision',year:'1978',short:'細分割曲面',title:'角張った輪から丸い輪を作る',
+ pair:['元の形状','細分割後'],control:['分割の回数',0,4,1,2,' 回'],yaw:-30,
+ tip:'穴の縁を見ながら分割を1回ずつ増やしてください。外周そのものが変わります。',
+ story:'複雑な物体を整った格子の曲面だけでつなぐのは大変です。キャットマルとジム・クラークは1978年、頂点から伸びる辺の数がそろわない網目にも使える細分割曲面を発表しました。',
+ how:'各面の重心を面点とし、各辺の両端と両側の面点を平均して辺点を作ります。元の頂点 P も、隣接面点の平均 F、辺の中点の平均 R、接続する辺の本数 n で更新します。新しい頂点・辺点・面点を順に結ぶと小さな四角形ができます。',
+ eq:'P′ = (F + 2R + (n − 3)P) / n',
+ example:'最初の輪は 8 区画 × 4 面で32四角形。1回で128、2回で512四角形、描画時には1,024三角形です。n = 4 の頂点なら P′ = (F + 2R + P) / 4 です。',
+ limit:'ここでは境界のない閉じたメッシュを使います。切り口のあるモデルや鋭い折り目を残したい部分では別の重みが必要です。',refs:['sub'],code:['wheel','subdivide']
+},
+{
+ id:'bump',year:'1978',short:'バンプマッピング',title:'輪郭を変えずに、細かな凹凸を見せる',
+ pair:['滑らかな法線','法線に凹凸'],control:['傾きの強さ',0,100,1,48,'%'],yaw:-14,
+ tip:'胴の中央に現れる模様と、外周の滑らかさを比べてください。',
+ story:'細かな皺や梨地まで一つずつ立体にすると面の数が膨れ上がります。ジェームズ・ブリンは1978年、表面の微小な傾きが光に及ぼす影響を法線の変化で表しました。',
+ how:'胴の上で円周方向と縦方向に波を置き、その傾きを求めます。表面に沿う互いに直交した方向を T、B とし、法線 N に二方向の変化を加えて長さを1に戻します。この新しい法線でフォンの照明を計算します。',
+ eq:'N′ = normalize(N − sᵤ T − sᵥ B)',
+ example:'元の法線が (0, 0, 1)、横方向の傾きだけが 0.5 なら、新しい法線は約 (−0.447, 0, 0.894) です。頂点座標には何も足していません。',
+ limit:'傾きは模様を見やすくするための近似値です。視線を横に回しても輪郭に突起は出ず、凹凸同士が作る影も計算しません。',refs:['bump'],code:['bump','phong']
+},
+{
+ id:'reflect',year:'1980',short:'再帰レイトレーシング',title:'鏡の中から、もう一度光線を出す',
+ pair:['直接光と影','鏡面反射あり'],control:['最大反射回数',0,6,1,2,' 回'],
+ tip:'大きな球の下半分に注目してください。1回で床、2回以上で別の球の中の反射も見えます。',
+ story:'ターナー・ウィッテッドは1980年、視点からの光線を反射・屈折・光源へと枝分かれさせる照明モデルを発表しました。光沢の点を描くだけだった面に、周囲の物体の姿を映せます。',
+ how:'球と床のうち一番近い交点を探し、光が届くか調べます。球なら入射方向 D を法線 N で折り返し、交点から新しい方向へ同じ関数を呼びます。返ってきた色とその場の色を混ぜ、元の画素まで戻します。',
+ eq:'D′ = D − 2(D · N)N',
+ example:'水平面 N = (0, 1, 0) に向かう D = (0.6, −0.8, 0) は、反射すると (0.6, 0.8, 0)。水平成分は変わらず、上下だけが逆になります。',
+ limit:'この実験は影と鏡面反射を実装し、屈折を省いています。床と空で追跡は終了します。回数を増やしても、その長さの光路がなければ絵は変わりません。',note:'この実験では全ての球を調べます。映画やゲームに使う大量の三角形は、物体を囲む箱をさらに大きな箱にまとめた階層（BVH）を作り、光線が大箱を外れたら中身の判定を丸ごと省けます。2018年の NVIDIA Turing では、この階層をたどる処理や光線と三角形の交差判定を専用回路が担いました。',refs:['whitted','rt'],code:['hit','trace']
+},
+{
+ id:'mip',year:'1983',short:'ミップマップ',title:'遠くの模様がちらつく理由を探る',
+ pair:['原画像から1点','縮小画像を補間'],control:['格子の反復量',4,48,1,36,''],
+ tip:'反復量を少しずつ変え、奥の縞が動いたり消えたりする様子を比べてください。',
+ story:'細かな市松模様を遠くから見ると、1画素に白と黒が何枚も収まります。1点しか読まないと、存在しない太い縞が現れます。ランス・ウィリアムズは1983年、縮小した画像の階層を使う手法を発表しました。',
+ how:'512画素四方の模様を縦横2画素ずつ平均して、256、128、…、1画素までの階層を作ります。画面で隣の画素まで移動すると元画像で何画素進むかを縦横に測り、大きい方を ρ として階層 λ を求めます。隣り合う階層の値を混ぜます。',
+ eq:'λ = clamp(log₂ ρ, 0, 9)',
+ example:'1画素が元画像の幅8画素を覆う場所なら λ = 3 で、64画素四方の画像を参照します。この教材の格子数は一辺あたり反復量の4倍です。',
+ limit:'右は各階層で近隣4点を線形補間し、さらに階層間で補間します。斜めの床では縦横の縮み方が違うので、大きい方だけで選ぶと手前でもぼける場合があります。',refs:['mip'],code:['pyramid','sample','floorLab']
+},
+{
+ id:'alpha',year:'1984',short:'アルファ合成',title:'同じ色でも、重ねる順番で変わる',
+ pair:['青を手前に','橙を手前に'],control:['各層の不透明度',0,100,1,65,'%'],
+ tip:'境界を端まで動かし、2枚が重なった部分の色だけが変わることを確認します。',
+ story:'背景、登場人物、煙を別々に描いておけば、一部の修正で全部を描き直す手間を減らせます。トーマス・ポーターとトム・ダフは1984年、画素がどれだけ覆われているかを表すアルファ値を使って画像の合成を整理しました。',
+ how:'不透明な背景の上に、奥の層、手前の層の順に色をのせます。手前の色に不透明度 α を掛け、残った割合 1−α だけ奥の色を通します。ここでは2枚の円を奥行きの異なる層として使います。',
+ eq:'C = α C手前 + (1 − α) C奥',
+ example:'それぞれ不透明度 0.5 なら、手前の寄与が 0.5、奥の寄与が 0.25、背景の寄与が 0.25 です。2枚の不透明度は合わせて 0.75。順序を逆にすると色の配分が変わります。',
+ limit:'表示用のRGB値をそのまま混ぜる簡略例です。光の強さを扱う合成では線形な色空間を使います。透明な背景に保存するときは出力のアルファも保持します。',refs:['alpha'],code:['over','alphaLab']
+},
+{
+ id:'path',year:'1986',short:'パストレーシング',title:'別の面から届く光を、確率で集める',
+ pair:['1本 / 画素','光路の平均'],control:['画素ごとの光路数',1,48,1,12,' 本'],
+ tip:'大きな球の下と、橙の球に近い床を見てください。右は計算が進むにつれて粒が減ります。',
+ story:'1986年、ジェームズ・カジヤは光の放出と面から面への反射をレンダリング方程式で表し、光路を確率的に追う方法を示しました。鏡と違い、つやのない面には周囲の広い方向から光が届きます。',
+ how:'ある点から出る光 Lₒ は、自ら発する光 Lₑ と、各方向からの入射光 Lᵢ を反射特性 fᵣ と入射角の余弦で重み付けした積分の和です。実験では、直接光を影の光線で求め、拡散面では余弦に比例した確率で次の方向を選びます。',
+ eq:'Lₒ = Lₑ + ∫Ω fᵣ Lᵢ max(0, N · ω) dω',
+ example:'完全拡散面の反射率を ρ とすると fᵣ = ρ/π。方向の確率密度を cos θ/π にすると、重み fᵣ cos θ / p は ρ だけになります。独立な標本なら、標準誤差を半分にするにはおよそ4倍の本数が要ります。',
+ limit:'間接反射は最大2回で打ち切り、空と平行光源を使います。打ち切りによる偏りは平均しても消えません。左の1本を右の平均にも含め、乱数の初期値を固定しました。',note:'映画の制作現場では、新しい手法が発表された後も従来の方法と組み合わせて使われました。ピクサーの RenderMan では、細かく分けた面を効率よく処理する Reyes に、陰影や間接光を得るための光線追跡を加え、のちにパストレーシングへと軸足を移しました。',refs:['kajiya','pbrt','rm'],code:['hemisphere','path','rayFrame']
+},
+{
+ id:'edge',year:'1988',short:'三角形の塗りつぶし',title:'三つの符号で、画素の内外を決める',
+ pair:['三角形の輪郭','画素の中心で判定'],control:['縦の画素数',8,72,1,17,''],
+ tip:'格子を粗くしてから細かくします。輪郭を横切る小さなマスのうち、どこが塗られるでしょう。',
+ story:'1987年に発表された映画向けの Reyes は、形を画素ほどの小さな面に分けて処理しました。一方、フアン・ピネダが1988年に発表した手法は、面が覆う画素を並列に調べやすくしました。こうして形から画素に移る処理をラスタライズと呼びます。',
+ how:'辺 A→B に対して、画素の中心 P がどちら側にあるかを符号で調べます。三辺の向きをそろえ、三つの値がすべて非負なら内側です。右に1画素進むたびに、各値に Ay − By を加えるだけで判定を続けられます。',
+ eq:'E = (Bx − Ax)(Py − Ay) − (By − Ay)(Px − Ax)',
+ example:'A = (1, 1)、B = (5, 3)、P = (2.5, 2.5) なら E = 3。右に1画素進むと 1、さらに進むと −1 になり、途中で辺を越えたと分かります。',
+ limit:'実験は1枚の三角形です。隣り合う三角形で共有する辺は片方だけが塗るよう、実用上は辺の向きに応じた規則を加えます。',refs:['pineda','reyes'],code:['edge','edgeLab']
+},
+{
+ id:'qem',year:'1997',short:'ポリゴン削減',title:'どの辺を縮めれば、形が崩れにくいか',
+ pair:['元のメッシュ','辺を縮約'],control:['残す三角形',48,360,12,96,' 枚'],yaw:-29,
+ tip:'残す枚数を減らして、穴の縁と外周に残る三角形の大きさを見比べてください。',
+ story:'1995年に公開されたピクサーの長編『トイ・ストーリー』には、Reyes を基にした RenderMan が使われました。ゲームの分野では翌年に3dfxが Voodoo Graphics の販売を開始。プレイヤーの入力に合わせてその場で描くには、遠くに小さく映る物体へ何枚の面を割くかも重要です。1997年、ガーランドとヘックバートは形状の簡略化に二次誤差尺度（QEM）を使いました。',
+ how:'各三角形を単位法線の平面 ax + by + cz + d = 0 として記録します。頂点 v = (x,y,z,1) と平面 p = (a,b,c,d) の内積は符号付き距離です。頂点ごとに行列 Q を足し込むと、候補点と元の面群との距離の二乗和を一度に計算できます。',
+ eq:'Q = Σ p pᵀ　　誤差 = vᵀ (Q₁ + Q₂) v',
+ example:'距離 0.1 と 0.2 の2平面なら誤差は 0.01 + 0.04 = 0.05。全候補の辺の中点を評価し、誤差の小さい辺を1本縮めて両端の行列を足します。閉じた輪では1回で三角形が2枚減ります。',
+ limit:'候補は共有する隣接頂点が2個の辺の中点に限定し、毎回全辺を再評価します。原論文の最適な移動先の探索や高速な優先度付きキューは省いています。',refs:['qem','pixar','rm','v96'],code:['quadrics','qcost','simplify']
+},
+{
+ id:'shader',year:'2001',short:'頂点シェーダー',title:'頂点ごとの計算を自分で書く',
+ pair:['平らな格子','頂点を変位'],control:['波の振幅',0,24,1,18,' / 100'],
+ tip:'振幅を0から上げてください。同じ格子の各頂点に、座標から計算した波を加えます。',
+ story:'固定された処理を選ぶ段階から、描画の一部をプログラムで書ける段階へ。2001年に公表された GeForce3 の頂点処理の論文は、この転換を示す例です。各頂点が独立して同じ命令を実行できれば、多数の頂点を並行して処理できます。',
+ how:'ブラウザの WebGL で頂点シェーダーを実行します。格子の座標 x、y を頂点ごとの入力にし、全頂点に共通の振幅 A を渡します。波の高さ z を画面上の縦位置と色に反映し、隣の頂点までを線で結びます。',
+ eq:'z = A sin(5x + 2y) cos(4y)',
+ example:'y = 0、x = π/10 なら z = A。x = −π/10 では z = −A。隣の点を読まずに、それぞれの高さを決められます。',
+ limit:'2001年の命令形式を現代の GLSL で説明しています。WebGL が使えない環境では同じ位置計算をCPUで行い、線は単色です。WebGL の実行先は端末により異なります。',refs:['gpu','gl'],code:['vertexSource','shaderLab']
+},
+{
+ id:'ggx',year:'2007',short:'物理ベースの反射',title:'材質の粗さで光沢の広がりを変える',
+ pair:['粗さ 0.16','粗さを変更'],control:['表面の粗さ',12,95,1,52,' / 100'],yaw:-12,
+ tip:'右の粗さを16に合わせ、両側が一致することを確かめてから大きくしてください。',
+ story:'クックとトランスが1982年に示した反射モデルは、材料表面を微小な鏡の集まりとして扱います。2007年のウォルターらの研究では GGX 分布が提案され、2010年代には物理に基づく材質の指定が映画制作でも体系化されました。',
+ how:'光源方向 L と視点方向 V の中間を向く微小面が強く光ります。そのような面の密度 D を GGX、周囲の微小面による遮蔽 G を Smith 型の積、角度で変わる反射率 F を Schlick 近似で計算します。下式は鏡面反射の成分です。',
+ eq:'fₛ = D G F / [4 (N · L)(N · V)]',
+ example:'実験では反射の幅を決める α に粗さ r の二乗を使います。r = 0.5 なら α = 0.25。正面での反射率は 0.04 に固定し、粗さだけでハイライトの広がりを比較します。',
+ limit:'単一の平行光、一定の環境項、拡散成分を組み合わせた非金属の近似です。周囲の景色からの照明や微小面間の多重散乱は含みません。',refs:['cook','ggx','disney'],code:['microfacet']
+},
+{
+ id:'volume',year:'2020',short:'NeRFと体積描画',title:'光線の途中にある色と密度を積む',
+ pair:['6点で積分','標本数を変更'],control:['光線上の標本数',6,96,2,42,' 点'],
+ tip:'輪の奥側と中央の球を見てください。標本が少ないと、密度の高い場所を飛び越えます。',
+ story:'ミルデンホールらの NeRF は、複数の視点の画像から、空間の位置に対する密度と視線方向に応じた色をニューラルネットワークで表します。新しい視点の画像は、各画素に向かう光線上でネットワークを何度も評価して作ります。',
+ how:'ここで試すのは色と密度から画像を合成する部分です。光線を長さ Δ の小区間に分け、密度 σ から区間の不透明度 α を求めます。手前からそこまでの透過率 T を掛けて色を加え、残った光だけを次へ通します。',
+ eq:'αᵢ = 1 − exp(−σᵢ Δ)　　C = Σ Tᵢ αᵢ cᵢ + T終 C背景',
+ example:'最初の区間で σΔ = ln 2 なら α = 0.5 です。次の区間にも同じ密度があると、透過率は 1 → 0.5 → 0.25 となり、2区間目の色の寄与は 0.25 です。',
+ limit:'輪と球の密度を数式で与え、色も位置だけで決めています。写真からの学習、視線方向による色の変化、階層的な標本抽出は含みません。',refs:['nerf'],code:['integrate']
+},
+{
+ id:'splat',year:'2023',short:'3Dガウシアン',title:'立体の点に広がりを持たせる',
+ pair:['点の中心','楕円を合成'],control:['広がり',8,100,1,43,' / 1000'],yaw:-14,
+ tip:'広がりを変え、点と点の隙間が埋まるところと、輪郭がぼけ始めるところを探してください。',
+ story:'ケルブルらの 3D Gaussian Splatting は、空間に向きと広がりをもつガウス分布を置き、観測画像に合うように調整します。画面に映った各分布がどの画素にどれだけ寄与するかを計算すれば、新しい視点の画像を合成できます。',
+ how:'ポットの標本点ごとに、接線・もう一つの接線・法線の3方向に異なる長さを与えます。カメラ座標での広がりを共分散 Σ として、透視投影の局所的な変化率 J で画面に移します。楕円の中心から離れるほど不透明度を下げ、奥から順に重ねます。',
+ eq:'Σ画面 ≈ J Σ Jᵀ　　α = α₀ exp(−½ Δxᵀ Σ画面⁻¹ Δx)',
+ example:'楕円の長軸に沿って標準偏差1個分だけ離れると、中心に対する重みは exp(−0.5) ≈ 0.607。2個分なら約 0.135 です。短軸側では同じ重みになる距離が短くなります。',
+ limit:'独自モデルから点と固定色を作り、点の中心の深度で全体を整列します。写真からの最適化、球面調和関数による色、タイル単位のGPU処理は含みません。',refs:['gs','alpha'],code:['covariance','splat']
+}
+];

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3DCGの歴史｜20の実験で学ぶ描画と形のアルゴリズム｜アルちゃんの技術室</title>
+<meta name="description" content="投影、グーロー補間、Zバッファ、鏡面反射、パストレーシング、NeRFの体積描画、3D Gaussian Splattingまで。年代順の20章で、絵が変わる理由を計算式・実行コード・原論文から読み解きます。">
+<link rel="canonical" href="https://tomtomyoung.github.io/library/3dcg/">
+<link rel="icon" href="/altchan-pages/assets/cat.png">
+<link rel="stylesheet" href="study.css">
+<script type="module" src="lab.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="/"><img src="/altchan-pages/assets/cat.png" alt="" width="30" height="30">Altchan</a>
+ <nav><a href="/library/#tech">資料室・技術室</a><a href="/dictionary/">アルゴリズム辞典</a><a href="#papers">参考文献</a></nav>
+</div></header>
+<main class="wrap">
+ <div class="mast">
+  <div><div class="eyebrow"><i></i> COMPUTER GRAPHICS　 /　1963 – 2023</div>
+  <h1>3DCGの歴史</h1></div>
+  <p>立体を描くとき、コンピューターは何を計算しているのか。<br>同じ場面を左右で比べながら、全20章でたどります。</p>
+ </div>
+ <noscript>比較実験にはJavaScriptが必要です。<a href="reader.html">全20章を通して読む</a></noscript>
+ <div class="layout">
+  <aside>
+   <h2>技術年表 <small>全20章</small></h2>
+   <nav id="timeline" aria-label="実験を選ぶ"></nav>
+   <a href="reader.html" class="read">全章を通して読む ↗</a>
+  </aside>
+  <div id="desk">
+   <div class="mobile"><select aria-label="章を選ぶ" id="select"></select><a href="reader.html">全章を読む</a></div>
+   <section aria-label="左右の描画比較">
+    <div class="labhead">
+     <div class="heading"><span id="year"></span><h2 id="title"></h2></div>
+     <div class="arrows"><button id="prev" aria-label="前の章">←</button><button id="next">第1章へ →</button></div>
+    </div>
+    <div id="stage">
+     <canvas id="b" aria-hidden="true"></canvas>
+     <canvas id="a" aria-hidden="true"></canvas>
+     <div id="boundary"><span>‹  ›</span></div>
+     <input type="range" min="0" max="100" value="48" id="wipe" aria-label="比較の境界。左右に移動できます">
+     <div class="caps"><span id="left"></span><span id="right"></span></div>
+     <div class="stats"><span id="leftN"></span><span id="rightN"></span></div>
+     <div id="waiting" role="status" hidden>描画中…</div>
+    </div>
+    <div class="toolbar">
+     <div class="switch" role="group" aria-label="表示する側"><button data-p="100">左だけ</button><button data-p="50">左右比較</button><button data-p="0">右だけ</button></div>
+     <span class="guide">白い線をドラッグして比較</span>
+     <button id="reset"><span>↺</span> 初期値に戻す</button>
+    </div>
+    <div id="params">
+     <label><span id="variable"></span><input id="value" type="range"><output id="valueN" for="value"></output></label>
+     <label id="rotate"><span>見る角度</span><input id="yaw" type="range" min="-180" max="180"><output id="yawN" for="yaw"></output></label>
+     <button id="play" hidden>▶ 再生</button>
+    </div>
+    <p id="tip"></p>
+   </section>
+   <article id="lesson" aria-live="polite"></article>
+   <details id="code"><summary>実際に動いているコードを見る</summary><div id="source"></div></details>
+   <section class="refs"><h3>この章の資料</h3><div id="localRefs"></div></section>
+   <nav class="bottom"><button id="previous"></button><button id="advance"></button></nav>
+  </div>
+ </div>
+ <section id="papers">
+  <div class="eyebrow"><i></i> READING LIST</div><h2>参考文献と原論文</h2>
+  <p>年表の年は、研究成果や作品が発表された時期を示しています。各実験は当時の発想を現在のブラウザで試せるように構成しました。</p>
+  <div id="bibliography"></div>
+ </section>
+</main>
+<footer><div class="wrap"><a href="/">Altchan</a><a href="/library/#tech">技術室</a><a href="reader.html">全章を通して読む</a><a href="#">先頭に戻る ↑</a></div></footer>
+</body>
+</html>
