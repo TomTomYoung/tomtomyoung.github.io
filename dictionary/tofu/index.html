@@ -20,9 +20,8 @@
   <link rel="stylesheet" href="/altchan-pages/assets/dictionary.css">
   <link rel="stylesheet" href="/altchan.css">
   <link rel="stylesheet" href="/physics/reader.css">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3158661764333175" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/assets/site-navigation.css?v=20261230">
-</head>
+<!-- READING-AD:STYLE --><link rel="stylesheet" href="/assets/reading-ads.css?v=20261230-1"><!-- /READING-AD:STYLE --></head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
@@ -201,7 +200,15 @@
    
    <div class="px-caption"><a href="/physics/tofu/source.html#effects" data-google-vignette="false">ソース全文で見る ↗</a><span>engine.js　2731–2739 行</span></div>
    <pre tabindex="0" aria-label="1本の音源から効果音を取り出すの実装"><code><span class="ln" data-line="2731">    const [start,duration,label]=clips[id],s=ctx.createBufferSource(),g=ctx.createGain();</span><span class="ln" data-line="2732">    s.buffer=buffer;s.playbackRate.value=rate;g.gain.value=repeat?0:amp;</span><span class="ln" data-line="2733">    s.connect(g);g.connect(bus);</span><span class="ln" data-line="2734">    const note={s,g,channel};active.add(note);</span><span class="ln" data-line="2735">    s.onended=()=&gt;{active.delete(note);s.disconnect();g.disconnect()};</span><span class="ln" data-line="2736">    if(repeat){</span><span class="ln" data-line="2737">      s.loop=true;s.loopStart=start;s.loopEnd=start+duration;</span><span class="ln" data-line="2738">      s.start(0,start);</span><span class="ln" data-line="2739">    }else s.start(0,start,duration);</span></code></pre>
-   <p><b>試し方　</b>「調整」の「効果音」をオフにして、BGMだけが続くか確かめます。オンに戻すと音量は前の値のままです。</p><div class="px-actions"><a class="px-play" href="/gamepack/tofu/lab/?tool=knife" data-google-vignette="false">▶ 実験を開く</a><a class="px-ups" href="/dictionary/#tofu" data-google-vignette="false">総索引</a><a href="#main">先頭に戻る ↑</a></div></article></div></div></main><script src="/physics/lesson.js"></script><div class="stamp-line">
+   <p><b>試し方　</b>「調整」の「効果音」をオフにして、BGMだけが続くか確かめます。オンに戻すと音量は前の値のままです。</p><div class="px-actions"><a class="px-play" href="/gamepack/tofu/lab/?tool=knife" data-google-vignette="false">▶ 実験を開く</a><a class="px-ups" href="/dictionary/#tofu" data-google-vignette="false">総索引</a><a href="#main">先頭に戻る ↑</a></div></article></div></div></main>
+<!-- READING-AD:START -->
+<aside class="reading-ad" data-reading-ad hidden aria-label="広告">
+  <p class="reading-ad__label">広告</p>
+  <ins class="adsbygoogle reading-ad__unit"></ins>
+</aside>
+<script defer src="/assets/reading-ads-config.js?v=20261230-1"></script>
+<script defer src="/assets/reading-ads.js?v=20261230-1"></script>
+<!-- READING-AD:END --><script src="/physics/lesson.js"></script><div class="stamp-line">
   <div class="stamps">
     <a href="/" data-google-vignette="false"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
     <a href="/bbs/" data-google-vignette="false"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>

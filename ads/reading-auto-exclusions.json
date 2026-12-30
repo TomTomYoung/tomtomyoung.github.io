@@ -1,0 +1,14 @@
+{
+  "scope": "All pages under this section",
+  "urls": [
+    "https://tomtomyoung.github.io/library/",
+    "https://tomtomyoung.github.io/dictionary/",
+    "https://tomtomyoung.github.io/math50/",
+    "https://tomtomyoung.github.io/proof/",
+    "https://tomtomyoung.github.io/altchan-pages/",
+    "https://tomtomyoung.github.io/tools/altspice/",
+    "https://tomtomyoung.github.io/tools/circuits/"
+  ],
+  "allowGoogleToOptimizeExistingAds": false,
+  "status": "site-owner-confirmed-saved-2026-12-30"
+}
