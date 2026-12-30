@@ -1,0 +1,103 @@
+*{box-sizing:border-box}
+:root{--ink:#152f49;--teal:#006962;--line:#cadbdc;--pale:#e9f6f2;--quiet:#466173;--paper:#fff;--font-size-base:16px;--background:#fff;--foreground:#132f46;--red:#bb3e32;--blue:#1960bc;--orange:#ab6a0e;--muted:#eaf0f2;--muted-foreground:#496170;--border:#c4d6da;--viz-series-1:#007466;--viz-series-2:#b54b19;--viz-series-3:#78519e}
+body{color:var(--ink);background:#fff;margin:0;font:17px/1.94 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif;overflow-wrap:anywhere;line-break:strict}
+a{color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,summary{cursor:pointer;font:inherit;color:inherit}
+:focus-visible{outline:3px solid #d97322;outline-offset:3px}
+h1,h2,h3,figure,p{margin:0}
+p+p{margin-top:1em}
+b,strong,h1,h2,h3{font-weight:700}
+header{background:linear-gradient(115deg,#e5f5f0,#f6f9f7);border-top:5px solid var(--teal)}
+.wrap,.toolbar>nav,main,.tail{width:min(760px,calc(100% - 44px));margin:auto}
+.wrap{padding:15px 0 23px}
+.top,.titleline,.shortcut,.links,.chap,.pager,.tabs,.viz-row,.finish,.bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top,.titleline,.pager,.links,.bottom{justify-content:space-between}
+.top,.titleline{font-size:14px;line-height:1.6}
+.logo,.top a,.shortcut a,.pager a,.chap a,.tabs a,.finish a,.navitem{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700}
+.top a:last-child{color:var(--quiet);font-weight:500}
+.titleline{margin:18px 0 9px;color:var(--teal);font-weight:bold;letter-spacing:.035em}
+.titleline span:last-child{color:var(--quiet);font-size:13px;letter-spacing:0;font-weight:500;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(25px,4.2vw,35px);line-height:1.48;text-wrap:balance;letter-spacing:-.02em}
+.toolbar{background:white;border-bottom:1px solid var(--line);position:sticky;z-index:8;top:0}
+.toolbar>nav{display:flex;gap:6px;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;line-height:1.35}
+.tabs{gap:5px}
+.tabs a,.navitem{padding:0 12px;border-radius:7px;justify-content:center}
+.tabs a:hover,.navitem:hover,.pager a:hover,.top a:hover{background:#eff6f4}
+.tabs a[aria-current]{color:white;background:var(--teal)}
+.navitem{border:1px solid var(--line);white-space:nowrap}
+#index,.lesson,.end,.shelf,.after{scroll-margin-top:74px}
+#index{margin:14px 0 0;border-bottom:1px solid var(--line)}
+summary{font-size:16px;padding:12px 0;color:var(--teal);font-weight:700;line-height:1.65}
+summary:hover{color:#00463e}
+#index nav,.shelf nav{padding:0 0 12px;line-height:1.55}
+.chap a,.shelf a{width:100%;display:grid;grid-template-columns:4.5em 1fr;align-items:baseline;font-size:15px;padding:10px 0;border-top:1px solid #dce7e8;font-weight:500;text-decoration:none;gap:6px}
+.chap{gap:0}
+.chap a{grid-template-columns:4.5em 1fr 5em}
+.chap a:hover,.shelf a:hover,.shelf [aria-current]{background:var(--pale)}
+.chap span,.shelf span{color:var(--ink)}
+.chap small,.tag,time{font-variant-numeric:tabular-nums;font-size:14px}
+.chap small{text-align:right}
+.lesson,.end,.shelf{margin:0;padding:38px 0;border-bottom:1px solid var(--line)}
+.lesson+.lesson{padding-top:50px}
+.lesson:first-of-type{padding-top:26px}
+.tag{display:flex;align-items:center;gap:.8em;font-weight:bold;color:var(--teal);letter-spacing:.03em}
+time{color:var(--quiet);font-weight:500;letter-spacing:0}
+h2{line-height:1.55;font-size:clamp(22px,3vw,27px);margin:5px 0 18px;text-wrap:pretty}
+h3{font-size:1.11em;margin:1.7em 0 .55em;line-height:1.6}
+.end h2:not(:first-child){margin-top:2em}
+.formula{font-size:1.23em;margin:1.1em 0;max-width:100%;text-align:center;overflow:auto;padding:.7em .3em;scrollbar-width:thin;background:#f5f8fa;border-radius:6px;line-height:1.3;white-space:nowrap}
+.formula .katex,.katex-display{display:block;min-width:max-content}
+math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.07em;margin:0}
+.experiment{border:1px solid #b8d8d2;padding:18px 22px 20px;margin:1.65em auto;border-radius:12px;line-height:1.54;font-size:var(--font-size-base);background:var(--paper)}
+.experiment figcaption{font-size:13px;color:var(--quiet);font-weight:700;padding-bottom:12px}
+.viz-row{gap:6px;justify-content:center}
+.btn{font-weight:600;font-size:.94em;padding:6px 15px;min-height:44px;border:1px solid var(--border);background:white;border-radius:8px;}
+.btn:hover{background:#eef5f4}
+.btn[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.text-small{font-size:.87em}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.experiment .ans{background:var(--pale);padding:10px;border-radius:6px}
+.numbers{border-left:3px solid #77bdb2;padding:1px 0 1px 18px;margin-top:1.5em;background:white;font-size:.96em}
+.numbers summary{font-size:16px}
+.numbers[open] summary{margin-bottom:8px}
+.numbers[open]{padding-bottom:12px}
+.links{margin-top:1.7em;font-weight:bold;font-size:15px}
+.links a{padding:8px 0;min-height:44px}
+.finish{margin:24px 0;font-size:15px}
+.finish a{border:1px solid var(--line);padding:7px 14px;border-radius:7px}
+.finish a:first-child{background:var(--teal);color:white}
+.pager{font-size:16px;margin:1.7em 0;align-items:stretch}
+.pager a{border-top:2px solid var(--teal);padding:11px 0;flex:1;display:block;line-height:1.65}
+.pager a:last-child{text-align:right}
+.pager small{color:var(--quiet);font-size:14px;display:block;margin-bottom:5px}
+.tail{padding:1.8em 0 3em;color:var(--quiet);font-size:14px}
+.shelf{padding-top:8px}
+.bottom{justify-content:start;gap:21px}
+@media(max-width:630px){
+:root{--font-size-base:15px}
+body{line-height:1.86;font-size:16px}
+.wrap,.toolbar>nav,main,.tail{width:calc(100% - 32px)}
+.wrap{padding:8px 0 17px}
+.titleline{margin:10px 0 7px;gap:3px;font-size:13px}
+.titleline span:last-child{font-size:12px}
+.toolbar>nav{font-size:14px;gap:0}
+.tabs{gap:1px;flex-wrap:nowrap}
+.tabs a,.navitem{padding:0 8px}
+.navitem{font-size:13px}
+.experiment{margin:1.5em -6px;padding:12px 10px}
+.btn{padding:6px 10px}
+.numbers{padding-left:11px}
+.pager{display:block}
+.pager a{margin-bottom:10px}
+.formula{font-size:1.09em}
+.chap a{grid-template-columns:4em 1fr 4em;font-size:14px}
+.chap small{font-size:12px}
+.links{font-size:14px;gap:5px}
+}
+@media(max-width:365px){.tabs a,.navitem{font-size:13px;padding:0 5px}.top,.titleline{font-size:12px}.top{gap:2px}.wrap,.toolbar>nav,main,.tail{width:calc(100% - 24px)}.links{font-size:13px}}
+@media print{header,.toolbar,#index,.links,.shelf,.tail,.pager,.finish,.reading-ad,.bottom{display:none!important}main{width:100%}body{font-size:11pt}.formula{white-space:normal;font-size:11pt}h2,h3{break-after:avoid}figure,.formula{break-inside:avoid}.lesson{padding:10pt 0}}
+
+
+.formula.wide::before{content:"横にスクロールできます　→";position:sticky;left:0;display:block;width:fit-content;color:var(--quiet);font:12px/1.6 sans-serif;margin-bottom:9px}
+.end .numbers{margin-bottom:1.4em}
