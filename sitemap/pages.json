@@ -46,6 +46,7 @@
         "/tools/altspice/pen/BP01C-Design.pdf",
         "/tools/altspice/pen/BP01C-Sleeve.step",
         "/tools/altspice/pen/BP01C-Verification.zip",
+        "/AltSpice/elements.html",
         "/tools/altspice/clocks/",
         "/tools/altspice/history/",
         "/tools/altspice/umbrella/",
@@ -1048,6 +1049,7 @@
         "/tools/altspice/pen/BP01C-Design.pdf",
         "/tools/altspice/pen/BP01C-Sleeve.step",
         "/tools/altspice/pen/BP01C-Verification.zip",
+        "/AltSpice/elements.html",
         "/tools/altspice/clocks/",
         "/tools/altspice/history/",
         "/tools/altspice/umbrella/",
@@ -2546,17 +2548,18 @@
         "/tools/circuits/calculation/",
         "/tools/altspice/umbrella/",
         "/tools/altspice/samurai/",
+        "/AltSpice/elements.html",
         "/tools/altspice/",
         "/tools/#altspice"
       ],
-      "keywords": "CAD 光る傘 傘 かさ 長傘 LED 点滅 かぶと 鎧武者 鎧 武者 甲冑 兜 侍 サムライ よろいむしゃ 3D 三面図 UM-02 YR-01 アルトスパイス スパイス 電子回路 電気回路 回路図記号 図面記号 回路記号 ベクター Vector 配管 計装 空調 製図 抵抗 コンデンサ RC フィルタ netlist .cir 定番回路図鑑 分圧 整流 増幅 ngspice 回路計算 過渡応答 周波数応答",
+      "keywords": "機械要素 歯車 ねじ ボルト ナット 製造公差 疲労寿命 規格適合判定 CAD 光る傘 傘 かさ 長傘 LED 点滅 かぶと 鎧武者 鎧 武者 甲冑 兜 侍 サムライ よろいむしゃ 3D 三面図 UM-02 YR-01 アルトスパイス スパイス 電子回路 電気回路 回路図記号 図面記号 回路記号 ベクター Vector 配管 計装 空調 製図 抵抗 コンデンサ RC フィルタ netlist .cir 定番回路図鑑 分圧 整流 増幅 ngspice 回路計算 過渡応答 周波数応答",
       "sourceRepo": "catalog",
       "sourcePath": "index.html"
     },
     {
       "url": "/tools/altspice/",
       "title": "AltSpice 制作物｜時計・腕時計・ノック式ボールペン・光る傘・緋縅の鎧武者",
-      "description": "時計・腕時計・ノック式ボールペン・光る傘・緋縅の鎧武者の3Dモデルをブラウザで回して観察。カムの固定と解除をシミュレーションし、図面や計算結果を確認できます。",
+      "description": "ねじ・ボルト・ナット・歯車の寸法や荷重を変え、製造公差と疲労寿命を調べます。時計・腕時計・ノック式ボールペン・光る傘・緋縅の鎧武者の3Dモデルや図面も見られます。",
       "purpose": "make",
       "topic": "回路とAltSpice",
       "kind": "一覧",
@@ -2576,6 +2579,7 @@
         "/tools/altspice/pen/BP01C-Sleeve.step",
         "/tools/altspice/pen/BP01C-Verification.zip",
         "/library/fem/#contact",
+        "/AltSpice/elements.html",
         "/tools/altspice/clocks/",
         "/tools/altspice/watches/",
         "/tools/altspice/watches/brands/",
@@ -2829,6 +2833,21 @@
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "tools/altspice/watches/brands/mechanisms/index.html"
+    },
+    {
+      "url": "/AltSpice/elements.html",
+      "title": "ねじ・ボルト・ナット・歯車",
+      "description": "寸法や荷重を変えて、ねじの送りや歯車の応力を計算します。日米の規格、製造公差、公開試験に基づく疲労寿命、規格適合判定を学べます。",
+      "purpose": "try",
+      "topic": "機械を動かす実験",
+      "kind": "実験",
+      "parentUrl": "/tools/altspice/",
+      "links": [
+        "/AltSpice/"
+      ],
+      "keywords": "AltSpice 機械要素 実験室 小ねじ 平歯車 歴史 強度区分 材質 実測 JIS ASME M4 M5 M6",
+      "sourceRepo": "catalog",
+      "sourcePath": "index.html"
     },
     {
       "url": "/tools/altspice/clocks/h01/",

@@ -212,6 +212,16 @@ def catalog() -> list[dict]:
         entries.append({'url':url,'title':clean_title(work['title']),'description':compact(work['description'])[:180],'purpose':purpose,'topic':topic,'kind':'ゲーム' if purpose == 'play' else 'ツール','parentUrl':PURPOSES[purpose][1],'links':links[1:],'keywords':compact(work['keywords']),'sourceRepo':'catalog','sourcePath':'index.html'})
         for target in links[1:]:
             child = urlsplit(target).path
+            if child == '/AltSpice/elements.html' and child not in seen_children:
+                seen_children.add(child)
+                entries.append({
+                    'url':child, 'title':'ねじ・ボルト・ナット・歯車',
+                    'description':'寸法や荷重を変えて、ねじの送りや歯車の応力を計算します。日米の規格、製造公差、公開試験に基づく疲労寿命、規格適合判定を学べます。',
+                    'purpose':'try', 'topic':'機械を動かす実験', 'kind':'実験',
+                    'parentUrl':'/tools/altspice/', 'links':[url],
+                    'keywords':'AltSpice 機械要素 実験室 小ねじ 平歯車 歴史 強度区分 材質 実測 JIS ASME M4 M5 M6',
+                    'sourceRepo':'catalog', 'sourcePath':'index.html'
+                })
             if child in child_titles and child not in seen_children:
                 seen_children.add(child)
                 entries.append({'url':child,'title':child_titles[child],'description':clean_title(work['title'])+'の専用ページ。作品一覧からも開けます。','purpose':'make','topic':topic,'kind':'ツール','parentUrl':url,'links':[url],'keywords':'戦闘演出 スタジオ' if child == '/DotEditor/animation.html' else '', 'sourceRepo':'catalog','sourcePath':'index.html'})
@@ -251,6 +261,7 @@ def update_home_guide() -> None:
 ROUTES = [
     ('化学を学んで、条件を変えてみる','教科書で考え方を読み、実験や図鑑で確かめます。', [('教科書','読む','/experiments/chemistry/books.html'),('化学実験','試す','/experiments/chemistry/'),('元素周期表','調べる','/experiments/chemistry/elements.html')]),
     ('3DCGの描き方を比べる','同じ立体を見比べ、歴史と計算を読み、制作ツールへ進めます。', [('比較実験','試す','/library/3dcg/'),('20章の通読版','読む','/library/3dcg/reader.html'),('写真から3D','学習','/library/3dcg/train/'),('絵と立体の道具','つくる','/tools/#draw')]),
+    ('ねじ・ボルト・ナット・歯車を調べる','寸法や荷重を変えて、どこまで寸法のずれを許せるか、何回の繰り返しに耐えるかを調べます。', [('機械要素実験室','開く','/AltSpice/elements.html'),('製造公差','比べる','/AltSpice/elements.html#tolerance'),('疲労寿命','試す','/AltSpice/elements.html#fatigue'),('規格適合判定','確かめる','/AltSpice/elements.html#inspection')]),
     ('時計やペンの仕組みを追う','制作物の一覧から歴史・模型へ。計算の考え方もつながります。', [('AltSpice制作物','入口','/tools/altspice/'),('時計の歴史','読む・動かす','/tools/altspice/clocks/'),('時計の論文解説','深く読む','/library/clock-dynamics/')]),
     ('ゲームから、遊び方と仕組みへ','作品を選び、操作を覚え、作られ方を辞典で読み解きます。', [('ゲーム一覧','遊ぶ','/games/'),('最初の一手','遊び方','/games/#guide'),('アルゴリズム辞典','調べる','/dictionary/')]),
     ('描いた絵を、動きや演出へ','ドット絵の道具・作例・戦闘演出の入口をたどれます。', [('創作ツール','入口','/tools/'),('DotEditor','描く','/DotEditor/'),('戦闘演出スタジオ','組み合わせる','/DotEditor/animation.html')]),
