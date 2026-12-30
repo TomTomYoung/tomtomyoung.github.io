@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AltSpice 制作物｜時計・腕時計・ノック式ボールペン・光る傘・緋縅の鎧武者｜Altchan</title>
+  <title>AltSpice 制作物｜時計・ペン・鍵・服飾・ねじ・歯車・光る傘・鎧武者｜Altchan</title>
   <meta name="description" content="ねじ・ボルト・ナット・歯車の寸法や荷重を変え、製造公差と疲労寿命を調べます。時計・腕時計・ノック式ボールペン・光る傘・緋縅の鎧武者の3Dモデルや図面も見られます。">
   <link rel="canonical" href="https://tomtomyoung.github.io/tools/altspice/">
-  <meta property="og:title" content="時計・腕時計・ノック式ボールペン・光る傘・緋縅の鎧武者｜AltSpice 制作物">
+  <meta property="og:title" content="時計・ペン・鍵・服飾・ねじ・歯車・光る傘・鎧武者｜AltSpice 制作物">
   <meta property="og:url" content="https://tomtomyoung.github.io/tools/altspice/">
   <meta property="og:image" content="https://tomtomyoung.github.io/tools/altspice/samurai/preview.webp">
   <link rel="icon" href="/altchan-pages/assets/cat.png">
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./works.css?v=bp01c">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3158661764333175" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/site-navigation.css?v=20261230">
+  <link rel="stylesheet" href="/assets/collections.css">
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -44,6 +45,7 @@
 </nav>
   <h1>AltSpice 制作物</h1>
   <p>図面と3Dモデルで仕組みを観察できます。ねじや歯車は、寸法や荷重を変えて試せます。</p>
+<nav class="site-context" aria-label="制作物の目次"><a href="#altspice-works" data-google-vignette="false">時計・ペン・立体</a><a href="#history" data-google-vignette="false">鍵・服飾・試着</a><a href="#clock" data-google-vignette="false">動力学と機械要素</a></nav>
 <section class="cad-works" id="altspice-works" aria-label="3Dモデルと図面">
 
   <div class="bp-feature">
@@ -54,7 +56,7 @@
     </a>
     <div class="bp-files"><a href="/tools/altspice/pen/BP01C-Design.pdf" data-google-vignette="false">変更図と検証結果（PDF）</a><a href="/tools/altspice/pen/BP01C-Sleeve.step" download data-google-vignette="false">固定カム筒（STEP）</a><a href="/tools/altspice/pen/BP01C-Verification.zip" download data-google-vignette="false">組立・計算一式（ZIP）</a><a href="/library/fem/#contact" data-google-vignette="false">カムの接触面圧と高さ公差をFEMで調べる →</a></div>
   </div>
-  <a href="/AltSpice/elements.html" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;text-decoration:none;background:#173f56;color:white;padding:13px 18px;margin:0 0 10px" data-google-vignette="false">
+  <a id="clock" href="/AltSpice/elements.html" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;text-decoration:none;background:#173f56;color:white;padding:13px 18px;margin:0 0 10px" data-google-vignette="false">
     <strong style="font-size:1.13rem">ねじ・ボルト・ナット・歯車</strong>
     <span style="font-size:.9rem;color:#ffe6aa">日米の規格を比べて、公差と疲労寿命を試す →</span>
   </a>
@@ -62,6 +64,7 @@
   <a href="/tools/altspice/watches/" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;text-decoration:none;background:#183845;color:white;padding:13px 18px;margin:0 0 10px" data-google-vignette="false"><strong style="font-size:1.13rem">腕時計の歴史</strong><span style="font-size:.9rem;color:#f9e8b9">全12章　／　図面・3D・数値実験・設計一式　→</span></a>
   <a href="/tools/altspice/watches/brands/" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;text-decoration:none;background:#66452a;color:white;padding:13px 18px;margin:0 0 10px" data-google-vignette="false"><strong style="font-size:1.13rem">腕時計のブランド史</strong><span style="font-size:.9rem;color:#f9e8b9">20ブランド・102件の出来事　／　比較年表　→</span></a>
   <a href="/tools/altspice/watches/brands/mechanisms/#all" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;text-decoration:none;background:#153f4d;color:white;padding:13px 18px;margin:0 0 10px" data-google-vignette="false"><strong style="font-size:1.13rem">腕時計の機構図鑑</strong><span style="font-size:.9rem;color:#f9e8b9">20機種の部分実験　／　15機種の動力系　→</span></a>
+  <a href="/AltSpice/dynamics.html" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;text-decoration:none;background:#11594b;color:white;padding:13px 18px;margin:0 0 10px" data-google-vignette="false"><strong style="font-size:1.13rem">時計の動力学実験室</strong><span style="font-size:.9rem;color:#f9e8b9">駆動トルクや摩擦を変えて、周期と接触力を比べる　→</span></a>
   <a href="/AltSpice/spring.html" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;text-decoration:none;background:#11594b;color:white;padding:13px 18px;margin:0 0 10px" data-google-vignette="false"><strong style="font-size:1.13rem">ぜんまいの実験室</strong><span style="font-size:.9rem;color:#f9e8b9">主ぜんまい・ひげぜんまい　／　巻く、放す、接触を見る　→</span></a>
   <a href="/AltSpice/drive.html" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;text-decoration:none;background:#1b455c;color:white;padding:13px 18px;margin:0 0 10px" data-google-vignette="false"><strong style="font-size:1.13rem">輪列と脱進機の連成実験</strong><span style="font-size:.9rem;color:#f9e8b9">巻き角と歯数比でテンプの振れを変える　→</span></a>
   <a href="/tools/altspice/history/" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;text-decoration:none;background:#132f43;color:#fff;padding:13px 18px;margin:0 0 16px" data-google-vignette="false"><strong style="font-size:1.13rem">ボールペンの歴史</strong><span style="font-size:.9rem;color:#dfedec">特許図とメーカーの記録をたどる　／　図面・3D・動力学　→</span></a>
@@ -84,6 +87,21 @@
     </div>
   </div>
 </section>
+<!-- COLLECTION:history -->
+<section class="shortcuts" id="history"><h2>鍵・服飾・型紙</h2>
+<h3>鍵と服飾の歴史</h3>
+<ul>
+<li><a href="/AltSpice/locks.html" data-google-vignette="false">鍵と錠の歴史<small>10章でたどる錠の変化。最初の6章は動く断面と立体で観察。</small></a></li>
+<li><a href="/AltSpice/#dress-walk" data-google-vignette="false">服飾の歴史 ｜ 18着の歩行<small>時代順に歩く姿と型紙を比較。立体表示にはWebGL 2が必要です。</small></a></li>
+</ul>
+<h3>洋裁・型紙と試着</h3>
+<ul>
+<li><a href="/AltSpice/#sewing" data-google-vignette="false">洋裁・型紙<small>採寸から作図し、縫い代を設定して原寸で印刷。</small></a></li>
+<li><a href="/AltSpice/#fitting" data-google-vignette="false">3D試着<small>トルソーに着せる。人形の読み込みや布の動きも確認。</small></a></li>
+<li><a href="/AltSpice/#couture" data-google-vignette="false">立体試着室<small>内蔵の高精細人形を回転・拡大。WebGL 2対応。</small></a></li>
+</ul>
+</section>
+<!-- /COLLECTION:history -->
   <section class="bp-experiment">
     <h2>同じ摩擦で、なぜ片方だけ止まる？</h2>
     <p>「試験条件」で旧形状Bと改訂Cを切り替え、「1回目 解放」から再生します。静止・動摩擦係数をともに0.35にすると、Bは22°で止まります。Cでは固定筒の最初の斜面を14.45°から31.01°に変更し、押し込みを5.50 mmに広げました。指を離した後も回転子が60°まで進み、芯が2 mm出た位置で止まります。</p>

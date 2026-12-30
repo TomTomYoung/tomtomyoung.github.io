@@ -1,0 +1,302 @@
+{
+  "campaigns": {
+    "title": "物語と対戦", "topic": "ゲーム本体", "kind": "ゲーム", "purpose": "play",
+    "pages": [
+      ["/pixelion/", "PIXELION ｜ 星灯りの浮島", "浮島を探検し、材料を集めて建物をつくる。"],
+      ["/kingdom/pass.html", "Kingdom ｜ 水門の王冠", "部隊を動かし、内政と進軍を指揮する戦役。"],
+      ["/dots_wars/pixel.html", "DOT CLASH ｜ 1 PIXEL", "1ピクセルの世界で戦う別モード。"]
+    ]
+  },
+  "cards": {
+    "title": "トランプ", "topic": "ゲームパック", "kind": "ゲーム", "purpose": "play",
+    "pages": [
+      ["/gamepack/#freecell", "フリーセル", "4つの空き枠で道を作る"],
+      ["/gamepack/#daifugo", "大富豪", "革命・8切り・地方ルール"],
+      ["/gamepack/#sevens", "七並べ", "7からつなげる4人戦"],
+      ["/gamepack/#blackjack", "ブラックジャック", "ヒットかスタンドで21へ"],
+      ["/gamepack/#spider", "スパイダー", "KからAをつないで8組"],
+      ["/gamepack/#hearts", "ハーツ", "ハートと♠Qを避ける4人戦"],
+      ["/gamepack/#memory", "神経衰弱", "覚えてそろえる10組"],
+      ["/gamepack/#klondike", "クロンダイク", "山札をめくるソリティア"],
+      ["/gamepack/#bridge", "セブンブリッジ", "組と付け札で上がりを狙う"],
+      ["/gamepack/#oldmaid", "ばばぬき", "ジジ抜き・Q抜きにも対応"],
+      ["/gamepack/#pageone", "ページワン", "あと1枚で忘れずに宣言"]
+    ]
+  },
+  "sports": {
+    "title": "スポーツ", "topic": "ゲームパック", "kind": "ゲーム", "purpose": "play",
+    "pages": [
+      ["/gamepack/#hockey", "エアホッケー", "パックを弾いて5点先取"],
+      ["/gamepack/#volley", "バレーボール", "ペンギンの浜辺対決"]
+    ]
+  },
+  "boards": {
+    "title": "花札・卓上", "topic": "ゲームパック", "kind": "ゲーム", "purpose": "play",
+    "pages": [
+      ["/gamepack/#reversi", "リバーシ", "石を挟んで盤を染める"],
+      ["/gamepack/#yacht", "YACHT", "5個のサイコロで役作り"],
+      ["/gamepack/#koi", "こいこい", "花札で三局勝負"],
+      ["/gamepack/#hasami", "はさみ将棋", "縦横に挟んで5枚先取"],
+      ["/gamepack/#gomoku", "五目並べ", "縦・横・斜めに5つつなぐ"]
+    ]
+  },
+  "tofu": {
+    "title": "豆腐シリーズ", "topic": "ゲームパック", "kind": "ゲーム", "purpose": "play",
+    "pages": [
+      ["/gamepack/#sumo", "豆腐相撲", "土俵に残るのはどっち？"],
+      ["/gamepack/#bowling", "豆腐ボウリング", "弾む一投でストライク"],
+      ["/gamepack/#nabe", "ぷるぷる豆腐なべ", "具材を落として連鎖を狙う"],
+      ["/gamepack/#pro-wrestling", "豆腐プロレス", "リングの上で技を決める"],
+      ["/gamepack/#shogi", "豆腐将棋", "具材で指す将棋と大局将棋"],
+      ["/gamepack/#chinchiro", "豆腐チンチロリン", "丼の中でサイコロ勝負"],
+      ["/gamepack/#lab", "豆腐の物理実験室", "切ってつまんで素材を比較"],
+      ["/gamepack/#bowling-3d", "豆腐ボウリング 3D", "ゆで卵を転がして、豆腐を崩そう"]
+    ]
+  },
+  "mines": {
+    "title": "マインスイーパー", "topic": "ゲーム本体", "kind": "モード", "purpose": "play",
+    "pages": [
+      ["/Minesweeper/normal.html", "マインスイーパー ｜ 通常"],
+      ["/Minesweeper/rpg.html", "マインスイーパー ｜ RPG シンプル"],
+      ["/Minesweeper/layered.html", "マインスイーパー ｜ RPG 多層"]
+    ]
+  },
+  "dice": {
+    "title": "サイコロとリール", "topic": "ゲーム本体", "kind": "モード", "purpose": "play",
+    "pages": [
+      ["/dice/dice-2d.html", "2Dサイコロ"],
+      ["/dice/dice-css3d.html", "CSS 3Dサイコロ"],
+      ["/dice/physics-dice.html", "物理演算サイコロ"],
+      ["/dice/files/unified-dice.html", "統合サイコロ"],
+      ["/dice/reel_dice.html", "リールダイス"],
+      ["/dice/slot_simple.html", "3リールスロット"],
+      ["/dice/slot_complete.html", "スロット拡張版"]
+    ]
+  },
+  "guides": {
+    "title": "攻略・図鑑と仕様書", "topic": "ゲームの遊び方", "kind": "資料", "purpose": "play",
+    "pages": [
+      ["/adv/labyrinth-guide.html", "灯帰りの迷宮 ｜ 迷宮図鑑"],
+      ["/adv/field-machinery.html", "灯帰りの迷宮 ｜ 装置の見分け方"],
+      ["/adv/doc/battle/BATTLE_RULESETS.html", "灯帰りの迷宮 ｜ 戦闘方式"],
+      ["/adv/doc/battle/TRAP_CATALOG.html", "灯帰りの迷宮 ｜ 戦闘罠一覧"],
+      ["/kingdom/realms.html", "Kingdom ｜ 大陸図鑑"],
+      ["/Pinball/doc/object-catalog.html", "Pinball ｜ オブジェクト図鑑"],
+      ["/saw/doc/", "SAW ｜ 操作と仕様書"]
+    ]
+  },
+  "studio": {
+    "title": "作品別の編集・素材", "topic": "制作の仕組み", "kind": "制作ツール", "purpose": "make",
+    "pages": [
+      ["/adv/config/", "灯帰りの迷宮 ｜ 設定編集", "イベント、会話、職業、迷宮の仕掛けを編集してJSONを作成。"],
+      ["/adv/asset-library.html", "灯帰りの迷宮 ｜ 素材リスト"],
+      ["/adv/sound-library.html", "灯帰りの迷宮 ｜ 効果音・音源管理"],
+      ["/adv/battle-presentation-editor.html", "灯帰りの迷宮 ｜ 音・戦闘演出の編集"],
+      ["/Pinball/assets/", "Pinball ｜ 素材スタジオ"],
+      ["/Minesweeper/asset-review.html", "マインスイーパー ｜ 素材一覧"],
+      ["/GAMEBOOK/doc/audio-review.html", "GAMEBOOK ｜ BGM試聴"],
+      ["/MBR/assets/audio/preview.html", "白鐘学園 ｜ 音素材試聴"],
+      ["/MBR/assets/audio/additional-preview.html", "白鐘学園 ｜ 追加効果音"]
+    ]
+  },
+  "draw": {
+    "title": "作例・アニメーション", "topic": "絵・ドット絵・立体", "kind": "制作ツール", "purpose": "make",
+    "pages": [
+      ["/DotEditor/battle.html", "戦闘演出スタジオ", "DotEditorの動きとAIMusicの音を命中の瞬間に合わせる。"],
+      ["/DotEditor/animation.html", "DotEditor ｜ アニメーション編集"],
+      ["/DotEditor/walk.html", "DotEditor ｜ 歩行絵"],
+      ["/DotEditor/examples.html", "DotEditor ｜ 作例アトリエ"],
+      ["/DotEditor/classic.html", "DotEditor ｜ 旧版・実験ツール"],
+      ["/SimpleDotEditor/classic.html", "SimpleDotEditor ｜ 旧版"],
+      ["/SimplePaint/colors.html", "SimplePaint ｜ 線画と配色"],
+      ["/D3/alchan-original.html", "アルちゃん 新作スタジオ", "表情や手振りを試し、透過PNGやGLBを保存。"]
+    ]
+  },
+  "geometry": {
+    "title": "作図・模様・暮らし", "topic": "数学・証明・図形", "kind": "ツール", "purpose": "make",
+    "pages": [
+      ["/vector/geometry.html", "Vector ｜ 平面幾何の演算室"],
+      ["/p5geometry/classic.html", "PGR ｜ 幾何模様の旧版"],
+      ["/calendar/kakeibo_cal.html", "家計簿とカロリーカレンダー"]
+    ]
+  },
+  "history": {
+    "title": "鍵と服飾の歴史", "topic": "機械の歴史", "kind": "歴史・模型", "purpose": "learn",
+    "pages": [
+      ["/AltSpice/locks.html", "鍵と錠の歴史", "10章でたどる錠の変化。最初の6章は動く断面と立体で観察。"],
+      ["/AltSpice/#dress-walk", "服飾の歴史 ｜ 18着の歩行", "時代順に歩く姿と型紙を比較。立体表示にはWebGL 2が必要です。"]
+    ]
+  },
+  "dress": {
+    "title": "洋裁・型紙と試着", "topic": "洋裁と服飾", "kind": "設計・試着", "purpose": "make",
+    "pages": [
+      ["/AltSpice/#sewing", "洋裁・型紙", "採寸から作図し、縫い代を設定して原寸で印刷。"],
+      ["/AltSpice/#fitting", "3D試着", "トルソーに着せる。人形の読み込みや布の動きも確認。"],
+      ["/AltSpice/#couture", "立体試着室", "内蔵の高精細人形を回転・拡大。WebGL 2対応。"]
+    ]
+  },
+  "mechanics": {
+    "title": "時計と機械要素の実験", "topic": "機械を動かす実験", "kind": "実験", "purpose": "try",
+    "pages": [
+      ["/AltSpice/elements.html", "ねじ・ボルト・ナット・歯車", "日米の規格、製造公差、疲労寿命と規格適合判定。"],
+      ["/AltSpice/dynamics.html", "時計の動力学実験室", "駆動トルクや摩擦を変え、周期と接触力を比べる。"],
+      ["/AltSpice/spring.html", "ぜんまいの実験室", "巻き角を変えて、接触や解放時の動きを観察。"],
+      ["/AltSpice/drive.html", "輪列と脱進機の連成実験", "ぜんまいと歯車がテンプの振れに与える影響を調べる。"]
+    ]
+  },
+  "watch": {
+    "title": "製品の歴史と図面", "topic": "機械の歴史", "kind": "模型", "purpose": "learn",
+    "pages": [
+      ["/tools/altspice/watches/", "腕時計の歴史"],
+      ["/tools/altspice/watches/brands/", "腕時計のブランド史"],
+      ["/tools/altspice/watches/brands/mechanisms/", "腕時計の機構図鑑"],
+      ["/tools/altspice/clocks/rev-c/", "時計の脱進機の動力学"],
+      ["/library/clock-dynamics/", "時計の論文解説"],
+      ["/library/fem/", "有限要素法の発展史"]
+    ]
+  },
+  "guide": {
+    "title": "選手名鑑", "topic": "ゲームの遊び方", "kind": "名鑑", "purpose": "play",
+    "pages": [
+      ["/keshigomu/guide/", "消しゴム落とし ｜ 出撃選手名鑑", "寿司447種を含む全626選手。2Dと3Dの試射記録を比較して対戦。"]
+    ]
+  },
+  "audio": {
+    "title": "編集と試聴室", "topic": "音・文章の道具", "kind": "ツール", "purpose": "make",
+    "pages": [
+      ["/AIMusic/nodes.html", "サウンドノード"],
+      ["/AIMusic/wave.html", "波形編集"],
+      ["/AIMusic/catalog.html", "管弦楽と効果音の試聴室"],
+      ["/AIMusic/sound-room.html", "楽器・破壊音・画面操作音"],
+      ["/AIMusic/se.html", "戦闘効果音室"],
+      ["/AIMusic/se-lab.html", "武器楽器・接触音工房"],
+      ["/AIMusic/gear.html", "探索の音を組み立てる"]
+    ]
+  },
+  "strings": {
+    "title": "弦・鍵盤", "topic": "楽器・効果音の試聴", "kind": "音の実験", "purpose": "try",
+    "pages": [
+      ["/AIMusic/strings.html", "弦の奏法と材質の音"],
+      ["/AIMusic/nylonguitar.html", "ナイロン弦のクラシックギター"],
+      ["/AIMusic/steelfolk.html", "スチール弦のアコースティックギター"],
+      ["/AIMusic/steelstrings.html", "スチール弦ギターの弦別同音"],
+      ["/AIMusic/electriccomparisons.html", "エレキギターの直結・アンプ比較"],
+      ["/AIMusic/basspick.html", "エレキベースの指弾きとピック弾き"],
+      ["/AIMusic/pastabass.html", "ミュートしたベースVI"],
+      ["/AIMusic/harpcolor.html", "コンサートハープとフォークハープ"],
+      ["/AIMusic/citharalyre.html", "金属弦のライアー"],
+      ["/AIMusic/harpsistops.html", "チェンバロの2音色と離鍵"],
+      ["/AIMusic/psaltery.html", "プサルテリーの撥弦と弓奏"],
+      ["/AIMusic/dantranh.html", "ダン・チャインの単音・連打・グリッサンド"],
+      ["/AIMusic/epianoreeds.html", "2台のリード式エレピ比較"],
+      ["/AIMusic/musicbox.html", "オルゴールとチェレスタ"],
+      ["/AIMusic/mustel.html", "Mustelチェレスタとオルゴールのミ"],
+      ["/AIMusic/feltupright.html", "フェルト付きアップライトの弱打と強打"],
+      ["/AIMusic/upright.html", "アップライトピアノの打鍵・離鍵・ペダル機構"],
+      ["/AIMusic/pipepedal.html", "パイプオルガンの足鍵盤"],
+      ["/AIMusic/organstops.html", "ルネサンス・オルガンのストップ比較"]
+    ]
+  },
+  "percussion": {
+    "title": "打楽器・管楽器", "topic": "楽器・効果音の試聴", "kind": "音の実験", "purpose": "try",
+    "pages": [
+      ["/AIMusic/bells.html", "鐘の実録を聴き比べる"],
+      ["/AIMusic/balafon.html", "バラフォン・3種類のマレット"],
+      ["/AIMusic/brushcymbals.html", "ブラシで打ったシンバル4種"],
+      ["/AIMusic/brushes.html", "スネアのブラシ奏法"],
+      ["/AIMusic/claves.html", "クラベスの弱打・中打・強打"],
+      ["/AIMusic/didgeridoo.html", "ディジュリドゥ・持続音と短い身振り"],
+      ["/AIMusic/framedrum.html", "フレームドラム大小の打ち分け"],
+      ["/AIMusic/handperc.html", "手持ち打楽器の粒・木・膜"],
+      ["/AIMusic/harmonicareed.html", "ハーモニカの立ち上がりと2つの揺らし方"],
+      ["/AIMusic/hihats.html", "ハイハットの開き具合と足奏法"],
+      ["/AIMusic/kalimba.html", "カリンバ2台の金属の舌"],
+      ["/AIMusic/ocarina.html", "オカリナの持続と息の切れ"],
+      ["/AIMusic/recorderfamily.html", "リコーダー3種の同じ音と低音"],
+      ["/AIMusic/scrapedperc.html", "カバサとギロ・打音と擦過音"],
+      ["/AIMusic/taikoperformance.html", "祭りで鳴る和太鼓"],
+      ["/AIMusic/tambroll.html", "タンバリンの連続ロールと一打"],
+      ["/AIMusic/tenorsax.html", "テナーサックス・持続音と短音"],
+      ["/AIMusic/tibetanchime.html", "チベットのベル・通常・ミュート・揺らし"],
+      ["/AIMusic/tubularlayers.html", "チューブラーベルの弱打と強打"],
+      ["/AIMusic/vibraphone.html", "ヴィブラフォンの打音と弓奏"],
+      ["/AIMusic/woodpercussion.html", "ウッドブロックとスリットドラム"]
+    ]
+  },
+  "effects": {
+    "title": "電子音・打撃・道具", "topic": "楽器・効果音の試聴", "kind": "音の実験", "purpose": "try",
+    "pages": [
+      ["/AIMusic/brass-l05.html", "L05 高く抜ける・アレンジ10種"],
+      ["/AIMusic/brass-light.html", "軽く高い真鍮のピコーン↑"],
+      ["/AIMusic/brass-pikoon.html", "M01 真鍮の鈴のピコーン↑"],
+      ["/AIMusic/contours.html", "音程の動きを聴き比べる"],
+      ["/AIMusic/cue-collection.html", "金属のピコーンとテレビ風電子音"],
+      ["/AIMusic/modulation.html", "FMとリング変調を聴き比べる"],
+      ["/AIMusic/primitives.html", "合成の元素材を聴き比べる"],
+      ["/AIMusic/rise.html", "上昇する元音を聴き比べる"],
+      ["/AIMusic/bandage.html", "絆創膏の箱と個包装、テープの裂け"],
+      ["/AIMusic/breathing.html", "息と力みの音"],
+      ["/AIMusic/buckets.html", "金属バケツの操作と木桶の水音"],
+      ["/AIMusic/fire-care.html", "火が移る音と水で消える音"],
+      ["/AIMusic/elastic.html", "ゴムの弾き・跳ね・転がり"],
+      ["/AIMusic/equipment.html", "機械室"],
+      ["/AIMusic/foley.html", "粘りと剥がれ"],
+      ["/AIMusic/footsteps.html", "足音"],
+      ["/AIMusic/handtouch.html", "手の接触・布のついた重い接触"],
+      ["/AIMusic/impact.html", "接触・破砕・低音"],
+      ["/AIMusic/industrial.html", "板金とプラスチックの鳴り方"],
+      ["/AIMusic/kit.html", "鞄と薬容器の操作"],
+      ["/AIMusic/masonry.html", "石材の擦れ比べ"],
+      ["/AIMusic/mechanisms.html", "重い鎖・歯止め・鉄門"],
+      ["/AIMusic/movement.html", "足音と装備音"],
+      ["/AIMusic/props.html", "探索道具と作用"],
+      ["/AIMusic/rattlewaves.html", "波紋のような粒音と乾いた鳴り"],
+      ["/AIMusic/whistlecalls.html", "笛の合図・短音から長いサイレンまで"],
+      ["/AIMusic/workshop.html", "作業場"]
+    ]
+  },
+  "nature": {
+    "title": "生き物・自然・水", "topic": "楽器・効果音の試聴", "kind": "音の実験", "purpose": "try",
+    "pages": [
+      ["/AIMusic/amphibians.html", "カエル3種の鳴き声"],
+      ["/AIMusic/birds.html", "鳥"],
+      ["/AIMusic/boats.html", "舟と水"],
+      ["/AIMusic/bubbles.html", "泡の一粒・まとまった泡・細かな発泡"],
+      ["/AIMusic/caveentrance.html", "洞窟の入口で聴く風と水滴"],
+      ["/AIMusic/creatures.html", "甲殻と小さな生き物の動き"],
+      ["/AIMusic/fauna.html", "犬とオオカミ"],
+      ["/AIMusic/geology.html", "落石と雷の実録"],
+      ["/AIMusic/groundhandling.html", "草と土の接触音"],
+      ["/AIMusic/insects.html", "羽虫の飛ぶ音"],
+      ["/AIMusic/lakeice.html", "凍った湖の自然な割れ音"],
+      ["/AIMusic/parkbirds.html", "野鳥の声・単独のさえずりから群れまで"],
+      ["/AIMusic/parklands.html", "国立公園の野生の音"],
+      ["/AIMusic/parkmammals.html", "野生の哺乳類・鳴き声と動作音"],
+      ["/AIMusic/submerged.html", "水面をまたぐ音・水中の音"],
+      ["/AIMusic/surfacewaters.html", "波打ち際の一場面と森の小川"],
+      ["/AIMusic/thermal.html", "泥の泡・蒸気・湯のはねる音"],
+      ["/AIMusic/underwaterstones.html", "水中で聞く小石と注水"],
+      ["/AIMusic/vegetation.html", "枯れ葉・林道"],
+      ["/AIMusic/wetland.html", "カエルの近い鳴き声と夜の湿地"],
+      ["/AIMusic/whales.html", "シャチ・ザトウクジラ・コウモリの声"]
+    ]
+  },
+  "places": {
+    "title": "街・室内・乗り物", "topic": "楽器・効果音の試聴", "kind": "音の実験", "purpose": "try",
+    "pages": [
+      ["/AIMusic/ambience.html", "環境音"],
+      ["/AIMusic/cabinweather.html", "室内で聞く風と薪ストーブ"],
+      ["/AIMusic/citybeds.html", "市場・通り・駅の環境音"],
+      ["/AIMusic/fieldmotors.html", "屋外で聞こえる4つのモーター音"],
+      ["/AIMusic/kitchen.html", "台所"],
+      ["/AIMusic/lifts.html", "昇降機・自動ドア・滑車"],
+      ["/AIMusic/roomtones.html", "室内と地下の環境音"],
+      ["/AIMusic/steelhall.html", "鋼製扉のある階段室"],
+      ["/AIMusic/stormdrain.html", "雨水が排水口に流れ込む音"],
+      ["/AIMusic/tavern.html", "酒場のざわめき"],
+      ["/AIMusic/vehicles.html", "自動車のエンジンと制動"],
+      ["/AIMusic/wheels.html", "車輪と荷車"],
+      ["/AIMusic/wintergrounds.html", "雪上の機械・低い回転音と近づくモーター"]
+    ]
+  }
+}
