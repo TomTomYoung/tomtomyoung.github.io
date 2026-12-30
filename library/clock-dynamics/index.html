@@ -23,7 +23,7 @@
 <div class="lead"><div class="series">時計の歴史　／　論文を読む</div>
 <h1>時計はなぜ<br>同じ周期に戻るのか</h1>
 <p>時計の振れを、ほんの少し速くしてみます。棒テンプは3周期、振り子は83周期。どちらも元の振れに戻りますが、時刻の正しさは別の問題です。</p>
-<a class="go" href="/AltSpice/dynamics.html?clock=4" data-google-vignette="false">AltSpice で実験する →</a>
+<a class="go" href="/library/engineering/dynamics.html?clock=4" data-google-vignette="false">AltSpice で実験する →</a>
 </div>
 <figure class="cover"><img src="/tools/altspice/clocks/h04/rev-b.webp" alt="振り玉を長い竿で爪軸につないだ冠歯車式の振り子時計"><figcaption>CLK-H04B　振り子と冠歯車　／　<a href="/tools/altspice/clocks/h04/" data-google-vignette="false">歯と爪を拡大する</a></figcaption></figure>
 </div>
@@ -59,9 +59,9 @@
 <figure id="chart"><figcaption>下表の回復周期を比較できます。</figcaption></figure>
 <table><caption id="caption">基準条件　μ = 0.10</caption><thead><tr><th>実験へ</th><th>定常周期</th><th>傾き λ</th><th>回復</th></tr></thead>
 <tbody id="values">
-<tr><th><a href="/AltSpice/dynamics.html?clock=3" data-google-vignette="false">H03</a></th><td>3.689149 秒</td><td>0.14673</td><td>3 周期</td></tr>
-<tr><th><a href="/AltSpice/dynamics.html?clock=4" data-google-vignette="false">H04</a></th><td>1.061015 秒</td><td>0.95376</td><td>83 周期</td></tr>
-<tr><th><a href="/AltSpice/dynamics.html?clock=5" data-google-vignette="false">H05</a></th><td>0.382242 秒</td><td>0.87747</td><td>31 周期</td></tr>
+<tr><th><a href="/library/engineering/dynamics.html?clock=3" data-google-vignette="false">H03</a></th><td>3.689149 秒</td><td>0.14673</td><td>3 周期</td></tr>
+<tr><th><a href="/library/engineering/dynamics.html?clock=4" data-google-vignette="false">H04</a></th><td>1.061015 秒</td><td>0.95376</td><td>83 周期</td></tr>
+<tr><th><a href="/library/engineering/dynamics.html?clock=5" data-google-vignette="false">H05</a></th><td>0.382242 秒</td><td>0.87747</td><td>31 周期</td></tr>
 </tbody></table>
 <p id="readout" aria-live="polite">H04 の速度のずれは82周期目で 0.10374%、83周期目で 0.09894% です。</p>
 <small>実験画面は各機種の基準条件で開きます。摩擦を増やす場合は「摩擦 μ = 0.35」を選びます。</small>
@@ -119,13 +119,13 @@
 <div class="formula">p ≥ 0　　 u ≥ 0　　 p u = 0</div>
 <p>離れていくなら押し返す必要はなく、押し返すなら接触条件を満たします。この関係を相補性と呼びます。接線方向には摩擦力積の大きさが μp 以下という条件を加えます。両側から動きを拘束する等式を併せて扱うのが混合線形相補性問題（MLCP）です。</p>
 <p>Stewart と Trinkle の研究を参考に、実験では離隔、固着、正負の滑りの候補を列挙します。1接触につき接線1方向、最大5接触用の小規模な解法です。時計では衝突瞬間にこの力積計算を使い、接触が続く区間は別途、拘束に沿って運動方程式を積分します。</p>
-<p class="try"><a href="/AltSpice/dynamics.html#impulse" data-google-vignette="false">棒を二点で受ける実験 →</a>　床の摩擦を 0.2 から 0.4 に上げると、衝突後の横方向の滑りが止まります。横拘束も加えて力積の分配を比べられます。</p>
+<p class="try"><a href="/library/engineering/dynamics.html#impulse" data-google-vignette="false">棒を二点で受ける実験 →</a>　床の摩擦を 0.2 から 0.4 に上げると、衝突後の横方向の滑りが止まります。横拘束も加えて力積の分配を比べられます。</p>
 <p class="ref"><a href="https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0207%2819960815%2939%3A15%3C2673%3A%3AAID-NME972%3E3.0.CO%3B2-I">Stewart &amp; Trinkle（1996）非弾性衝突とクーロン摩擦の陰的時間積分</a></p>
 <h3>③ 衝突による弾性変形を求める</h3>
 <p>剛体球が棒の端に押し込まれる量を δ とします。Hertz の弾性接触では、力は δ の 3/2 乗に比例します。さらに押し込み速度によって力が変わる Hunt–Crossley 型の減衰を加え、離れる球を引っ張らないように下限を0とします。</p>
 <div class="formula">F = K max(δ, 0)<sup>3/2</sup> max(0, 1 + c δ̇)</div>
 <p>棒を短い要素に分けると、各要素の軸方向剛性はヤング率 × 断面積 ÷ 要素長です。要素の質量を両端の節点に分け、節点の運動を解いて、衝撃が棒を伝わり固定端から反射する過程を計算します。</p>
-<p class="try"><a href="/AltSpice/dynamics.html#impact" data-google-vignette="false">剛体球と弾性棒の実験 →</a>　基準条件での最大接触力は16要素で 41.049 N、32要素で 41.036 N です。要素を細かくして結果が変わりにくくなることと、材料モデルが実物と合うことは別々に確かめる必要があります。</p>
+<p class="try"><a href="/library/engineering/dynamics.html#impact" data-google-vignette="false">剛体球と弾性棒の実験 →</a>　基準条件での最大接触力は16要素で 41.049 N、32要素で 41.036 N です。要素を細かくして結果が変わりにくくなることと、材料モデルが実物と合うことは別々に確かめる必要があります。</p>
 <p class="ref"><a href="https://doi.org/10.1115/1.3423596">Hunt &amp; Crossley（1975）『Coefficient of Restitution Interpreted as Damping in Vibroimpact』</a></p>
 </section>
 <section id="audit">
@@ -143,7 +143,7 @@
 <p><a href="verification.json" data-google-vignette="false">計算結果 JSON</a>　<a href="https://github.com/TomTomYoung/tomtomyoung.github.io/blob/master/library/clock-dynamics/verify.cjs">照合スクリプト</a>　<a href="https://github.com/TomTomYoung/AltSpice/tree/182a1d886d33406f669be1c2d30cde01afa599fb">計算時の AltSpice</a></p>
 <p>両リポジトリを取得し、解説のディレクトリで <code>node verify.cjs /path/to/AltSpice</code> を実行すると、保存した周期・傾き・回復周期との一致も確認します。</p></details>
 <p>この照合で調べたのは一往復の運動です。数百周期後の実物の精度、製造公差、注油、摩耗、温度変化まで保証するものではありません。弱い駆動での始動停止や想定を外れる接触では、実験画面は安定判定を出しません。</p>
-<div class="bottom"><a class="go" href="/AltSpice/dynamics.html" data-google-vignette="false">自分の条件で再計算 →</a><a href="/tools/altspice/clocks/" data-google-vignette="false">時計の歴史に戻る →</a></div>
+<div class="bottom"><a class="go" href="/library/engineering/dynamics.html" data-google-vignette="false">自分の条件で再計算 →</a><a href="/tools/altspice/clocks/" data-google-vignette="false">時計の歴史に戻る →</a></div>
 </section>
 </div>
 </main>

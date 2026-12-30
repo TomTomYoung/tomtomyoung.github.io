@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>布の形からたどる服飾の歴史｜18着の型紙と歩行｜アルちゃんの技術室</title>
+<meta name="description" content="毛皮の肩掛けから製品プリーツまで、服飾史18着の形・作り方・資料を読む。服ごとの3D表示、歩行、型紙・展開図を同じページで見比べられます。">
+<link rel="stylesheet" href="fashion.css">
+<script defer src="three.r160.js"></script>
+<script defer src="cad-geometry.js"></script>
+<script defer src="cad-io.js"></script>
+<script defer src="sewing.js"></script>
+<script defer src="sewing-cloth.js"></script>
+<script defer src="sewing-walk.js"></script>
+<script defer src="sewing-form.js"></script>
+<script defer src="sewing-wardrobe.js"></script>
+<script defer src="sewing-drape.js"></script>
+<script defer src="sewing-proxy.js"></script>
+<script defer src="sewing-studio.js"></script>
+<script defer src="fashion.js"></script>
+<link rel="canonical" href="https://tomtomyoung.github.io/library/engineering/fashion.html">
+<!-- READING-AD:STYLE --><link rel="stylesheet" href="/assets/reading-ads.css?v=20261230-2"><style data-reading-ad-size>body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{display:block;width:100%;height:100px}@media(min-width:800px){body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{height:90px}}</style><!-- /READING-AD:STYLE --></head>
+<body>
+<main class="fashion-page" id="main">
+<header class="fashion-topbar">
+<a class="fashion-brand" href="/library/" data-google-vignette="false">アルちゃんの技術室</a>
+<nav aria-label="関連ページ"><a href="./" data-google-vignette="false">機械とものづくりの教室</a><a href="/AltSpice/#sewing" data-google-vignette="false">型紙を編集する ↗</a></nav>
+</header>
+<section class="fashion-hero" aria-labelledby="fashion-title">
+<p class="fashion-eyebrow">服飾の歴史　／　全18着</p>
+<h1 id="fashion-title">布の形からたどる、<br>服飾の歴史</h1>
+<p class="fashion-lead">毛皮の肩掛けから製品プリーツまで。布を折る、接ぐ、重ねる方法と、衣服の形を見比べます。各章の解説を読み、「この服を3Dで見る」で模型を回したり歩かせたりできます。</p>
+<div class="fashion-actions">
+<button class="fashion-button fashion-button--primary" type="button" data-fashion-open data-garment="1">18着を3Dで見比べる</button>
+<button class="fashion-button" type="button" data-fashion-open data-garment="1" data-tour="true">01から年代順に歩かせる</button>
+<a data-google-vignette="false" class="fashion-button" href="#fashion-contents">読みたい服を選ぶ ↓</a>
+</div>
+<p class="fashion-help">3D表示はボタンを押すと開きます。年代順の再生では、1着につきその場で3周期歩き、18着目で停止します。「解説に戻る」でこのページへ戻れます。</p>
+<p class="fashion-status" id="fashion-status" role="status" aria-live="polite"></p>
+<noscript><p class="fashion-limit">解説と出典はこのまま読めます。3D模型と歩行を使うにはJavaScriptを有効にしてください。</p></noscript>
+</section>
+<section class="fashion-how" aria-label="この教材の見方">
+<div><h2>資料と模型を見比べる</h2><p>年代、地域、資料の種類を各章に記しました。出土品、着装法の再構成、模型で補った部分を区別して読めます。型紙・展開図は復元のための模式図で、縫い代を含みません。</p></div>
+<div><h2>模型を動かす</h2><p>3D画面ではドラッグで回転、ホイールで拡大。「歩く」と「型紙・展開図」から、動きと布の組み方を確かめられます。人形のスポーツインナーは常時着用です。</p></div>
+</section>
+<nav class="fashion-contents" id="fashion-contents" aria-labelledby="fashion-contents-title">
+<h2 id="fashion-contents-title">18着の目次</h2>
+<!-- FASHION:CONTENTS:START -->
+<ol>
+<li><a data-google-vignette="false" href="#garment-01"><span>01</span>毛皮の肩掛け</a></li>
+<li><a data-google-vignette="false" href="#garment-02"><span>02</span>タルカンの服</a></li>
+<li><a data-google-vignette="false" href="#garment-03"><span>03</span>氷人の毛皮の上衣</a></li>
+<li><a data-google-vignette="false" href="#garment-04"><span>04</span>ペプロス</a></li>
+<li><a data-google-vignette="false" href="#garment-05"><span>05</span>十字形のチュニック</a></li>
+<li><a data-google-vignette="false" href="#garment-06"><span>06</span>重ね袿</a></li>
+<li><a data-google-vignette="false" href="#garment-07"><span>07</span>まち入りの毛織衣</a></li>
+<li><a data-google-vignette="false" href="#garment-08"><span>08</span>市松のウンク</a></li>
+<li><a data-google-vignette="false" href="#garment-09"><span>09</span>ラフとダブレット</a></li>
+<li><a data-google-vignette="false" href="#garment-10"><span>10</span>小袖</a></li>
+<li><a data-google-vignette="false" href="#garment-11"><span>11</span>ローブ・ア・ラ・フランセーズ</a></li>
+<li><a data-google-vignette="false" href="#garment-12"><span>12</span>クリノリンのドレス</a></li>
+<li><a data-google-vignette="false" href="#garment-13"><span>13</span>バッスルのドレス</a></li>
+<li><a data-google-vignette="false" href="#garment-14"><span>14</span>サリーの肩掛け</a></li>
+<li><a data-google-vignette="false" href="#garment-15"><span>15</span>ローウエストの夜会服</a></li>
+<li><a data-google-vignette="false" href="#garment-16"><span>16</span>絞った腰のスーツ</a></li>
+<li><a data-google-vignette="false" href="#garment-17"><span>17</span>Aラインのミニドレス</a></li>
+<li><a data-google-vignette="false" href="#garment-18"><span>18</span>製品プリーツの服</a></li>
+</ol>
+<!-- FASHION:CONTENTS:END -->
+</nav>
+<!-- FASHION:CHAPTERS:START -->
+<section class="fashion-chapter" id="garment-01" aria-labelledby="garment-title-01">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">01</div>
+    <p class="fashion-date">約4万年前</p>
+    <p class="fashion-area">南シベリア周辺</p>
+    <span class="fashion-basis">道具からの仮説</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-01">毛皮の肩掛け</h2>
+    <p class="fashion-focus">縫えることと、形が分かること</p>
+    <p>穴のある針は細い糸を通せる。衣服を体に沿わせたり、表面に飾りを付けたりする仕事を考える手がかりになる。針からは何を縫ったかまでは決まらない。</p>
+    <h3>形と作り方</h3>
+    <p>首の周りを弧状にくり抜いた毛皮を肩に沿わせ、前の左右をひもで留める。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>放射状の裁ち方、毛皮の形、前ひも2本は実験案。出土衣服の写しではない。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="1" aria-label="毛皮の肩掛けを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11212769/" target="_blank" rel="noopener noreferrer" data-google-vignette="false">Gilliganほか・旧石器時代の有孔針 ↗</a></li>
+<li><a href="https://www.sydney.edu.au/news-opinion/news/2024/06/29/the-beginnings-of-fashion.html" target="_blank" rel="noopener noreferrer" data-google-vignette="false">シドニー大学 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-02" aria-labelledby="garment-title-02">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">02</div>
+    <p class="fashion-date">紀元前3482〜3102年</p>
+    <p class="fashion-area">エジプト・タルカン</p>
+    <span class="fashion-basis">出土品と復元資料</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-02">タルカンの服</h2>
+    <p class="fashion-focus">袖から肩へ続く布</p>
+    <p>麻の服にはV字の襟ぐりと細かなひだが残る。腕を包む布が肩まで続き、身頃の上で左右が出会う。年代は放射性炭素年代測定の95%範囲で、次の毛皮の上衣と重なる。</p>
+    <h3>形と作り方</h3>
+    <p>左右の肩布を腕方向に折り、前後の中心で合わせる。身頃は両耳を左脇で接ぎ、肩布の下へつなぐ。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>J. Johnstone『How to make the Tarkhan dress』の身頃幅は76 cm、丈は不明。人形用に幅を広げ、膝下まで補った。ひだの細かさも模式的。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="2" aria-label="タルカンの服を3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.ucl.ac.uk/engage/museums-collections/petrie-museum-egyptian-and-sudanese-archaeology/top-objects-petrie-museum/tarkhan-dress" target="_blank" rel="noopener noreferrer" data-google-vignette="false">UCL・ピートリー博物館の解説 ↗</a></li>
+<li><a href="https://collections.ucl.ac.uk/Details/collect/42959" target="_blank" rel="noopener noreferrer" data-google-vignette="false">UCL・年代測定 ↗</a></li>
+<li><a href="https://www.antiquity.ac.uk/projgall/stevenson349" target="_blank" rel="noopener noreferrer" data-google-vignette="false">Antiquity・襟ぐり ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-03" aria-labelledby="garment-title-03">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">03</div>
+    <p class="fashion-date">紀元前3300〜3100年頃</p>
+    <p class="fashion-area">アルプス・銅石器時代</p>
+    <span class="fashion-basis">出土品と復元資料</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-03">氷人の毛皮の上衣</h2>
+    <p class="fashion-focus">小さな皮を幅広い面にする</p>
+    <p>氷人エッツィの衣服には、濃淡の違う山羊の毛皮を縦に接いだ部分がある。色の境目がそのまま材料の継ぎ目になる。個人の装備から当時の全員の服を推定することはできない。</p>
+    <h3>形と作り方</h3>
+    <p>不揃いの細い皮を順に接ぎ、胴の前に開きを残す。腰に革帯を回して留める。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>12片の割り付け、袖なしの構成、肩の収まりと丈は補作。脚衣や靴は省いた。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="3" aria-label="氷人の毛皮の上衣を3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.iceman.it/en/oetzi/clothing" target="_blank" rel="noopener noreferrer" data-google-vignette="false">南チロル考古学博物館・衣服 ↗</a></li>
+<li><a href="https://www.iceman.it/en/news/new-reconstruction-of-the-iceman-s-shoes-and-coat_440" target="_blank" rel="noopener noreferrer" data-google-vignette="false">同館・毛皮の復元 ↗</a></li>
+<li><a href="https://www.iceman.it/wp-content/uploads/2016/09/The_Iceman_at_the_South_Tyrol_Museum_en07-14.pdf#page=1" target="_blank" rel="noopener noreferrer" data-google-vignette="false">同館・年代 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-04" aria-labelledby="garment-title-04">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">04</div>
+    <p class="fashion-date">紀元前5世紀頃</p>
+    <p class="fashion-area">古代ギリシア</p>
+    <span class="fashion-basis">着装法の再構成</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-04">ペプロス</h2>
+    <p class="fashion-focus">折り返す長さで二重の部分を作る</p>
+    <p>厚手の長方形の布を上から折り返すと、胸から腰だけが二重になる。肩の留め具は布の端をつなぎ、同時に頭と腕を通す場所を決める。</p>
+    <h3>形と作り方</h3>
+    <p>上端から420 mmで折り返し、体に巻く。両肩を留め、帯でゆとりを寄せる。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>側面の重なり、縁の幾何文様、留め具の形は一例。型紙は展開寸法を示す。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="4" aria-label="ペプロスを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.metmuseum.org/de/essays/ancient-greek-dress" target="_blank" rel="noopener noreferrer" data-google-vignette="false">メトロポリタン美術館・古代ギリシアの衣服 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-05" aria-labelledby="garment-title-05">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">05</div>
+    <p class="fashion-date">4〜7世紀</p>
+    <p class="fashion-area">エジプト</p>
+    <span class="fashion-basis">複数の所蔵品を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-05">十字形のチュニック</h2>
+    <p class="fashion-focus">織機の上で袖を作る</p>
+    <p>袖を含む十字の形に織る例が残っている。肩で折るだけで前後の袖が重なり、袖下と脇を閉じられる。縦の飾り帯はクラヴィと呼ばれる。</p>
+    <h3>形と作り方</h3>
+    <p>中央に頭を通す開きを取り、肩線で二つ折りにする。袖口を残して袖下から脇へ縫う。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>無地の出土例の構成に、別資料の飾り帯と円形文を組み合わせた。十字の輪郭は織り上がりを指す。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="5" aria-label="十字形のチュニックを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.metmuseum.org/art/collection/search/475116" target="_blank" rel="noopener noreferrer" data-google-vignette="false">メトロポリタン美術館・十字形の織布 ↗</a></li>
+<li><a href="https://www.metmuseum.org/art/collection/search/447842?searchField=All" target="_blank" rel="noopener noreferrer" data-google-vignette="false">同館・装飾帯 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-06" aria-labelledby="garment-title-06">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">06</div>
+    <p class="fashion-date">平安時代後期</p>
+    <p class="fashion-area">日本・宮廷</p>
+    <span class="fashion-basis">装束資料を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-06">重ね袿</h2>
+    <p class="fashion-focus">袖口と裾に色を並べる</p>
+    <p>宮廷の装束では、重ねた衣の色の組み合わせに季節感を託した。表からわずかにのぞく一筋の色も、内側では身頃と袖を持つもう一枚の衣に続いている。</p>
+    <h3>形と作り方</h3>
+    <p>身頃を肩で折り、衽と衿を付ける。広い袖を左右に付け、袖口と裾の位置を少しずつ変えて5領重ねる。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>五衣の重なりを見せるために端の段差を拡大。色は創作で、特定の襲色目を名乗らない。衿を左右に分け、袴・裳・唐衣などは省略。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="6" aria-label="重ね袿を3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.iz2.or.jp/fukushoku/f_disp.php?page_no=42" target="_blank" rel="noopener noreferrer" data-google-vignette="false">風俗博物館・公家女房五衣小袿 ↗</a></li>
+<li><a href="https://www.iz2.or.jp/kizoku/shozoku3.html" target="_blank" rel="noopener noreferrer" data-google-vignette="false">同館・襲色目 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-07" aria-labelledby="garment-title-07">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">07</div>
+    <p class="fashion-date">1350〜1370年頃</p>
+    <p class="fashion-area">北欧・ハッランド地方</p>
+    <span class="fashion-basis">出土品と類例を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-07">まち入りの毛織衣</h2>
+    <p class="fashion-focus">脇に三角を足す</p>
+    <p>ボックステンの男性の装いには、縮絨した毛織物の長い上衣と革帯が含まれる。中世北方の別の作例も参照し、腰の幅を変えずに裾を広げる方法を試した。</p>
+    <h3>形と作り方</h3>
+    <p>前後身頃の脇に三角まちの頂点を置き、下へ向けて縫う。細くなる袖を付け、腰を帯で絞る。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>まちの位置・数は北方の類例を使った比較案。ボックステン出土品そのものの裁断記録ではない。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="7" aria-label="まち入りの毛織衣を3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.museumhalland.se/en/the-bocksten-man/the-bocksten-mans-outfit/" target="_blank" rel="noopener noreferrer" data-google-vignette="false">ハッランド文化史博物館・ボックステンの衣服 ↗</a></li>
+<li><a href="https://lib.utulsa.edu/speccoll/marccarlson/cloth/type5.html" target="_blank" rel="noopener noreferrer" data-google-vignette="false">タルサ大学・中世のチュニック類型 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-08" aria-labelledby="garment-title-08">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">08</div>
+    <p class="fashion-date">1470〜1540年頃</p>
+    <p class="fashion-area">アンデス・インカ</p>
+    <span class="fashion-basis">複数の所蔵品を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-08">市松のウンク</h2>
+    <p class="fashion-focus">切らずに首の開きを織り残す</p>
+    <p>高い技術で織られた男性用の貫頭衣。赤い肩部分と白黒の市松を持つ例があり、布の文様が肩から前後のどこへ回るかは、織る時点で決まる。</p>
+    <h3>形と作り方</h3>
+    <p>細長い一枚布の中央に頭を通す開きを織り残す。肩で折って両脇を縫い、上部を腕のために開ける。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>市松の数と首の開きは簡略化。図の中央線は織り残す位置。はさみを入れる指示ではない。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="8" aria-label="市松のウンクを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://art.thewalters.org/object/2011.20.14/" target="_blank" rel="noopener noreferrer" data-google-vignette="false">ウォルターズ美術館・織りと着装 ↗</a></li>
+<li><a href="https://www.metmuseum.org/exhibitions/listings/2011/the-andean-tunic-400-bce1800-ce/photo-gallery" target="_blank" rel="noopener noreferrer" data-google-vignette="false">メトロポリタン美術館・市松の貫頭衣 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-09" aria-labelledby="garment-title-09">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">09</div>
+    <p class="fashion-date">1615〜1635年頃</p>
+    <p class="fashion-area">オランダ</p>
+    <span class="fashion-basis">所蔵品を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-09">ラフとダブレット</h2>
+    <p class="fashion-focus">長い布を首の周りに集める</p>
+    <p>上流層の肖像で目を引く白い襞衿。長い布を繰り返し折ることで首の周りに大きな円盤状の面を作る。濃い上衣との明暗差で顔の輪郭が際立つ。</p>
+    <h3>形と作り方</h3>
+    <p>白い帯状布に交互の折り位置を取り、輪にして台衿に付ける。外側ほど襞が高く開くように整える。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>衿の44山、帯の長さ、濃色の上衣は比較用の設定。糊付けと実際の折り癖は再現していない。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="9" aria-label="ラフとダブレットを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.rijksmuseum.nl/en/collection/object/Pleated-Ruff--e643bdee96462fdf72a10abc604fc25e" target="_blank" rel="noopener noreferrer" data-google-vignette="false">アムステルダム国立美術館・襞衿 ↗</a></li>
+<li><a href="https://fashionhistory.fitnyc.edu/ruff/" target="_blank" rel="noopener noreferrer" data-google-vignette="false">FIT・ラフの歴史 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-10" aria-labelledby="garment-title-10">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">10</div>
+    <p class="fashion-date">江戸前期・寛文頃</p>
+    <p class="fashion-area">日本</p>
+    <span class="fashion-basis">装束資料を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-10">小袖</h2>
+    <p class="fashion-focus">反物の幅を生かして前を合わせる</p>
+    <p>小袖は上流層の下着としても使われた時代を経て、江戸時代には広い層の日常の服になった。身頃の前に細い衽を足すと、直線の布で前を深く重ねられる。</p>
+    <h3>形と作り方</h3>
+    <p>背を接ぎ、両前に衽と衿を添え、袖を付ける。着る人の左前身頃を上に重ね、帯で押さえる。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>反幅の考え方を使い、身頃の幅は385 mmに設定。柄と結びは創作。衿を左右に分けた簡略図。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="10" aria-label="小袖を3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.iz2.or.jp/fukushoku/f_disp.php?page_no=0000114" target="_blank" rel="noopener noreferrer" data-google-vignette="false">風俗博物館・江戸前期小袖姿 ↗</a></li>
+<li><a href="https://www.vam.ac.uk/articles/kimono" target="_blank" rel="noopener noreferrer" data-google-vignette="false">V&amp;A・着物の構造 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-11" aria-labelledby="garment-title-11">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">11</div>
+    <p class="fashion-date">1770年頃</p>
+    <p class="fashion-area">フランス</p>
+    <span class="fashion-basis">所蔵品を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-11">ローブ・ア・ラ・フランセーズ</h2>
+    <p class="fashion-focus">横に張る腰と、背から落ちるひだ</p>
+    <p>下のペティコートを正面に見せる開いたローブ。腰ではパニエが横幅を作り、背中では肩から落ちる長いひだが腰のくびれを覆う。正面と背面で体の見え方が変わる。</p>
+    <h3>形と作り方</h3>
+    <p>下の裙を組み、前を開けた上裙を重ねる。胸当てと肘丈の袖を付け、別取りにしたひだ布を背へ渡す。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>パニエの効き方を断面の横幅で指定。背のひだは観察用の別布とし、下着の骨組みは含めていない。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="11" aria-label="ローブ・ア・ラ・フランセーズを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.metmuseum.org/art/collection/search/82495" target="_blank" rel="noopener noreferrer" data-google-vignette="false">メトロポリタン美術館・1770年頃のローブ ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-12" aria-labelledby="garment-title-12">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">12</div>
+    <p class="fashion-date">1860年頃</p>
+    <p class="fashion-area">欧米</p>
+    <span class="fashion-basis">下着の構造を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-12">クリノリンのドレス</h2>
+    <p class="fashion-focus">下から輪で広げる</p>
+    <p>金属の輪を縦のテープでつないだかご状の下着は、スカートを周囲へ張り出させた。上にさらに布のペティコートを重ねれば輪の線が表に響きにくい。</p>
+    <h3>形と作り方</h3>
+    <p>8枚の裙を腰へ集め、裾側に3段の飾りを重ねる。胴は前後それぞれ3枚を接ぎ、袖を付ける。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>輪の寸法から外形を想定したドレス。青い表布、段飾り、分割数は創作。金属の骨組みは省いた。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="12" aria-label="クリノリンのドレスを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.metmuseum.org/art/collection/search/82072" target="_blank" rel="noopener noreferrer" data-google-vignette="false">メトロポリタン美術館・1860年頃のクリノリン ↗</a></li>
+<li><a href="https://www.vam.ac.uk/articles/corsets-crinolines-and-bustles-fashionable-victorian-underwear/" target="_blank" rel="noopener noreferrer" data-google-vignette="false">V&amp;A・下着と輪郭 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-13" aria-labelledby="garment-title-13">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">13</div>
+    <p class="fashion-date">1880年代</p>
+    <p class="fashion-area">欧米</p>
+    <span class="fashion-basis">下着の構造を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-13">バッスルのドレス</h2>
+    <p class="fashion-focus">布の量を背中側へ移す</p>
+    <p>1870年代に流行した後ろの張り出しが、1880年代に再び強まった。前の腰から裾までは比較的まっすぐで、真横から見ると後ろだけが大きく張り出す。</p>
+    <h3>形と作り方</h3>
+    <p>6枚を接いで下の裙を作り、正面に短い上裙を重ねる。後ろに左右の布をたくし上げる。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>後方の支えを断面の中心の移動で表現。後ろのひだと上裙の分割は仮定で、ばねや金具は省略。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="13" aria-label="バッスルのドレスを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.metmuseum.org/art/collection/search/687063" target="_blank" rel="noopener noreferrer" data-google-vignette="false">メトロポリタン美術館・バッスル ↗</a></li>
+<li><a href="https://www.vam.ac.uk/articles/corsets-crinolines-and-bustles-fashionable-victorian-underwear" target="_blank" rel="noopener noreferrer" data-google-vignette="false">V&amp;A・下着と輪郭 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-14" aria-labelledby="garment-title-14">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">14</div>
+    <p class="fashion-date">19世紀後半を参照</p>
+    <p class="fashion-area">インド</p>
+    <span class="fashion-basis">着装法の一例</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-14">サリーの肩掛け</h2>
+    <p class="fashion-focus">一枚の布で腰と肩をつなぐ</p>
+    <p>サリーには地域や場面で異なる巻き方がある。ここではベンガルの女性の装いを伝える資料から、ひだを前へ入れ、長い端を胸の前から左肩へ渡す例を選んだ。</p>
+    <h3>形と作り方</h3>
+    <p>一枚布を腰に巻いて前にひだを集め、余りを胸の前で斜めに引き上げる。肩を越えた端は背へ垂らす。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>布長5.4 m、幅1.02 mは作例用の設定。肩の寄せと腰の折り込みを大幅に圧縮した。短い上衣も補った。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="14" aria-label="サリーの肩掛けを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://aims.vmis.in/exhibition/a-garment-of-history-the-blouse-and-its-evolution-in-india/" target="_blank" rel="noopener noreferrer" data-google-vignette="false">AIMS 展示・ブラウスと着装 ↗</a></li>
+<li><a href="https://www.metmuseum.org/art/collection/search/86158" target="_blank" rel="noopener noreferrer" data-google-vignette="false">メトロポリタン美術館・19世紀のサリー ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-15" aria-labelledby="garment-title-15">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">15</div>
+    <p class="fashion-date">1925年頃</p>
+    <p class="fashion-area">欧米</p>
+    <span class="fashion-basis">所蔵品を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-15">ローウエストの夜会服</h2>
+    <p class="fashion-focus">切替線を腰骨まで下げる</p>
+    <p>1920年代の夜会服には、腰を強く絞らず、切替線を腰骨の高さへ下げた例がある。袖を取り、縦に落ちる身頃の上にビーズの線で模様を描いた。</p>
+    <h3>形と作り方</h3>
+    <p>幅をそろえた前後の身頃を脇と肩で接ぐ。低い位置に切替帯を入れ、下に短いひだ布を付ける。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>ビーズは描画した幾何文様で代用。重さによる落ち方や踊ったときの揺れは含まない。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="15" aria-label="ローウエストの夜会服を3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.metmuseum.org/art/collection/search/155976" target="_blank" rel="noopener noreferrer" data-google-vignette="false">メトロポリタン美術館・1925年のドレス ↗</a></li>
+<li><a href="https://www.metmuseum.org/art/collection/search/137930" target="_blank" rel="noopener noreferrer" data-google-vignette="false">同館・ダンスドレス ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-16" aria-labelledby="garment-title-16">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">16</div>
+    <p class="fashion-date">1947年</p>
+    <p class="fashion-area">フランス</p>
+    <span class="fashion-basis">発表作の輪郭を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-16">絞った腰のスーツ</h2>
+    <p class="fashion-focus">上着とスカートを逆方向へ広げる</p>
+    <p>ディオールの《バー》では、明るい上着の細く絞った腰と、ひだを寄せた黒いスカートが対になる。上着の腰下も外に向けて張り出し、細い部分との差を強調する。</p>
+    <h3>形と作り方</h3>
+    <p>上着の前後を各3枚に分け、縦の接ぎ線で腰を絞る。別に長方形の布4枚をひだにして腰へ集める。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>公表資料の輪郭を手がかりにした独自の分割。原型紙、内部の芯やパッド、精密なプレス形状は含まない。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="16" aria-label="絞った腰のスーツを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.metmuseum.org/art/collection/search/81460" target="_blank" rel="noopener noreferrer" data-google-vignette="false">メトロポリタン美術館・バー ↗</a></li>
+<li><a href="https://www.galeriedior.com/en/mini-stories/the-bar-suit-new-look-symbol" target="_blank" rel="noopener noreferrer" data-google-vignette="false">ディオール・1947年の構成 ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-17" aria-labelledby="garment-title-17">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">17</div>
+    <p class="fashion-date">1960年代</p>
+    <p class="fashion-area">イギリス</p>
+    <span class="fashion-basis">時代の形を参照</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-17">Aラインのミニドレス</h2>
+    <p class="fashion-focus">切替をなくして裾を開く</p>
+    <p>ロンドンの若者文化と結びついた短いドレス。腰に切替を設けずに脇線を下へ広げると、肩から裾までが一続きの台形として見える。</p>
+    <h3>形と作り方</h3>
+    <p>前後の身頃を肩と脇で接ぐ。首に短い衿を付け、前にポケットを2枚配置する。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>当時のAラインを基にした独自の無袖型。配色やポケットの位置は創作で、既製型紙の転写はしていない。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="17" aria-label="Aラインのミニドレスを3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.vam.ac.uk/articles/sew-your-own-mary-quant-style-minidress" target="_blank" rel="noopener noreferrer" data-google-vignette="false">V&amp;A・Aラインのミニドレス ↗</a></li>
+<li><a href="https://www.vam.ac.uk/articles/introducing-mary-quant" target="_blank" rel="noopener noreferrer" data-google-vignette="false">V&amp;A・マリー・クワント ↗</a></li></ul></div>
+  </div>
+</section>
+<section class="fashion-chapter" id="garment-18" aria-labelledby="garment-title-18">
+  <div class="fashion-chapter-meta">
+    <div class="fashion-number" aria-hidden="true">18</div>
+    <p class="fashion-date">1990年代</p>
+    <p class="fashion-area">日本</p>
+    <span class="fashion-basis">技法の模式化</span>
+  </div>
+  <div class="fashion-chapter-body">
+    <h2 id="garment-title-18">製品プリーツの服</h2>
+    <p class="fashion-focus">縫った後で服の幅を変える</p>
+    <p>1988年発表のプリーツを発展させ、1994年春夏から独立ブランドとして展開された例がある。先に服に縫い、後からひだを付ける工程によって、裁った幅と仕上がりの幅の関係が変わる。</p>
+    <h3>形と作り方</h3>
+    <p>幅広の前後身頃と袖を組む。身頃には縦に細かなひだを置き、腰と裾で開き方を変える。</p>
+    <div class="fashion-limit"><h3>復元模型の範囲</h3><p>加工前後の対応を見せるための独自形状。熱収縮や素材の復元力は計算していない。袖のひだは粗く表現。</p></div>
+    <div class="fashion-chapter-actions">
+      <button class="fashion-button" type="button" data-fashion-open data-garment="18" aria-label="製品プリーツの服を3Dで見る">この服を3Dで見る</button>
+      <a data-google-vignette="false" class="fashion-back" href="#fashion-contents">18着の目次へ ↑</a>
+    </div>
+    <div class="fashion-sources"><h3>この服の資料</h3><ul><li><a href="https://www.isseymiyake.com/en/pages/pleatsplease" target="_blank" rel="noopener noreferrer" data-google-vignette="false">ISSEY MIYAKE・製品プリーツ ↗</a></li>
+<li><a href="https://asufidmmuseum.asu.edu/learn/articles/issey-miyake-pleats-please" target="_blank" rel="noopener noreferrer" data-google-vignette="false">ASU FIDM Museum・製品プリーツ ↗</a></li></ul></div>
+  </div>
+</section>
+<!-- FASHION:CHAPTERS:END -->
+<footer class="fashion-footer">
+<p>各章の年代・資料・復元範囲は、AltSpiceの服飾史教材に記録された内容です。資料中の年代が重なる服もあります。</p>
+<p><a data-google-vignette="false" href="https://github.com/TomTomYoung/AltSpice/blob/7c873fe4fd476ea975c5dc0e81ebb88ea9375d51/sewing-wardrobe.js" target="_blank" rel="noopener noreferrer">解説と模型の元データ</a>　／　<a href="/AltSpice/#sewing" data-google-vignette="false">AltSpiceで型紙を編集</a>　／　<a href="./" data-google-vignette="false">機械とものづくりの教室へ</a></p>
+</footer>
+</main>
+<!-- READING-AD:START -->
+<aside class="reading-ad" data-reading-ad hidden aria-label="広告">
+  <p class="reading-ad__label">広告</p>
+  <ins class="adsbygoogle reading-ad__unit"></ins>
+</aside>
+<script defer src="/assets/reading-ads-config.js?v=20261230-2"></script>
+<script defer src="/assets/reading-ads.js?v=20261230-2"></script>
+<!-- READING-AD:END -->
+</body>
+</html>

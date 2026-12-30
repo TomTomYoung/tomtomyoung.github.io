@@ -123,8 +123,8 @@
   "history": {
     "title": "鍵と服飾の歴史", "topic": "機械の歴史", "kind": "歴史・模型", "purpose": "learn",
     "pages": [
-      ["/AltSpice/locks.html", "鍵と錠の歴史", "10章でたどる錠の変化。最初の6章は動く断面と立体で観察。"],
-      ["/AltSpice/#dress-walk", "服飾の歴史 ｜ 18着の歩行", "時代順に歩く姿と型紙を比較。立体表示にはWebGL 2が必要です。"]
+      ["/library/engineering/locks.html", "鍵と錠の歴史", "錠の変化を10章でたどり、模型の動きと解錠条件を調べる。"],
+      ["/library/engineering/fashion.html", "服飾の歴史 ｜ 18着の歩行", "時代順に歩く姿と型紙を比較。立体表示にはWebGL 2が必要です。"]
     ]
   },
   "dress": {
@@ -138,10 +138,10 @@
   "mechanics": {
     "title": "時計と機械要素の実験", "topic": "機械を動かす実験", "kind": "実験", "purpose": "try",
     "pages": [
-      ["/AltSpice/elements.html", "ねじ・ボルト・ナット・歯車", "日米の規格、製造公差、疲労寿命と規格適合判定。"],
-      ["/AltSpice/dynamics.html", "時計の動力学実験室", "駆動トルクや摩擦を変え、周期と接触力を比べる。"],
-      ["/AltSpice/spring.html", "ぜんまいの実験室", "巻き角を変えて、接触や解放時の動きを観察。"],
-      ["/AltSpice/drive.html", "輪列と脱進機の連成実験", "ぜんまいと歯車がテンプの振れに与える影響を調べる。"]
+      ["/library/engineering/elements.html", "ねじ・ボルト・ナット・歯車", "日米の規格、製造公差、疲労寿命と規格適合判定。"],
+      ["/library/engineering/dynamics.html", "時計の動力学実験室", "駆動トルクや摩擦を変え、周期と接触力を比べる。"],
+      ["/library/engineering/spring.html", "ぜんまいの実験室", "巻き角を変えて、接触や解放時の動きを観察。"],
+      ["/library/engineering/drive.html", "輪列と脱進機の連成実験", "ぜんまいと歯車がテンプの振れに与える影響を調べる。"]
     ]
   },
   "watch": {

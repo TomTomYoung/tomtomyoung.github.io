@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鍵と錠の歴史｜アルちゃんの教室</title>
+<meta name="description" content="木のピン錠からスマートロックまで。図を動かして、鍵がどのように錠を開けるかを比べる10章。">
+<link rel="stylesheet" href="locks.css">
+<link rel="stylesheet" href="lock-lab.css">
+<link rel="canonical" href="https://tomtomyoung.github.io/library/engineering/locks.html">
+<link rel="stylesheet" href="learning-shell.css">
+<!-- READING-AD:STYLE --><link rel="stylesheet" href="/assets/reading-ads.css?v=20261230-2"><style data-reading-ad-size>body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{display:block;width:100%;height:100px}@media(min-width:800px){body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{height:90px}}</style><!-- /READING-AD:STYLE --></head>
+<body>
+<nav class="learning-nav" aria-label="アルちゃんの教材">
+<a data-google-vignette="false" href="/">アルちゃんページ</a><span aria-hidden="true">/</span>
+<a data-google-vignette="false" href="/library/">資料室</a><span aria-hidden="true">/</span>
+<a data-google-vignette="false" href="./" class="learning-current">機械とものづくりの教室</a>
+</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<header><div class="wrap head">
+<a data-google-vignette="false" id="home" href="https://tomtomyoung.github.io/AltSpice/#solid"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#69e1c4"/><path d="M6 16h5l3-8 4 16 3-8h5" stroke="#102938" fill="none" stroke-width="2.4" stroke-linejoin="round"/></svg>AltSpice</a>
+<span>機構の歴史</span><a data-google-vignette="false" href="dynamics.html">時計の実験室 ↗</a><a data-google-vignette="false" href="https://tomtomyoung.github.io/AltSpice/#solid">3D設計 ↗</a>
+</div></header>
+<main class="wrap">
+<aside>
+<div class="title"><h1>鍵と錠の歴史</h1><small>全10章</small></div>
+<p class="preface">手に持つのが鍵。戸や箱を閉じたままにするのが錠です。</p>
+<nav id="toc" aria-label="時代と機構"></nav>
+<select id="chapters" aria-label="章を選ぶ"></select>
+</aside>
+<article>
+<div class="eyebrow"><span id="number"></span><span id="place"></span><div class="pager"><button id="prev" aria-label="前の章へ">←</button><button id="next" aria-label="次の章へ">→</button></div></div>
+<div class="headline"><h2 id="chapter"></h2><button id="read">歴史を読む ↓</button></div>
+<p id="intro"></p>
+<nav class="lab-nav" id="modes" aria-label="観察方法">
+<a data-google-vignette="false" id="demoLink" href="#01">歴史と想定動作</a>
+<a data-google-vignette="false" id="trialLink" href="#test01">動力学で検証</a>
+</nav>
+<section id="lab" hidden aria-label="接触と摩擦による動力学試験">
+<div class="pick">
+<div class="options" id="cyKeys" hidden><button id="cyGood">標準鍵</button><button id="cyBad">比較鍵</button></div>
+<div class="options" id="versions"><button id="original">元図</button><button id="revision">修正 B</button><button id="upgrade" hidden>改修 C</button></div>
+<select id="direction" aria-label="試験の種類"><option value="cycle">解錠から再施錠まで</option><option value="return">開いた位置から施錠</option></select>
+</div>
+<div class="trial-note"><p id="variant"></p>
+<button type="button" id="control" hidden></button></div>
+<div class="trial-card">
+<div class="frame">
+<div class="bar"><div><button id="planar" aria-pressed="true">断面図</button><button id="spatial" aria-pressed="false">3D</button></div>
+<span id="instant"></span><output id="time"></output></div>
+<div class="stage">
+<svg id="simulation" viewBox="0 0 800 370" role="img" aria-label="計算で求めた部品の位置"></svg>
+<div id="solidView" hidden></div><div id="cyView" hidden></div>
+<button id="defaultCamera" hidden>視点を戻す</button>
+<div id="busy" role="status" hidden></div>
+</div>
+<div id="touch"></div>
+</div>
+<div class="deck">
+<div class="line"><button id="runMotion">▶ 再生</button>
+<input id="moment" type="range" min="0" max="340" step="1" value="0" aria-label="試験時刻">
+<span id="distance"></span></div>
+<div class="marks"><button id="opened"></button><button id="closed"></button><button id="held"></button></div>
+<p id="outcome" role="status"></p>
+<div id="checkpoints" hidden></div>
+</div></div>
+<form id="settings">
+<label>摩擦係数 μ<input id="mu" type="number" required min="0" max="1" step="any" value="0.25"></label>
+<label><span id="forceLabel">操作力上限 N</span><input id="cap" type="number" required min="0" max="50" step="any" value="12"></label>
+<label hidden>トルク上限 N·m<input id="torque" type="number" required min="0" max=".45" step="any" value=".28" disabled></label>
+<label hidden>ばね定数 N/mm<input id="stiff" type="number" required min="0" max=".65" step="any" value=".24" disabled></label>
+<label>保持試験 N<input id="pull" type="number" required min="0" max="5" step="any" value="1"></label>
+<label>時間刻み<select id="step"><option value="2000">0.5 ms</option><option value="4000">0.25 ms</option></select></label>
+<button id="solve" type="submit">再計算</button><button id="standard" type="button">基準に戻す</button>
+</form>
+<p class="small" id="applied"></p>
+<section class="record" id="cyPins" hidden>
+<h3>鍵の平面図とばねの力</h3>
+<p id="cySpec" class="small"></p>
+<svg id="keyPlan" viewBox="0 0 548 112" role="img" aria-label="鍵の平面図"></svg>
+<p id="cyStatus"></p><div id="pinStates"></div>
+<p class="small">番号は鍵の持ち手に近い順です。「掛かり」は、どちらかのピンが相手の筒まで突き出した状態です。縮みには初期圧縮 4 mm を含みます。</p>
+<details id="cySheet"><summary>寸法入り組立図を開く（A3）</summary><div id="cyDrawing"></div></details>
+</section>
+<section class="record">
+<h3>受けとの重なりと接触力</h3>
+<p class="small">上のグラフで重なりがゼロを下回ると、閂や金具が受けから外れます。<span id="redDot">断面図の赤い点はその区間で最も大きな法線力積が生じた位置です。</span>グラフを押すとその時刻に移動できます。</p>
+<svg id="plot" viewBox="0 0 760 224" role="img" aria-label="上段は重なり、下段は法線力と摩擦力。横軸は時間"></svg>
+<div id="metrics"></div>
+<div class="exports">
+<button id="trace">時系列 CSV</button><button id="pairs">接触部品 CSV</button>
+<button id="cutfile">製図 JSON</button><button id="partfile">3D JSON</button>
+<button id="sheetFile" hidden>A3 図面 SVG</button><button id="meshFile" hidden>断面 GLB</button>
+</div>
+<p class="small"><span id="cyHint" hidden>3D JSON は外筒付き、GLB は内部を見せる半断面です。</span>JSON は選択時刻の静止模型です。AltSpiceの「製図」または「3D設計」で開けます。</p>
+</section>
+<details class="record" id="cyNotes" hidden><summary>計算方法と判定条件</summary>
+<p>独自設計の拡大模型です。鍵の移動と内筒の回転、上下ピン各々の移動、閂の移動を数値積分します。操作力とトルクを鍵に加え、内筒の偏心ピンが長穴を押す力で閂を動かします。</p>
+<p>下ピンの球面と鍵の輪郭、上下ピンの面取り、筒の穴縁、偏心ピンと長穴に対して接触とクーロン摩擦を解きます。上ピンは圧縮ばねで押されます。力のグラフは 10 ms ごとに法線・接線力積の大きさを合計して時間で割った値です。摩擦力には閂の案内摩擦も含みます。</p>
+<p>解錠は 1.30 秒で閂が受けから離れた状態です。3.10 秒で鍵が抜け、閂が掛かり、ピンが境目をまたいで内筒を止めれば施錠です。その後 0.30 秒、閂を開く向きに引いて重なりと終了時の掛かりを調べます。貫入量が 0.05 mm 以上、または接触速度残差が 0.02 m/s 以上で判定を保留します。</p>
+<p>ピンの案内と鍵の回転伝達は理想拘束です。筒の境目は円周方向のずれを使った展開断面、くぼみは中心を通る断面で計算します。回転中の断面図では外筒側を離して示します。材質や荷重は仮定で、部品の変形、強度、実機の防犯性能は評価しません。</p>
+</details>
+<section class="record" id="pastTrials">
+<h3>元図と改修後の比較</h3>
+<p class="small">摩擦係数 0.25、操作力上限 12 N、保持試験 1 N での比較です。元図の施錠は開いた状態からの単独試験です。B と C は解錠から再施錠まで連続で試し、保持まで確認しました。</p>
+<table id="summary"><thead><tr><th>章</th><th>元図<br>解錠</th><th>元図<br>施錠</th><th>修正 B<br>保持</th><th>改修 C<br>保持</th></tr></thead><tbody id="trials"></tbody></table>
+<p class="small">03で μ = 0.35 に上げると、B は判定保留、C は往復・保持とも成立しました。04・05 の C は、荷重を 5 N に上げるとどちらも外れました。</p>
+<p class="small">06 の元図と B は閂を別に駆動します。C は一本の鍵を持ち上げてから左右に滑らせ、二枚のレバーと閂を動かします。</p>
+</section>
+<details class="record" id="modelNotes"><summary>計算方法と判定条件</summary>
+<p>AltSpiceで描いた静止輪郭を1図単位＝1/3 mmとして読みます。奥行きが重なる部品の面内運動を解き、重力、質量、回転慣性、ばねの曲げ、接触、クーロン摩擦を考慮します。関節は理想的な直動・回転案内です。3Dはこの面内運動を立体で表示します。</p>
+<p>手の狙う位置と実際の位置の差で操作力を決め、各入力軸に上限を設けます。閂や金具が受けを完全に抜けたかを1.30秒で、戻して駆動を外した後の掛かりを3.10秒で確認します。保持はさらに0.30秒、開く向きに出力部を直接引いた後の状態です。戸を押す試験とは力の向きが違います。</p>
+<p>法線力と摩擦力は原則10 msごとに、各力積の大きさの和を時間で割った値です。摩擦力には自重で案内にかかる摩擦を含みます。接触部品CSVは輪郭同士の接触に限ります。最大貫入が0.05 mm以上、または接触点の速度条件の残差が0.02 m/s以上なら判定を保留します。</p>
+<p>改修 C の 04・05 はばねの初期荷重 2.6 N、ばね定数 220 N/m です。ばねの力と止め具の変位を計算し、断面図の白いばね記号で伸縮を示します。保持中の止め具の浮きが 0.10 mm 以下、中心のずれが 1 mm 以下なら溝に留まったと記録します。</p>
+<p>06 の C は押し歯、送り歯、柄を一体とし、操作力は柄の上下・左右の二方向だけに与えます。保持試験時には鍵に操作力を加えません。「送り歯を外す」で、同じ入力による対照試験ができます。</p>
+<p>材質、摩擦、支持方法、力は仮定です。海老錠の板ばねは長さを保つ一つの曲げモードを使います。面外の抜け、実物の公差、塑性変形、破損、防犯性能は判定できません。07・08は別設計のシリンダー模型で計算します。</p>
+<a data-google-vignette="false" href="https://box2d.org/posts/2024/02/solver2d/" target="_blank" rel="noopener">接触計算の参考資料 · Erin Catto ↗</a>
+</details>
+</section>
+<section id="exhibit" aria-label="機構の観察">
+<div class="frame">
+<div id="topbar">
+<div id="views"><button id="flat" aria-pressed="true">断面図</button><button id="space" aria-pressed="false">3D</button></div>
+<span id="concept" hidden>原理図</span>
+<span id="state"></span>
+</div>
+<div id="scene">
+<svg viewBox="0 0 800 370" id="sheet" role="img" aria-labelledby="desc">
+<title id="desc"></title>
+<g id="image"></g>
+</svg>
+<div id="viewport" hidden></div>
+<div id="camera" hidden><button id="resetView">視点を戻す</button><span>ドラッグで回転</span></div>
+</div>
+</div>
+<div class="control">
+<div class="readout"><span id="result" role="status"></span></div>
+<div id="anim">
+<button id="play" class="primary">▶ 再生</button><button id="reset" aria-label="先頭に戻す" title="先頭に戻す">↺</button>
+<input type="range" aria-label="動きの進み具合" id="phase" min="0" max="1000" step="1" value="0">
+<output id="progress" for="phase">0%</output>
+</div>
+<div class="row">
+<div class="options" role="group" aria-label="条件を比較"><button id="good" aria-pressed="true"></button><button id="bad" aria-pressed="false"></button></div>
+<div id="edit"><a data-google-vignette="false" id="cad" target="_blank" rel="noopener">製図で開く ↗</a><a data-google-vignette="false" id="solid" target="_blank" rel="noopener">3D設計で開く ↗</a></div>
+</div>
+</div>
+</section>
+<p id="guide"></p>
+<div id="reading" tabindex="-1"><div class="headline"><strong id="theme"></strong><button id="watch">図に戻る ↑</button></div>
+<h3 id="heading"></h3>
+<p id="history"></p>
+<p id="detail"></p>
+<div class="compare"><span>比べてみる</span><p id="compare"></p><a data-google-vignette="false" id="related"></a></div>
+<section id="refs"><h4>この章の資料</h4><div id="sources"></div></section>
+</div>
+<div class="bottom"><a data-google-vignette="false" id="back"></a><a data-google-vignette="false" id="forward"></a></div>
+</article>
+</main>
+<!-- READING-AD:START -->
+<aside class="reading-ad" data-reading-ad hidden aria-label="広告">
+  <p class="reading-ad__label">広告</p>
+  <ins class="adsbygoogle reading-ad__unit"></ins>
+</aside>
+<script defer src="/assets/reading-ads-config.js?v=20261230-2"></script>
+<script defer src="/assets/reading-ads.js?v=20261230-2"></script>
+<!-- READING-AD:END -->
+<footer class="wrap">年代は資料・特許・使用例の目安です。地域ごとに異なる仕組みが並行して使われました。図と立体は説明用の模型です。</footer>
+<script src="cad-geometry.js"></script>
+<script src="three.r160.js"></script>
+<script src="solid-core.js"></script>
+<script src="solid-cut.js"></script>
+<script src="solid-export.js"></script>
+<script src="solid-view.js"></script>
+<script src="lock-models.js"></script>
+<script src="lock-history.js"></script>
+<script src="lock-contact.js"></script>
+<script src="lock-dynamics.js"></script>
+<script src="lock-cylinder.js"></script>
+<script src="lock-cylinder-model.js"></script>
+<script src="lock-cylinder-ui.js"></script>
+<script src="lock-lab.js"></script>
+<script src="locks.js"></script>
+<div class="learning-return"><a data-google-vignette="false" href="./">← 教材を選ぶ</a><a data-google-vignette="false" href="/sitemap/">サイトマップ</a><a data-google-vignette="false" href="/privacy.html">プライバシーポリシー</a></div>
+</body>
+</html>

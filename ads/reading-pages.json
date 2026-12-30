@@ -1178,6 +1178,113 @@
       "existingAutoAds": false,
       "reason": "説明・辞典・学習記事の既存公開HTML。小さな実験は本文内の補助要素として扱う",
       "generator": null
+    },
+    {
+      "repository": "tomtomyoung.github.io",
+      "path": "library/engineering/index.html",
+      "url": "/library/engineering/",
+      "title": "機械とものづくりの教室",
+      "type": "learning_index",
+      "status": "active",
+      "existingAutoAds": false,
+      "reason": "AltSpiceからアルちゃん資料室へ移した教材。本文と操作部の末尾1枠。",
+      "generator": null
+    },
+    {
+      "repository": "tomtomyoung.github.io",
+      "path": "library/engineering/locks.html",
+      "url": "/library/engineering/locks.html",
+      "title": "鍵と錠の歴史",
+      "type": "article_with_experiments",
+      "status": "active",
+      "existingAutoAds": false,
+      "reason": "AltSpiceからアルちゃん資料室へ移した教材。本文と操作部の末尾1枠。",
+      "generator": {
+        "path": "scripts/import_engineering_lessons.py",
+        "kind": "full-html",
+        "source": "TomTomYoung/AltSpice/locks.html",
+        "requiresTemplateUpdate": true
+      }
+    },
+    {
+      "repository": "tomtomyoung.github.io",
+      "path": "library/engineering/elements.html",
+      "url": "/library/engineering/elements.html",
+      "title": "ねじ・ボルト・ナット・歯車",
+      "type": "article_with_experiments",
+      "status": "active",
+      "existingAutoAds": false,
+      "reason": "AltSpiceからアルちゃん資料室へ移した教材。本文と操作部の末尾1枠。",
+      "generator": {
+        "path": "scripts/import_engineering_lessons.py",
+        "kind": "full-html",
+        "source": "TomTomYoung/AltSpice/elements.html",
+        "requiresTemplateUpdate": true
+      }
+    },
+    {
+      "repository": "tomtomyoung.github.io",
+      "path": "library/engineering/spring.html",
+      "url": "/library/engineering/spring.html",
+      "title": "ぜんまいを巻く・放す",
+      "type": "article_with_experiments",
+      "status": "active",
+      "existingAutoAds": false,
+      "reason": "AltSpiceからアルちゃん資料室へ移した教材。本文と操作部の末尾1枠。",
+      "generator": {
+        "path": "scripts/import_engineering_lessons.py",
+        "kind": "full-html",
+        "source": "TomTomYoung/AltSpice/spring.html",
+        "requiresTemplateUpdate": true
+      }
+    },
+    {
+      "repository": "tomtomyoung.github.io",
+      "path": "library/engineering/drive.html",
+      "url": "/library/engineering/drive.html",
+      "title": "輪列と脱進機の連成実験",
+      "type": "article_with_experiments",
+      "status": "active",
+      "existingAutoAds": false,
+      "reason": "AltSpiceからアルちゃん資料室へ移した教材。本文と操作部の末尾1枠。",
+      "generator": {
+        "path": "scripts/import_engineering_lessons.py",
+        "kind": "full-html",
+        "source": "TomTomYoung/AltSpice/drive.html",
+        "requiresTemplateUpdate": true
+      }
+    },
+    {
+      "repository": "tomtomyoung.github.io",
+      "path": "library/engineering/dynamics.html",
+      "url": "/library/engineering/dynamics.html",
+      "title": "時計の周期と接触力",
+      "type": "article_with_experiments",
+      "status": "active",
+      "existingAutoAds": false,
+      "reason": "AltSpiceからアルちゃん資料室へ移した教材。本文と操作部の末尾1枠。",
+      "generator": {
+        "path": "scripts/import_engineering_lessons.py",
+        "kind": "full-html",
+        "source": "TomTomYoung/AltSpice/dynamics.html",
+        "requiresTemplateUpdate": true
+      }
+    },
+    {
+      "repository": "tomtomyoung.github.io",
+      "path": "library/engineering/fashion.html",
+      "url": "/library/engineering/fashion.html",
+      "title": "服飾の歴史18着",
+      "type": "article_with_experiments",
+      "status": "active",
+      "existingAutoAds": false,
+      "reason": "AltSpiceからアルちゃん資料室へ移した教材。本文と操作部の末尾1枠。",
+      "generator": {
+        "path": "scripts/build_fashion_lesson.mjs",
+        "kind": "marked-content",
+        "source": "library/engineering/sewing-wardrobe.js",
+        "requiresTemplateUpdate": false
+      }
     }
   ]
 }
