@@ -3469,10 +3469,12 @@
         "/",
         "/library/#tech",
         "/dictionary/",
+        "/library/3dcg/train/",
         "/library/3dcg/#papers",
         "/library/",
         "/sitemap/",
         "/library/3dcg/reader.html",
+        "/library/3dcg/train/#math",
         "/library/3dcg/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
@@ -3531,11 +3533,37 @@
         "/library/3dcg/#shader",
         "/library/3dcg/#ggx",
         "/library/3dcg/#volume",
+        "/library/3dcg/train/",
+        "/library/3dcg/train/#nerfText",
         "/library/3dcg/#splat",
+        "/library/3dcg/train/#gsText",
         "/library/3dcg/reader.html"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "library/3dcg/reader.html"
+    },
+    {
+      "url": "/library/3dcg/train/",
+      "title": "写真から3Dを学習する｜NeRF と 3D Gaussian Splatting",
+      "description": "手元の多視点写真でNeRFと3D Gaussian Splattingを学習。1枚を検証に残して比較し、体積描画とガウス分布の勾配、Adamの更新式まで読み解きます。",
+      "purpose": "try",
+      "topic": "3DCG",
+      "kind": "写真から学習",
+      "parentUrl": "/library/3dcg/",
+      "links": [
+        "/",
+        "/library/3dcg/",
+        "/library/3dcg/train/#setup",
+        "/library/3dcg/train/#math",
+        "/library/",
+        "/sitemap/",
+        "/library/3dcg/train/#lab",
+        "/library/3dcg/#volume",
+        "/library/3dcg/#splat",
+        "/library/#tech"
+      ],
+      "sourceRepo": "tomtomyoung.github.io",
+      "sourcePath": "library/3dcg/train/index.html"
     },
     {
       "url": "/gamepack/#lab",

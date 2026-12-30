@@ -131,6 +131,7 @@ def classify(url: str, title: str) -> tuple[str, str, str, str]:
         if url.endswith('books.html'): return 'learn','化学','教科書','/experiments/chemistry/'
         if url.endswith(('elements.html','reactions.html')): return 'learn','化学','図鑑','/experiments/chemistry/'
         return 'try','化学','実験' if url.endswith('/') else '計算ツール','/experiments/' if url == '/experiments/chemistry/' else '/experiments/chemistry/'
+    if url == '/library/3dcg/train/': return 'try','3DCG','写真から学習','/library/3dcg/'
     if url.startswith('/library/3dcg/'):
         return ('learn','3DCG','解説','/library/3dcg/') if url.endswith('reader.html') else ('try','3DCG','比較実験','/library/')
     if url.startswith('/tools/altspice/'):
@@ -249,7 +250,7 @@ def update_home_guide() -> None:
 
 ROUTES = [
     ('化学を学んで、条件を変えてみる','教科書で考え方を読み、実験や図鑑で確かめます。', [('教科書','読む','/experiments/chemistry/books.html'),('化学実験','試す','/experiments/chemistry/'),('元素周期表','調べる','/experiments/chemistry/elements.html')]),
-    ('3DCGの描き方を比べる','同じ立体を見比べ、歴史と計算を読み、制作ツールへ進めます。', [('比較実験','試す','/library/3dcg/'),('20章の通読版','読む','/library/3dcg/reader.html'),('絵と立体の道具','つくる','/tools/#draw')]),
+    ('3DCGの描き方を比べる','同じ立体を見比べ、歴史と計算を読み、制作ツールへ進めます。', [('比較実験','試す','/library/3dcg/'),('20章の通読版','読む','/library/3dcg/reader.html'),('写真から3D','学習','/library/3dcg/train/'),('絵と立体の道具','つくる','/tools/#draw')]),
     ('時計やペンの仕組みを追う','制作物の一覧から歴史・模型へ。計算の考え方もつながります。', [('AltSpice制作物','入口','/tools/altspice/'),('時計の歴史','読む・動かす','/tools/altspice/clocks/'),('時計の論文解説','深く読む','/library/clock-dynamics/')]),
     ('ゲームから、遊び方と仕組みへ','作品を選び、操作を覚え、作られ方を辞典で読み解きます。', [('ゲーム一覧','遊ぶ','/games/'),('最初の一手','遊び方','/games/#guide'),('アルゴリズム辞典','調べる','/dictionary/')]),
     ('描いた絵を、動きや演出へ','ドット絵の道具・作例・戦闘演出の入口をたどれます。', [('創作ツール','入口','/tools/'),('DotEditor','描く','/DotEditor/'),('戦闘演出スタジオ','組み合わせる','/DotEditor/animation.html')]),
