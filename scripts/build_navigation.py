@@ -24,7 +24,7 @@ PURPOSES = {
     'read': ('制作と物語を読む', '/notes/'), 'guide': ('サイト案内', '/about/'),
 }
 HUBS = {'/', '/games/', '/tools/', '/library/', '/experiments/', '/notes/', '/world/', '/dictionary/', '/about/', '/bbs/', '/privacy.html', '/sitemap/'}
-FAMILIES = ['入口・一覧', 'ゲーム本体', 'ゲームの遊び方', '絵・ドット絵・立体', '音・文章の道具', '回路とAltSpice', '機械の歴史', '機械を動かす実験', '化学', '3DCG', '物理・数値計算', '数学・証明・図形', 'アルゴリズム辞典', '制作の仕組み', '物語の設定資料', 'サイト案内']
+FAMILIES = ['入口・一覧', 'ゲーム本体', 'ゲームパック', '洋裁と服飾', '楽器・効果音の試聴', 'ゲームの遊び方', '絵・ドット絵・立体', '音・文章の道具', '回路とAltSpice', '機械の歴史', '機械を動かす実験', '化学', '3DCG', '物理・数値計算', '数学・証明・図形', 'アルゴリズム辞典', '制作の仕組み', '物語の設定資料', 'サイト案内']
 WORLD = {'akatsuna', 'border', 'party', 'undercity', 'water'}
 GUIDES = {'books', 'gate', 'kingdom-atlas', 'kingdom-guide', 'mines', 'patrol', 'pinball', 'sudoku'}
 DRAW = {'pixels', 'scarf', 'layers', 'selection', 'camera', 'geometry', 'addition'}
@@ -193,7 +193,7 @@ def catalog() -> list[dict]:
         '/PenLab/brush.html':'PenLab｜ブラシの描画',
         '/PenLab/undo_redo.html':'PenLab｜Undo・Redo',
         '/DotEditor/gallery.html':'DotEditor｜エフェクト比較ギャラリー',
-        '/DotEditor/animation.html':'DotEditor｜アニメーション・戦闘演出',
+        '/DotEditor/animation.html':'DotEditor｜アニメーション編集',
         '/AIMusic/nodes.html':'AIMusic｜サウンドノード',
         '/AIPaint/modeler.html':'AIPaint｜3Dモデラー',
     }
@@ -206,7 +206,9 @@ def catalog() -> list[dict]:
         purpose = 'play' if work['group'] in {'探索・物語','アクション','パズル・卓上'} else 'make'
         if url.startswith('/physics/') or url.startswith('/experiments/'): purpose = 'try'
         topic = 'ゲーム本体' if purpose == 'play' else '音・文章の道具' if any(token in url for token in ['AIMusic','multimodal','wordSerial','spell','bleach']) else '絵・ドット絵・立体'
-        if url == '/gamepack/#lab': purpose, topic = 'try', '物理・数値計算'
+        if url.startswith('/gamepack/#'): topic = 'ゲームパック'
+        if url == '/gamepack/#lab': purpose = 'try'
+        if url.startswith('/keshigomu/'): topic = 'ゲーム本体'
         if any(token in url for token in ['GeoMaster','p5geometry','calendar','proof']): topic = '数学・証明・図形'
         if 'AltSpice' in url: topic = '回路とAltSpice'
         entries.append({'url':url,'title':clean_title(work['title']),'description':compact(work['description'])[:180],'purpose':purpose,'topic':topic,'kind':'ゲーム' if purpose == 'play' else 'ツール','parentUrl':PURPOSES[purpose][1],'links':links[1:],'keywords':compact(work['keywords']),'sourceRepo':'catalog','sourcePath':'index.html'})
@@ -224,7 +226,7 @@ def catalog() -> list[dict]:
                 })
             if child in child_titles and child not in seen_children:
                 seen_children.add(child)
-                entries.append({'url':child,'title':child_titles[child],'description':clean_title(work['title'])+'の専用ページ。作品一覧からも開けます。','purpose':'make','topic':topic,'kind':'ツール','parentUrl':url,'links':[url],'keywords':'戦闘演出 スタジオ' if child == '/DotEditor/animation.html' else '', 'sourceRepo':'catalog','sourcePath':'index.html'})
+                entries.append({'url':child,'title':child_titles[child],'description':clean_title(work['title'])+'の専用ページ。作品一覧からも開けます。','purpose':'make','topic':topic,'kind':'ツール','parentUrl':url,'links':[url],'keywords':'アニメ編集' if child == '/DotEditor/animation.html' else '', 'sourceRepo':'catalog','sourcePath':'index.html'})
     return entries
 
 def link(url: str, label: str, cls: str = '') -> str:
@@ -262,9 +264,13 @@ ROUTES = [
     ('化学を学んで、条件を変えてみる','教科書で考え方を読み、実験や図鑑で確かめます。', [('教科書','読む','/experiments/chemistry/books.html'),('化学実験','試す','/experiments/chemistry/'),('元素周期表','調べる','/experiments/chemistry/elements.html')]),
     ('3DCGの描き方を比べる','同じ立体を見比べ、歴史と計算を読み、制作ツールへ進めます。', [('比較実験','試す','/library/3dcg/'),('20章の通読版','読む','/library/3dcg/reader.html'),('写真から3D','学習','/library/3dcg/train/'),('絵と立体の道具','つくる','/tools/#draw')]),
     ('ねじ・ボルト・ナット・歯車を調べる','寸法や荷重を変えて、どこまで寸法のずれを許せるか、何回の繰り返しに耐えるかを調べます。', [('機械要素実験室','開く','/AltSpice/elements.html'),('製造公差','比べる','/AltSpice/elements.html#tolerance'),('疲労寿命','試す','/AltSpice/elements.html#fatigue'),('規格適合判定','確かめる','/AltSpice/elements.html#inspection')]),
+    ('鍵と歯車の動きを調べる','鍵が動く条件や、時計の歯車に力が伝わる仕組みを見ます。', [('鍵と錠の歴史','調べる','/AltSpice/locks.html'),('ぜんまい','巻く','/AltSpice/spring.html'),('輪列と脱進機','つなぐ','/AltSpice/drive.html'),('時計の動力学','測る','/AltSpice/dynamics.html')]),
+    ('ゲームや音を直接選ぶ','遊びたいゲームや試したい音を、ジャンルから探せます。', [('PIXELION','建築する','/pixelion/'),('ゲームパック','遊ぶ','/games/#pack'),('音の試聴室','聴く','/tools/#audio')]),
     ('時計やペンの仕組みを追う','制作物の一覧から歴史・模型へ。計算の考え方もつながります。', [('AltSpice制作物','入口','/tools/altspice/'),('時計の歴史','読む・動かす','/tools/altspice/clocks/'),('時計の論文解説','深く読む','/library/clock-dynamics/')]),
+    ('服の形と動きを比べる','服飾の歴史をたどり、平らな型紙が立体になる様子を調べます。', [('服飾史18着','見る','/AltSpice/#dress-walk'),('洋裁・型紙','作図する','/AltSpice/#sewing'),('3D試着','着せる','/AltSpice/#fitting'),('立体試着室','歩かせる','/AltSpice/#couture')]),
+    ('消しゴム落としで打点を試す','名鑑で選んだ駒の滑り方を、平面と立体で比べます。', [('出撃選手名鑑','選ぶ','/keshigomu/guide/'),('2D対戦','真上から','/keshigomu/'),('3D対戦','立体で','/keshigomu/3d/')]),
     ('ゲームから、遊び方と仕組みへ','作品を選び、操作を覚え、作られ方を辞典で読み解きます。', [('ゲーム一覧','遊ぶ','/games/'),('最初の一手','遊び方','/games/#guide'),('アルゴリズム辞典','調べる','/dictionary/')]),
-    ('描いた絵を、動きや演出へ','ドット絵の道具・作例・戦闘演出の入口をたどれます。', [('創作ツール','入口','/tools/'),('DotEditor','描く','/DotEditor/'),('戦闘演出スタジオ','組み合わせる','/DotEditor/animation.html')]),
+    ('描いた絵を、動きや演出へ','ドット絵の道具・作例・戦闘演出の入口をたどれます。', [('創作ツール','入口','/tools/'),('DotEditor','描く','/DotEditor/'),('アニメーション編集','動かす','/DotEditor/animation.html'),('戦闘演出スタジオ','組み合わせる','/DotEditor/battle.html')]),
     ('灯帰りの迷宮の舞台を知る','遊び方、土地の暮らし、仲間の事情から物語へ入れます。', [('歩き方のガイド','遊び方','/altchan-pages/gate.html'),('設定資料室','世界を読む','/world/'),('十人の人物名鑑','人物を調べる','/altchan-pages/party.html')]),
 ]
 
@@ -324,11 +330,86 @@ def render(entries: list[dict]) -> str:
 <footer class="foot"><div class="wrap"><div class="pair">{link('/','ホーム')}{link('/sitemap/','サイトマップ')}{link('/about/','運営者情報')}{link('/privacy.html','プライバシーポリシー')}</div><small>© Altchan</small></div></footer></body></html>
 '''
 
+# Each collection is rendered into the marked categories before scanning HTML.
+# The first occurrence supplies the parent in the sitemap.
+SECTIONS = {
+    'games/index.html': {
+        'also-play': ('探索・戦役・別モード', 'campaigns'),
+        'pack': ('ゲームパックから選ぶ', 'cards sports boards tofu'),
+        'table': ('サイコロとマインスイーパー', 'dice mines'),
+        'reference': ('作品別の図鑑と資料', 'guide guides studio'),
+    },
+    'tools/altspice/index.html': {
+        'history': ('鍵・服飾・型紙', 'history dress'),
+    },
+    'tools/index.html': {
+        'tailor': ('機械と服の設計', 'history dress mechanics watch'),
+        'pictures': ('ドット絵・演出・立体', 'draw'),
+        'workspace': ('ゲームの制作と素材', 'studio'),
+        'audio': ('音づくりと試聴', 'audio strings percussion effects nature places'),
+        'extra': ('作図・模様・暮らし', 'geometry'),
+    },
+    'library/index.html': {
+        'museum': ('機械と服飾の資料', 'history mechanics watch'),
+        'games': ('ゲームの図鑑と資料', 'guides'),
+    },
+    'experiments/index.html': {
+        'design': ('設計して動かす', 'history mechanics dress'),
+        'listening': ('楽器と効果音の実験', 'audio strings percussion effects nature places'),
+    },
+}
+
+def update_collections() -> list[dict]:
+    data = json.loads((ROOT/'scripts/collections.json').read_text(encoding='utf-8'))
+    items = {}
+    used = set()
+    for path, sections in SECTIONS.items():
+        file = ROOT/path
+        text = file.read_text(encoding='utf-8')
+        for anchor, (heading, keys) in sections.items():
+            start = f'<!-- COLLECTION:{anchor} -->'
+            end = f'<!-- /COLLECTION:{anchor} -->'
+            if text.count(start) != 1 or text.count(end) != 1:
+                raise ValueError(f'Missing or duplicated collection {path}#{anchor}')
+            out = [f'<section class="shortcuts" id="{anchor}"><h2>{escape(heading)}</h2>']
+            for key in keys.split():
+                used.add(key)
+                block = data[key]
+                title = block['title']
+                fold = len(block['pages']) > 12
+                if fold:
+                    out.append(f'<details><summary>{escape(title)}（{len(block["pages"])}件）</summary>')
+                elif len(keys.split()) > 1:
+                    out.append(f'<h3>{escape(title)}</h3>')
+                out.append('<ul>')
+                for url, label, *details in block['pages']:
+                    if not url.startswith('/') or own_url('/',url) != url:
+                        raise ValueError('Check local URL '+url)
+                    desc = details[0] if details else ''
+                    hint = '<small>'+escape(desc)+'</small>' if desc else ''
+                    out.append(f'<li><a href="{escape(url,quote=True)}" data-google-vignette="false">{escape(label)}{hint}</a></li>')
+                    if url in items: continue
+                    owner = url.split('/')[1]
+                    items[url] = dict(url=url, title=label, description=desc, purpose=block['purpose'],
+                        topic=block['topic'], kind=block['kind'], parentUrl=page_url(file,ROOT)+'#'+anchor,
+                        links=[], keywords=owner+' '+title, sourceRepo='catalog', sourcePath=path)
+                out.append('</ul>')
+                if fold: out.append('</details>')
+            out.append('</section>')
+            before, tail = text.split(start)
+            _, after = tail.split(end)
+            text = before + start + '\n' + '\n'.join(out) + '\n' + end + after
+        file.write_text(text, encoding='utf-8')
+    if set(data) != used: raise ValueError('Unused collections: '+str(set(data)-used))
+    return list(items.values())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--shared-root', type=Path)
     args = parser.parse_args()
     update_home_guide()
+    collections = update_collections()
     snapshot = ROOT/'scripts/shared-navigation.json'
     if args.shared_root:
         if not args.shared_root.is_dir(): parser.error('shared root does not exist')
@@ -338,17 +419,35 @@ def main():
     else: parser.error('Pass --shared-root for the first build')
     pages = scan(ROOT) + shared
     known = {e['url'] for e in pages}
-    for entry in catalog():
+    for entry in catalog() + collections:
+        if entry['url'].startswith('/gamepack/#'):
+            entry['keywords'] += ' GAMEPACK ゲームパック'
+            entry['parentUrl'] = '/games/#pack'
+            if entry['url'] == '/gamepack/#lab':
+                entry['kind'] = '実験'
+                entry['purpose'] = 'try'
         if entry['url'] not in known: pages.append(entry); known.add(entry['url'])
     pages.append({'url':'/sitemap/','title':'サイトマップ','description':'目的と題材からページを探し、入口とつながりを確認します。','purpose':'guide','topic':'入口・一覧','kind':'一覧','parentUrl':'/','links':[],'sourceRepo':'tomtomyoung.github.io','sourcePath':'sitemap/index.html'})
     pages.sort(key=lambda e:(FAMILIES.index(e['topic']),e['url']))
     if len({e['url'] for e in pages}) != len(pages): raise ValueError('Duplicate page URLs')
     target = ROOT/'sitemap';target.mkdir(exist_ok=True)
     (target/'pages.json').write_text(json.dumps({'version':1,'pages':pages},ensure_ascii=False,indent=2)+'\n')
-    (target/'index.html').write_text(render(pages))
+    sitemap = render(pages)
+    destinations = {e['url']: set(e['links']) for e in pages}
+    for entry in collections:
+        category = urlsplit(entry['parentUrl']).path
+        if entry['url'] not in destinations[category]:
+            raise ValueError(f"Missing direct link in {category}: {entry['url']}")
+    parser_map = Metadata()
+    parser_map.feed(sitemap)
+    missing = set(destinations) - {link['href'] for link in parser_map.links}
+    if missing: raise ValueError(f'Missing sitemap links: {sorted(missing)}')
+    (target/'index.html').write_text(sitemap)
     old = ET.parse(ROOT/'sitemap.xml')
     ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
     urls = {e.text for e in old.findall('.//s:loc',ns) if e.text}
+    # Old bundled games now redirect to the live project.
+    urls -= {ORIGIN + old_path for old_path in ('/physics/keshigomu/', '/physics/keshigomu-3d/', '/physics/keshigomu/guide/')}
     for entry in pages:
         u = urlsplit(entry['url']);urls.add(ORIGIN + u.path)
     text = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+escape(u)+'</loc></url>\n' for u in sorted(urls))+'</urlset>\n'
