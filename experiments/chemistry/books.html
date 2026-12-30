@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f8fc">
+<meta name="description" content="中学・高校・大学の化学を学べる全36章。動かせる図、式の読み方、計算例、解説付き練習問題と電脳実験室の実験を収録。">
+<title>化学の教科書 ｜ 電脳実験室</title>
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="books.css">
+<script defer src="model.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="diagrams.js"></script>
+<script defer src="views.js"></script>
+<script defer src="atoms.js"></script>
+<script defer src="reactions.js"></script>
+<script defer src="book-jr.js"></script>
+<script defer src="book-hs.js"></script>
+<script defer src="book-uni.js"></script>
+<script defer src="book-figures.js"></script>
+<script defer src="books.js"></script>
+</head>
+<body data-page="books">
+<header><a class="brand" href="index.html"><svg width="38" height="40" viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M13 4H27M16 5v10L5 32q-3 6 4 6h22q7 0 4-6L24 15V5" stroke="#205ee9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 24Q16 21 20 24T28 25L34 35H6Z" fill="#2368f3"/><path d="M10 30Q17 27 22 30T32 32L34 36H7Z" fill="#18bcda"/><circle cx="17" cy="28" r="1.6" fill="#fff"/><circle cx="31" cy="14" r="2.4" fill="#1ab8db"/><circle cx="35" cy="7" r="1.65" fill="#2869f3"/></svg>電脳実験室</a>
+<nav class="sitenav" aria-label="化学のページ"><a href="index.html">実験室</a><a href="books.html" aria-current="page">教科書</a><a href="elements.html">元素周期表</a><a href="formula.html">化学式</a><a href="reactions.html">反応図鑑</a></nav>
+<a class="safety" href="index.html#policy"><svg aria-hidden="true" width="18" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5Z"/><path d="m8 11 3 3 5-5"/></svg>安全方針</a></header>
+<main id="main">
+<div class="tools"><h1>化学の教科書</h1><div>
+<button id="find"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>検索</button>
+<button id="size" aria-pressed="false" aria-label="本文の文字を大きくする"><b>あ</b> 文字</button>
+<button id="print"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6z"/></svg>印刷</button>
+</div></div>
+<nav id="volumes" aria-label="教科書を選ぶ"></nav>
+<div class="readingGrid">
+<aside id="toc" aria-label="目次"></aside>
+<article id="chapter"></article>
+</div>
+<div class="copyright">電脳実験室のオリジナル副教材です。中学理科の化学分野、高校の化学基礎・化学、大学初年次の一般化学から題材を選びました。検定教科書ではありません。</div>
+</main>
+<dialog id="lookup" aria-labelledby="queryTitle"><div class="dialogHead"><h2 id="queryTitle">全巻を検索</h2><button class="closeDialog">閉じる</button></div>
+<input type="search" id="query" aria-label="キーワード" autocomplete="off" placeholder="章名・用語・化学式で検索"><div id="matches" role="status"></div><div id="found"></div></dialog>
+<dialog id="printing" aria-labelledby="printTitle"><div class="dialogHead"><h2 id="printTitle">印刷・PDF保存</h2><button class="closeDialog">閉じる</button></div>
+<p>本文・各章の最初の図（初期値）・例題・練習問題と解答を印刷できます。PDFにする場合は、印刷画面で保存先を選んでください。</p><button id="onePrint">この章を印刷</button><button id="allPrint">この巻の全12章を印刷</button></dialog>
+<div id="paper"></div>
+<footer><span>学習用の計算と模式図です。実物の操作手順、反応の予測、安全性の判定は扱いません。</span><a href="index.html#policy">安全・コンプライアンス方針</a><a href="https://tomtomyoung.github.io/experiments/">アルちゃんの実験室</a></footer>
+<noscript>この教材では JavaScript を使用します。</noscript>
+</body></html>

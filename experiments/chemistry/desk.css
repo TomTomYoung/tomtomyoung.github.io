@@ -101,3 +101,5 @@ details{margin-top:15px;overflow-wrap:anywhere}summary{list-style:none;position:
 .grid .atom{grid-row:var(--y);grid-column:var(--x)}.list{min-width:0}.list .atom{min-width:0;overflow-wrap:anywhere}
 @media(max-width:680px){.search{padding:0 9px;gap:6px}.search input{font-size:16px}.search input::placeholder{font-size:.84rem}.search svg{flex-shrink:0}.model{padding:10px 6px}.model svg{height:90px}#steps{margin-top:11px}.showFormula{padding:0 0 2px}}
 @media(max-width:370px){.list{grid-template-columns:1fr}.list .atom{grid-template-columns:32px 47px auto}.headline .search{flex:1 0 100%}}
+
+@media(max-width:395px){header .sitenav{gap:3px;justify-content:space-between}header .sitenav a{font-size:clamp(12px,3.65vw,14px)}}
