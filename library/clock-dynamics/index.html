@@ -6,17 +6,18 @@
 <meta name="description" content="ポアンカレ写像から摩擦、脱進機誤差、接触力、有限要素法まで。6本の時計研究とAltSpiceの3機種の計算を比べます。">
 <link rel="canonical" href="https://tomtomyoung.github.io/library/clock-dynamics/">
 <link rel="stylesheet" href="study.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3158661764333175" crossorigin="anonymous"></script>
 </head>
 <body>
-<header><nav><a href="/"><img alt="" src="/altchan-pages/assets/cat.png" width="38" height="38">Altchan</a><a href="/library/#tech">資料室・技術室</a><a href="/dictionary/">アルゴリズム辞典</a></nav></header>
+<header><nav><a href="/" data-google-vignette="false"><img alt="" src="/altchan-pages/assets/cat.png" width="38" height="38">Altchan</a><a href="/library/#tech" data-google-vignette="false">資料室・技術室</a><a href="/dictionary/" data-google-vignette="false">アルゴリズム辞典</a></nav></header>
 <main>
 <div class="hero">
 <div class="lead"><div class="series">時計の歴史　／　論文を読む</div>
 <h1>時計はなぜ<br>同じ周期に戻るのか</h1>
 <p>時計の振れを、ほんの少し速くしてみます。棒テンプは3周期、振り子は83周期。どちらも元の振れに戻りますが、時刻の正しさは別の問題です。</p>
-<a class="go" href="/AltSpice/dynamics.html?clock=4">AltSpice で実験する →</a>
+<a class="go" href="/AltSpice/dynamics.html?clock=4" data-google-vignette="false">AltSpice で実験する →</a>
 </div>
-<figure class="cover"><img src="/tools/altspice/clocks/h04/rev-b.webp" alt="振り玉を長い竿で爪軸につないだ冠歯車式の振り子時計"><figcaption>CLK-H04B　振り子と冠歯車　／　<a href="/tools/altspice/clocks/h04/">歯と爪を拡大する</a></figcaption></figure>
+<figure class="cover"><img src="/tools/altspice/clocks/h04/rev-b.webp" alt="振り玉を長い竿で爪軸につないだ冠歯車式の振り子時計"><figcaption>CLK-H04B　振り子と冠歯車　／　<a href="/tools/altspice/clocks/h04/" data-google-vignette="false">歯と爪を拡大する</a></figcaption></figure>
 </div>
 <nav class="toc" aria-label="目次"><a href="#map">周期を測る</a><a href="#compare">3機種を比較</a><a href="#accuracy">時計の進みと遅れ</a><a href="#contact">衝突を解く</a><a href="#audit">検算と資料</a></nav>
 <div class="content">
@@ -50,9 +51,9 @@
 <figure id="chart"><figcaption>下表の回復周期を比較できます。</figcaption></figure>
 <table><caption id="caption">基準条件　μ = 0.10</caption><thead><tr><th>実験へ</th><th>定常周期</th><th>傾き λ</th><th>回復</th></tr></thead>
 <tbody id="values">
-<tr><th><a href="/AltSpice/dynamics.html?clock=3">H03</a></th><td>3.689149 秒</td><td>0.14673</td><td>3 周期</td></tr>
-<tr><th><a href="/AltSpice/dynamics.html?clock=4">H04</a></th><td>1.061015 秒</td><td>0.95376</td><td>83 周期</td></tr>
-<tr><th><a href="/AltSpice/dynamics.html?clock=5">H05</a></th><td>0.382242 秒</td><td>0.87747</td><td>31 周期</td></tr>
+<tr><th><a href="/AltSpice/dynamics.html?clock=3" data-google-vignette="false">H03</a></th><td>3.689149 秒</td><td>0.14673</td><td>3 周期</td></tr>
+<tr><th><a href="/AltSpice/dynamics.html?clock=4" data-google-vignette="false">H04</a></th><td>1.061015 秒</td><td>0.95376</td><td>83 周期</td></tr>
+<tr><th><a href="/AltSpice/dynamics.html?clock=5" data-google-vignette="false">H05</a></th><td>0.382242 秒</td><td>0.87747</td><td>31 周期</td></tr>
 </tbody></table>
 <p id="readout" aria-live="polite">H04 の速度のずれは82周期目で 0.10374%、83周期目で 0.09894% です。</p>
 <small>実験画面は各機種の基準条件で開きます。摩擦を増やす場合は「摩擦 μ = 0.35」を選びます。</small>
@@ -83,7 +84,7 @@
 <p class="ref"><a href="https://doi.org/10.2493/jjspe1933.21.102">大島康次郎『テンプ時計の脱進機誤差について（第3報）』精密機械 21巻</a></p>
 <h3>内山博紀・新輪隆（2011）　始動直後をどう扱うか</h3>
 <p>両氏はひげぜんまい付きテンプの運動方程式を軸に、時計の各部から受けるトルクを加えて振り角と日差を予測し、実測値と比較しました。始動から定常状態に至る過渡応答を追うと、短時間の平均が何を表しているかを判断できます。</p>
-<p><a href="/tools/altspice/clocks/h04/">従来の H04 の3D接触実験</a>では、始動から96秒のうち最初の12秒の推定周期が 0.93683 秒、最後の12秒は 1.05835 秒でした。今回は離脱速度の変化が十分小さくなるまで反復し、定常周期を 1.061015 秒と推定しています。前者は有限区間の接触時刻からの平均で、計算法も異なります。</p>
+<p><a href="/tools/altspice/clocks/h04/" data-google-vignette="false">従来の H04 の3D接触実験</a>では、始動から96秒のうち最初の12秒の推定周期が 0.93683 秒、最後の12秒は 1.05835 秒でした。今回は離脱速度の変化が十分小さくなるまで反復し、定常周期を 1.061015 秒と推定しています。前者は有限区間の接触時刻からの平均で、計算法も異なります。</p>
 <p class="ref"><a href="https://doi.org/10.20805/micromechatronics.55.204_39">内山博紀・新輪隆『機械式時計の過渡応答解析手法の開発』マイクロメカトロニクス 55巻</a></p>
 </section>
 <section id="contact">
@@ -92,8 +93,8 @@
 <p>スイスレバー脱進機を高速カメラで観察し、有限要素モデルと組み合わせた研究です。接触圧力や滑り速度を追い、格子の細かさと接触の解き方による違いを調べています。摩擦による損失の大きな局面として、ロックが外れるときと力を伝えるときが挙げられています。</p>
 <p>今回の時計は冠歯車式です。剛体として離脱時刻を計算できても、歯先のどこにどの圧力がかかるかを知るには、実際の材料、歯面の曲率、弾性変形、接触域の分割が必要です。そこで、接触を解く手順を三つの小さな実験に分けました。</p>
 <p class="ref"><a href="https://doi.org/10.1016/j.triboint.2017.03.012">Rolland, Walter-Le Berre, Saulot &amp; Berthier『Instrumentation of a contact with the Finite Element Method and experimental coupling』</a></p>
-<div class="try" id="clock-drive"><b>錘が床に着いた後も、振り子だけは揺れ続けるか</b><p>改訂Cでは錘と索、または主ぜんまいから輪列へ動力を伝えます。H04で「短い行程」を選ぶと、約5秒で前の歯を受け直す瞬間に移動します。その後の再接触回数は計算の刻みによって変わります。</p><a href="/tools/altspice/clocks/rev-c/?clock=3">H03 棒テンプ</a>　<a href="/tools/altspice/clocks/rev-c/?clock=4">H04 振り子時計</a>　<a href="/tools/altspice/clocks/rev-c/?clock=5">H05 ひげぜんまい</a></div>
-<div class="try" id="clock-fem"><b>冠歯車と爪を実際の形状で解く</b><p><a href="/library/fem/">有限要素法（FEM）の発展史とアルゴリズム →</a>　棒の剛性行列から、歯と爪が当たる位置と力の求め方までを数値実験で追えます。</p><p>同じ設計の歯と爪を一次四面体で分割し、剛体計算の4姿勢から受け渡した荷重に対する接触面圧とミーゼス応力を調べました。衝突エネルギーを使った弾性圧縮の参考計算も別に掲載しています。下の弾性棒実験と区別して比較できます。</p><a href="/tools/altspice/clocks/h03/fem.html">H03 棒テンプ</a>　<a href="/tools/altspice/clocks/h04/fem.html">H04 振り子</a>　<a href="/tools/altspice/clocks/h05/fem.html">H05 ひげぜんまい</a>　<table><caption>各機種の高荷重時　法線力は N、周辺のミーゼス応力は MPa</caption>
+<div class="try" id="clock-drive"><b>錘が床に着いた後も、振り子だけは揺れ続けるか</b><p>改訂Cでは錘と索、または主ぜんまいから輪列へ動力を伝えます。H04で「短い行程」を選ぶと、約5秒で前の歯を受け直す瞬間に移動します。その後の再接触回数は計算の刻みによって変わります。</p><a href="/tools/altspice/clocks/rev-c/?clock=3" data-google-vignette="false">H03 棒テンプ</a>　<a href="/tools/altspice/clocks/rev-c/?clock=4" data-google-vignette="false">H04 振り子時計</a>　<a href="/tools/altspice/clocks/rev-c/?clock=5" data-google-vignette="false">H05 ひげぜんまい</a></div>
+<div class="try" id="clock-fem"><b>冠歯車と爪を実際の形状で解く</b><p><a href="/library/fem/" data-google-vignette="false">有限要素法（FEM）の発展史とアルゴリズム →</a>　棒の剛性行列から、歯と爪が当たる位置と力の求め方までを数値実験で追えます。</p><p>同じ設計の歯と爪を一次四面体で分割し、剛体計算の4姿勢から受け渡した荷重に対する接触面圧とミーゼス応力を調べました。衝突エネルギーを使った弾性圧縮の参考計算も別に掲載しています。下の弾性棒実験と区別して比較できます。</p><a href="/tools/altspice/clocks/h03/fem.html" data-google-vignette="false">H03 棒テンプ</a>　<a href="/tools/altspice/clocks/h04/fem.html" data-google-vignette="false">H04 振り子</a>　<a href="/tools/altspice/clocks/h05/fem.html" data-google-vignette="false">H05 ひげぜんまい</a>　<table><caption>各機種の高荷重時　法線力は N、周辺のミーゼス応力は MPa</caption>
 <thead><tr><th>機種</th><th>法線力</th><th>冠歯</th><th>爪</th></tr></thead><tbody>
 <tr><th>H03</th><td>0.9253</td><td>18.66</td><td>1.146</td></tr>
 <tr><th>H04</th><td>3.576</td><td>166.2</td><td>21.70</td></tr>
@@ -103,20 +104,20 @@
 <h3>① すきまを測り、衝突時刻を絞り込む</h3>
 <p>凸部品 A と B の任意の点の差を集めた図形を考えます。この図形に原点が入ると両者は接触または交差しています。GJK は各方向で最も遠い頂点を問い合わせ、原点に近い単体を探します。交差時には EPA が原点を囲む多面体を広げ、部品を離すための最短移動量を近似します。</p>
 <p>高速で通り抜ける歯を見逃さないためには、時刻の間も調べます。連続衝突判定（CCD）では、すきまの下限を接近速度の上限で割り、それより先まで飛ばさずに近づきます。回転による速度の上限には角速度と回転半径の積を足します。これは保守的前進法の簡略版です。</p>
-<p class="try"><a href="/AltSpice/index.html#solid-clock4">3D設計の「接触」を開く →</a>　冠歯1を X 方向に 10 mm/s で動かしてみましょう。初期すきまは約 1.726 mm、初接触は約 0.280 秒です。最短距離の向きと移動方向が違うため、すきまを10で割った時刻とは一致しません。凸包では穴と凹みが埋まるので、歯は個別の部品として扱います。</p>
+<p class="try"><a href="/AltSpice/index.html#solid-clock4" data-google-vignette="false">3D設計の「接触」を開く →</a>　冠歯1を X 方向に 10 mm/s で動かしてみましょう。初期すきまは約 1.726 mm、初接触は約 0.280 秒です。最短距離の向きと移動方向が違うため、すきまを10で割った時刻とは一致しません。凸包では穴と凹みが埋まるので、歯は個別の部品として扱います。</p>
 <p class="ref"><a href="https://doi.org/10.1109/56.2083">Gilbert・Johnson・Keerthi（1988）</a> ／ <a href="https://graphics.stanford.edu/courses/cs468-01-fall/Papers/van-den-bergen.pdf">van den Bergen の貫入量計算</a> ／ <a href="https://wwwx.cs.unc.edu/~geom/papers/documents/articles/2009/tang09.pdf">Tang・Kim・Manocha の C2A</a></p>
 <h3>② 接触、滑り、固着を判定する</h3>
 <p>圧縮方向の力積を p、更新後の法線速度にすきまを時間刻みで割った値を足したものを u とします。反発を無視したとき、次の条件を同時に満たす解を探せます。</p>
 <div class="formula">p ≥ 0　　 u ≥ 0　　 p u = 0</div>
 <p>離れていくなら押し返す必要はなく、押し返すなら接触条件を満たします。この関係を相補性と呼びます。接線方向には摩擦力積の大きさが μp 以下という条件を加えます。両側から動きを拘束する等式を併せて扱うのが混合線形相補性問題（MLCP）です。</p>
 <p>Stewart と Trinkle の研究を参考に、実験では離隔、固着、正負の滑りの候補を列挙します。1接触につき接線1方向、最大5接触用の小規模な解法です。時計では衝突瞬間にこの力積計算を使い、接触が続く区間は別途、拘束に沿って運動方程式を積分します。</p>
-<p class="try"><a href="/AltSpice/dynamics.html#impulse">棒を二点で受ける実験 →</a>　床の摩擦を 0.2 から 0.4 に上げると、衝突後の横方向の滑りが止まります。横拘束も加えて力積の分配を比べられます。</p>
+<p class="try"><a href="/AltSpice/dynamics.html#impulse" data-google-vignette="false">棒を二点で受ける実験 →</a>　床の摩擦を 0.2 から 0.4 に上げると、衝突後の横方向の滑りが止まります。横拘束も加えて力積の分配を比べられます。</p>
 <p class="ref"><a href="https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0207%2819960815%2939%3A15%3C2673%3A%3AAID-NME972%3E3.0.CO%3B2-I">Stewart &amp; Trinkle（1996）非弾性衝突とクーロン摩擦の陰的時間積分</a></p>
 <h3>③ 衝突による弾性変形を求める</h3>
 <p>剛体球が棒の端に押し込まれる量を δ とします。Hertz の弾性接触では、力は δ の 3/2 乗に比例します。さらに押し込み速度によって力が変わる Hunt–Crossley 型の減衰を加え、離れる球を引っ張らないように下限を0とします。</p>
 <div class="formula">F = K max(δ, 0)<sup>3/2</sup> max(0, 1 + c δ̇)</div>
 <p>棒を短い要素に分けると、各要素の軸方向剛性はヤング率 × 断面積 ÷ 要素長です。要素の質量を両端の節点に分け、節点の運動を解いて、衝撃が棒を伝わり固定端から反射する過程を計算します。</p>
-<p class="try"><a href="/AltSpice/dynamics.html#impact">剛体球と弾性棒の実験 →</a>　基準条件での最大接触力は16要素で 41.049 N、32要素で 41.036 N です。要素を細かくして結果が変わりにくくなることと、材料モデルが実物と合うことは別々に確かめる必要があります。</p>
+<p class="try"><a href="/AltSpice/dynamics.html#impact" data-google-vignette="false">剛体球と弾性棒の実験 →</a>　基準条件での最大接触力は16要素で 41.049 N、32要素で 41.036 N です。要素を細かくして結果が変わりにくくなることと、材料モデルが実物と合うことは別々に確かめる必要があります。</p>
 <p class="ref"><a href="https://doi.org/10.1115/1.3423596">Hunt &amp; Crossley（1975）『Coefficient of Restitution Interpreted as Damping in Vibroimpact』</a></p>
 </section>
 <section id="audit">
@@ -131,14 +132,14 @@
 <details><summary>18条件の差と検算方法を開く</summary>
 <p>3D側の刻みは H03 が 0.20 ms、H04 が 0.05 ms、H05 が 0.02 ms。初期干渉を避けるため離脱角の直前に爪軸を 10⁻⁸ rad、接触位置から歯車を 10⁻⁶ rad だけ戻し、次に角度を越えた最初のフレームで読みます。速度差の分母は周期解析側の次の速度です。</p>
 <table><thead><tr><th>機種</th><th>μ</th><th>初速比</th><th>差 (ms)</th><th>差 (%)</th></tr></thead><tbody id="diff"></tbody></table>
-<p><a href="verification.json">計算結果 JSON</a>　<a href="https://github.com/TomTomYoung/tomtomyoung.github.io/blob/master/library/clock-dynamics/verify.cjs">照合スクリプト</a>　<a href="https://github.com/TomTomYoung/AltSpice/tree/182a1d886d33406f669be1c2d30cde01afa599fb">計算時の AltSpice</a></p>
+<p><a href="verification.json" data-google-vignette="false">計算結果 JSON</a>　<a href="https://github.com/TomTomYoung/tomtomyoung.github.io/blob/master/library/clock-dynamics/verify.cjs">照合スクリプト</a>　<a href="https://github.com/TomTomYoung/AltSpice/tree/182a1d886d33406f669be1c2d30cde01afa599fb">計算時の AltSpice</a></p>
 <p>両リポジトリを取得し、解説のディレクトリで <code>node verify.cjs /path/to/AltSpice</code> を実行すると、保存した周期・傾き・回復周期との一致も確認します。</p></details>
 <p>この照合で調べたのは一往復の運動です。数百周期後の実物の精度、製造公差、注油、摩耗、温度変化まで保証するものではありません。弱い駆動での始動停止や想定を外れる接触では、実験画面は安定判定を出しません。</p>
-<div class="bottom"><a class="go" href="/AltSpice/dynamics.html">自分の条件で再計算 →</a><a href="/tools/altspice/clocks/">時計の歴史に戻る →</a></div>
+<div class="bottom"><a class="go" href="/AltSpice/dynamics.html" data-google-vignette="false">自分の条件で再計算 →</a><a href="/tools/altspice/clocks/" data-google-vignette="false">時計の歴史に戻る →</a></div>
 </section>
 </div>
 </main>
-<footer><a href="/library/#tech">← 技術室</a><a href="/dictionary/">アルゴリズム辞典</a><a href="#">上へ ↑</a></footer>
+<footer><a href="/library/#tech" data-google-vignette="false">← 技術室</a><a href="/dictionary/" data-google-vignette="false">アルゴリズム辞典</a><a href="#">上へ ↑</a></footer>
 <script src="compare.js"></script>
 </body>
 </html>
