@@ -252,7 +252,7 @@ def update_home_guide() -> None:
 <section class="wrap site-guide" id="guide" aria-labelledby="site-guide-title">
   <div class="site-guide-heading"><h2 id="site-guide-title">目的から探す</h2><p><a href="/sitemap/" data-google-vignette="false">サイト全体のつながりを見る →</a></p></div>
   '''+purpose_grid()+'''
-  <p class="site-guide-foot"><a href="/sitemap/#pages" data-google-vignette="false">ページ名・キーワードで探す</a><a href="/library/engineering/" data-google-vignette="false">機械とものづくりの教室</a><a href="#works">全作品の一覧</a><a href="/sitemap/#routes" data-google-vignette="false">読む・試す・つくるの道案内</a></p>
+  <p class="site-guide-foot"><a href="/sitemap/#pages" data-google-vignette="false">ページ名・キーワードで探す</a><a href="/library/engineering/" data-google-vignette="false">機械とものづくりの教室</a><a href="/AltSpice/anatomy.html" data-google-vignette="false">アナトミー（人体設計）</a><a href="#works">全作品の一覧</a><a href="/sitemap/#routes" data-google-vignette="false">読む・試す・つくるの道案内</a></p>
 </section>
 '''
     before, rest = text.split(start)
@@ -266,6 +266,7 @@ ROUTES = [
     ('鍵と歯車の動きを調べる','鍵が動く条件や、時計の歯車に力が伝わる仕組みを見ます。', [('鍵と錠の歴史','調べる','/library/engineering/locks.html'),('ぜんまい','巻く','/library/engineering/spring.html'),('輪列と脱進機','つなぐ','/library/engineering/drive.html'),('時計の動力学','測る','/library/engineering/dynamics.html')]),
     ('ゲームや音を直接選ぶ','遊びたいゲームや試したい音を、ジャンルから探せます。', [('PIXELION','建築する','/pixelion/'),('ゲームパック','遊ぶ','/games/#pack'),('音の試聴室','聴く','/tools/#audio')]),
     ('時計やペンの仕組みを追う','教室から歴史や模型へ。計算の考え方もつながります。', [('機械とものづくりの教室','入口','/library/engineering/'),('時計の歴史','読む・動かす','/tools/altspice/clocks/'),('時計の論文解説','深く読む','/library/clock-dynamics/')]),
+    ('アナトミーで人体の動きを見る','骨格と筋肉を左右で見比べ、歩くときの関節の動きや、力を加えた部位の変形を調べます。', [('人体設計','開く','/AltSpice/anatomy.html'),('アルちゃんの歩行','動かす','/AltSpice/anatomy.html#alchan-walk'),('骨筋FEM','力を加える','/AltSpice/anatomy.html#body-fem')]),
     ('服の形と動きを比べる','服飾の歴史をたどり、平らな型紙が立体になる様子を調べます。', [('服飾史18着','見る','/library/engineering/fashion.html'),('洋裁・型紙','作図する','/AltSpice/#sewing'),('3D試着','着せる','/AltSpice/#fitting'),('立体試着室','歩かせる','/AltSpice/#couture')]),
     ('消しゴム落としで打点を試す','名鑑で選んだ駒の滑り方を、平面と立体で比べます。', [('出撃選手名鑑','選ぶ','/keshigomu/guide/'),('2D対戦','真上から','/keshigomu/'),('3D対戦','立体で','/keshigomu/3d/')]),
     ('ゲームから、遊び方と仕組みへ','作品を選び、操作を覚え、作られ方を辞典で読み解きます。', [('ゲーム一覧','遊ぶ','/games/'),('最初の一手','遊び方','/games/#guide'),('アルゴリズム辞典','調べる','/dictionary/')]),
@@ -353,7 +354,7 @@ SECTIONS = {
         'games': ('ゲームの図鑑と資料', 'guides'),
     },
     'experiments/index.html': {
-        'design': ('設計して動かす', 'history mechanics dress'),
+        'design': ('設計して動かす', 'anatomy history mechanics dress'),
         'listening': ('楽器と効果音の実験', 'audio strings percussion effects nature places'),
     },
 }

@@ -127,6 +127,15 @@
       ["/library/engineering/fashion.html", "服飾の歴史 ｜ 18着の歩行", "時代順に歩く姿と型紙を比較。立体表示にはWebGL 2が必要です。"]
     ]
   },
+  "anatomy": {
+    "title": "アナトミー｜人体の動き", "topic": "回路とAltSpice", "kind": "3D実験", "purpose": "try",
+    "pages": [
+      ["/AltSpice/anatomy.html", "アナトミー｜人体設計", "骨格と筋肉を左右で見比べ、関節の角度や体の寸法を変更します。"],
+      ["/AltSpice/anatomy.html#alchan-walk", "アルちゃんの歩行", "歩く姿を回転させて観察。走る、しゃがむ、跳ぶ動きにも切り替えられます。"],
+      ["/AltSpice/anatomy.html#teeth", "歯列と噛み合わせ", "永久歯32本を表示し、下顎を動かして上下の歯の隙間を調べます。"],
+      ["/AltSpice/anatomy.html#body-fem", "骨と筋肉の応力解析", "有限要素法（FEM）で、選んだ骨や筋肉に力を加えたときの変形と応力を調べます。"]
+    ]
+  },
   "dress": {
     "title": "洋裁・型紙と試着", "topic": "洋裁と服飾", "kind": "設計・試着", "purpose": "make",
     "pages": [
