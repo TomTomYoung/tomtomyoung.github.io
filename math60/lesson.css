@@ -57,3 +57,17 @@ video{width:100%;max-height:58vh;background:#102c41;border-radius:8px}input[type
 .return .eq{background:transparent;padding:4px 0}
 @media(max-width:600px){.paperStart{padding-left:12px}.paperStart figcaption b{display:block}.return{padding:14px 12px}}
 @media print{.return,.paperStart{break-inside:avoid}}
+
+.purpose{margin:18px 0 22px;border-top:1px solid var(--line);padding-top:14px}
+.purpose b,.movie b{color:var(--sea)}
+.purpose p,.movie p{margin:5px 0}
+.titleNum span{white-space:nowrap}
+#scope{font-size:14px}
+@media(max-width:1000px){nav{gap:14px}nav a{font-size:13px}}
+@media(max-width:600px){nav span{display:none}.titleNum{letter-spacing:0;font-size:13px}.titleNum span{display:block}.purpose p{font-size:15px}.movie code{font-size:13px}}
+@media(max-width:365px){nav a{font-size:12px}.tabs{gap:0}.tabs a{padding-inline:0}.row{flex-wrap:wrap}.titleNum{letter-spacing:0}}
+@media print{.purpose{break-inside:avoid}}
+
+.start-aim{font-size:16px;margin:8px 0 0}.bridge{font-size:15px}
+.titleNum{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media(max-width:600px){.start-aim{font-size:14px;line-height:1.7}.titleNum{gap:2px 10px}}

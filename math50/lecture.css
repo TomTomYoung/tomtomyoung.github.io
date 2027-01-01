@@ -112,3 +112,20 @@ body{line-height:1.86;font-size:16px}
 .source-open math+math{margin-top:.4em}
 @media(max-width:570px){.further{width:100%}.source-open{padding-left:.65em}.source-open .formula{font-size:1em}}
 @media print{.further{display:none}}
+
+.course-name,.pathways{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px}
+.course-name{font-size:17px;font-weight:bold;color:var(--teal);margin:10px 0 2px}
+.course-name span{font-weight:500;font-size:13px}
+.course-name+.titleline{margin:4px 0 8px;gap:4px 12px}
+.course-purpose{font-size:16px;line-height:1.8;margin-top:.55em}
+.pathways{font-size:14px;font-weight:bold;margin-top:12px}
+.volume-start{font-weight:700;line-height:1.7;margin-top:1em}
+.course-short{color:var(--quiet);font-size:13px}
+.further{width:100%;line-height:1.7;gap:4px 14px;margin:0}
+.further a{padding-block:3px}
+@media(max-width:570px){.course-name{margin-top:4px}.course-purpose{font-size:14px}.pathways{font-size:13px;gap:3px 12px}.top{gap:2px 14px}.top .logo{width:100%;min-height:30px}.top a{min-height:34px}.tag{gap:4px 9px}.course-short{font-size:12px}.tag time{font-size:12px}}
+
+.subject-note{font-size:15px;font-weight:bold;color:var(--teal);line-height:1.5;margin-top:14px}
+nav.further{margin:7px 0 18px;line-height:1.7;display:flex;flex-wrap:wrap;gap:3px 14px}
+nav.further a{font-size:14px}
+@media print{nav.further{display:none}}
