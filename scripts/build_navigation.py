@@ -24,7 +24,7 @@ PURPOSES = {
     'read': ('制作と物語を読む', '/notes/'), 'guide': ('サイト案内', '/about/'),
 }
 HUBS = {'/', '/games/', '/tools/', '/library/', '/experiments/', '/notes/', '/world/', '/dictionary/', '/about/', '/bbs/', '/privacy.html', '/sitemap/'}
-FAMILIES = ['入口・一覧', 'ゲーム本体', 'ゲームパック', '洋裁と服飾', '楽器・効果音の試聴', 'ゲームの遊び方', '絵・ドット絵・立体', '音・文章の道具', '回路とAltSpice', '機械の歴史', '機械を動かす実験', '化学', '3DCG', '物理・数値計算', '数学・証明・図形', 'アルゴリズム辞典', '制作の仕組み', '物語の設定資料', 'サイト案内']
+FAMILIES = ['入口・一覧', 'ゲーム本体', 'ゲームパック', '洋裁と服飾', '楽器・効果音の試聴', 'ゲームの遊び方', '絵・ドット絵・立体', '音・文章の道具', '回路とAltSpice', '機械の歴史', '機械を動かす実験', '生物・発生', '化学', '3DCG', '物理・数値計算', '数学・証明・図形', 'アルゴリズム辞典', '制作の仕組み', '物語の設定資料', 'サイト案内']
 WORLD = {'akatsuna', 'border', 'party', 'undercity', 'water'}
 GUIDES = {'books', 'gate', 'kingdom-atlas', 'kingdom-guide', 'mines', 'patrol', 'pinball', 'sudoku'}
 DRAW = {'pixels', 'scarf', 'layers', 'selection', 'camera', 'geometry', 'addition'}
@@ -221,6 +221,8 @@ def catalog() -> list[dict]:
         if any(token in url for token in ['GeoMaster','p5geometry','calendar','proof']): topic = '数学・証明・図形'
         if 'AltSpice' in url: topic = '回路とAltSpice'
         entries.append({'url':url,'title':clean_title(work['title']),'description':compact(work['description'])[:180],'purpose':purpose,'topic':topic,'kind':'ゲーム' if purpose == 'play' else 'ツール','parentUrl':PURPOSES[purpose][1],'links':links[1:],'keywords':compact(work['keywords']),'sourceRepo':'catalog','sourcePath':'index.html'})
+        if url == '/AltSpice/embryo.html':
+            entries[-1].update(purpose='try', topic='生物・発生', kind='3D実験', parentUrl='/experiments/#biology')
         for target in links[1:]:
             child = urlsplit(target).path
             if child in child_titles and child not in seen_children:
@@ -236,7 +238,7 @@ def purpose_grid() -> str:
         ('遊ぶ','/games/','ゲーム本体・遊び方・攻略の入口'),
         ('つくる','/tools/','絵・音・文章・立体・回路の道具'),
         ('学ぶ・調べる','/library/','教科書・歴史・数式・アルゴリズム'),
-        ('動かして試す','/experiments/','化学・物理・3DCGの比較実験'),
+        ('動かして試す','/experiments/','生物・化学・物理・3DCGの比較実験'),
         ('制作と物語を読む','/notes/','制作ノートと、作品の舞台裏'),
         ('設定や人物を調べる','/world/','灯帰りの迷宮の土地・人物・物語'),
     ]
@@ -252,7 +254,7 @@ def update_home_guide() -> None:
 <section class="wrap site-guide" id="guide" aria-labelledby="site-guide-title">
   <div class="site-guide-heading"><h2 id="site-guide-title">目的から探す</h2><p><a href="/sitemap/" data-google-vignette="false">サイト全体のつながりを見る →</a></p></div>
   '''+purpose_grid()+'''
-  <p class="site-guide-foot"><a href="/sitemap/#pages" data-google-vignette="false">ページ名・キーワードで探す</a><a href="/library/engineering/" data-google-vignette="false">機械とものづくりの教室</a><a href="/AltSpice/anatomy.html" data-google-vignette="false">アナトミー（人体設計）</a><a href="#works">全作品の一覧</a><a href="/sitemap/#routes" data-google-vignette="false">読む・試す・つくるの道案内</a></p>
+  <p class="site-guide-foot"><a href="/sitemap/#pages" data-google-vignette="false">ページ名・キーワードで探す</a><a href="/library/engineering/" data-google-vignette="false">機械とものづくりの教室</a><a href="/AltSpice/anatomy.html" data-google-vignette="false">アナトミー（人体設計）</a><a href="/AltSpice/embryo.html" data-google-vignette="false">ショウジョウバエの発生と孵化</a><a href="#works">全作品の一覧</a><a href="/sitemap/#routes" data-google-vignette="false">読む・試す・つくるの道案内</a></p>
 </section>
 '''
     before, rest = text.split(start)
