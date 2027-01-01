@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豆腐を大気圏に突入させたら高野豆腐になるのか？｜アルちゃんの大真面目な実験室</title>
+<meta name="description" content="豆腐の長辺を10〜25 mmの間で変えて、水分率7.2％になる大きさを探そう。動画の熱伝導と蒸発の式、16層の断面、二分法を図と数値で解説します。">
+<link rel="canonical" href="https://tomtomyoung.github.io/physics/tofu-reentry/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Altchan">
+<meta property="og:title" content="豆腐を大気圏に突入させたら高野豆腐になるのか？">
+<meta property="og:description" content="木綿豆腐を一丁。それから地球を一個。動画の計算を追いながら、ちょうどいい大きさを探します。">
+<meta property="og:url" content="https://tomtomyoung.github.io/physics/tofu-reentry/">
+<meta property="og:image" content="https://tomtomyoung.github.io/physics/tofu-reentry/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081630">
+<link rel="icon" href="mini.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="water.js"></script><script defer src="lab.js"></script>
+</head>
+<body>
+<header id="top">
+<nav class="wrap mast" aria-label="サイト案内">
+<a class="mark" href="/"><img src="mini.webp" width="47" height="43" alt="">Altchan</a><a href="/experiments/#physics">実験室</a><span>物理・数値計算</span>
+<a href="#refs">参考資料</a>
+</nav>
+<div class="wrap stage">
+<div class="backdrop" aria-hidden="true"><img class="earth" src="earth.webp" alt=""><img class="block" src="tofu.webp" alt=""><img class="al" src="alchan.webp" alt=""></div>
+<div class="headline">
+<div class="eyebrow"><i></i>アルちゃんの大真面目な実験室</div>
+<h1>豆腐を大気圏に<br>突入させたら<br><em>高野豆腐</em>になるのか？</h1>
+<p>「まず、木綿豆腐を一丁。<br>　それから……地球を一個、ご用意ください」</p>
+<a class="cta" href="#lab">豆腐の大きさを変えてみる <b>↓</b></a>
+</div>
+</div>
+</header>
+<nav class="chapters" aria-label="動画の時間から解説を探す"><div class="wrap">
+<a href="#mass"><small>00:15</small>水の重さ</a>
+<a href="#thermal"><small>01:03</small>熱と乾燥</a>
+<a href="#first"><small>01:54</small>消えた豆腐</a>
+<a href="#nevada"><small>02:08</small>巨大化</a>
+<a href="#size"><small>02:52</small>ちょうどいい大きさ</a>
+</div></nav>
+<main>
+<section class="wrap" id="lab">
+<div class="answer">
+<div><p class="kicker">動画の結論</p><h2>水分率だけなら、<br class="desktop">長辺は約<span>2 cm</span>。</h2></div>
+<div><p>動画で「できましたー！」と出てきた小鉢の中身。計算で確かめたのは、<strong>乾いたあとの重さに占める水の割合</strong>です。試算では長辺 20.24 mm で、食品成分表の凍り豆腐と同じ約 7.2％になりました。</p><p>ただし、本物の高野豆腐は凍結と熟成を経て作ります。同じ水分率になっても、あの食感になるかは分かりません。<a class="ref" href="#food">製造工程を見る ↓</a></p></div>
+</div>
+<div class="board">
+<div class="boardtitle"><h2>水分率 7.2％を探そう</h2><small>動画と同じ加熱条件</small></div>
+<div class="panel">
+<div>
+<label class="sizeLabel" for="length">豆腐の長辺 <output id="mm" for="length">20.24</output> mm</label>
+<div class="fine">
+<button type="button" id="less" aria-label="長辺を0.01ミリ短くする">−</button>
+<input type="range" id="length" min="1000" max="2500" value="2024" step="1" aria-label="長辺を0.01ミリずつ変更">
+<button type="button" id="more" aria-label="長辺を0.01ミリ長くする">＋</button>
+</div>
+<div class="limits"><span>10 mm</span><span>± 0.01 mm</span><span>25 mm</span></div>
+<div class="picks" aria-label="試料を選ぶ"><button data-l="1000">10 mm</button><button data-l="2000">20 mm</button><button data-l="2024" aria-pressed="true">20.24 mm</button><button data-l="2500">25 mm</button></div>
+<div class="readout" aria-live="polite" aria-atomic="true"><span>乾燥後の水分率</span><div><strong id="pct">7.21</strong> %</div><b id="state">小数第1位で目標と一致</b></div>
+<dl class="numbers">
+<div><dt>初めの重さ</dt><dd id="start">2.4874 g</dd></div>
+<div><dt>残った水</dt><dd id="water">27.27 mg</dd></div>
+<div><dt>残った固形分</dt><dd id="solid">350.73 mg</dd></div>
+</dl>
+</div>
+<figure class="plot">
+<figcaption>長辺と、乾燥後の水分率</figcaption>
+<svg viewBox="0 0 480 320" role="img" aria-labelledby="plotTitle plotDesc"><title id="plotTitle">長辺と水分率の関係</title><desc id="plotDesc">10ミリで0％、20ミリで5.68％、25ミリで31.75％。横線が目標値です。</desc>
+<g id="grid"></g><path id="curve" fill="none" stroke="#0a7981" stroke-linejoin="round" stroke-width="4.5"/>
+<path id="marker" stroke="#e15729" stroke-width="1.7" stroke-dasharray="5 4"/><circle id="pin" r="8" fill="#dc5525" stroke="white" stroke-width="3"/>
+</svg>
+<p>横の破線は凍り豆腐の水分率。オレンジの点が、いま選んだ大きさです。</p>
+</figure>
+</div>
+<div class="boardnote"><span>10.00〜25.00 mm の 1,501 条件を事前に計算。スライダーの 1 目盛りは 0.01 mm です。</span><button id="export" class="textbutton">計算値をCSVで保存 ↓</button></div>
+<noscript>大きさの変更とグラフの表示にはJavaScriptが必要です。<a href="#size">本文の比較結果へ</a></noscript>
+</div>
+<p class="prompt"><strong>試してみよう</strong>「20 mm」を押してから「20.24 mm」に戻してみてください。たった 0.24 mm で、水分率は 5.68％ から 7.21％ に動きます。<a href="#sensitivity">この差をどこまで信じていい？</a></p>
+</section>
+<div class="article">
+<section id="mass"><div class="time">00:15 <span>第一実験</span></div>
+<h2>0.30 g の豆腐に、水は何 g？</h2>
+<p>最初に突入させたのは、一丁から切り出した小片です。寸法を 10 × 7.5 × 4 mm、密度を 1 cm³ あたり 1 g と仮定します。体積は 300 mm³、つまり 0.30 cm³ なので、初めの質量は 0.30 g です。</p>
+<p>文部科学省の<a href="#mext">食品成分表</a>では、木綿豆腐 100 g のうち水は 85.9 g。これを小片に当てはめると、次のように分けられます。</p>
+<figure class="compare">
+<figcaption>同じ縮尺で見る、乾燥前と目標の重さ</figcaption>
+<div class="legend"><span>水</span><span>固形分</span></div>
+<div class="barlabel">最初の木綿豆腐 <b>0.3000 g</b></div>
+<div class="track"><i></i><b></b></div>
+<div class="barlabel">水分率を 7.2％ にした小片 <b>約 0.0456 g</b></div>
+<div class="track dry"><i></i><b></b></div>
+<p>水は 0.2577 g から約 0.00328 g へ。固形分は 0.0423 g のままです。</p>
+</figure>
+<div class="eq"><p>水の質量　0.30 × 0.859 ＝ <b>0.2577 g</b></p><p>固形分　0.30 − 0.2577 ＝ <b>0.0423 g</b></p></div>
+<h3>どうして 0.30 g に 7.2％ を掛けないの？</h3>
+<p>分母も小さくなるからです。もし水を 0.30 × 0.072 ＝ 0.0216 g 残すと、乾燥後の重さは 0.0639 g。水分率は約 33.8％ にもなります。</p>
+<div class="eq">
+<div class="formula"><var>w</var> ＝ <span class="frac"><span>残る水の質量</span><span>残る水の質量 ＋ 固形分</span></span></div>
+<div class="formula"><var>m</var><sub>水</sub> ＝ <span class="frac"><span>0.072</span><span>1 − 0.072</span></span> × 0.0423 g</div>
+<p>よって、この小片で残す水は <b>約 3.28 mg</b> です。</p></div>
+<p>これは 10 mm の小片の目標です。大きくすれば固形分も増えるため、同じ 7.2％ でも残せる水の量は変わります。</p>
+</section>
+<section id="thermal"><div class="time">01:03 <span>モデルと計算式</span></div>
+<h2>表面と中心は、同時には熱くならない</h2>
+<p>豆腐の一番広い面を進行方向に向け、厚さ 4 mm を 16 層に分けます。熱を受け取るのは手前の面。中心まで届くには、隣の層へ少しずつ熱が移る時間が必要です。</p>
+<figure class="slice">
+<figcaption>長辺 10 mm の小片を横から見る</figcaption>
+<div class="ticks"><b>熱を受ける面</b><b>中心</b><b>裏面</b></div>
+<div class="cutaway"><span>→<br>→<br>→</span><div id="layers" aria-label="水が残る層の模式図"></div></div>
+<div class="caption">厚さ 4 mm ÷ 16 層 ＝ 1 層あたり 0.25 mm</div>
+<div class="legend"><span>水あり</span><span>乾いた層</span></div>
+<div class="timectrl"><button id="go">▶ 再生</button><label for="seconds">計算時間 <output id="stamp">50.0</output> 秒</label><b id="wet">残る水 141.50 mg</b></div>
+<input id="seconds" type="range" min="0" max="845" step="1" value="500" aria-label="計算時間を変える">
+<div class="limits"><span>開始</span><span>84.5 秒</span></div>
+<p>つまみを動かすと、水が抜けた順に層が黄土色になります。色は水の残り方を表します。熱の流れは下の式で計算します。</p>
+</figure>
+<h3>① 隣に渡す熱を求める</h3>
+<div class="eq"><div class="formula">ΔQ ＝ k A <span class="frac"><span>T<sub>i</sub> − T<sub>i+1</sub></span><span>Δx</span></span> Δt</div><p>フーリエの熱伝導の法則を、隣り合う 2 層に当てはめた形です。</p></div>
+<p>熱伝導率 <var>k</var> と接触面積 <var>A</var> が同じなら、温度差が 2 倍で、同じ時間に渡す熱も 2 倍です。Δx は層の厚さ、Δt は時間刻み。渡す側から ΔQ を引いて、受け取る側に同じ量を足します。</p>
+<p>たとえば、両層が凍っておらず、<var>k</var> ＝ 0.50 W/(m·K)、面積 75 mm²、温度差 10 ℃ としましょう。層の厚さ 0.25 mm なら、0.01 秒に移る熱は <b>0.015 J</b>。冷たい層が手前にあれば、熱の移動方向も逆になります。</p>
+<h3>② 水がどれだけ抜けるか求める</h3>
+<p>層に入った熱の一部は、温度を上げたり、氷を溶かしたりするのに使われます。隣へ渡す熱や放射による損失もあります。相変化に使える分を <var>Q</var>、水 1 g を気体に変えるのに必要な熱を <var>L</var> とします。</p>
+<div class="eq"><div class="formula">Δm ＝ min<span class="paren">(</span>m<sub>水</sub> , <span class="frac"><span>max(0, Q)</span><span>L</span></span><span class="paren">)</span></div>
+<p>使える熱が負なら、抜ける水はゼロ。十分な熱があっても、その層の水の量が上限です。</p></div>
+<p>たとえば 1 g あたり 2,500 J 必要なとき、使える熱が 5 J なら 0.002 g、つまり 2 mg が気体になります。水が 1 mg しか残っていなければ、抜けるのは 1 mg です。</p>
+<details><summary>低圧下で表面が冷える理由と、昇華の扱い</summary>
+<p>気体になる水はエネルギーを持ち去ります。加熱されながらも、気化による冷却が強ければ表面は冷えます。このモデルでは、内部エネルギーを更新してから、氷の融解に要る熱を考慮して温度を求めます。</p>
+<p>前面の圧力を静圧と動圧の 2 倍の和で近似し、水・氷の飽和蒸気圧から相変化温度を見積もります。温度の推定値は −65〜60 ℃ に制限し、0 ℃ より低い場合を昇華として扱います。実際の凍結過程や氷の結晶形状は求めていません。</p>
+</details>
+</section>
+<section id="first"><div class="time">01:54 <span>計算開始</span></div>
+<h2>「お豆腐がなくなってしまいましたね」</h2>
+<p>計算開始から約 64.6 秒で、10 mm の小片の水がゼロになりました。動画ではここで白い点がポンッと消えます。計算上は、最初に分けておいた <strong>固形分 0.0423 g</strong> が残っています。</p>
+<p>グラフの左側がずっと平らなのも、水がもう残っていないためです。今回の 0.01 mm 刻みの試算では、長辺が 19.17 mm になったところで初めて水が残りました。</p>
+<p>乾き切った層は、質量だけを記録して熱の計算から外します。外側の乾燥層が断熱材として働く効果を省いたため、内側へ熱が届きやすい設定です。燃焼や炭化、破片が飛び散る過程も計算に含めていません。</p>
+</section>
+<section id="nevada"><div class="time">02:08 <span>第二実験</span></div>
+<h2>巨大豆腐がネバダ州に落ちたら</h2>
+<p>「では、なくならないように、もう少しおっきいお豆腐にしましょう」</p>
+<figure class="desert"><img loading="lazy" width="1120" height="630" src="nevada.webp" alt="ネバダ州の看板がある砂漠に巨大な豆腐が落下し、右下でアルちゃんが見上げている動画の一場面"><figcaption>動画 02:17 頃。遠景のまま 12 秒間、アルちゃんも黙って見届けます。</figcaption></figure>
+<blockquote>「今度は、地球さんのほうが欠けましたね」</blockquote>
+<p>このカットでは、Blender で砂漠と巨大豆腐を用意しました。カメラを固定して山と看板を残し、接地の瞬間に地面の形を切り替え、砂煙でつないでいます。</p>
+<p>クレーターの大きさは映像上の演出です。小片の水分を求めるモデルには、地面を掘る計算は入っていません。そこで第三実験では、また指先ほどの大きさに戻ります。</p>
+</section>
+<section id="size"><div class="time">02:52 <span>第三実験</span></div>
+<h2>大きさを半分ずつ絞る</h2>
+<p>縦横と厚さの比を保って長辺を 2 倍にすると、熱を受ける面積は 4 倍、豆腐の体積と初めの水は 8 倍です。加熱や減速のしかたも変わるので、大きさごとに計算をやり直します。</p>
+<p>まず、10 mm では水分率 0％、25 mm では約 32％。目標の 7.2％ はその間です。中央の大きさで試し、乾きすぎたら小さい側の端を、湿りすぎたら大きい側の端を動かします。これを<strong>二分法</strong>といいます。</p>
+<p>最初の中点は (10 ＋ 25) ÷ 2 ＝ 17.5 mm。ここでも水がすべて抜けたので、次は 17.5〜25 mm の中央、21.25 mm を試します。今度は水分率が 13.22％。目標を挟む範囲が 17.5〜21.25 mm に狭まりました。</p>
+<div class="bis">
+<div class="stephead"><b>動画の二分法をたどる</b><output id="iteration">1 / 14 回</output></div>
+<div class="line"><div id="bracket"></div><i id="center"></i></div>
+<div class="bounds"><span>10 mm</span><span>25 mm</span></div>
+<div id="narrow" aria-live="polite"></div>
+<div class="stepactions"><button id="prev">← 前へ</button><button id="next">次の計算 →</button><button class="textbutton" id="last">結果まで進む</button></div>
+</div>
+<p>14 回目の長辺は約 20.238 mm。食品成分表と同じ小数第 1 位で水分率を表すと、7.2％ です。動画ではこの長辺を「約 2 センチ」と丸めています。</p>
+<h3 id="sensitivity">0.01 mm の違いまで信じていい？</h3>
+<p>長辺を 20.24 mm に固定して、前面が受け取る熱の見積もりを変えます。前面の平均熱流束を基準値の何％と置くかで、残る水の量はこんなに変わります。</p>
+<figure class="sensitivity"><figcaption>加熱の仮定を変えたときの最終水分率</figcaption>
+<div><b>20％</b><span><i style="width:96.48%"></i></span>38.59％</div>
+<div><b>25％</b><span><i style="width:18.04%"></i></span>7.21％</div>
+<div><b>30％</b><span><i style="width:0"></i></span>0.00％</div>
+<p>動画の条件は中央の 25％。この係数は豆腐を使った実測値がないため、仮に置いた値です。</p></figure>
+<p>さらに、層の厚さの目安を 0.25、0.125、0.0625 mm と細かくすると、目標に合う長辺は 20.24、20.21、20.19 mm と動きました。数値を細かく計算できても、実物に対する精度は加熱の仮定に大きく左右されます。</p>
+<details><summary>計算の条件・単位と省略した現象</summary>
+<p>寸法は長辺を ℓ mm として ℓ × 0.75ℓ × 0.40ℓ mm。初期温度は 5 ℃、初期水分率は 85.9％ です。体積に比例して質量を決め、水が抜けるたびに質量を更新します。</p>
+<p>上空の大気は米国標準大気の近似表を補間。動画の小片の計算では、高度 120 km、速さ 7.8 km/s、水平から下向き 5° で開始し、速さが 1 km/s に下がったところで集計しました。着地までの残量を表す値ではありません。</p>
+<p>前面の加熱は Sutton–Graves のよどみ点加熱式を参考にし、流入する気体の運動エネルギー流束で上限を設け、その 25％ を面全体の平均と置きました。丸みのある物体向けの式を直方体に転用し、等価曲率半径を厚さと同じと仮定。抗力係数は 1.1、放射率は 0.95、放射の背景温度は 230 K としました。</p>
+<p>厚さを約 0.25 mm ごとの偶数層に分け、裏面は断熱。層の厚さが 0.25 mm のとき、刻み時間は 0.01 秒です。厚さに応じて刻み時間をその比の 2 乗で調整します。運動は中点法、内部の伝熱は直前の温度差から各層のエネルギー増減を足し合わせる方法で計算しました。</p>
+<p>熱伝導率は未凍結 0.50、凍結 1.60、境目 0.76 W/(m·K) と仮定。先頭の濡れた層では残水量に応じて小さくします。水・氷・固形分の比熱はそれぞれ 4.18、2.09、1.70 J/(g·K)。融解熱は 334 J/g、昇華熱は 2,834.9 J/g、蒸発熱は温度 T を ℃ で表して (2,500.9 − 2.446 T) J/g としました。</p>
+<p>姿勢を固定し、側面からの加熱、回転、破砕、炭化、水蒸気による遮熱や内部の水の移動を省きました。豆腐を再突入させた実測との照合は行っていません。</p>
+</details>
+</section>
+<section id="food"><div class="time">03:17 <span>小鉢の中身</span></div>
+<h2>最後に、お湯で戻せるか？</h2>
+<div class="food"><img width="450" height="393" src="koya.webp" alt="動画に登場する小鉢に入った高野豆腐のCG" loading="lazy">
+<div><p>高野豆腐の製造では、豆腐を凍らせ、凍ったまま熟成させてから、脱水して乾燥させます。氷の結晶が育った跡にどんなすき間ができるかで、水の戻り方も変わります。</p><p>今回そろえたのは水分率だけ。次に確かめたいのは、お湯を吸ったときの重さと、断面にできた穴の大きさです。</p></div></div>
+<blockquote>「……先に、地上に戻します」</blockquote>
+<a class="back" href="#lab">もう一度、長辺を変えてみる ↑</a>
+</section>
+<section id="refs"><h2>参考資料とモデルの根拠</h2>
+<ul>
+<li id="mext">文部科学省「食品成分データベース」<a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04032_7">木綿豆腐</a>・<a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04042_7">凍り豆腐・乾</a>。可食部 100 g に含まれる水の量を使いました。</li>
+<li>農林水産省「<a href="https://www.maff.go.jp/j/heya/kodomo_sodan/0109/03.html">凍り豆腐について</a>」、みすずコーポレーション「<a href="https://www.misuzu-co.co.jp/ptl/know/making-kouya/">こうや豆腐ができるまで</a>」、高輝度光科学研究センター「<a href="https://www.jasri.jp/business/gijutsusienn/Industrial/in025.html">凍り豆腐のイメージング観察</a>」。製造工程と内部構造の資料です。</li>
+<li>OpenStax『College Physics』<a href="https://openstax.org/books/college-physics-2e/pages/14-5-conduction">熱伝導</a>・<a href="https://openstax.org/books/college-physics/pages/14-3-phase-change-and-latent-heat">相変化と潜熱</a>。熱と質量を結びつける式を参照しました。</li>
+<li>Baik &amp; Mittal, <a href="https://doi.org/10.1081/JFP-120016621">Determination and Modeling of Thermal Properties of Tofu</a>。豆腐の熱物性の参考資料です。実験の温度・水分範囲が今回と異なるため、上記の物性値はモデルの仮定です。</li>
+<li><a href="https://www.pdas.com/bigtables.html">U.S. Standard Atmosphere 1976 の数表</a>、Sutton &amp; Graves, <a href="https://ntrs.nasa.gov/api/citations/19720003329/downloads/19720003329.pdf">NASA TR R-376（PDF）</a>。空気の密度・圧力と加熱の見積もりに使いました。</li>
+</ul>
+<p class="credit">図と映像は「アルちゃんの大真面目な実験室」より。地球の陸地データは <a href="https://www.naturalearthdata.com/">Natural Earth</a>。雲と砂漠はCGです。</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><a href="/">Altchan</a><a href="/experiments/#physics">実験室</a><a href="/dictionary/tofu/">豆腐の物理演算辞典</a><a href="/sitemap/">サイトマップ</a><a href="#top">上へ ↑</a></div></footer>
+</body></html>
