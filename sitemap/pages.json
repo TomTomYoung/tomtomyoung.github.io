@@ -203,7 +203,8 @@
         "/altchan-pages/ui-api-composition-theory.html",
         "/about/",
         "/about/#contact",
-        "/privacy.html"
+        "/privacy.html",
+        "/library/embryo/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "index.html"
@@ -897,7 +898,8 @@
         "/world/",
         "/about/",
         "/about/#contact",
-        "/privacy.html"
+        "/privacy.html",
+        "/library/embryo/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "experiments/index.html"
@@ -1143,7 +1145,8 @@
         "/#works",
         "/about/",
         "/about/#contact",
-        "/privacy.html"
+        "/privacy.html",
+        "/library/embryo/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "library/index.html"
@@ -1496,7 +1499,8 @@
         "/world/",
         "/about/",
         "/about/#contact",
-        "/privacy.html"
+        "/privacy.html",
+        "/library/embryo/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "tools/index.html"
@@ -5187,7 +5191,8 @@
         "/world/",
         "/about/",
         "/about/#contact",
-        "/privacy.html"
+        "/privacy.html",
+        "/library/embryo/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "tools/altspice/index.html"
@@ -6070,6 +6075,47 @@
       "keywords": "AltSpice Embryo Drosophila 発生生物学 キイロショウジョウバエ ハエ DNA 卵 胚 幼虫 孵化 ふ化 核分裂 原腸形成 Bcd Eve 3D シミュレーション",
       "sourceRepo": "catalog",
       "sourcePath": "index.html"
+    },
+    {
+      "url": "/library/embryo/",
+      "title": "ショウジョウバエの受精卵から孵化までをどう計算したか",
+      "description": "ハエの一種、キイロショウジョウバエの胚発生をAltSpiceで3Dシミュレーション。eveのDNA配列、発現の実測値、組織の力学から孵化判定まで、論文と計算式を対応させ、動画と7条件のグラフで検証します。",
+      "purpose": "learn",
+      "topic": "生物・発生",
+      "kind": "動画・解説",
+      "parentUrl": "/library/",
+      "links": [
+        "/library/embryo/#main",
+        "/",
+        "/library/",
+        "/experiments/#biology",
+        "/AltSpice/embryo.html",
+        "/library/embryo/#comparison",
+        "/library/embryo/#papers",
+        "/library/embryo/#principle",
+        "/library/embryo/#nuclei",
+        "/library/embryo/#pattern",
+        "/library/embryo/#fold",
+        "/library/embryo/#closure",
+        "/library/embryo/#exit",
+        "/library/embryo/#audit",
+        "/library/embryo/#r1",
+        "/library/embryo/#r2",
+        "/library/embryo/#r3",
+        "/library/embryo/#r4",
+        "/library/embryo/#r5",
+        "/library/embryo/#r6",
+        "/library/embryo/#r7",
+        "/library/embryo/#r8",
+        "/library/embryo/#r9",
+        "/library/embryo/#r10",
+        "/library/embryo/#r11",
+        "/library/embryo/#r12",
+        "/sitemap/",
+        "/library/embryo/#movie"
+      ],
+      "sourceRepo": "tomtomyoung.github.io",
+      "sourcePath": "library/embryo/index.html"
     },
     {
       "url": "/experiments/chemistry/",

@@ -1181,6 +1181,17 @@
     },
     {
       "repository": "tomtomyoung.github.io",
+      "path": "library/embryo/index.html",
+      "url": "/library/embryo/",
+      "title": "ショウジョウバエの受精卵から孵化までをどう計算したか｜アルちゃんページ",
+      "type": "reading_textbook",
+      "status": "active",
+      "existingAutoAds": false,
+      "reason": "発生モデルの論文、計算式、検証結果を解説する学習記事",
+      "generator": null
+    },
+    {
+      "repository": "tomtomyoung.github.io",
       "path": "library/engineering/index.html",
       "url": "/library/engineering/",
       "title": "機械とものづくりの教室",
