@@ -117,6 +117,7 @@ class Metadata(HTMLParser):
 
 def classify(url: str, title: str) -> tuple[str, str, str, str]:
     """Purpose, topic, role and the human entry point (not a file-system path)."""
+    if url == '/library/embryo/': return 'learn', '生物・発生', '動画・解説', '/library/'
     if url in HUBS:
         purpose = {'/games/':'play','/tools/':'make','/library/':'learn','/experiments/':'try','/notes/':'read','/world/':'read','/dictionary/':'learn'}.get(url, 'guide')
         return purpose, '入口・一覧' if url not in {'/about/','/bbs/','/privacy.html'} else 'サイト案内', '一覧' if url not in {'/about/','/bbs/','/privacy.html'} else '案内', '/'

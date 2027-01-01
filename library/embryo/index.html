@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ショウジョウバエの受精卵から孵化までをどう計算したか｜アルちゃんページ</title>
+<meta name="description" content="ハエの一種、キイロショウジョウバエの胚発生をAltSpiceで3Dシミュレーション。eveのDNA配列、発現の実測値、組織の力学から孵化判定まで、論文と計算式を対応させ、動画と7条件のグラフで検証します。">
+<link rel="canonical" href="https://tomtomyoung.github.io/library/embryo/">
+<meta property="og:title" content="ショウジョウバエの受精卵から孵化までをどう計算したか">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tomtomyoung.github.io/library/embryo/eve.webp">
+<meta property="og:url" content="https://tomtomyoung.github.io/library/embryo/">
+<meta name="theme-color" content="#071521">
+<link rel="icon" href="/altchan-pages/assets/cat.png">
+<link rel="stylesheet" href="guide.css">
+<script defer src="series.js"></script>
+<script defer src="guide.js"></script>
+<!-- READING-AD:STYLE --><link rel="stylesheet" href="/assets/reading-ads.css?v=20261230-2"><style data-reading-ad-size>body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{display:block;width:100%;height:100px}@media(min-width:800px){body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{height:90px}}</style><!-- /READING-AD:STYLE --></head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header>
+<nav class="wrap"><a href="/" class="brand">アルちゃんページ</a><a href="/library/">資料室</a><a href="/experiments/#biology">実験室</a><a class="sim" href="/AltSpice/embryo.html" data-google-vignette="false">3Dを操作する <span>↗</span></a></nav>
+<div class="wrap hero"><div class="lead">
+<div class="eyebrow">ALTSPICE　 /　 発生生物学</div>
+<h1><span>ショウジョウバエの</span><br>受精卵から孵化までを<br>どう計算したか</h1>
+<p>核が増え、縞が現れ、胚の腹側に溝ができる。約21時間の変化を追いながら、論文の観察結果がどの計算に入ったかを見ていきます。</p>
+<div class="jumps"><a href="#comparison">実測値と比べる ↓</a><a href="#papers">論文を読む ↓</a></div>
+</div>
+<div class="film" id="movie">
+<div class="player"><video controls preload="none" playsinline poster="eve.webp" width="960" height="540" src="embryo.mp4" aria-label="キイロショウジョウバエの受精から孵化まで。日本語の画面字幕と音楽付き"><track kind="captions" src="embryo.ja.vtt" srclang="ja" label="日本語"></video><button class="screen" hidden aria-label="2分の発生シミュレーションを再生"><span>▶</span> 2分で見る</button></div>
+<div class="chapters" aria-label="動画内の見どころ"><button data-time="6">00:06 核分裂</button><button data-time="37">00:37 腹溝</button><button data-time="72">01:12 背側閉鎖</button><button data-time="105">01:45 孵化</button></div>
+</div></div>
+</header>
+<div class="wrap page">
+<nav class="toc" aria-label="解説の目次"><strong>このページで読むこと</strong>
+<a href="#principle">計算の出発点</a><a href="#nuclei">01　核の移動</a><a href="#pattern">02　DNAと縞模様</a><a href="#comparison">03　実測との比較</a><a href="#fold">04　膜と腹溝</a><a href="#closure">05　背側閉鎖</a><a href="#exit">06　幼虫の脱出</a><a href="#audit">07　精度と限界</a><a href="#papers">参考文献と実装</a>
+</nav>
+<main id="main">
+<section id="principle">
+<p class="mark">モデルの見取り図</p><h2>縞の位置は、何が決めたのか</h2>
+<p>冒頭の緑の帯は、キイロショウジョウバエの胚で <i>even-skipped</i>（<i>eve</i>）という遺伝子から作られるタンパク質、Eveの濃い場所です。縞の位置のもとは論文の公開データにあるRNA分布です。DNA配列は、転写が始まってからタンパク質が現れるまでにどれくらい時間がかかるかを見積もるために読みました。</p>
+<p>この区別は孵化まで続きます。卵全体のゲノムを読み、発生を一から予測できたわけではありません。別々の胚の測定結果と、研究を参考に組み立てた計算をつないだ教育用のモデルです。</p>
+<div class="key">
+<div><b class="real">● 実測由来</b><span>核の周期、発現量の分布、文献で比較する形や時刻</span></div>
+<div><b class="hyp">◆ 仮定・調整</b><span>濃度から力への結び方、筋の成熟速度、殻を開く条件</span></div>
+<div><b class="calc">━ 計算結果</b><span>核の座標、Eveの分布、膜の深さ、組織の変形と脱出時刻</span></div>
+</div>
+<p class="fine">動画の時計は受精を0分としたモデル時刻です。観察したい現象に合わせて再生倍率を変え、一部の待ち時間を省いています。動画内の色は構造の見分けに使っています。</p>
+</section>
+<section id="nuclei"><p class="mark">01　 /　 0〜128分</p><h2>細胞を分ける前に、核が増える</h2>
+<p>初めの胚では多数の核が細胞質を共有します。FoeとAlbertsは、生きた胚の核分裂を観察し、25 ℃で第10〜13核周期が約9、10、12、21分と次第に長くなることを報告しました。<a class="ref" href="#r1">[1]</a> そこで核の分裂時刻を先に決め、分裂後の核がどこへ移るかを計算しました。</p>
+<p>卵は長さ500 µm、最大直径170 µmの楕円体です。Fowlkesらの標準胚に合わせて表面に6,078点を作り、近い点をまとめて親の位置をさかのぼります。ここで借りたのは点の数です。座標はこのモデルで生成しました。極細胞と卵黄核の系譜は追跡範囲に含みません。<a class="ref" href="#r2">[2]</a></p>
+<details><summary>核の移動を15秒ごとにどう更新するか</summary>
+<p>親から引き継いだ位置に、細胞質が運ぶ量、他の核から離れる量、表面の目標へ向かう量を加算します。流れの研究では細胞質と細胞骨格を別々に扱います。ここでは往復する流れの代表的な形を一つ選びました。<a class="ref" href="#r3">[3]</a></p>
+<div class="eq">ψ = a X r² (1 − X² − r²)</div>
+<p>X は長軸に沿った位置、r は軸からの距離をそれぞれ半径で割ったものです。振幅 a を核周期に応じて変えます。流れ関数 ψ から軸方向と半径方向の速度を求めます。128分の核の着地点を表面へ投影し、隣り合う点の間隔を膜の計算に渡します。</p></details>
+<p class="pass"><b>次に渡す値</b>　前後軸に沿った核の密度と、各核の周りに残った広さ。</p>
+</section>
+<section id="pattern"><p class="mark">02　 /　 120〜180分</p><h2>DNAから時間を、RNAから場所を読む</h2>
+<h3>前端を基準に濃度を計算する</h3>
+<p>卵の前端、つまり頭になる側に多いタンパク質がBicoid（Bcd）です。Gregorらは、この濃度が前端から遠ざかるにつれて下がる様子を生きた胚で測りました。<a class="ref" href="#r4">[4]</a> 画面左端を0%、右端を100%とし、前後軸を100区間に分けます。各区間の濃度は、供給、拡散、流れ、分解・取り込みの差し引きで決まります。</p>
+<details><summary>Bcdの輸送方程式と、RNAの位置を補正する式</summary>
+<div class="eq">∂B/∂t = D ∂²B/∂x² − v ∂B/∂x + S − (1/51 + 0.004ρ) B</div>
+<p>B は相対濃度、D は拡散係数、v は流速、S は前方の供給源、ρ は核の密度指標です。拡散には中心差分、移流には風上差分を使い、5 µm間隔で0.025分ずつ進めます。両端は無流束です。Dの標準値210 µm²/分と取り込み係数は設定値です。</p>
+<div class="eq">q = ln[(B + 0.025) / (B₀ + 0.025)]<br>位置のずれ = 3.5 tanh(1.4q)<br>強度の倍率 = 1 + 0.23 tanh(q)</div>
+<p>120分に標準条件のB₀と比べ、位置を胚長の百分率で最大±3.5ポイント動かします。上の補正則はモデルの仮定です。標準条件では q = 0 なので、RNAの位置も強度もそのままです。</p>
+</details>
+<h3>配列から2.21分の遅れを得る</h3>
+<p>BarrとReinitzは、DNA上の調節領域が組み合わさって転写にどう作用するかを研究しました。<a class="ref" href="#r5">[5]</a> その公開ファイルから、旧ゲノム版dm3の染色体腕2Rにある13,150塩基対の参照配列と、位置ごとの発現データを読みました。原著の転写因子の結合モデルは実装していません。</p>
+<div class="equation"><span>転写する1,477塩基</span><span>翻訳する376アミノ酸</span><strong>1,477 ÷ 1,540</strong><strong>376 ÷ (5 × 60)</strong><b>0.96分 ＋ 1.25分 ≈ 2.21分</b></div>
+<p>転写速度はGarcíaらが初期胚で別のレポーターを使って測った毎分1,540塩基を借りました。<a class="ref" href="#r6">[6]</a> 翻訳は毎秒5アミノ酸と仮定し、二つの時間を足しました。実際のEveの出現時刻にはRNAの加工や輸送なども関わります。</p>
+<details><summary>データの座標と、RNAからEveに変わる計算</summary>
+<p>参照範囲は2Rの5,862,089〜5,875,238（両端を含む）です。固定したエクソン境界で配列をつなぎ、終止までの376残基を<a href="https://www.uniprot.org/uniprotkb/P06602/entry">UniProt P06602</a>と照合しました。公開データ中のRateDataから <code>eve_mel</code>、TFDataから <code>eve</code> と <code>bcd</code> を取り出しました。</p>
+<div class="eq">dR/dt = [g(t − 2.21) T − R] / 2.8<br>dE/dt = (R − E) / 7</div>
+<p>T は補正したRNA分布、g は発現時間を決める係数です。遅れを引いた時刻で120〜148分に滑らかに増やし、165〜184分で下げます。中間量 R が2.8分、タンパク質量 E が7分を時定数として追随します。これらの時間窓と時定数は仮定です。</p>
+</details>
+<p class="pass"><b>次に渡す値</b>　各位置でEveの濃さが隣とどれだけ違うか。その差を毎分、膜の成長と組織の動きに反映します。</p>
+</section>
+<section id="comparison"><p class="mark">03　 /　 166分の前後軸分布</p><h2>計算した縞は、実測とどれだけずれたか</h2>
+<p>前端から35.5〜92.5%の区間だけに、RNAの入力値が58点あります。このため比較できるのは第2〜7縞です。第1縞が図にないのは入力範囲のためです。標準条件の第2縞の頂点は計算で39.5%、比較用タンパク質で40.5%。前端側へ1ポイントずれました。</p>
+<div id="lab" hidden>
+<div class="row"><label for="cond">計算条件</label><select id="cond"><option>標準条件</option><option>拡散を遅くする　D = 50</option><option>拡散を速くする　D = 400</option><option>初期の流れを止める</option><option>腹側荷重　0%</option><option>腹側荷重　50%</option><option>腹側荷重　110%</option></select></div>
+<div class="switch"><button aria-pressed="true" data-cur="e">Eveの縞</button><button aria-pressed="false" data-cur="b">Bcdの勾配</button></div>
+<div class="legend"><b class="calc">━ 計算値</b><b class="real">● 比較用タンパク質</b><label><input type="checkbox" id="rna"> 元のRNAも表示</label></div>
+<svg role="img" id="graph" aria-label="前後軸上の相対濃度を比べる折れ線図"></svg>
+<div id="score"></div>
+<div id="outcome" aria-live="polite"></div><p id="insight"></p>
+<details><summary>プロットした値を位置ごとに読む</summary><div class="scroll"><table id="samples"></table></div></details>
+</div>
+<p class="fine">公開コードで7条件を計算して保存し、ここでは結果を切り替えています。標準条件はD = 210 µm²/分、初期流動あり、腹側荷重100%。実測由来の値は同じ論文から取った固定分布で、同じ一個体を166分間追った記録ではありません。</p>
+<p>比較する分布ごとに最大値を1にそろえ、同じ位置での差を二乗して平均し、平方根を取ります。これが二乗平均平方根誤差（RMSE）です。小さいほど形が近く、絶対量の違いは評価できません。</p>
+<p>この計算では、どの位置でも同じ時間応答を使います。したがって、最大値をそろえると計算したEveの形は補正後のRNAと一致します。標準条件では元のRNAがそのまま残ります。</p>
+<p>標準条件でのRMSEはBcdが0.04875、Eveが0.19252でした。第2〜7縞の位置の差は順に −1、−1、0、−1、0、−2ポイントです。平均絶対差は胚長の<strong>0.83%</strong>ですが、標本間隔は1%です。同じ研究のRNAを入力した結果なので、未知の胚で縞の位置を予測する精度とは区別します。</p>
+</section>
+<section id="fold"><p class="mark">04　 /　 120〜240分</p><h2>膜が伸び、腹側が内側へ折れる</h2>
+<h3>膜の伸びる速さが途中で変わる</h3>
+<p>核と核の間に細胞膜が入り込み、共有していた細胞質が仕切られます。これが細胞化です。Figardらの生体観察では、開始約33.8分後、深さ約5.7 µmで膜の伸長が速くなりました。<a class="ref" href="#r7">[7]</a> この二段階を表すため、初めの32分は毎分0.18 µm、以後は毎分1.13 µmを基本にしました。</p>
+<details><summary>膜の深さと縞の履歴を各点に記録する</summary>
+<div class="eq">hᵢ ← min(35, hᵢ + v Cᵢ (1 + 0.035 Gᵢ))<br>Pᵢ ← 0.94 Pᵢ + 0.06 Gᵢ</div>
+<p>1分ごとに膜の深さ hᵢ を更新します。v はその1分に伸びる基準量、Cᵢ は核間隔に応じた係数、Gᵢ は前後1ポイントずつ離れた位置のEve濃度の差の絶対値です。深さの上限を35 µmとし、最後の10分の平均深さを35で割った値を成熟度にします。Pᵢ には縞の勾配の履歴が残ります。補正の強さは仮定です。</p></details>
+<h3>腹溝を作る力と、胚帯を伸ばす力</h3>
+<p>胚の腹側がくぼみ、やがて深い溝になります。Polyakovらはこのときの細胞の形と組織の折れ込みを測りました。<a class="ref" href="#r8">[8]</a> ここでは腹側の中央を内向きに引き、周囲の組織がどこまで一緒に動くかを求めます。</p>
+<figure><img loading="lazy" src="fold.webp" width="1072" height="441" alt="胚の外観と中央の横断面。腹側にできた溝の深さを黄色の線で示す"><figcaption>動画 00:44　｜　受精後196分。右は中央付近の点を追った断面図です。下が腹側で、黄色の線は最大陥入量を示します。</figcaption></figure>
+<p>一方、将来の体幹になる胚帯は、細胞の並びが変わりながら細長くなります。Paréらは、前後に並ぶ細胞の位置の違いが、どの細胞同士が入れ替わるかに関わることを示しました。<a class="ref" href="#r9">[9]</a> この考え方を参考に、縞の履歴 Pᵢ が大きい場所で伸長方向の動きを強めました。腹溝に加える力は別に設定しています。Eveの濃淡から力へ換算する部分は仮説です。</p>
+<details><summary>6,078点の三角形格子をどう変形したか</summary>
+<div class="eq">次の位置 = 現在位置 + 0.25 × 移動速度<br>移動速度 = 成熟度 × 駆動項 + 隣接点の作用 + 復元項 + 圧力項</div>
+<p>慣性を省き、力の釣り合いから移動速度がすぐに決まる近似を使います。駆動項には腹側の引き込み、頭部付近の折れ込み、胚帯の伸長を足します。隣接点はばねで結び、近すぎると反発させ、体積が減ると内圧を上げます。</p>
+<p>180分から15秒刻みで動かし、4分ごとに伸びすぎた辺をつなぎ替えるか調べます。標準条件で240分までに308回つなぎ替えました。これは計算格子の操作数です。実際の細胞の入れ替わりを数えた値とは一致しません。</p></details>
+<p class="pass"><b>4時間の境界で渡す値</b>　変形後の全座標、前後方向の平均変位、腹側の陥入量、12区間にまとめた縞の履歴。</p>
+</section>
+<section id="closure"><p class="mark">05　 /　 4〜約13時間</p><h2>胚帯が縮み、背中が閉じる</h2>
+<p>4時間以降は、器官ごとの成熟を0〜1で表す簡略モデルです。胚帯の伸びが飽和し、体節化の指標が1になると、胚帯が短縮に移ります。短縮の進行に応じて背側の開口幅を決めます。</p>
+<p>Luらは、表皮の両側の縁が近づき、両端から縫い合わさる過程を観察しました。25 ℃では産卵後およそ10時間に始まり、約3時間かかります。<a class="ref" href="#r10">[10]</a> そこで、左右の縁が1分間に進む距離を、残りの幅から引きます。</p>
+<figure><img loading="lazy" src="closure.webp" width="1072" height="441" alt="背側から見た胚。中央に残った暗い開口とその下にある器官の模式線"><figcaption>動画 01:14　｜　背側を上から見たところ。中央の暗い部分が開口です。器官は見通せるように線を重ねています。</figcaption></figure>
+<details><summary>開口幅を0.125分ごとに更新する</summary>
+<div class="eq">z = 1 − W / W₀<br>v = (0.247 + 0.087 z) (0.5 + 0.5 R)<br>W ← max(0, W − 2 v Δt)</div>
+<p>W₀ は閉鎖開始時の幅、W は残り幅（µm）、z は閉鎖率、v は片側の速さ（µm/分）です。R は4時間時点の陥入量と前後変位をそれぞれ55 µm、30 µmで割り、上限を設けて68対32で混ぜた成熟指標です。係数はこのモデルで選びました。個々の細胞接着や縫い目の力は解いていません。</p></details>
+<p class="pass"><b>次に渡す値</b>　閉鎖率と、別々に進む神経・筋・中腸の成熟度。4つのうち最も遅いものが全身運動を制限します。</p>
+</section>
+<section id="exit"><p class="mark">06　 /　 約13時間〜孵化</p><h2>収縮が全身を伝わり、殻を抜ける</h2>
+<p>Crispらが胚の筋を撮影したところ、全身を前方へ進む最初の収縮波は産卵後約18時間15分に見られました。<a class="ref" href="#r11">[11]</a> この観察に合わせて、筋の成熟を進める時間係数を438分に調整しました。初回の波の時刻は校正に使ったため、独立の検証には数えません。</p>
+<figure><img loading="lazy" src="larva.webp" width="1072" height="441" alt="橙色の中腸、水色の気管、紫色の腹側神経索、桃色の筋を重ねた胚"><figcaption>動画 01:38　｜　橙は中腸、水色は気管、紫は腹側神経索、桃色は筋。器官の線は成熟度に応じて描いた模式図です。</figcaption></figure>
+<p>体を12区間に分け、各区間が力を抜いたときの長さを少しずつ時刻をずらして変えます。後ろから前へ波が伝わり、13個の節点が張力差と抵抗で動きます。周期は3.8分と仮定しました。</p>
+<details><summary>殻を開く条件と脱出完了の計算</summary>
+<div class="eq">仕事指標 ← min(1, 仕事指標 + 推進量 × Δt / 45)<br>脱出率 ← min(1, 脱出率 + 推進量 × 開口係数 × Δt / 9)</div>
+<p>推進量は収縮波の正の部分、気管の空気充填率、協調度、張力の指標を掛けて作ります。仕事指標は無次元で、物理単位ジュールの仕事量とは異なります。1になると開口を始め、8分かけて開きます。開口が72%を超えると脱出に進めます。脱出率が1で完了です。殻の亀裂や頭部の微細な動きは解いていません。</p></details>
+<figure><img loading="lazy" src="hatch.webp" width="1072" height="441" alt="左に殻から出た1齢幼虫、右に空の卵殻"><figcaption>動画 01:56　｜　左が1齢幼虫、右が卵殻です。標準条件では受精後1,262.5分で脱出率が1に達しました。</figcaption></figure>
+</section>
+<section id="audit"><p class="mark">07　 /　 標準条件の検証</p><h2>どこまで観察と合っているか</h2>
+<p>実験ごとに基準が違います。文献の産卵後の時刻と、モデルの受精後の時刻のずれは便宜上ゼロとしました。秒まで出る時刻は計算上の刻みを表します。実物の孵化を秒単位で当てられる精度はありません。</p>
+<div class="results">
+<h3>細胞化と腹溝</h3>
+<p><b>膜の変速</b>　開始後32分。観察の33.8 ± 0.6分より1.8分早く、深さは5.750 µmで観察の5.7 ± 0.2 µmより0.050 µm深くなりました。変速時刻はモデルに与えた設定です。<a class="ref" href="#r7">[7]</a></p>
+<p><b>腹溝の深さ</b>　12分後は12.64 µmで目安より約0.17 µm浅く、20分後は53.72 µmで約3.88 µm浅くなりました。論文の初期細胞高32 µmの約0.4倍・1.8倍を比較に使っています。文献の深さとモデルの中央腹側の最大変位では、測り方が違います。<a class="ref" href="#r8">[8]</a></p>
+<h3>後半の時刻</h3>
+<p><b>背側閉鎖</b>　開始602.25分、終了787.375分。所要185.125分は、報告された約3時間より約5分長い値です。<a class="ref" href="#r10">[10]</a></p>
+<p><b>気管への空気の充填</b>　モデルで18時間38分。観察の目安18時間30分に対し8分後です。<a class="ref" href="#r11">[11]</a></p>
+<p><b>孵化</b>　20時間29分15秒に開口を始め、21時間2分30秒に脱出完了。図譜の目安である21〜22時間の範囲に入ります。後半の成熟速度や開口条件には調整値・仮定が含まれます。<a class="ref" href="#r12">[12]</a></p>
+</div>
+<h3>計算そのものの誤差</h3>
+<p>変形を計算する時間刻みを半分にすると、20分後の陥入量は0.116 µm、4時間時点の平均前後変位は0.0033 µm小さくなりました。標準条件で体積の最大偏差は3.806%です。圧力で抑えていますが、体積は完全には保存できていません。折れ込んだ面同士の接触も未計算です。</p>
+<p>試すなら、<a href="/AltSpice/embryo.html" data-google-vignette="false">シミュレーション本体</a>の「06 折り込み」で「横断面」を選び、腹側の荷重を半分にしてください。「工程ごとの差」で前の工程の値が変わらず、陥入とその後の進み方が変わることを確かめられます。</p>
+</section>
+<section id="papers"><p class="mark">出典と再現方法</p><h2>論文と、そこから使ったもの</h2>
+<ol class="refs">
+<li id="r1"><a href="https://pubmed.ncbi.nlm.nih.gov/6411748/">Foe &amp; Alberts（1983）</a>　核周期10〜13の観察と分裂時刻。</li>
+<li id="r2"><a href="https://pubmed.ncbi.nlm.nih.gov/18423206/">Fowlkes ほか（2008）</a>　発現の時空間地図。標準胚の6,078核。</li>
+<li id="r3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10622894/">Hernández-López ほか（2023）</a>　細胞質の流れ。簡略化の参考。</li>
+<li id="r4"><a href="https://doi.org/10.1016/j.cell.2007.05.026">Gregor ほか（2007）</a>　Bcd濃度勾配の観察と核内の動態。</li>
+<li id="r5"><a href="https://doi.org/10.1371/journal.pone.0180861">Barr &amp; Reinitz（2017）</a>　<i>eve</i> の調節領域と発現。<a href="https://github.com/kennethabarr/transcpp/blob/9813b9a2bc666cd3f001bc56590ba7fb8fef58f7/fits/locus.xml">使用した配列と位置別の発現データ</a>。</li>
+<li id="r6"><a href="https://pubmed.ncbi.nlm.nih.gov/24139738/">García ほか（2013）</a>　初期胚で測った転写伸長速度。</li>
+<li id="r7"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3888437/">Figard ほか（2013）</a>　細胞化で膜の伸長が速くなる時刻と深さ。</li>
+<li id="r8"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4142243/">Polyakov ほか（2014）</a>　腹溝形成の2段階と深さ。図2を参照。</li>
+<li id="r9"><a href="https://www.nature.com/articles/nature13953">Paré ほか（2014）</a>　細胞の位置と組織の収束・伸長の関係。</li>
+<li id="r10"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4675866/">Lu ほか（2015）</a>　背側閉鎖の組織境界と所要時間。</li>
+<li id="r11"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3501643/">Crisp ほか（2008）</a>　運動協調の成立、前進波と気管充填。</li>
+<li id="r12"><a href="https://www.sdbonline.org/sites/fly/aimain/2stages.htm">The Interactive Fly 発生段階図譜</a>　胚帯短縮と孵化の標準時期。</li>
+</ol>
+<h3>同じ計算をたどる</h3>
+<p>AltSpiceの標準条件での出力を使い、各フレームで表面格子、核、膜、器官を3D空間に配置し直しました。動画は実写の顕微鏡映像ではありません。断面は中央付近の点をつないだ図です。</p>
+<div class="sources"><a href="https://github.com/TomTomYoung/AltSpice/blob/72e4ef8e87487ca4d9044e2f1843a8462c014cd0/embryo-model.js">4時間までの計算</a><a href="https://github.com/TomTomYoung/AltSpice/blob/72e4ef8e87487ca4d9044e2f1843a8462c014cd0/embryo-late.js">孵化までの計算</a><a href="https://github.com/TomTomYoung/AltSpice/blob/72e4ef8e87487ca4d9044e2f1843a8462c014cd0/embryo-audit.js">誤差の計算</a><a href="https://github.com/TomTomYoung/AltSpice/blob/72e4ef8e87487ca4d9044e2f1843a8462c014cd0/docs/embryo-validation.json">7条件の検証データ</a><a href="https://github.com/TomTomYoung/AltSpice/blob/72e4ef8e87487ca4d9044e2f1843a8462c014cd0/docs/EMBRYO.md">実行手順と数値試験</a></div>
+</section>
+<details id="operation"><summary>動画と比較グラフの操作確認</summary><p>ブラウザーの表示倍率100%で、ページを開き「00:37 腹溝」を選ぶと、パソコン（1360 × 930）は1クリック、スマートフォン相当（390 × 844）は1タップで再生します。どちらもスクロールは不要です。パソコンでは画面中央からボタンまで約163 CSS pxです。</p><p>続けて「実測値と比べる」「Bcdの勾配」を選ぶまで、通算3クリックまたは3タップです。本文へはページ内リンクで移動します。パソコンの自動操作で記録したポインター移動距離は合計1,706 CSS pxです。</p></details>
+</main>
+<!-- READING-AD:START -->
+<aside class="reading-ad" data-reading-ad hidden aria-label="広告">
+  <p class="reading-ad__label">広告</p>
+  <ins class="adsbygoogle reading-ad__unit"></ins>
+</aside>
+<script defer src="/assets/reading-ads-config.js?v=20261230-2"></script>
+<script defer src="/assets/reading-ads.js?v=20261230-2"></script>
+<!-- READING-AD:END --></div>
+<footer><div class="wrap"><a href="/">アルちゃんページ</a><a href="/library/">資料室</a><a href="/sitemap/">サイトマップ</a><a href="#movie">動画へ戻る ↑</a></div></footer>
+</body></html>
