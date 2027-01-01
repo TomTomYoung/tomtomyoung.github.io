@@ -101,3 +101,14 @@ body{line-height:1.86;font-size:16px}
 
 .formula.wide::before{content:"横にスクロールできます　→";position:sticky;left:0;display:block;width:fit-content;color:var(--quiet);font:12px/1.6 sans-serif;margin-bottom:9px}
 .end .numbers{margin-bottom:1.4em}
+
+.tag{flex-wrap:wrap;row-gap:4px}
+.further{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;font-size:13px;letter-spacing:0}
+.source-open{margin:1.2em 0 1.5em;border-left:4px solid #e8aa3b;padding-left:1em}
+.source-open figcaption{color:#466173;font-size:14px;line-height:1.65}
+.source-open figcaption b{color:var(--ink)}
+.source-open figcaption a{white-space:nowrap}
+.source-open .formula{background:#fff6e4;margin:.6em 0}
+.source-open math+math{margin-top:.4em}
+@media(max-width:570px){.further{width:100%}.source-open{padding-left:.65em}.source-open .formula{font-size:1em}}
+@media print{.further{display:none}}
