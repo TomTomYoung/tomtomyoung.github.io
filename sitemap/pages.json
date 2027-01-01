@@ -205,7 +205,8 @@
         "/about/",
         "/about/#contact",
         "/privacy.html",
-        "/library/embryo/"
+        "/library/embryo/",
+        "/AltSpice/embryo-morphometry/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "index.html"
@@ -901,7 +902,8 @@
         "/about/",
         "/about/#contact",
         "/privacy.html",
-        "/library/embryo/"
+        "/library/embryo/",
+        "/AltSpice/embryo-morphometry/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "experiments/index.html"
@@ -1148,7 +1150,8 @@
         "/about/",
         "/about/#contact",
         "/privacy.html",
-        "/library/embryo/"
+        "/library/embryo/",
+        "/AltSpice/embryo-morphometry/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "library/index.html"
@@ -1502,7 +1505,8 @@
         "/about/",
         "/about/#contact",
         "/privacy.html",
-        "/library/embryo/"
+        "/library/embryo/",
+        "/AltSpice/embryo-morphometry/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "tools/index.html"
@@ -5194,7 +5198,8 @@
         "/about/",
         "/about/#contact",
         "/privacy.html",
-        "/library/embryo/"
+        "/library/embryo/",
+        "/AltSpice/embryo-morphometry/"
       ],
       "sourceRepo": "tomtomyoung.github.io",
       "sourcePath": "tools/altspice/index.html"
@@ -6066,6 +6071,22 @@
       "sourcePath": "tools/altspice/umbrella/index.html"
     },
     {
+      "url": "/AltSpice/embryo-morphometry/",
+      "title": "ショウジョウバエの器官形成と実測比較",
+      "description": "胚帯短縮、背側閉鎖、中腸、気管の形を顕微鏡像や測定曲線と比較します。時点の切り替えとCSV保存ができます。",
+      "purpose": "try",
+      "topic": "生物・発生",
+      "kind": "形態の検証",
+      "parentUrl": "/AltSpice/embryo.html",
+      "links": [
+        "/AltSpice/embryo.html",
+        "/library/embryo/"
+      ],
+      "keywords": "AltSpice 後期胚 背側開口 輪郭 IoU 3D 組織変形",
+      "sourceRepo": "catalog",
+      "sourcePath": "index.html"
+    },
+    {
       "url": "/AltSpice/embryo.html",
       "title": "ショウジョウバエの発生と孵化",
       "description": "受精卵から幼虫が殻を出るまでを3Dで観察できます。実際のDNA配列や発現データを使い、計算値、実測由来の値、仮定を色分けしています。",
@@ -6073,15 +6094,18 @@
       "topic": "生物・発生",
       "kind": "3D実験",
       "parentUrl": "/experiments/#biology",
-      "links": [],
-      "keywords": "AltSpice Embryo Drosophila 発生生物学 キイロショウジョウバエ ハエ DNA 卵 胚 幼虫 孵化 ふ化 核分裂 原腸形成 Bcd Eve 3D シミュレーション",
+      "links": [
+        "/library/embryo/",
+        "/AltSpice/embryo-morphometry/"
+      ],
+      "keywords": "AltSpice Embryo Drosophila 発生生物学 キイロショウジョウバエ ハエ DNA 卵 胚 幼虫 孵化 ふ化 核分裂 原腸形成 Bcd Eve 3D シミュレーション 胚帯短縮 背側閉鎖 中腸 気管 器官形成 実測比較",
       "sourceRepo": "catalog",
       "sourcePath": "index.html"
     },
     {
       "url": "/library/embryo/",
       "title": "ショウジョウバエの受精卵から孵化までをどう計算したか",
-      "description": "ハエの一種、キイロショウジョウバエの胚発生をAltSpiceで3Dシミュレーション。eveのDNA配列、発現の実測値、組織の力学から孵化判定まで、論文と計算式を対応させ、動画と7条件のグラフで検証します。",
+      "description": "ハエの一種、キイロショウジョウバエの胚発生をAltSpiceで3Dシミュレーション。eveのDNA配列、発現の実測値、組織の力学から孵化判定まで、論文と計算式を対応させ、動画と7条件のグラフで検証します。後期胚の4工程では、顕微鏡像とモデルの形も比較できます。",
       "purpose": "learn",
       "topic": "生物・発生",
       "kind": "動画・解説",
@@ -6093,6 +6117,7 @@
         "/experiments/#biology",
         "/AltSpice/embryo.html",
         "/library/embryo/#comparison",
+        "/library/embryo/#morphometry",
         "/library/embryo/#papers",
         "/library/embryo/#principle",
         "/library/embryo/#nuclei",
@@ -6113,6 +6138,12 @@
         "/library/embryo/#r10",
         "/library/embryo/#r11",
         "/library/embryo/#r12",
+        "/AltSpice/embryo-morphometry/",
+        "/AltSpice/embryo-morphometry/?organ=d&minute=0",
+        "/AltSpice/embryo-morphometry/?organ=m&metric=area",
+        "/AltSpice/embryo-morphometry/?organ=g",
+        "/AltSpice/embryo-morphometry/?organ=t",
+        "/AltSpice/embryo-morphometry/results/comparison.csv",
         "/sitemap/",
         "/library/embryo/#movie"
       ],

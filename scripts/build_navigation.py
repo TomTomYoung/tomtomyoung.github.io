@@ -224,6 +224,15 @@ def catalog() -> list[dict]:
         entries.append({'url':url,'title':clean_title(work['title']),'description':compact(work['description'])[:180],'purpose':purpose,'topic':topic,'kind':'ゲーム' if purpose == 'play' else 'ツール','parentUrl':PURPOSES[purpose][1],'links':links[1:],'keywords':compact(work['keywords']),'sourceRepo':'catalog','sourcePath':'index.html'})
         if url == '/AltSpice/embryo.html':
             entries[-1].update(purpose='try', topic='生物・発生', kind='3D実験', parentUrl='/experiments/#biology')
+            comparison = '/AltSpice/embryo-morphometry/'
+            if comparison in links:
+                entries.append({
+                    'url':comparison, 'title':'ショウジョウバエの器官形成と実測比較',
+                    'description':'胚帯短縮、背側閉鎖、中腸、気管の形を顕微鏡像や測定曲線と比較します。時点の切り替えとCSV保存ができます。',
+                    'purpose':'try', 'topic':'生物・発生', 'kind':'形態の検証', 'parentUrl':url,
+                    'links':[url, '/library/embryo/'], 'keywords':'AltSpice 後期胚 背側開口 輪郭 IoU 3D 組織変形',
+                    'sourceRepo':'catalog', 'sourcePath':'index.html'
+                })
         for target in links[1:]:
             child = urlsplit(target).path
             if child in child_titles and child not in seen_children:
