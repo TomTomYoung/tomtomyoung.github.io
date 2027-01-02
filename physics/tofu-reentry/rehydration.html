@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お湯をかけたら、普通の豆腐に戻る？｜アルちゃんの大真面目な実験室・補講</title>
+<meta name="description" content="大気圏で乾いた37.63 mgの固形分と、衛星軌道で干した一丁を比較。湯温、浸す時間、切り方を変えて、復水したときの重さと水分率を計算します。">
+<link rel="canonical" href="https://tomtomyoung.github.io/physics/tofu-reentry/rehydration.html">
+<link rel="icon" href="mini.webp">
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:1.6rem}body{--ink:#102943;--deep:#0a1c37;--blue:#157698;--green:#006c62;--honey:#ffd276;--grey:#496277;--line:#d9e3e8;background:#f7f9f8;color:var(--ink);font:16px/1.85 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}a{color:var(--green);text-underline-offset:4px}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.46}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #eb8f31;outline-offset:4px}header{background:radial-gradient(ellipse at 77% 78%,#204772,#091c37 59%);color:white}.wrap{width:min(1060px,91%);margin:auto}nav,.head,.brand,.controls,.rowhead,.key,.nums,footer .wrap,.title{display:flex;align-items:center;justify-content:space-between;gap:1rem}nav{border-bottom:1px solid #ffffff24;padding:13px 0;font-size:.93rem}header a{color:#fff;text-decoration:none}nav a:hover{text-decoration:underline}.brand{justify-content:flex-start;font:bold 21px/1 system-ui;gap:9px}.head{min-height:297px;position:relative;padding:38px 0 60px}.intro{z-index:1}.head img{width:clamp(165px,24vw,270px);height:auto;align-self:flex-end;transform:scaleX(-1);margin-bottom:-38px}.eyebrow{font-size:14px;color:var(--honey);font-weight:700;letter-spacing:.09em}h1{font-size:clamp(32px,4.2vw,53px);line-height:1.32;letter-spacing:.01em;margin:9px 0 14px}h1 span{color:var(--honey)}.lead{color:#eef4fb;font-size:1.02rem;max-width:39em}main{position:relative;margin-top:-23px}.box{background:white;border-radius:18px;border:1px solid var(--line);box-shadow:0 8px 24px #15294b08;padding:clamp(18px,3vw,36px)}h2{font-size:clamp(21px,2.6vw,29px)}h3{font-size:1.14rem}.tag{color:var(--green);font-size:.85rem;letter-spacing:.08em;font-weight:700;margin-bottom:6px}.sub{font-size:.91rem;color:var(--grey)}button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #b7cbd4;border-radius:8px;background:white}button{padding:5px 12px;font-size:.87rem;color:var(--green);font-weight:bold}button:hover,select:hover{background:#effaf8}.controls{background:#eff5f5;border-radius:12px;padding:15px 19px;margin:18px 0 23px;gap:14px}.controls label{flex:1;font-weight:bold;font-size:.85rem}.controls label:first-child{flex:1.7}.controls select{display:block;padding:9px 7px;width:100%;font-size:1rem;margin-top:3px;line-height:1.55}.title button{flex-shrink:0}.results{display:grid;grid-template-columns:1.16fr 1fr;gap:28px}.rowhead{font-weight:bold;font-size:.94rem}.rowhead span:last-child{font-size:1.06rem;text-align:right}.meter{margin:5px 0 17px;display:flex;border-radius:5px;overflow:hidden;background:#edf2f5;height:24px}.solid{background:#df9439}.water{background:#1481a7}.key{justify-content:flex-start;gap:18px;font-size:13px;color:#415569;margin-bottom:15px}.key i{display:inline-block;margin-right:7px;width:11px;height:11px;border-radius:3px}.nums{align-items:stretch;background:#f0f8f6;border:1px solid #dcefe9;border-radius:12px;margin-bottom:12px;gap:0}.nums div{flex:auto;padding:16px 13px}.nums div+div{border-left:1px solid #d4e8e3}.nums small{display:block;color:var(--green);font-weight:bold}.nums b{display:block;font-size:clamp(22px,2.7vw,31px);color:#00584f;white-space:nowrap;line-height:1.45}.amt{font-size:.96rem;margin:.25em 0}.amt b{font-size:1.08rem}.under{padding-top:16px;border-top:1px solid var(--line);margin-top:14px}.sweep{font-weight:bold;margin-bottom:6px}.notes{width:min(764px,100%);margin:36px auto 74px}.notes section{padding:31px 0;border-top:1px solid var(--line)}.notes p,.notes li{margin:.7em 0}.notes ol,.notes ul{padding-left:1.4em}.notes h3{margin:24px 0 10px}aside{background:#e8f4f1;padding:18px 22px;border-left:4px solid #0c7e71;border-radius:4px 12px 12px 4px;margin:19px 0}aside b{color:#00675d}.quote{font-size:1.08rem;font-weight:bold}.layerbar{width:100%;display:flex;overflow:hidden;border-radius:5px;height:30px;border:1px solid #c7d5dd}.layerbar div{flex:var(--layers);background:var(--bg);border-right:1px solid #ffffff}.layerbar div:last-child{border:0}figure{margin:17px 0}.notes figcaption{font-size:.88rem;color:var(--grey);margin:9px 0}details{background:white;border:1px solid var(--line);border-radius:12px;margin:1em 0;padding:12px 18px}summary{cursor:pointer;color:var(--green);font-weight:bold}details[open] summary{margin-bottom:14px}code{font: .92em/1.75 ui-monospace,monospace;background:#f0f4f6;display:block;padding:11px 14px;border-radius:6px;white-space:normal;overflow-wrap:anywhere}footer{background:var(--deep);padding:23px 0}footer a{color:#fff}.note{font-size:.9em;color:var(--grey)}.readmore{padding-top:16px;display:flex;gap:19px;flex-wrap:wrap;font-size:.93em}
+@media(max-width:780px){.head img{position:absolute;right:-1%;width:23vw;top:42px}.intro{width:100%}.controls{display:grid;grid-template-columns:1fr 1fr}.controls label:first-child,.controls label:last-child{grid-column:span 2}.results{grid-template-columns:1fr;gap:5px}.lead{font-size:15px}.nums div{padding:11px 14px}.key{margin-bottom:10px}.notes{margin-top:28px}.notes section{padding:22px 0}.head{padding:25px 0 48px;min-height:0}.tag,.eyebrow{font-size:12px}nav{font-size:13px}}
+@media(max-width:500px){h1{font-size:7vw;margin:14px 0 22px}.head img{width:27vw;top:58px;right:-2vw}.head{padding:20px 0 42px}.brand{font-size:18px}.brand img{width:36px;height:auto}body{font-size:15px}.title{gap:5px}.title button{padding:4px 8px;font-size:12px}.title h2{font-size:19px}.controls{padding:11px;gap:8px;margin:14px 0}.controls select{font-size:15px;padding:8px 2px}.nums div{padding:10px}.nums b{font-size:20px}.rowhead{font-size:13px}.meter{height:19px;margin-bottom:11px}.readmore{gap:12px}.notes{margin-bottom:32px}footer{font-size:14px}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<nav><a class="brand" href="/"><img src="mini.webp" alt="" width="45" height="41">Altchan</a><a href="./#food">← 豆腐の大気圏突入実験へ</a></nav>
+<div class="head"><div class="intro"><p class="eyebrow">アルちゃんの大真面目な実験室　／　補講</p>
+<h1>お湯をかけたら、<br><span>普通の豆腐</span>に戻る？</h1>
+<p class="lead">大気圏で乾いた白い一切れと、地球を回って干した一丁。<br>どちらもお湯は吸います。では、元の重さに戻るでしょうか。</p></div>
+<img alt="" width="440" height="402" src="alchan.webp"></div></div></header>
+<main><div class="wrap">
+<section class="box" id="test" aria-labelledby="lab">
+<div class="tag">湯戻しシミュレーター　／　推定値</div>
+<div class="title"><h2 id="lab">お湯と豆腐を別々に量る</h2><button id="reset" type="button">初期値に戻す</button></div>
+<p class="sub">全体を浸して湯温を一定に保ち、表面の余分な水を除いて量ります。</p>
+<div class="controls">
+<label>どの豆腐で試す？<select id="kind"><option value="strip">大気圏の薄片</option><option value="whole">軌道の一丁・丸ごと</option><option value="sliced5">軌道の一丁・8枚切り</option><option value="old72_outer">軌道・氷を除いた両側</option><option value="plus24">軌道・さらに24時間乾燥</option></select></label>
+<label>湯温<select id="temp"><option>25 ℃</option><option>70 ℃</option><option selected>80 ℃</option><option>100 ℃</option></select></label>
+<label>浸す時間<select id="tm"><option value="0">0 秒</option><option value="0.16666666666666666">10 秒</option><option value="0.5">30 秒</option><option value="1">1 分</option><option value="3">3 分</option><option selected value="5">5 分</option><option value="10">10 分</option><option value="30">30 分</option><option value="60">60 分</option><option value="180">180 分</option></select></label>
+<label>吸い方の参考試料<select id="curve"><option>−20 ℃で凍結</option><option>−50 ℃で凍結</option><option>−90 ℃で凍結</option><option selected>液体窒素で凍結</option></select></label>
+</div>
+<noscript>条件の切り替えにはJavaScriptが必要です。<a href="#strip">薄片</a>と<a href="#block">一丁</a>の計算結果は下で読めます。</noscript>
+<div id="live" aria-live="polite">
+<div class="results"><figure style="margin:0"><div class="key"><span><i class="solid"></i>豆腐の固形分</span><span><i class="water"></i>水分</span></div>
+<div id="bars"></div></figure>
+<div><div class="nums"><div><small>元の重さに対して</small><b id="pct"></b></div><div><small>湯戻し後の水分率</small><b id="wet"></b></div></div>
+<p class="amt" id="exchange"></p><p class="amt" id="diff"></p><p class="sub" id="info"></p></div></div>
+<div class="under"><p class="sweep" id="range"></p><p class="sub">4種類は、凍らせ方の異なる実験用豆腐から借りた吸水のしかたです。実物のばらつきの範囲や、物理的な限界を示すものではありません。</p></div>
+</div>
+<div class="readmore"><a href="#strip">白い一切れ ↓</a><a href="#block">軌道の一丁 ↓</a><a href="#method">計算式と根拠 ↓</a></div>
+</section>
+<article class="notes">
+<section id="strip"><div class="tag">実験 01　／　大気圏を通った薄片</div>
+<h2>37.63 mgは、何の重さ？</h2>
+<p>長辺20.44 mmの木綿豆腐を高速で大気圏に突入させ、厚さ方向を96層に分けて追った計算です。白く描いた22層のうち、水が外へ出る瞬間に毎回氷だったのは、青緑色の10層です。氷から直接水蒸気になる「昇華」が、フリーズドライと似ています。</p>
+<figure><div class="layerbar" role="img" aria-label="加熱側から熱分解した16層、白い部分のうち12層と対象の10層、氷を含む58層"><div style="--layers:16;--bg:#604434"></div><div style="--layers:12;--bg:#fff6d9"></div><div style="--layers:10;--bg:#008777"></div><div style="--layers:58;--bg:#a2d8eb"></div></div><figcaption>左から焦げ、白い部分の手前側、<strong>第29〜38層</strong>、奥の氷を含む豆腐。線の長さは初期の厚さに比例します。</figcaption></figure>
+<p>この10層の<strong>固形分が37.63 mg</strong>。生のときに同じ場所を切り出すと、水を含めて266.87 mgです。10層のうち8層は途中で一度解け、9層にはひびの印があります。ここでは厚さ約0.85 mmの一枚として回収できたと仮定します。</p>
+<h3>氷が消えても、まだ水がある</h3>
+<p>氷が昇華するのが一次乾燥。たんぱく質などに吸着した水がさらに離れるのが二次乾燥です。初めの水の一部を吸着水として分けると、地面に着く直前にまだ約3.75 mg残りました。秤に載るのは合わせて<strong>41.37 mg</strong>です。</p>
+<p>80 ℃で5分間浸すと、<strong>126〜197 mg</strong>。元の重さの47〜74％です。水分率は74.2〜84.0％で、生の木綿豆腐の85.9％に届きませんでした。</p>
+<aside><p class="quote">アル「……あれ？　お豆腐、そっちにも行ってる。」</p><p>いちばん吸った例では、湯から161.93 mgの水が入り、逆に6.13 mgの固形分が湯に溶け出します。湯も一緒に量ると、この行き来が見えなくなります。</p></aside>
+<h3>水分率だけを元に戻すと？</h3>
+<p>同じ量が溶けたあとに水を足し、水分率だけをぴったり85.9％に合わせてみます。残った固形分は31.497 mg。その量を0.141で割ると、<strong>223.38 mg</strong>。水分計は生と同じでも、秤は約43 mg軽いままです。</p>
+<button type="button" data-try="strip">薄片の出入りを秤で見る ↑</button>
+</section>
+<section id="block"><div class="tag">実験 02　／　衛星軌道で干した一丁</div>
+<h2>一丁のまま、薄切り、どちらが戻る？</h2>
+<p>木綿豆腐300 gを−2 ℃で20日間凍結熟成させてから、90分の周回中ずっと日向に置き、表と裏を均等に照らします。地球に落とす前に回収し、密封して室温まで戻す想定です。</p>
+<p>7日14時間52分。本編の計算では水分7.2％になっても、中央の2層にはまだ氷が残ります。初めの水を氷になる分と吸着水に分け直すと、同じ時刻の水分は12.54％。中央を外した両側だけなら、44.49 gから湯戻し5分で合計56〜112 gになりました。</p>
+<p>7日18時間8分で中心の氷が消えます。固形分42.30 gと残った吸着水2.79 gで<strong>45.09 g</strong>。さらに一日干すと43.86 gまで減りました。ここでは氷が消えた時点の一丁を二つ用意し、片方を厚さ5 mmの8枚に切り、重ねずに浸けます。</p>
+<aside><b>80 ℃のお湯で5分</b><p>厚さ4 cmのままなら <strong>50〜76 g</strong>。薄切りなら8枚合わせて <strong>75〜163 g</strong>。同じ吸い方同士で比べると、4通りとも薄切りのほうが重くなりました。</p></aside>
+<button type="button" data-try="whole">丸ごとで試す ↑</button> <button type="button" data-try="sliced5">8枚に切って試す ↑</button>
+<h3>もっと待てば、300 gに戻る？</h3>
+<p>小さな試料を25 ℃の水に180分浸した実験で、最終的な重さは元の乾物の3.35〜5.24倍でした。この倍率に一丁の乾物42.3 gを掛けると<strong>142〜222 g</strong>。80 ℃で一丁を180分浸した計算とは別の比較です。</p>
+<p>生から始める96条件と、熟成済みから始める96条件にも同じ4通りを当てはめました。5分で元の重量と水分率の両方に届いた例はゼロ。同じ吸水量の仮定を全条件で使っているので、独立した実験で再確認した回数とはいえません。</p>
+</section>
+<section><div class="tag">食感の照合</div><h2>重さが近づくと、柔らかさも戻る？</h2>
+<p>別の研究で、塩化マグネシウムで固めた豆腐を凍結乾燥させ、80 ℃の湯で5分戻して30分間水を切ってから、同じ割合だけ圧縮しました。アルギン酸ナトリウムを加えていない試料では、生が23.6 gf、復水後が47.3 gf。押すのに約2倍の力が必要でした。<a href="https://www.mdpi.com/2304-8158/13/1/74">測定条件と表2</a></p>
+<p>一方、液体窒素で急速に凍らせた豆腐では、生に近い組織が残った例もあります。今回の薄片の硬さは未測定です。凍結熟成した一丁のほうは、<a href="https://www.jstage.jst.go.jp/article/cryobolcryotechnol/67/2/67_99/_pdf/-char/en">熟成中のたんぱく質の凝集</a>から、湯を含んだスポンジ状の凍り豆腐に近いと考えられます。</p>
+<p class="quote">アル「お湯は吸いました。けど、元の木綿豆腐一丁には戻りませんでした。」</p>
+</section>
+<section id="method"><div class="tag">計算の根拠</div><h2>乾いたあとの水を、二度数えないために</h2>
+<p>本編の飛行・周回計算で得た各層の温度と水分の履歴を使います。下の式は、乾燥後の質量から始めて、復水中の水と固形分の収支を追う手順です。</p>
+<details><summary>1　氷と吸着水を分ける</summary>
+<p>乾物を S、初期の水と乾物の質量比を Y＝0.859/0.141 と置き、吸着水を乾物1 g当たり b＝0.10 g取り分けます。本編の水を W として、動ける水は W(1−b/Y)。氷が消えた層から、温度 T に応じて吸着水 B が減ります。</p>
+<code>D ＝ Σ Δt exp[(E/R)(1/298.15 − 1/T)]<br>B ＝ b S × 2<sup>−D/H</sup></code>
+<p>D は25 ℃相当の脱着時間、T は絶対温度、E＝40,000 J/mol、R＝8.31446 J/(mol K)、H は半減時間7,200秒。湿った層では D＝0。平衡吸着量はゼロとし、外気からの再吸着や脱着熱が温度に与える影響は含めません。<a href="https://www.mdpi.com/2227-9717/8/3/325">温度依存の脱着モデル</a></p>
+<p>薄片で氷が抜けたあとの乾燥を25 ℃に換算すると、平均45.5秒。仮に別の真空槽で試料温度を25 ℃に保ち、さらに6時間乾かせば、水分率は9.05％から1.23％に下がります。吸水容量を固定すれば、十分に戻したあとの重さは同じです。</p></details>
+<details><summary>2　湯温と厚みで、吸う速さを変える</summary>
+<p><a href="https://www2.kaiyodai.ac.jp/~mwat/images/lab/000.lab.pdf">Harnkarnsujaritほか（2016年）表2・図5・図8</a>の4種類の試料は、15 × 15 × 5 mm。25 ℃で測った吸水曲線を図から概読し、細かな逆転をならし、終点を1にそろえ、測定時刻の間は直線で結びました。換算時間が180分を超えたら1で止めます。</p>
+<code>ℓ ＝ 体積 ÷ 表面積<br>換算時間 ＝ 浸漬時間 × (1.5 mm / ℓ)² × τ(25) / τ(湯温)</code>
+<p>毛管を進む距離の二乗と時間が比例すると仮定しました。τ は<a href="https://www.jstage.jst.go.jp/article/fstr/30/3/30_FSTR-D-23-00230/_html/-char/en">別の凍結乾燥豆腐で表面全体が濡れた時間</a>。20、40、70、100 ℃で146、95、62、59秒を線形補間。内部の吸水にも同じ速さの比を使うのは仮定です。</p></details>
+<details><summary>3　吸い込んだ湯を足し、溶けた固形分を引く</summary>
+<p>実験の最終質量を最初の乾物で割った比を R<sub>B</sub>、溶出後の乾物で割った比を R<sub>D</sub> とします。−20、−50、−90 ℃、液体窒素で凍らせた順に、比の組は (3.35, 3.87)、(3.69, 4.30)、(4.38, 5.06)、(5.24, 6.26) です。</p>
+<code>残る乾物 S∞ ＝ S × R<sub>B</sub> / R<sub>D</sub><br>最後の水 W∞ ＝ S × R<sub>B</sub> − S∞<br>吸水量 ＝ f × (W∞ − B)<br>溶出量 ＝ f × (S − S∞)<br>復水後の重さ ＝ S ＋ B ＋ 吸水量 − 溶出量</code>
+<p>f は換算時間での吸水曲線の進み具合。溶出も同じ割合で進むと仮定しました。復水後の水分率は、吸着水と吸水量の合計を復水後の重さで割ります。初期重量の基準は<a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=4_04032_7">木綿豆腐の水分85.9％</a>です。</p></details>
+<details><summary>4　仮定を変えても、結論は同じ？</summary>
+<p>吸着水比を0.05、0.10、0.20、活性化エネルギーを20、40、60 kJ/mol、半減時間を0.5、2、8時間に変えた27組では、湯を注ぐ前の薄片の水分率は4.36〜16.66％です。</p>
+<p>丸ごとの5分は、参考試料の約0.23分。初回の測定時刻0.5分より前です。初めの区間だけ平方根で補間すると一丁は約53〜91 g。寸法の補正を二乗・一乗・なし、温度補正をあり・なしで比べると、一丁は約47〜184 g、薄片は約67〜197 mgです。</p>
+<p>一方、吸える量そのものを変えると、最も吸った薄片で最終水量を25％増やした場合は238.59 mgで水分86.80％。50％増やせば元の重量も超えます。今回の結果だけで、どんな豆腐も元に戻せないとは言えません。</p></details>
+<p class="note">本講と同じ数値実験です。実際に回収した食品の品質や食用の可否は評価していません。</p>
+<a href="#top">もう一度、お湯の条件を変える ↑</a></section>
+</article></div></main>
+<footer><div class="wrap"><a href="./#food">← 豆腐の大気圏突入実験</a><a href="/">アルちゃんページ</a></div></footer>
+<script>
+'use strict';
+const samples={"strip":{"a":[0.037628058342,0.0037463484421,20.44,15.33,0.851666666667],"info":"第29〜38層。厚さ約0.85 mmの一切れと仮定。"},"whole":{"a":[42.3,2.79138861351,100.0,75.0,40.0],"info":"中央の氷まで消えた、厚さ4 cmの一丁。"},"sliced5":{"a":[42.3,2.79138861351,100.0,75.0,5.0],"info":"同じ一丁を5 mm厚に切った8枚の合計。"},"old72_outer":{"a":[41.7125,2.77867369348,100.0,75.0,19.7222222222],"info":"氷が残る中央2層を外した左右2枚の合計。"},"plus24":{"a":[42.3,1.56379234212,100.0,75.0,40.0],"info":"氷が消えた一丁を、さらに宇宙で一日干した場合。"}};
+const curves=[{"rb":3.35,"rd":3.87,"pts":[[0.0,0.0],[0.5,0.12962962963],[1.0,0.166666666667],[2.0,0.218518518519],[5.0,0.307407407407],[10.0,0.318518518519],[25.0,0.492592592593],[60.0,0.777777777778],[90.0,0.9],[120.0,1.0],[180.0,1.0]]},{"rb":3.69,"rd":4.3,"pts":[[0.0,0.0],[0.5,0.103125],[1.0,0.146875],[2.0,0.1625],[5.0,0.275],[10.0,0.384375],[25.0,0.521875],[60.0,0.746875],[90.0,1.0],[120.0,1.0],[180.0,1.0]]},{"rb":4.38,"rd":5.06,"pts":[[0.0,0.0],[0.5,0.115479115479],[1.0,0.144963144963],[2.0,0.240786240786],[5.0,0.287469287469],[10.0,0.449631449631],[25.0,0.550368550369],[60.0,0.855036855037],[90.0,0.982800982801],[120.0,1.0],[180.0,1.0]]},{"rb":5.24,"rd":6.26,"pts":[[0.0,0.0],[0.5,0.380308880309],[1.0,0.455598455598],[2.0,0.588803088803],[5.0,0.671814671815],[10.0,0.779922779923],[25.0,0.864864864865],[60.0,0.940154440154],[90.0,1.0],[120.0,1.0],[180.0,1.0]]}];
+const $=id=>document.getElementById(id);
+const times=[[20,146],[40,95],[70,62],[100,59]];
+function linear(rows,x){
+ for(let i=1;i<rows.length;i++){const [t,b]=rows[i],[s,a]=rows[i-1];if(x<=t)return a+(b-a)*(x-s)/(t-s)}
+ return rows.at(-1)[1];
+}
+function simulate(k,j,T,t){
+ const [S,B,x,y,z]=samples[k].a,{rb,rd,pts}=curves[j],l=.5/(1/x+1/y+1/z);
+ const f=linear(pts,t*(1.5/l)**2*linear(times,25)/linear(times,T));
+ const add=f*(S*rb*(1-1/rd)-B),loss=f*S*(1-rb/rd);
+ return {mass:S+B+add-loss,add,loss,water:B+add,initial:S/.141,solid:S-loss};
+}
+function update(){
+ const k=$('kind').value,T=parseFloat($('temp').value),t=Number($('tm').value),j=$('curve').selectedIndex;
+ const arr=curves.map((_,i)=>simulate(k,i,T,t)),a=arr[j], {mass,add,loss,water,initial,solid}=a;
+ const [S,B]=samples[k].a;
+ const fmt=x=>(x*(k==='strip'?1000:1)).toFixed(2)+(k==='strip'?' mg':' g');
+ $('bars').innerHTML=[['生のとき',initial,S],['湯を注ぐ前',S+B,S],['取り出したとき',mass,solid]].map(([label,m,s])=>
+ '<div class="rowhead"><span>'+label+'</span><span>'+fmt(m)+'</span></div><div class="meter" aria-hidden="true"><span class="solid" style="width:'+s/initial*100+'%"></span><span class="water" style="width:'+(m-s)/initial*100+'%"></span></div>').join('');
+ $('pct').textContent=(mass/initial*100).toFixed(1)+' %';$('wet').textContent=(water/mass*100).toFixed(1)+' %';
+ $('exchange').innerHTML='吸った水 <b>＋'+fmt(add)+'</b><br>溶け出した固形分 <b>−'+fmt(loss)+'</b>';
+ $('diff').textContent='生のときより '+fmt(initial-mass)+' 軽い状態です。';
+ $('info').textContent=samples[k].info;
+ const ms=arr.map(r=>r.mass);
+ $('range').textContent='4種類の吸い方で比べた重さ　'+fmt(Math.min(...ms))+(t>0?' 〜 '+fmt(Math.max(...ms)):'');
+}
+function setTest(kind){$('kind').value=kind;$('temp').selectedIndex=2;$('tm').value='5';$('curve').selectedIndex=3;update()}
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',update));
+document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{setTest(b.dataset.try);$('test').scrollIntoView();$('kind').focus({preventScroll:true})});
+$('reset').onclick=()=>setTest('strip');update();
+</script>
+</body></html>
